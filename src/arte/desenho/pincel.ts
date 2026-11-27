@@ -1,0 +1,268 @@
+// O pincel do novo desenhista: formas por curvas, rampas de cor com luz e sombra, texturas
+// (xadrez, jeans) e a pixelização final. Tudo desenhado em 4× e reduzido para o pixel do jogo.
+
+export type Ctx = CanvasRenderingContext2D;
+export type Ponto = [number, number];
+
+/** Uma forma fechada (ou aberta) feita de pontos ligados por curvas suaves, com a caixa dela. */
+export interface Forma {
+  p: Path2D;
+  x0: number; y0: number; x1: number; y1: number;
+}
+
+/** Curva suave (Catmull-Rom) passando por todos os pontos. */
+export function curva(pts: Ponto[], fechada = true, tensao = 0.5): Forma {
+  const p = new Path2D(), n = pts.length;
+  const at = (i: number): Ponto => fechada ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+  p.moveTo(pts[0][0], pts[0][1]);
+  const fim = fechada ? n : n - 1;
+  for (let i = 0; i < fim; i++) {
+    const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2), k = tensao / 3;
+    p.bezierCurveTo(p1[0] + (p2[0] - p0[0]) * k, p1[1] + (p2[1] - p0[1]) * k, p2[0] - (p3[0] - p1[0]) * k, p2[1] - (p3[1] - p1[1]) * k, p2[0], p2[1]);
+  }
+  if (fechada) p.closePath();
+  const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+  return { p, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+}
+
+/** Espelha os pontos no eixo vertical x = cx. */
+export const espelho = (pts: Ponto[], cx: number): Ponto[] => pts.map(([x, y]) => [2 * cx - x, y]);
+
+export function elipse(cx: number, cy: number, rx: number, ry: number, rot = 0): Forma {
+  const p = new Path2D();
+  p.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2);
+  const r = Math.max(rx, ry);
+  return { p, x0: cx - r, y0: cy - r, x1: cx + r, y1: cy + r };
+}
+
+// ---------- cor ----------
+
+export function hexRgb(h: string): [number, number, number] {
+  const v = parseInt(h.replace('#', ''), 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+export function rgbHex(r: number, g: number, b: number): string {
+  const c = (x: number) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, '0');
+  return `#${c(r)}${c(g)}${c(b)}`;
+}
+function rgbHsl(r: number, g: number, b: number): [number, number, number] {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  if (mx === mn) return [0, 0, l];
+  const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+  const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s, l];
+}
+function hslHex(h: number, s: number, l: number): string {
+  h = ((h % 360) + 360) % 360; s = Math.max(0, Math.min(1, s)); l = Math.max(0, Math.min(1, l));
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return rgbHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
+}
+/** Gira o matiz em direção a um alvo (luz puxa pro amarelo, sombra pro azul-violeta). */
+function puxar(h: number, alvo: number, k: number): number {
+  let d = ((alvo - h + 540) % 360) - 180;
+  return h + d * k;
+}
+
+/** A rampa de um material: luz, base, sombra e sombra funda, com o matiz deslocado como na pixel art. */
+export interface Rampa { luz: string; base: string; sombra: string; funda: string; contorno: string }
+export function rampa(base: string, forca = 1): Rampa {
+  const [h, s, l] = rgbHsl(...hexRgb(base));
+  return {
+    luz: hslHex(puxar(h, 50, 0.12 * forca), s * 1.02, l + 0.11 * forca),
+    base,
+    sombra: hslHex(puxar(h, 250, 0.1 * forca), s * 1.05, l - 0.12 * forca),
+    funda: hslHex(puxar(h, 255, 0.18 * forca), s * 1.0, l - 0.22 * forca),
+    contorno: hslHex(puxar(h, 260, 0.25), Math.min(1, s * 0.9 + 0.1), Math.max(0.04, l * 0.28)),
+  };
+}
+export const misturar = (a: string, b: string, t: number): string => {
+  const x = hexRgb(a), y = hexRgb(b);
+  return rgbHex(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t);
+};
+export const alfa = (h: string, a: number): string => { const [r, g, b] = hexRgb(h); return `rgba(${r},${g},${b},${a})`; };
+
+// ---------- pintura ----------
+
+export interface Pintura {
+  /** Textura no lugar da cor base (xadrez, jeans). */
+  textura?: CanvasPattern | null;
+  /** 0 = luz toda da esquerda; o lado direito escurece. */
+  sombraLado?: number;
+  /** Sombra por dentro da borda, em pixels de 4×. */
+  borda?: number;
+  /** Escurece também de cima para baixo (pernas, pescoço). */
+  sombraBaixo?: number;
+  /** Desenha o contorno escuro. */
+  contorno?: boolean;
+  /** Brilho no lado da luz. */
+  brilho?: number;
+}
+
+/** Pinta uma forma com volume: base, luz à esquerda, sombra à direita, sombra na borda e contorno. */
+export function pintar(x: Ctx, f: Forma, r: Rampa, o: Pintura = {}): void {
+  const w = f.x1 - f.x0, h = f.y1 - f.y0;
+  x.save();
+  x.clip(f.p);
+  x.fillStyle = r.base;
+  x.fillRect(f.x0 - 4, f.y0 - 4, w + 8, h + 8);
+  if (o.textura) {
+    x.fillStyle = o.textura;
+    x.fillRect(f.x0 - 4, f.y0 - 4, w + 8, h + 8);
+  }
+  const lado = o.sombraLado ?? 0.55;
+  const g = x.createLinearGradient(f.x0, 0, f.x1, 0);
+  g.addColorStop(0, alfa(r.luz, 0.55 * (o.brilho ?? 1)));
+  g.addColorStop(0.3, alfa(r.luz, 0));
+  g.addColorStop(Math.max(0.31, 1 - lado * 0.75), alfa(r.sombra, 0));
+  g.addColorStop(0.86, alfa(r.sombra, 0.75));
+  g.addColorStop(1, alfa(r.funda, 0.85));
+  x.fillStyle = g;
+  x.fillRect(f.x0 - 4, f.y0 - 4, w + 8, h + 8);
+  if (o.sombraBaixo) {
+    const v = x.createLinearGradient(0, f.y0, 0, f.y1);
+    v.addColorStop(0, alfa(r.funda, 0));
+    v.addColorStop(1, alfa(r.funda, o.sombraBaixo));
+    x.fillStyle = v;
+    x.fillRect(f.x0 - 4, f.y0 - 4, w + 8, h + 8);
+  }
+  const b = o.borda ?? 10;
+  if (b) {
+    x.filter = `blur(${b / 2.5}px)`;
+    x.lineWidth = b;
+    x.strokeStyle = alfa(r.funda, 0.55);
+    x.stroke(f.p);
+    x.filter = 'none';
+  }
+  x.restore();
+  if (o.contorno !== false) {
+    x.lineWidth = 4.5;
+    x.strokeStyle = r.contorno;
+    x.stroke(f.p);
+  }
+}
+
+/** Traço de dobra no pano: uma linha de sombra com um fio de luz ao lado. */
+export function dobra(x: Ctx, pts: Ponto[], r: Rampa, larg = 5): void {
+  const c = curva(pts, false);
+  x.save();
+  x.lineCap = 'round';
+  x.lineWidth = larg; x.strokeStyle = alfa(r.funda, 0.7); x.stroke(c.p);
+  x.translate(-larg * 0.6, -larg * 0.2);
+  x.lineWidth = larg * 0.45; x.strokeStyle = alfa(r.luz, 0.5); x.stroke(c.p);
+  x.restore();
+}
+
+/** Recorta: tudo o que for desenhado em seguida só aparece dentro da forma. */
+export function dentro(x: Ctx, f: Forma, desenho: () => void): void {
+  x.save(); x.clip(f.p); desenho(); x.restore();
+}
+
+// ---------- texturas ----------
+
+/** Flanela xadrez: fundo, faixas largas escuras, fios finos claros. Em 4×, um quadro de `t` pixels. */
+export function xadrez(x: Ctx, fundo: string, faixa: string, fio: string, t = 40, angulo = 0): CanvasPattern | null {
+  const c = document.createElement('canvas');
+  c.width = t; c.height = t;
+  const q = c.getContext('2d')!;
+  q.fillStyle = fundo; q.fillRect(0, 0, t, t);
+  q.globalAlpha = 0.62; q.fillStyle = faixa;
+  q.fillRect(0, t * 0.55, t, t * 0.3); q.fillRect(t * 0.55, 0, t * 0.3, t);
+  q.globalAlpha = 0.45; q.fillRect(0, t * 0.1, t, t * 0.1); q.fillRect(t * 0.1, 0, t * 0.1, t);
+  q.globalAlpha = 0.5; q.fillStyle = fio;
+  q.fillRect(0, t * 0.38, t, 2.5); q.fillRect(t * 0.38, 0, 2.5, t);
+  q.globalAlpha = 1;
+  const p = x.createPattern(c, 'repeat');
+  if (p && angulo) p.setTransform(new DOMMatrix().rotate(angulo));
+  return p;
+}
+
+/** Jeans: sarja diagonal fina sobre a cor, com manchas mais claras (desbotado). */
+export function jeans(x: Ctx, cor: string, semente = 1): CanvasPattern | null {
+  const t = 32, c = document.createElement('canvas');
+  c.width = t; c.height = t;
+  const q = c.getContext('2d')!, r = rampa(cor);
+  q.fillStyle = cor; q.fillRect(0, 0, t, t);
+  q.strokeStyle = alfa(r.luz, 0.22); q.lineWidth = 1.4;
+  for (let i = -t; i < t * 2; i += 5) { q.beginPath(); q.moveTo(i, 0); q.lineTo(i + t, t); q.stroke(); }
+  let s = semente * 9301 + 49297;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 14; i++) { q.fillStyle = alfa(r.sombra, 0.18); q.fillRect(rnd() * t, rnd() * t, 3, 3); }
+  return x.createPattern(c, 'repeat');
+}
+
+// ---------- pixelização ----------
+
+/** Reduz o desenho de 4× para o pixel do jogo, com transparência sem meio-termo. */
+export function reduzir(fonte: HTMLCanvasElement, W: number, H: number): ImageData {
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true })!;
+  x.imageSmoothingEnabled = true;
+  x.imageSmoothingQuality = 'high';
+  // reduz em dois passos (4× → 2× → 1×): média mais limpa do que direto
+  const m = document.createElement('canvas');
+  m.width = W * 2; m.height = H * 2;
+  const mx = m.getContext('2d')!;
+  mx.imageSmoothingQuality = 'high';
+  mx.drawImage(fonte, 0, 0, W * 2, H * 2);
+  x.drawImage(m, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H);
+  for (let i = 3; i < d.data.length; i += 4) {
+    const a = d.data[i];
+    if (a < 110) { d.data[i] = 0; continue; }
+    // desfaz a mistura com o transparente nas bordas
+    const k = 255 / a;
+    d.data[i - 3] = Math.min(255, d.data[i - 3] * k); d.data[i - 2] = Math.min(255, d.data[i - 2] * k); d.data[i - 1] = Math.min(255, d.data[i - 1] * k);
+    d.data[i] = 255;
+  }
+  return d;
+}
+
+/** Limita a paleta (k-médias no espaço RGB), para o desenho ficar com cara de pixel art. */
+export function quantizar(d: ImageData, k = 40, voltas = 8): void {
+  const px: number[] = [];
+  for (let i = 0; i < d.data.length; i += 4) if (d.data[i + 3]) px.push(i);
+  if (px.length <= k) return;
+  const cs: number[][] = [];
+  for (let j = 0; j < k; j++) { const i = px[Math.floor((j + 0.5) * px.length / k)]; cs.push([d.data[i], d.data[i + 1], d.data[i + 2]]); }
+  // ordena por brilho para os iniciais cobrirem a faixa toda
+  const lum = (i: number) => d.data[i] * 0.3 + d.data[i + 1] * 0.59 + d.data[i + 2] * 0.11;
+  const ord = px.slice().sort((a, b) => lum(a) - lum(b));
+  for (let j = 0; j < k; j++) { const i = ord[Math.floor((j + 0.5) * ord.length / k)]; cs[j] = [d.data[i], d.data[i + 1], d.data[i + 2]]; }
+  const dono = new Int32Array(px.length);
+  for (let v = 0; v < voltas; v++) {
+    const soma = cs.map(() => [0, 0, 0, 0]);
+    px.forEach((i, n) => {
+      let best = 0, bd = 1e9;
+      for (let j = 0; j < k; j++) { const c = cs[j], a = d.data[i] - c[0], b = d.data[i + 1] - c[1], e = d.data[i + 2] - c[2], dd = a * a * 3 + b * b * 4 + e * e * 2; if (dd < bd) { bd = dd; best = j; } }
+      dono[n] = best; const s = soma[best]; s[0] += d.data[i]; s[1] += d.data[i + 1]; s[2] += d.data[i + 2]; s[3]++;
+    });
+    soma.forEach((s, j) => { if (s[3]) cs[j] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+  }
+  px.forEach((i, n) => { const c = cs[dono[n]]; d.data[i] = c[0]; d.data[i + 1] = c[1]; d.data[i + 2] = c[2]; });
+}
+
+/** Contorno de pixel art: o pixel da borda da figura escurece, puxando para a cor dele (selout). */
+export function contornar(d: ImageData, forca = 0.62): void {
+  const { width: W, height: H, data } = d, borda: number[] = [];
+  const op = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H && data[(y * W + x) * 4 + 3] > 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (!op(x, y)) continue;
+    if (!op(x - 1, y) || !op(x + 1, y) || !op(x, y - 1) || !op(x, y + 1)) borda.push((y * W + x) * 4);
+  }
+  for (const i of borda) {
+    data[i] = data[i] * (1 - forca) + 18 * forca;
+    data[i + 1] = data[i + 1] * (1 - forca) + 14 * forca;
+    data[i + 2] = data[i + 2] * (1 - forca) + 28 * forca;
+  }
+}
+
+/** Um sorteio repetível a partir de uma semente. */
+export function sorteio(semente: string): () => number {
+  let h = 1779033703 ^ semente.length;
+  for (let i = 0; i < semente.length; i++) { h = Math.imul(h ^ semente.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  let a = h >>> 0;
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
