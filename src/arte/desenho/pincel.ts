@@ -67,14 +67,14 @@ function puxar(h: number, alvo: number, k: number): number {
 
 /** A rampa de um material: luz, base, sombra e sombra funda, com o matiz deslocado como na pixel art. */
 export interface Rampa { luz: string; base: string; sombra: string; funda: string; contorno: string }
-export function rampa(base: string, forca = 1): Rampa {
+export function rampa(base: string, forca = 1, alvoSombra = 250, satLuz = 1.02): Rampa {
   const [h, s, l] = rgbHsl(...hexRgb(base));
   return {
-    luz: hslHex(puxar(h, 50, 0.12 * forca), s * 1.02, l + 0.11 * forca),
+    luz: hslHex(puxar(h, 50, 0.12 * forca), s * satLuz, l + 0.11 * forca),
     base,
-    sombra: hslHex(puxar(h, 250, 0.1 * forca), s * 1.05, l - 0.12 * forca),
-    funda: hslHex(puxar(h, 255, 0.18 * forca), s * 1.0, l - 0.22 * forca),
-    contorno: hslHex(puxar(h, 260, 0.25), Math.min(1, s * 0.9 + 0.1), Math.max(0.04, l * 0.28)),
+    sombra: hslHex(puxar(h, alvoSombra, 0.1 * forca), s * 1.05, l - 0.12 * forca),
+    funda: hslHex(puxar(h, alvoSombra + 5, 0.18 * forca), s * 1.0, l - 0.22 * forca),
+    contorno: hslHex(puxar(h, alvoSombra === 250 ? 260 : alvoSombra, 0.25), Math.min(1, s * 0.9 + 0.1), Math.max(0.04, l * (alvoSombra === 250 ? 0.28 : 0.42))),
   };
 }
 export const misturar = (a: string, b: string, t: number): string => {
@@ -265,4 +265,57 @@ export function sorteio(semente: string): () => number {
   for (let i = 0; i < semente.length; i++) { h = Math.imul(h ^ semente.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
   let a = h >>> 0;
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+// ---------- sombra em faixas (o visual limpo das referências) ----------
+
+let _tmp: HTMLCanvasElement | null = null;
+function temp(w: number, h: number): CanvasRenderingContext2D {
+  if (!_tmp) _tmp = document.createElement('canvas');
+  if (_tmp.width !== w || _tmp.height !== h) { _tmp.width = w; _tmp.height = h; }
+  const t = _tmp.getContext('2d')!;
+  t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, w, h);
+  return t;
+}
+
+/** Pinta a parte da forma que a mesma forma, deslocada (dx, dy), não cobre: uma faixa na borda oposta. */
+export function faixa(x: Ctx, f: Forma, cor: string | CanvasPattern, dx: number, dy: number): void {
+  const t = temp(x.canvas.width, x.canvas.height);
+  t.fillStyle = cor; t.fill(f.p);
+  t.globalCompositeOperation = 'destination-out';
+  t.translate(dx, dy); t.fill(f.p);
+  x.drawImage(t.canvas, 0, 0);
+}
+
+export interface Cel {
+  /** Largura da faixa de luz (lado esquerdo e de cima), em pixels de 4×. */
+  luz?: number;
+  /** Largura da sombra (lado direito). */
+  sombra?: number;
+  /** Sombra de baixo. */
+  baixo?: number;
+  /** A sombra funda, a borda mais escura do lado direito. */
+  funda?: number;
+  textura?: CanvasPattern | null;
+  contorno?: boolean;
+}
+
+/** Pinta com sombra em faixas de cor chapada: luz, base, sombra e sombra funda. */
+export function cel(x: Ctx, f: Forma, r: Rampa, o: Cel = {}): void {
+  x.fillStyle = r.base; x.fill(f.p);
+  if (o.textura) { x.save(); x.clip(f.p); x.fillStyle = o.textura; x.fill(f.p); x.restore(); }
+  const L = o.luz ?? 8, S = o.sombra ?? 18, B = o.baixo ?? 0, F = o.funda ?? 6;
+  if (L) faixa(x, f, alfa(r.luz, o.textura ? 0.7 : 1), L, L * 0.6);
+  if (S) faixa(x, f, alfa(r.sombra, o.textura ? 0.75 : 1), -S, -S * 0.15);
+  if (B) faixa(x, f, alfa(r.sombra, o.textura ? 0.75 : 1), 0, -B);
+  if (F) faixa(x, f, alfa(r.funda, o.textura ? 0.8 : 1), -F, -F * 0.3);
+  if (o.contorno !== false) { x.lineWidth = 4.5; x.strokeStyle = r.contorno; x.stroke(f.p); }
+}
+
+/** Escreve um pixel no tamanho do jogo (para o rosto e os detalhes finos). */
+export function px(d: ImageData, x: number, y: number, cor: string, a = 1): void {
+  if (x < 0 || y < 0 || x >= d.width || y >= d.height) return;
+  const i = (y * d.width + x) * 4, [r, g, b] = hexRgb(cor);
+  d.data[i] = d.data[i] * (1 - a) + r * a; d.data[i + 1] = d.data[i + 1] * (1 - a) + g * a; d.data[i + 2] = d.data[i + 2] * (1 - a) + b * a;
+  d.data[i + 3] = 255;
 }

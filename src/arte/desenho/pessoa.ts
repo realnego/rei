@@ -1,288 +1,210 @@
-// O novo desenhista de pessoas: corpo inteiro desenhado em 4× (384×896) com anatomia por curvas,
-// luz e sombra, texturas de pano, e pixelizado para 96×224, a caixa do jogo.
-// Proporções medidas nas referências do dono: cabeça (com cabelo) ~19% da altura, ombros ~29%,
-// cada perna de calça larga ~14%.
+// O novo desenhista de pessoas, no estilo das referências do dono (pixel art de streetwear, de
+// frente): corpo magro, cabeça com ~15% da altura, ombro caído, calça reta bem larga até o chão,
+// sombra em faixas chapadas, contorno fino, e o rosto feito pixel a pixel no tamanho do jogo.
+// Corpo pintado em 4× (384×896) e reduzido para a caixa do jogo, 96×224.
 // Implementa: design/arte/guia-personagens.md.
 import {
-  alfa, contornar, curva, dentro, dobra, elipse, espelho, jeans, pintar, quantizar, rampa, reduzir, sorteio, xadrez,
+  alfa, cel, contornar, faixa, curva, dentro, elipse, espelho, misturar, px, quantizar, rampa, reduzir,
   type Ctx, type Forma, type Ponto, type Rampa,
 } from './pincel';
 
 export const ESCALA = 4, LARG = 96, ALT = 224;
 const CX = 192;
+const lados = (pts: Ponto[]): [Ponto[], Ponto[]] => [pts, espelho(pts, CX)];
 
-/** O que define a aparência na amostra. */
+/** O que define a aparência. */
 export interface Aparencia {
   pele: string;
   cabelo: string;
-  pontas: string;
-  camisa: { fundo: string; faixa: string; fio: string };
+  blusa: string;
+  punho: string;
   calca: string;
-  tenis: string;
+  sapato: string;
   sola: string;
-  fone: boolean;
+  olhos: string;
   semente: string;
 }
 
 export const AMOSTRA: Aparencia = {
-  pele: '#a46c45',
-  cabelo: '#24160f',
-  pontas: '#8e5428',
-  camisa: { fundo: '#a3192f', faixa: '#1c2152', fio: '#e0566a' },
-  calca: '#79818f',
-  tenis: '#262b45',
-  sola: '#e9e6de',
-  fone: true,
-  semente: 'amostra-1',
+  pele: '#e3b48a',
+  cabelo: '#1b1a20',
+  blusa: '#55544c',
+  punho: '#1f1f22',
+  calca: '#1f2a4a',
+  sapato: '#18171b',
+  sola: '#7a5532',
+  olhos: '#2a1a10',
+  semente: 'amostra-2',
 };
 
-const lados = (pts: Ponto[]): [Ponto[], Ponto[]] => [pts, espelho(pts, CX)];
-
-/** Pontos ao longo de uma curva suave (Catmull-Rom), a cada `passo` pixels mais ou menos. */
-function amostrar(pts: Ponto[], passo: number): Ponto[] {
-  const out: Ponto[] = [], n = pts.length, at = (i: number) => pts[Math.max(0, Math.min(n - 1, i))];
-  for (let i = 0; i < n - 1; i++) {
-    const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
-    const seg = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]), m = Math.max(2, Math.ceil(seg / passo));
-    for (let j = 0; j < m; j++) {
-      const t = j / m, t2 = t * t, t3 = t2 * t;
-      const f = (a: number, b: number, c: number, d: number) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
-      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
-    }
-  }
-  out.push(pts[n - 1]);
-  return out;
-}
-
-/** Um dread: gomos torcidos ao longo da curva, com luz do lado esquerdo e a ponta mais clara. */
-function dread(x: Ctx, pts: Ponto[], larg: number, cabelo: Rampa, pontas: string): void {
-  const s = amostrar(pts, larg * 0.55);
-  x.save();
-  x.lineCap = 'round'; x.lineJoin = 'round';
-  const tubo = curva(pts, false);
-  x.lineWidth = larg + 5; x.strokeStyle = cabelo.contorno; x.stroke(tubo.p);
-  s.forEach(([px, py], i) => {
-    const prox = s[Math.min(s.length - 1, i + 1)], ant = s[Math.max(0, i - 1)];
-    const ang = Math.atan2(prox[1] - ant[1], prox[0] - ant[0]);
-    const fim = i / (s.length - 1), cor = fim > 0.72 ? pontas : cabelo.base;
-    const w = larg * (0.5 - fim * 0.08);
-    x.fillStyle = i % 2 ? cabelo.sombra : cor;
-    x.beginPath(); x.ellipse(px, py, w * 0.62, w, ang + 0.5, 0, Math.PI * 2); x.fill();
-    if (i % 2 === 0) {
-      x.fillStyle = alfa(cabelo.luz, fim > 0.72 ? 0.5 : 0.75);
-      x.beginPath(); x.ellipse(px - w * 0.35, py - w * 0.2, w * 0.22, w * 0.45, ang + 0.5, 0, Math.PI * 2); x.fill();
-    }
-  });
+/** Faixa vertical de dobra (sombra comprida com um fio de luz do lado). */
+function vinco(x: Ctx, pts: Ponto[], r: Rampa, larg: number): void {
+  const c = curva(pts, false);
+  x.save(); x.lineCap = 'round';
+  x.lineWidth = larg; x.strokeStyle = r.sombra; x.stroke(c.p);
+  x.translate(-larg * 0.9, 0); x.lineWidth = larg * 0.5; x.strokeStyle = alfa(r.luz, 0.8); x.stroke(c.p);
   x.restore();
 }
 
-/** Desenha a calça inteira numa camada separada, para os bolsos poderem cobrir o punho depois. */
-function camadaCalca(a: Aparencia, r: Rampa): { c: HTMLCanvasElement; forma: Forma } {
-  const c = document.createElement('canvas');
-  c.width = LARG * ESCALA; c.height = ALT * ESCALA;
-  const x = c.getContext('2d')!;
-  const calca = curva([
-    [114, 476], [104, 540], [98, 620], [98, 720], [100, 800], [94, 856], [140, 866], [184, 856], [182, 770],
-    [181, 700], [185, 624], [192, 580], [199, 624], [203, 700], [202, 770], [200, 856], [244, 866], [290, 856],
-    [284, 800], [286, 720], [286, 620], [280, 540], [270, 476],
-  ]);
-  pintar(x, calca, r, { textura: jeans(x, a.calca, 3), sombraLado: 0.6, borda: 16 });
-  dentro(x, calca, () => {
-    for (const [jx, jy] of [[134, 640], [132, 740], [226, 640], [228, 740]] as Ponto[]) {
-      const g = x.createRadialGradient(jx - 8, jy, 2, jx, jy, 40);
-      g.addColorStop(0, alfa(r.luz, 0.55)); g.addColorStop(1, alfa(r.luz, 0));
-      x.fillStyle = g; x.fillRect(jx - 48, jy - 60, 96, 120);
-    }
-    x.lineWidth = 4; x.strokeStyle = alfa(r.funda, 0.85);
-    x.stroke(curva([[192, 580], [192, 540], [191, 490]], false).p);
-    x.strokeStyle = alfa('#c9a25a', 0.45); x.lineWidth = 2.5;
-    x.stroke(curva([[104, 560], [100, 690], [101, 830]], false).p);
-    x.stroke(curva([[280, 560], [284, 690], [283, 830]], false).p);
-    // vincos atrás do joelho e a barra larga empilhada no tênis
-    dobra(x, [[110, 700], [138, 716], [176, 706]], r, 7);
-    dobra(x, [[208, 708], [242, 716], [278, 702]], r, 7);
-    for (const y of [784, 808, 832]) {
-      dobra(x, [[100, y], [130, y + 12], [178, y + 2]], r, 6);
-      dobra(x, [[206, y + 4], [250, y + 12], [284, y]], r, 6);
-    }
-    dobra(x, [[150, 520], [170, 560], [186, 584]], r, 5);
-    dobra(x, [[234, 520], [214, 560], [198, 584]], r, 5);
-  });
-  return { c, forma: calca };
-}
-
-/** Desenha a pessoa em 4×. Devolve o canvas grande (antes de pixelizar). */
+/** O corpo e a roupa em 4×, sem os traços finos do rosto (esses entram no tamanho do jogo). */
 export function desenharGrande(a: Aparencia): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = LARG * ESCALA; c.height = ALT * ESCALA;
   const x = c.getContext('2d')!;
-  const rnd = sorteio(a.semente);
-  const pele = rampa(a.pele), cab = rampa(a.cabelo, 0.8);
-  const camisaR = rampa(a.camisa.fundo), calcaR = rampa(a.calca), tenisR = rampa(a.tenis), solaR = rampa(a.sola, 0.5);
-  const xad = (ang: number) => xadrez(x, a.camisa.fundo, a.camisa.faixa, a.camisa.fio, 46, ang);
+  const pele = rampa(a.pele, 0.9, 15), cab = rampa(a.cabelo, 0.7), blusa = rampa(a.blusa), punho = rampa(a.punho, 0.7);
+  const calca = rampa(a.calca, 0.8, 250, 0.75), sapato = rampa(a.sapato, 0.6), sola = rampa(a.sola);
 
-  // ---- dreads de trás: volume que sai do alto da cabeça e cai até os ombros
-  for (let i = 0; i < 26; i++) {
-    const lado = i % 2 ? 1 : -1, k = (i >> 1) / 12;
-    const sx = CX + lado * (4 + k * 44), sy = 36 + k * 26 + rnd() * 6;
-    const ex = CX + lado * (54 + k * 26 + rnd() * 18), ey = 140 + k * 60 + rnd() * 30;
-    const sobe = 10 + rnd() * 14;
-    dread(x, [[sx, sy], [sx + lado * (26 + rnd() * 14), sy - sobe * (1 - k)], [ex + lado * 10, (sy + ey) / 2], [ex, ey]], 15, cab, a.pontas);
-  }
-
-  // ---- calça e tênis
-  const calca = camadaCalca(a, calcaR);
-  x.drawImage(calca.c, 0, 0);
-  for (const pe of lados([[98, 838], [146, 824], [192, 836], [198, 862], [194, 890], [140, 894], [86, 890], [78, 866]])) {
-    const t = curva(pe);
-    pintar(x, t, tenisR, { sombraLado: 0.5, borda: 8 });
-    const lx = pe[1][0], esq = pe === pe;
-    dentro(x, t, () => {
-      x.strokeStyle = alfa('#e6e6ee', 0.9); x.lineWidth = 4;
-      for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(lx - 14, 846 + i * 7); x.lineTo(lx + 14, 844 + i * 7); x.stroke(); }
-      x.fillStyle = alfa('#b8bdd0', 0.5); x.fillRect(Math.min(pe[0][0], pe[2][0]) + 6, 858, 26, 5);
-    });
-    void esq;
-    const so = curva([pe[7], [pe[3][0], 870], pe[4], pe[5], pe[6]]);
-    pintar(x, so, solaR, { borda: 4, brilho: 0.6 });
-  }
-
-  // ---- pescoço com o trapézio
-  const pescoco = curva([[170, 150], [214, 150], [218, 196], [244, 214], [140, 214], [166, 196]]);
-  pintar(x, pescoco, pele, { sombraLado: 0.7, sombraBaixo: 0.3, borda: 8 });
-  dentro(x, pescoco, () => { x.fillStyle = alfa(pele.funda, 0.6); x.fillRect(150, 146, 90, 26); });
-
-  // ---- camisa larga: corpo com barra arredondada
-  const corpo = curva([
-    [166, 196], [124, 206], [92, 222], [100, 300], [108, 400], [110, 480], [118, 500], [150, 514], [192, 526],
-    [234, 514], [266, 500], [274, 480], [276, 400], [284, 300], [292, 222], [260, 206], [218, 196], [192, 232],
-  ]);
-  pintar(x, corpo, camisaR, { textura: xad(0), sombraLado: 0.6, borda: 16 });
-  dentro(x, corpo, () => {
-    x.strokeStyle = alfa(camisaR.funda, 0.95); x.lineWidth = 4;
-    x.stroke(curva([[195, 232], [196, 380], [195, 526]], false).p);
-    for (const y of [276, 330, 384, 438, 492]) { x.fillStyle = '#ece2d6'; x.beginPath(); x.arc(200, y, 3.5, 0, 7); x.fill(); }
-    dobra(x, [[146, 260], [156, 320], [150, 380]], camisaR, 6);
-    dobra(x, [[238, 270], [230, 330], [238, 396]], camisaR, 6);
-    dobra(x, [[134, 440], [164, 474], [190, 486]], camisaR, 7);
-    dobra(x, [[252, 432], [224, 470], [204, 486]], camisaR, 7);
-    x.fillStyle = alfa(camisaR.funda, 0.5);
-    x.fillRect(100, 230, 30, 270); x.fillRect(256, 230, 30, 270);
+  // ---- calça: duas pernas retas e largas, quase encostando
+  const calcaF = curva([
+    [100, 384], [94, 450], [90, 600], [88, 720], [86, 838], [124, 848], [182, 842], [182, 700], [184, 590], [192, 540],
+    [200, 590], [202, 700], [202, 842], [260, 848], [298, 838], [296, 720], [294, 600], [290, 450], [284, 384],
+  ], true, 0.35);
+  cel(x, calcaF, calca, { luz: 10, sombra: 22, funda: 7 });
+  dentro(x, calcaF, () => {
+    vinco(x, [[142, 600], [140, 720], [138, 832]], calca, 6);
+    vinco(x, [[246, 590], [250, 720], [252, 832]], calca, 7);
+    x.fillStyle = calca.sombra; x.fill(curva([[170, 560], [182, 600], [182, 840], [170, 840]], true, 0).p);
+    // costura do gancho e do bolso, em fio claro
+    x.strokeStyle = alfa('#b9a072', 0.7); x.lineWidth = 2.5;
+    x.stroke(curva([[192, 408], [192, 500]], false).p);
+    x.stroke(curva([[108, 410], [130, 436], [150, 446]], false).p);
+    x.stroke(curva([[276, 410], [254, 436], [234, 446]], false).p);
+    // a barra amassando em cima do sapato
+    x.fillStyle = calca.sombra;
+    x.fillRect(90, 818, 96, 8); x.fillRect(198, 818, 96, 8);
   });
 
-  // ---- mangas largas, braço descendo até o bolso
-  const mangas: Forma[] = [];
-  lados([[96, 206], [78, 250], [72, 320], [76, 384], [88, 440], [104, 492], [118, 516], [162, 506], [150, 452], [138, 392], [132, 330], [134, 270], [140, 224]])
-    .forEach((m, i) => {
-      const manga = curva(m), s = i ? 1 : -1;
-      mangas.push(manga);
-      pintar(x, manga, camisaR, { textura: xad(s * 9), sombraLado: 0.55, borda: 14 });
-      dentro(x, manga, () => {
-        const f = (p: Ponto[]) => i ? espelho(p, CX) : p;
-        dobra(x, f([[80, 370], [104, 380], [130, 372]]), camisaR, 6);
-        dobra(x, f([[84, 396], [108, 408], [136, 400]]), camisaR, 5);
-        dobra(x, f([[96, 470], [122, 480], [152, 474]]), camisaR, 5);
-        // punho dobrado
-        x.fillStyle = alfa(camisaR.funda, 0.45); x.fill(curva(f([[100, 490], [160, 486], [164, 508], [116, 518]])).p);
-      });
+  // ---- sapatos robustos com sola grossa
+  for (const pe of lados([[76, 852], [84, 822], [132, 810], [178, 818], [192, 848], [188, 868], [80, 868]])) {
+    const s = curva(pe, true, 0.45);
+    cel(x, s, sapato, { luz: 6, sombra: 16, funda: 4 });
+    dentro(x, s, () => {
+      x.fillStyle = alfa(sapato.luz, 0.95); x.fill(elipse((pe[0][0] + pe[4][0]) / 2 - 6, 840, 18, 6, -0.2).p);
+      x.strokeStyle = alfa(sapato.luz, 0.7); x.lineWidth = 3; x.stroke(curva([[pe[1][0] + 10, 830], [pe[2][0], 822], [pe[3][0] - 8, 828]], false).p);
     });
-
-  // ---- o bolso: a calça volta por cima do punho, abaixo da boca do bolso (a mão entra nele)
-  for (const b of lados([[96, 500], [126, 498], [168, 518], [176, 540], [176, 600], [96, 600]])) {
-    const regiao = curva(b, true, 0);
-    dentro(x, regiao, () => x.drawImage(calca.c, 0, 0));
-    x.lineCap = 'round'; x.lineWidth = 5; x.strokeStyle = calcaR.contorno;
-    x.stroke(curva([b[0], b[1], b[2], b[3]], false).p);
-    x.lineWidth = 2.5; x.strokeStyle = alfa(calcaR.luz, 0.6);
-    x.save(); x.translate(0, 4); x.stroke(curva([b[1], b[2]], false).p); x.restore();
+    // sola tratorada marrom, grossa, por cima da borda do sapato
+    const e0 = Math.min(pe[0][0], pe[4][0]) - 4, e1 = Math.max(pe[0][0], pe[4][0]) + 4;
+    const so = curva([[e0, 856], [e1, 856], [e1, 876], [e1 - 6, 886], [e0 + 6, 886], [e0, 876]], true, 0.3);
+    cel(x, so, sola, { luz: 4, sombra: 8, funda: 3 });
+    dentro(x, so, () => { x.fillStyle = sola.funda; for (let i = 0; i < 7; i++) x.fillRect(e0 + 4 + i * 18, 878, 9, 8); x.fillStyle = alfa(sola.luz, 0.8); x.fillRect(e0 + 4, 858, e1 - e0 - 8, 3); });
   }
+
+  // ---- pescoço
+  const pesc = curva([[176, 150], [208, 150], [210, 196], [174, 196]], true, 0.2);
+  cel(x, pesc, pele, { luz: 0, sombra: 10, funda: 0 });
+  x.fillStyle = pele.sombra; x.fillRect(174, 150, 38, 22);
+
+  // ---- mãos soltas ao lado do corpo
+  for (const m of lados([[68, 466], [98, 466], [102, 486], [106, 502], [100, 510], [96, 532], [86, 544], [74, 540], [68, 522], [64, 492]])) {
+    const mao = curva(m);
+    cel(x, mao, pele, { luz: 6, sombra: 12, funda: 4 });
+    faixa(x, mao, pele.sombra, 0, 14);
+  }
+
+  // ---- blusa folgada: mangas (atrás) e corpo
+  for (const m of lados([[118, 200], [94, 212], [76, 248], [62, 310], [54, 372], [58, 420], [66, 450], [104, 452], [108, 420], [110, 360], [110, 300], [114, 246]])) {
+    const manga = curva(m, true, 0.4);
+    cel(x, manga, blusa, { luz: 8, sombra: 18, funda: 6 });
+    dentro(x, manga, () => {
+      x.strokeStyle = blusa.sombra; x.lineWidth = 6; x.lineCap = 'round';
+      const e = m[0][0] < CX;
+      x.stroke(curva(e ? [[72, 330], [92, 346]] : [[312, 330], [292, 346]], false).p);
+      x.stroke(curva(e ? [[64, 388], [90, 402]] : [[320, 388], [294, 402]], false).p);
+    });
+  }
+  for (const p of lados([[64, 444], [106, 446], [104, 470], [66, 468]])) cel(x, curva(p, true, 0.2), punho, { luz: 4, sombra: 10, funda: 3 });
+
+  const corpo = curva([
+    [170, 186], [140, 194], [116, 206], [106, 240], [106, 300], [106, 350], [104, 392], [192, 398], [280, 392], [278, 350],
+    [278, 300], [278, 240], [268, 206], [244, 194], [214, 186], [192, 210],
+  ], true, 0.4);
+  cel(x, corpo, blusa, { luz: 10, sombra: 24, funda: 7, baixo: 10 });
+  dentro(x, corpo, () => {
+    // dobras do pano folgado
+    x.lineCap = 'round';
+    for (const [pts, w] of [
+      [[[140, 250], [148, 320], [144, 400]], 6], [[[244, 250], [238, 320], [242, 400]], 6],
+      [[[118, 370], [150, 386], [176, 390]], 5], [[[266, 370], [236, 386], [208, 390]], 5],
+    ] as [Ponto[], number][]) { x.lineWidth = w; x.strokeStyle = blusa.sombra; x.stroke(curva(pts, false).p); }
+    // gola em V com a camiseta por baixo
+    x.fillStyle = punho.base; x.fill(curva([[168, 188], [192, 222], [216, 188], [204, 190], [192, 206], [180, 190]], true, 0.2).p);
+  });
+
+  // ---- cinto
+  const cinto = curva([[100, 386], [284, 386], [284, 408], [100, 408]], true, 0);
+  cel(x, cinto, rampa('#18171a', 0.6), { luz: 0, sombra: 0, funda: 0 });
+  cel(x, curva([[178, 386], [206, 386], [206, 408], [178, 408]], true, 0), rampa('#b9bcc4'), { luz: 3, sombra: 6, funda: 2 });
 
   // ---- cabeça
-  for (const ox of [CX - 54, CX + 54]) {
-    const o = elipse(ox, 130, 10, 17);
-    pintar(x, o, pele, { sombraLado: 0.6, borda: 6 });
-    dentro(x, o, () => { x.fillStyle = alfa(pele.funda, 0.5); x.fill(elipse(ox + (ox < CX ? 2 : -2), 131, 4, 9).p); });
-  }
+  for (const ox of [152, 232]) cel(x, elipse(ox, 124, 7, 12), pele, { luz: 2, sombra: 5, funda: 2 });
   const rosto = curva([
-    [192, 56], [226, 62], [244, 88], [248, 120], [243, 148], [230, 168], [212, 180], [192, 184], [172, 180],
-    [154, 168], [141, 148], [136, 120], [140, 88], [158, 62],
-  ]);
-  pintar(x, rosto, pele, { sombraLado: 0.55, borda: 12 });
+    [192, 64], [214, 68], [228, 86], [232, 114], [229, 140], [220, 160], [206, 172], [192, 176], [178, 172],
+    [164, 160], [155, 140], [152, 114], [156, 86], [170, 68],
+  ], true, 0.45);
+  cel(x, rosto, pele, { luz: 10, sombra: 16, funda: 5, baixo: 6 });
   dentro(x, rosto, () => {
-    let g = x.createRadialGradient(166, 140, 2, 166, 140, 26);
-    g.addColorStop(0, alfa(pele.luz, 0.55)); g.addColorStop(1, alfa(pele.luz, 0));
-    x.fillStyle = g; x.fillRect(130, 108, 72, 70);
-    g = x.createLinearGradient(0, 156, 0, 186);
-    g.addColorStop(0, alfa(pele.sombra, 0)); g.addColorStop(1, alfa(pele.sombra, 0.55));
-    x.fillStyle = g; x.fillRect(140, 156, 110, 32);
-    // sombra das mechas na testa
-    g = x.createLinearGradient(0, 88, 0, 118);
-    g.addColorStop(0, alfa(pele.funda, 0.7)); g.addColorStop(1, alfa(pele.funda, 0));
-    x.fillStyle = g; x.fillRect(136, 86, 112, 34);
+    // maçã do rosto e queixo mais claros, sombra embaixo da franja
+    x.fillStyle = alfa(pele.luz, 0.6); x.fill(elipse(170, 128, 9, 8).p);
+    x.fillStyle = pele.sombra; x.fillRect(150, 90, 86, 8);
   });
 
-  // ---- traços do rosto
-  const tr = (pts: Ponto[], w: number, cor: string) => { x.lineCap = 'round'; x.lineWidth = w; x.strokeStyle = cor; x.stroke(curva(pts, false).p); };
-  tr([[154, 113], [166, 106], [182, 109]], 7, cab.base);
-  tr([[202, 109], [218, 106], [230, 113]], 7, cab.base);
-  for (const ex of [170, 214]) {
-    x.fillStyle = '#eadfd2'; x.fill(elipse(ex, 124, 12, 5.5).p);
-    x.fillStyle = '#2a170c'; x.beginPath(); x.arc(ex + 2, 124.5, 5.5, 0, 7); x.fill();
-    x.fillStyle = '#0d0705'; x.beginPath(); x.arc(ex + 2, 124.5, 2.6, 0, 7); x.fill();
-    x.fillStyle = '#fbf4ea'; x.fillRect(ex, 121, 3, 3);
-    tr([[ex - 13, 124], [ex, 117.5], [ex + 13, 122]], 5, '#160b06');
-    tr([[ex - 9, 130], [ex + 9, 130]], 2.5, alfa(pele.funda, 0.55));
-  }
-  tr([[190, 120], [188, 138], [187, 146]], 4, alfa(pele.luz, 0.75));
-  tr([[199, 122], [203, 142], [201, 152]], 6, alfa(pele.sombra, 0.9));
-  x.fillStyle = pele.funda; x.fill(elipse(185, 153, 4, 2.6).p); x.fill(elipse(201, 153, 4, 2.6).p);
-  tr([[180, 156], [192, 160], [205, 156]], 3.5, alfa(pele.sombra, 0.8));
-  tr([[178, 168], [192, 165.5], [207, 168]], 4.5, pele.contorno);
-  tr([[183, 174], [192, 176], [202, 174]], 4, alfa(pele.luz, 0.55));
-  dentro(x, rosto, () => {
-    for (let i = 0; i < 90; i++) {
-      const a2 = rnd() * Math.PI, rr = 34 + rnd() * 12;
-      x.fillStyle = alfa(pele.funda, 0.32);
-      x.fillRect(192 + Math.cos(a2) * rr * 1.15, 148 + Math.sin(a2) * rr * 0.9, 2.5, 2.5);
-    }
+  // ---- cabelo: franja reta em mechas, com volume em cima
+  const cabelo = curva([
+    [148, 126], [140, 98], [142, 68], [162, 46], [192, 38], [222, 44], [244, 64], [248, 98], [240, 126], [234, 100],
+    [226, 102], [218, 92], [208, 102], [198, 94], [188, 104], [176, 94], [166, 102], [156, 96],
+  ], true, 0.3);
+  cel(x, cabelo, cab, { luz: 10, sombra: 14, funda: 5 });
+  dentro(x, cabelo, () => {
+    x.lineCap = 'round';
+    for (const [pts, cor, w] of [
+      [[[160, 60], [176, 52], [196, 50]], cab.luz, 6], [[[168, 74], [186, 66], [204, 66]], cab.luz, 5],
+      [[[154, 80], [160, 92]], cab.sombra, 5], [[[180, 76], [184, 96]], cab.sombra, 5], [[[206, 76], [204, 94]], cab.sombra, 5], [[[228, 78], [226, 94]], cab.sombra, 5],
+    ] as [Ponto[], string, number][]) { x.lineWidth = w; x.strokeStyle = cor; x.stroke(curva(pts, false).p); }
   });
-
-  // ---- dreads da frente: base do cabelo e mechas caindo sobre a testa e dos lados
-  pintar(x, curva([[138, 116], [132, 76], [150, 44], [192, 30], [234, 44], [252, 76], [246, 116], [232, 88], [192, 76], [152, 88]]), cab, { sombraLado: 0.5, borda: 8 });
-  // mechas que tombam pra frente, cada uma pra um lado, algumas se cruzando
-  for (let i = 0; i < 17; i++) {
-    const t0 = i / 16, sx = 146 + t0 * 92 + (rnd() - 0.5) * 8, sy = 40 + Math.abs(t0 - 0.5) * 36;
-    const borda = Math.abs(t0 - 0.5) > 0.38;
-    const tomba = (t0 - 0.5) * (borda ? 50 : 24) + (rnd() - 0.5) * 26;
-    const ex = sx + tomba, ey = borda ? 150 + rnd() * 56 : 100 + rnd() * 22;
-    const meio: Ponto = [sx + tomba * 0.35 + (rnd() - 0.5) * 10, sy - 6 - rnd() * 10];
-    dread(x, [[sx - tomba * 0.1, sy + 4], meio, [ex - tomba * 0.15, (meio[1] + ey) / 2], [ex, ey]], 14, cab, a.pontas);
-  }
-
-  // ---- fone com fio
-  if (a.fone) {
-    for (const [ox, dir] of [[CX - 50, 1], [CX + 50, -1]] as [number, number][]) {
-      x.fillStyle = '#f4f4f6'; x.fill(elipse(ox, 142, 6, 7).p);
-      x.strokeStyle = '#3a3a44'; x.lineWidth = 2; x.stroke(elipse(ox, 142, 6, 7).p);
-      x.lineCap = 'round';
-      const fio = curva([[ox, 148], [ox + dir * 4, 190], [ox + dir * 16, 250], [ox + dir * 32, 320], [CX - dir * 4, 384]], false);
-      x.lineWidth = 5; x.strokeStyle = '#34343e'; x.stroke(fio.p);
-      x.lineWidth = 3; x.strokeStyle = '#f6f6f8'; x.stroke(fio.p);
-    }
-  }
-
-  // ---- gola
-  for (const g of lados([[162, 194], [192, 234], [176, 244], [144, 210]])) {
-    pintar(x, curva(g), camisaR, { textura: xad(g === g ? 30 : -30), sombraLado: 0.5, borda: 6 });
-  }
-  void mangas;
   return c;
+}
+
+/** Os traços do rosto e das mãos, pixel a pixel no tamanho do jogo (cx 48). */
+function detalhes(d: ImageData, a: Aparencia): void {
+  const pele = rampa(a.pele, 0.9, 15), cab = rampa(a.cabelo, 0.7);
+  const cilio = misturar(cab.contorno, '#120a08', 0.5), branco = misturar('#efe6da', a.pele, 0.15);
+  const labioCima = misturar(pele.sombra, '#9a3a3a', 0.35), labioBaixo = misturar(pele.base, '#c87470', 0.35);
+  const P = (x: number, y: number, c: string, al = 1) => px(d, x, y, c, al);
+  // sobrancelhas
+  for (let x = 41; x <= 45; x++) P(x, 27, cab.base); P(40, 28, cab.base);
+  for (let x = 51; x <= 55; x++) P(x, 27, cab.base); P(56, 28, cab.base);
+  // olhos: pálpebra escura de 5 em cima, íris com o brilho, cantinho em sombra
+  for (const [x0, dir] of [[41, 1], [51, -1]] as [number, number][]) {
+    const X = (i: number) => dir > 0 ? x0 + i : x0 + 4 - i;
+    for (let i = 0; i < 5; i++) P(X(i), 29, cilio);
+    P(X(4), 29, pele.funda);
+    P(X(0), 30, branco); P(X(1), 30, a.olhos); P(X(2), 30, '#0c0806'); P(X(3), 30, branco); P(X(4), 30, pele.sombra);
+    for (let i = 1; i < 4; i++) P(X(i), 31, pele.sombra, 0.55);
+  }
+  // nariz: fio de luz, coluna de sombra, narinas e a sombra embaixo
+  for (let y = 31; y <= 34; y++) P(47, y, pele.luz, 0.8);
+  for (let y = 32; y <= 35; y++) P(49, y, pele.sombra);
+  P(46, 35, pele.funda); P(48, 35, pele.base); P(50, 35, pele.funda); P(47, 35, pele.sombra);
+  for (let x = 46; x <= 49; x++) P(x, 36, pele.sombra, 0.7);
+  // boca
+  for (let x = 45; x <= 51; x++) P(x, 38, labioCima);
+  P(47, 38, pele.contorno); P(48, 38, pele.contorno); P(49, 38, pele.contorno);
+  for (let x = 46; x <= 50; x++) P(x, 39, labioBaixo);
+  for (let x = 46; x <= 50; x++) P(x, 41, pele.sombra, 0.6);
+  // dedos: o vão entre eles e a unha do polegar
+  for (const [hx, s] of [[20, 1], [76, -1]] as [number, number][]) {
+    for (let y = 128; y <= 134; y++) { P(hx, y, pele.funda, 0.75); P(hx + 2 * s, y, pele.funda, 0.75); }
+    P(hx + 5 * s, 125, pele.sombra); P(hx + 5 * s, 126, pele.sombra);
+  }
 }
 
 /** A pessoa pixelizada: 96×224 pixels do jogo. */
 export function desenharPessoa(a: Aparencia): ImageData {
   const d = reduzir(desenharGrande(a), LARG, ALT);
-  quantizar(d, 44);
-  contornar(d, 0.62);
+  quantizar(d, 40);
+  contornar(d, 0.55);
+  detalhes(d, a);
   return d;
 }
+
+export type { Forma };
