@@ -77,7 +77,7 @@ Não tem pressão no primeiro minuto: o perigo chega quando o jogador entra no c
 
 ## Build order
 1. O jogo como chegou, tudo [x] (baseline/o-corre-recife)
-2. Virar projeto Web de verdade (Vite + TypeScript, valores em arquivos de dados, testes)
+2. Virar projeto Web de verdade (Vite + TypeScript, valores em arquivos de dados, testes) · feito: tag `grown/o-corre-recife`; o núcleo antigo em `src/main.ts` sai sistema por sistema
 3. As mudanças grandes, uma de cada vez
 
 ---
