@@ -3,7 +3,7 @@
 // inventário em grade. Só equipa: comprar roupa é na loja (aba Grana → Bens, lojaRoupas) e arma e
 // colete no Arsenal da Rua. Gera HTML; os botões chamam funções do jogo expostas no window.
 import { iconeURL, type Icone } from '../arte/icones';
-import { ITENS, MARCAS, SLOTS, estiloTotal, item, oleoFixo, oleoDaPeca, type GuardaRoupa, type Item, type Slot } from '../game/equipamento';
+import { ITENS, MARCAS, SLOTS, estiloTotal, item, naEscama, oleoFixo, oleoDaPeca, type GuardaRoupa, type Item, type Slot } from '../game/equipamento';
 
 /** O que a tela precisa ler do jogo. */
 export interface Jogo {
@@ -136,7 +136,8 @@ function telaEquip(j: Jogo): string {
     <div class="eqx-cab"><div class="eqx-ret"><img src="${j.retratoURL}" alt=""></div>
       <div class="eqx-info"><div>Classe: <b>${esc(j.classe)}</b></div><div>Cidade: <b>${esc(j.cidade)}</b></div><div>Idade: <b>${j.idade}</b></div><div>Ano: <b>${j.ano}</b></div></div></div>
     <div class="eqx-stats">${atributos(j).map(([k, v]) => `<div><span>${k}:</span><b>${v}</b></div>`).join('')}
-      <div class="eqx-oleo-linha"><span>Óleo da roupa (enquanto veste):</span><b class="${oleo ? 'quente' : ''}">${oleo ? `+${oleo}` : '0'}</b></div></div>
+      <div class="eqx-oleo-linha"><span>Óleo da roupa (enquanto veste):</span><b class="${oleo ? 'quente' : ''}">${oleo ? `+${oleo}` : '0'}</b></div>
+      ${naEscama(j.roupa) ? '<div class="eqx-escama">💎 Na escama: chique e no óleo</div>' : ''}</div>
   </div>
   <div class="eqx-quadro"><span class="eqx-pix p1">KEBRADA</span><span class="eqx-pix p2">REC</span>
     <svg viewBox="0 0 100 120" preserveAspectRatio="none">${linhas}</svg>
@@ -198,6 +199,7 @@ function estilo(): void {
 .eqx-stats div{display:flex;justify-content:space-between;align-items:center}
 .eqx-stats b{background:var(--tinta);color:#fff;min-width:30px;text-align:center;border-radius:4px;padding:2px 6px;font-variant-numeric:tabular-nums}
 .eqx-stats b.quente{background:#c2401f}
+.eqx-escama{margin-top:6px;padding:5px 8px;text-align:center;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#1d1a12;background:linear-gradient(90deg,#f3c623,#ffe58a,#f3c623);border:2px solid #1d1a12;border-radius:4px}
 .eqx-quadro{position:relative;width:100%;aspect-ratio:100/120;background:var(--quadro);border:3px solid var(--tinta);border-radius:14px;box-shadow:0 4px 0 var(--tinta);overflow:hidden;
   background-image:radial-gradient(circle at 20% 30%,rgba(0,0,0,.06) 0 2px,transparent 3px),radial-gradient(circle at 70% 80%,rgba(0,0,0,.05) 0 2px,transparent 3px),linear-gradient(115deg,transparent 48%,rgba(0,0,0,.08) 49% 50%,transparent 51%)}
 .eqx-quadro svg{position:absolute;inset:0;width:100%;height:100%}

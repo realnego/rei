@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import E from '../../data/equipamentos.json';
 import {
   ITENS, MARCAS, SLOTS, bonusRole, desfazer, estiloTotal, guardaRoupaInicial, guardar, item, multiplicadorRespeito,
-  oleoDaPeca, oleoFixo, tirar, trocarOleo, vestir, visualDe,
+  naEscama, oleoDaPeca, oleoFixo, tirar, trocarOleo, vestir, visualDe,
 } from '../../src/game/equipamento';
 
 describe('catálogo', () => {
@@ -96,6 +96,14 @@ describe('estilo e óleo', () => {
     expect(o('corrente_ouro_cruz')).toBeLessThan(o('corrente_ouro_grossa'));
     expect(o('corrente_ouro_grossa')).toBeLessThan(o('corrente_ouro_pesada'));
     expect(o('corrente_prata_fina')).toBeLessThan(o('corrente_prata_grossa'));
+  });
+
+  it('na escama só com roupa chique E no óleo: Mike sem óleo não, só ouro não, Ciclone completo sim', () => {
+    expect(naEscama(guardaRoupaInicial())).toBe(false);
+    expect(naEscama(com('camiseta_mike_preta', 'bermuda_mike', 'runner_mike', 'bone_mike_vermelho'))).toBe(false);
+    expect(naEscama(com('corrente_ouro_pesada', 'relogio_cravejado'))).toBe(false);
+    expect(naEscama(com('camiseta_ciclone_azul', 'calca_ciclone', 'runner_ciclone', 'bone_ciclone'))).toBe(true);
+    expect(naEscama(com('camiseta_semway_verde', 'moletom_semway_verde', 'cano_semway', 'bucket_semway', 'corrente_prata_grossa'))).toBe(true);
   });
 
   it('trocar de roupa tira o óleo da antiga e põe o da nova, entre 0 e 100', () => {

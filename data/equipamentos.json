@@ -149,5 +149,7 @@
   ],
   "inicial": ["camiseta_branca", "jeans_largo", "chinelo"],
   "estilo_respeito_divisor": 300,
-  "estilo_role_divisor": 6
+  "estilo_role_divisor": 6,
+  "escama_estilo_min": 50,
+  "escama_oleo_min": 8
 }

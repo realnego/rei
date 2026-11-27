@@ -21,3 +21,6 @@ export function proxima(lista: string[], chave: string): string {
 
 /** O aviso de quem tentou pagar sem dinheiro. */
 export const liso = (): string => proxima(G.sem_grana, 'sem_grana');
+
+/** O que se ouve quando a roupa fica chique e no óleo ao mesmo tempo (andar na escama). */
+export const escama = (): string => proxima(G.na_escama, 'na_escama');

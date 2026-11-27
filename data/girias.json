@@ -17,14 +17,33 @@
     "bicho paia / macho paia": "cara fraco, sem graça",
     "fuleiro": "fajuto, de quinta",
     "aí dentro": "fechou, beleza",
-    "excama": null
+    "excama / excamando / andar na escama": "tá bolando muito, andando chique e no óleo: roupa de marca, ouro, chamando atenção"
   },
-  "sem_grana": ["Tá liso, boy.", "Tô liso, visse?", "Oxe, tá liso!", "Sem grana: tá liso."],
-  "reacao_boa": ["massa, visse!", "aí dentro, boy", "oxe, que massa"],
-  "reacao_ruim": ["oxe, que comédia", "tá paia, boy", "deixa de ser fuleiro"],
+  "sem_grana": [
+    "Tá liso, boy.",
+    "Tô liso, visse?",
+    "Oxe, tá liso!",
+    "Sem grana: tá liso."
+  ],
+  "reacao_boa": [
+    "massa, visse!",
+    "aí dentro, boy",
+    "oxe, que massa"
+  ],
+  "reacao_ruim": [
+    "oxe, que comédia",
+    "tá paia, boy",
+    "deixa de ser fuleiro"
+  ],
   "personalidades": {
     "🪙 Pirangueiro": "não racha nem a coxinha",
     "🌀 Galeroso": "vive arrumando confusão na rua",
     "🤡 Comédia": "ninguém leva a sério"
-  }
+  },
+  "na_escama": [
+    "💎 Tá excamando, boy!",
+    "💎 Oxe, andando na escama, visse?",
+    "💎 Chegou na escama, é?",
+    "💎 Excamando legal, hein!"
+  ]
 }

@@ -99,6 +99,14 @@ export function multiplicadorRespeito(estilo: number): number {
   return 1 + Math.max(0, estilo) / E.estilo_respeito_divisor;
 }
 
+/**
+ * "Andar na escama" (ou tá excamando): roupa chique e no óleo ao mesmo tempo. Só marca cara não basta
+ * (Mike não dá óleo), nem só ouro: precisa dos dois, nos mínimos de data/equipamentos.json.
+ */
+export function naEscama(g: GuardaRoupa): boolean {
+  return estiloTotal(g) >= E.escama_estilo_min && oleoFixo(g) >= E.escama_oleo_min;
+}
+
 /** O interesse a mais de quem tu conhece no rolê. */
 export function bonusRole(estilo: number): number {
   return Math.floor(Math.max(0, estilo) / E.estilo_role_divisor);

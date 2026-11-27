@@ -6,8 +6,8 @@
 // onclick handlers working.
 import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogador, REGISTRO as REGISTRO_ARTE } from './arte/personagens';
 import { pessoaURL } from './arte/desenho/jogo';
-import { liso, glossarioParaRoteiro } from './game/girias';
-import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA } from './game/equipamento';
+import { liso, escama, glossarioParaRoteiro } from './game/girias';
+import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, naEscama, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA } from './game/equipamento';
 import { telaEquipamento, lojaRoupas, selecionar, abrirLoja } from './ui/equipamento';
 import { NIVEIS as NIVEIS_A, ARMAS as ARMAS_M, COLETES as COLETES_M, GRANADA as GRANADA_M, REGRAS as REGRAS_A, liberado, estoqueDoMes, armasDoNivel, nivelDaArma } from './game/arsenal';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
@@ -3507,7 +3507,7 @@ function chatCtx(ref,T){const p=T.p,k=T.kind,L=[];
  if(p.acc!=null&&k!=='par')L.push(`Sobre crime: ${p.acc>=60?'não julga':p.acc>=35?'não gosta mas entende':'odeia e sofre com isso'}.`);
  const mem=(p.mem||[]).slice(0,7).map(m=>m.t);if(mem.length)L.push(`Tuas memórias com ele (mais recentes primeiro): ${mem.join('; ')}.`);
  const nw=(p.news||[]).slice(0,4).map(n=>n.t);if(nw.length)L.push(`Coisas da tua vida: ${nw.join('; ')}.`);
- const G=[`${s.age} anos`];if(s.prison)G.push(`tá PRESO em ${s.prison.place} (${s.prison.left} meses de pena) — vocês falam por ligação/visita`);if(s.job)G.push(`trabalha de ${jobName()}`);if(s.member&&(k==='fn'||p.sabe||(p.acc||0)>=50||s.heat>60))G.push(`é ${crkN(s.rank)} da ${GANGS[s.member].n}`);if(s.partner&&k!=='par')G.push(`namora ${s.partner.n}`);if(s.kids.length)G.push(`filhos: ${s.kids.map(x=>x.n).join(', ')}`);const nv=netWorth();G.push(nv>1e7?'tá podre de rico':nv>5e5?'tem dinheiro':nv>2e4?'vive de boa':'tá liso');
+ const G=[`${s.age} anos`];if(s.prison)G.push(`tá PRESO em ${s.prison.place} (${s.prison.left} meses de pena) — vocês falam por ligação/visita`);if(s.job)G.push(`trabalha de ${jobName()}`);if(s.naEscama)G.push('anda na escama (chique, de marca e no óleo, chamando atenção)');if(s.member&&(k==='fn'||p.sabe||(p.acc||0)>=50||s.heat>60))G.push(`é ${crkN(s.rank)} da ${GANGS[s.member].n}`);if(s.partner&&k!=='par')G.push(`namora ${s.partner.n}`);if(s.kids.length)G.push(`filhos: ${s.kids.map(x=>x.n).join(', ')}`);const nv=netWorth();G.push(nv>1e7?'tá podre de rico':nv>5e5?'tem dinheiro':nv>2e4?'vive de boa':'tá liso');
  L.push(`O jogador agora: ${G.join('; ')}.`);if(['par','fam','am','fr','kid'].includes(k)){const b=bigLog();if(b.length)L.push(`Aconteceu recentemente com ele: ${b.join(' | ')}.`)}
  const D=pplDir().filter(x=>x.ref!==ref&&x.ref!=='am:'||(k==='am'&&x.ref==='am:')).filter(x=>x.ref!==ref).slice(0,16);
  L.push(`Pessoas da vida dele que tu pode conhecer: ${D.map(x=>`${x.n} (${x.d})`).join('; ')}.`);
@@ -5214,16 +5214,19 @@ function aplicarArte(){
 // aparência do jogador (s.face.roupa) acompanha o que está vestido.
 function roupaVisual(){if(!s||!s.roupa)return;if(s.face)s.face.roupa=visualDe(s.roupa);
  // óleo fixo da roupa (Ciclone, SemWay, corrente grossa, cravejado): entra quando veste, sai quando tira; na cadeia não conta
- const novo=s.prison?0:oleoFixo(s.roupa),ap=s.oleoRoupa||0;if(novo!==ap||s.oleoRoupa==null){s.heat=trocarOleo(s.heat,ap,novo);s.oleoRoupa=novo}}
+ const novo=s.prison?0:oleoFixo(s.roupa),ap=s.oleoRoupa||0;if(novo!==ap||s.oleoRoupa==null){s.heat=trocarOleo(s.heat,ap,novo);s.oleoRoupa=novo}
+ // andar na escama: roupa chique e no óleo (o aviso é de vestirPeca, só quando entra)
+ s.naEscama=!s.prison&&naEscama(s.roupa)}
+let entrouEscama=false;
 function garantirRoupa(){if(!s)return;if(!s.roupa){s.roupa=guardaRoupaInicial();roupaVisual();save();return}const ap=s.oleoRoupa;roupaVisual();if(ap!==s.oleoRoupa)save()}
 {const _rg=render;render=function(){try{garantirRoupa()}catch(e){}return _rg.apply(this,arguments)}}
 // o óleo da roupa fica fixo: o mês esfria só o resto
 {const _mo=monthTick;monthTick=function(prison){const ap=s&&s.oleoRoupa||0;if(ap)s.heat=Math.max(0,s.heat-ap);const r=_mo.apply(this,arguments);if(ap&&s)s.heat=clamp(s.heat+ap);return r}}
 // estilo: quem tu conhece no rolê já chega mais interessado
 {const _dr=doRole;doRole=function(){const r=_dr.apply(this,arguments);try{const b=s.roupa?bonusRole(estiloTotal(s.roupa)):0;if(b&&s.roleNow&&s.roleNow.m===s.month)s.roleNow.ppl.forEach(p=>{if(!p._eb){p._eb=1;p.int=(p.int||0)+b}})}catch(e){}return r}}
-function vestirPeca(id){if(!s.roupa)return;const antes=s.roupa.veste;s.roupa=vestir(s.roupa,id);if(s.roupa.veste!==antes){roupaVisual();save();render();drawEvent()}}
+function vestirPeca(id){if(!s.roupa)return;const antes=s.roupa.veste,era=!!s.naEscama;s.roupa=vestir(s.roupa,id);entrouEscama=false;if(s.roupa.veste!==antes){roupaVisual();entrouEscama=!era&&s.naEscama;if(entrouEscama)log('💎 Tá andando na escama: chique e no óleo.');save();render();drawEvent();if(entrouEscama)toast(escama())}}
 function tirarPeca(slot){if(!s.roupa)return;s.roupa=tirar(s.roupa,slot);roupaVisual();save();render();drawEvent()}
-function comprarPeca(id){const i=itemRoupa(id);if(!i||!s.roupa)return;if(s.roupa.tem.includes(id))return toast('Tu já tem essa');const v=P(i.preco);if(avail()<v)return toast(liso());payAny(v);s.roupa=guardar(s.roupa,id);log(`🛍️ Comprou: ${i.nome}${MARCAS_ROUPA[i.marca]&&i.marca!=='sem'?' ('+MARCAS_ROUPA[i.marca].nome+')':''}.`);vestirPeca(id);toast('🛍️ Comprou e já tá vestindo')}
+function comprarPeca(id){const i=itemRoupa(id);if(!i||!s.roupa)return;if(s.roupa.tem.includes(id))return toast('Tu já tem essa');const v=P(i.preco);if(avail()<v)return toast(liso());payAny(v);s.roupa=guardar(s.roupa,id);log(`🛍️ Comprou: ${i.nome}${MARCAS_ROUPA[i.marca]&&i.marca!=='sem'?' ('+MARCAS_ROUPA[i.marca].nome+')':''}.`);vestirPeca(id);if(!entrouEscama)toast('🛍️ Comprou e já tá vestindo')}
 function venderPeca(id){const i=itemRoupa(id);if(!i||!s.roupa||!s.roupa.tem.includes(id))return;const v=Math.round(P(i.preco)*.35);s.cash+=v;s.roupa=desfazer(s.roupa,id);roupaVisual();log(`💸 Vendeu ${i.nome} por ${fmt(v)}.`);save();render();drawEvent()}
 // a tela de equipamento e mochila (src/ui/equipamento.ts)
 function dadosEquip(){const f=myFace(),wc={},vc={};s.arsenal.forEach(i=>wc[i]=(wc[i]||0)+1);s.vestInv.forEach(l=>vc[l]=(vc[l]||0)+1);const b=s.bag||0;

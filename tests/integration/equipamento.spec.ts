@@ -79,3 +79,24 @@ test('save antigo sem guarda-roupa ganha as peças iniciais', async ({ page }) =
   expect((await lerSave(page)).roupa.tem).toEqual(E.inicial);
   expect(errors).toEqual([]);
 });
+
+test('vestir Ciclone da cabeça ao pé põe o jogador na escama, com aviso e selo no card', async ({ page }) => {
+  const errors = await comecar(page);
+  await page.evaluate(() => { const w = window as unknown as { s: { cash: number }; save: () => void; render: () => void }; w.s.cash = 100000; w.save(); w.render(); });
+  await page.locator('.nav button', { hasText: 'Grana' }).click();
+  await page.locator('.gseg button', { hasText: 'Bens' }).click();
+  const compra = async (aba: string, id: string) => {
+    await page.locator('.eqx-abas button', { hasText: aba }).click();
+    await page.locator(`button[onclick="comprarPeca('${id}')"]`).click();
+  };
+  await compra('Camisa', 'camiseta_ciclone_azul');
+  await compra('Cabeça', 'bone_ciclone');
+  await compra('Calça', 'calca_ciclone');
+  expect((await lerSave(page)).naEscama).toBe(false);
+  await compra('Tênis', 'runner_ciclone');
+  expect((await lerSave(page)).naEscama).toBe(true);
+  await expect(page.locator('#toast')).toContainText(/escama|excama/i);
+  await page.locator('.pill', { hasText: '/' }).first().click();
+  await expect(page.locator('.eqx-escama')).toBeVisible();
+  expect(errors).toEqual([]);
+});

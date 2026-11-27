@@ -236,13 +236,14 @@ dados = {
     "slots": SLOTS, "marcas": MARCAS, "itens": ITENS,
     "inicial": ["camiseta_branca", "jeans_largo", "chinelo"],
     "estilo_respeito_divisor": 300, "estilo_role_divisor": 6,
+    "escama_estilo_min": 50, "escama_oleo_min": 8,
 }
 def linha(x): return json.dumps(x, ensure_ascii=False, separators=(", ", ": "))
 out = "{\n"
 out += '  "slots": [\n' + ",\n".join("    " + linha(s) for s in SLOTS) + "\n  ],\n"
 out += '  "marcas": {\n' + ",\n".join(f'    "{k}": {linha(v)}' for k, v in MARCAS.items()) + "\n  },\n"
 out += '  "itens": [\n' + ",\n".join("    " + linha(i) for i in ITENS) + "\n  ],\n"
-out += f'  "inicial": {linha(dados["inicial"])},\n  "estilo_respeito_divisor": 300,\n  "estilo_role_divisor": 6\n}}\n'
+out += f'  "inicial": {linha(dados["inicial"])},\n  "estilo_respeito_divisor": 300,\n  "estilo_role_divisor": 6,\n  "escama_estilo_min": 50,\n  "escama_oleo_min": 8\n}}\n'
 json.loads(out)
 open(sys.argv[1], "w", encoding="utf-8").write(out)
 from collections import Counter
