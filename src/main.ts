@@ -8,7 +8,8 @@ import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogad
 import { pessoaURL } from './arte/desenho/jogo';
 import { liso, glossarioParaRoteiro } from './game/girias';
 import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoMensal, oleoAoVestir, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA } from './game/equipamento';
-import { telaEquipamento, selecionar, abrirAba } from './ui/equipamento';
+import { telaEquipamento, lojaRoupas, selecionar, abrirLoja } from './ui/equipamento';
+import { NIVEIS as NIVEIS_A, ARMAS as ARMAS_M, COLETES as COLETES_M, GRANADA as GRANADA_M, REGRAS as REGRAS_A, liberado, estoqueDoMes, armasDoNivel, nivelDaArma } from './game/arsenal';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
 import dados_armas_combate from '../data/armas_combate.json';
 import dados_arte from '../data/arte_pixel.json';
@@ -1805,8 +1806,10 @@ function invVal(o){let v=0;for(const id in o)v+=o[id]*mid(id);return Math.round(
 function slot(id,q,where){const p=prod(id),qq=qOf(id);return`<div class="islot" onclick="openSheet(()=>itemSheet('${id}','${where}'))"><i>${q}</i><span>${p.e}</span><b>${p.n}</b><small>${stars(qq)}</small><em>${fmt(Math.round(q*mid(id)))}</em></div>`}
 function capBar(n,c,lbl){const pct=c?Math.min(100,n/c*100):0;return`<div class="capbar"><div><span>${lbl}</span><b>${n}${c?' / '+c:''}</b></div><div class="prog ${pct>90?'bad':''}"><i style="width:${c?pct:100}%"></i></div></div>`}
 function estoqueSheet(){
- const tabs=[['mochila','🎒','Mochila',invCount()],['casa','🏠','Casa',cnt(s.stash)],['dep','📦','Depósito',depCount()],['armas','🔫','Armas',s.arsenal.length+(s.weapon?1:0)+s.vestInv.length]];
- let h=`<div class="sh-hero" style="--hc:#1f6f8b"><div style="font-size:40px">🎒</div><div><b>Inventário</b><small>Valor total na rua: ${fmt(invVal(s.inv)+invVal(s.stash)+invVal(s.dep))}</small></div></div>
+ // arma e colete ficam na tela de equipamento (eqSheet): aqui é só a mercadoria
+ if(!['mochila','casa','dep'].includes(invTab))invTab='mochila';
+ const tabs=[['mochila','🎒','Mochila',invCount()],['casa','🏠','Casa',cnt(s.stash)],['dep','📦','Depósito',depCount()]];
+ let h=`<div class="sh-hero" style="--hc:#1f6f8b"><div style="font-size:40px">📦</div><div><b>Mercadoria</b><small>Valor total na rua: ${fmt(invVal(s.inv)+invVal(s.stash)+invVal(s.dep))}</small></div></div>
  <div class="invtabs">${tabs.map(([k,e,t,n])=>`<button class="${invTab===k?'on':''}" onclick="invTab='${k}';openSheet(estoqueSheet)">${e}<small>${t}</small><i>${n}</i></button>`).join('')}</div>`;
  if(invTab==='mochila'){h+=capBar(invCount(),cap(),`${BAGS[s.bag].e} ${BAGS[s.bag].n}${car()?' + '+car().e:''}${escolta().length?` + ${escolta().length} escolta`:''}`);
   h+=Object.keys(s.inv).length?`<div class="islots">${Object.keys(s.inv).map(id=>slot(id,s.inv[id],'inv')).join('')}</div>`:'<div class="empty">🎒 Mochila vazia. Compra no 🛍️ Corre ou pega do depósito.</div>';
@@ -3001,11 +3004,14 @@ function ruaHero(){const T=ruaTitle(),vit=stv('vit'),tot=vit+stv('der')+stv('fug
 function ruaNav(){return`<div class="rseg rseg7">${RSUB2.map(([k,e,t])=>`<button class="${rsub===k?'on':''}" onclick="rsub='${k}';_anim=true;render();scrollTo(0,0)">${e}<small>${t}</small></button>`).join('')}</div>`}
 tabRua=function(){
  if(!RSUB2.some(x=>x[0]===rsub))rsub='geral';
- let h=ruaHero()+ruaNav();
+ let h=(rsub==='geral'?ruaHero():'')+ruaNav();
  if(rsub==='geral')h+=ruaGeral();
- else if(rsub==='faccao')h+=(typeof careerCard2==='function'?careerCard2():careerCard());
- else if(rsub==='ficha')h+=fichaTab();
- else h+=_tabRua16();
+ else if(rsub==='faccoes')h+=(s.member||s.bonde?(typeof careerCard2==='function'?careerCard2():careerCard()):'')+_tabRua16();
+ else if(rsub==='equipe')h+=forcaCard()+_tabRua16();
+ else if(rsub==='arsenal')h+=arsenalTab();
+ else if(rsub==='bonde')h+=_tabRua16()+affCard();
+ else if(rsub==='policia')h+=policiaCard()+fichaCrimCard()+blindCard();
+ else if(rsub==='ficha')h+=_ft18()+aposentadoriaCard();
  return h};
 function ruaAlerts(){const L=[];s.bocas.forEach(b=>{if(b.raidAt>s.month)L.push(['🚨',`Batida chegando na boca de ${PLACES[b.i].n}`,`go('rua');rsub='geral'`])});
  (s.city.wars||[]).filter(w=>w.b==='EU').forEach(w=>L.push(['⚔️',`${GANGS[w.a].s} em guerra contigo`,'']));
@@ -3013,17 +3019,21 @@ function ruaAlerts(){const L=[];s.bocas.forEach(b=>{if(b.raidAt>s.month)L.push([
  if(s.pol.inv>=80)L.push(['👮','Operação policial pode vir a qualquer momento','']);
  const ms=(s.missions||[]).filter(m=>m.i===s.place).length+((s.fm||[]).filter(m=>!m.done&&m.i===s.place).length);if(ms)L.push(['🎯',`${ms} missão(ões) aqui em ${pl().n}`,'']);
  return L.length?`<div class="card ralert"><h3>⚠️ AGORA</h3>${L.map(([e,t])=>`<div class="ral"><span>${e}</span>${t}</div>`).join('')}</div>`:''}
-function ruaGeral(){let h=ruaAlerts();
+// ---------- RUA: cada coisa num lugar só ----------
+function forcaCard(){let h='';
  const es=escolta();h+=`<div class="card"><h3>💪 TUA FORÇA: ${power()}</h3><div class="faces-row" style="margin-bottom:6px">${face(myFace(),40,'ring')}${es.slice(0,6).map(c=>face(c.face,34)).join('')}</div><small>Escolta: ${es.length} (até 6 lutam contigo) · 🎯 mira treinada +${s.aimB||0}% · ${s.lastFight?`última treta: ${s.lastFight.r==='win'?'✅':'❌'} ${esc(s.lastFight.t)} (💀${s.lastFight.k}, 🎯${s.lastFight.acc}%)`:'nenhuma treta ainda'}</small><div class="btns" style="margin-top:6px">${B(s.ui&&s.ui.mute?'🔇 Som desligado':'🔊 Som dos tiros ligado','toggleSnd()',0,'alt')}</div></div>`;
- h+=ameacasCard()+corresCard2()+affCard();
+return h}
+function policiaCard(){let h='';
  const D=s.npcs.delegado,SG=s.npcs.sgt,AD=s.npcs.adv;
  h+=`<div class="card"><h3>👮 POLÍCIA</h3>${bar('🔎 Investigação contra você',s.pol.inv,'linear-gradient(90deg,#b67cff,#ff4d5e)')}<small style="display:block;margin:6px 0">${s.pol.inv>=80?'🚨 Operação pode acontecer a qualquer momento!':s.pol.inv>=60?'⚠️ Tem inquérito aberto contra você.':s.pol.inv>=30?'👀 A polícia já sabe teu nome.':'😎 Ninguém tá de olho em você.'} Sobe com óleo, bocas e equipe grande. Chegando em 100 vem operação com mandado.</small>
   <div class="btns">${B('🫥 Dar um tempo (passa 1 mês)','sumir()',0,'alt')}${AD.known?B('⚖️ Advogado','npcAct("adv","consulta")',once('adv_consulta'),'alt'):''}${SG.known?B(s.arrego?'👮 Arrego ativo':'👮 Arrego com Sargento','npcAct("sgt","arrego")',0,'alt'):''}</div>${D.known?`<div style="margin-top:8px">${npcCard('delegado')}</div>`:''}</div>`;
- h+=blindCard();
+return h}
+function missoesCard(){let h='';
  h+=`<div class="card"><h3>🎯 MISSÕES DA RUA</h3>`;if(!s.missions.length)h+='<small>Nenhuma missão agora. Aparecem novas todo mês.</small>';
  s.missions.forEach(m=>{const M=MISSIONS[m.k],ok=m.i===s.place;h+=A(`${M.t}${M.lethal?' ☠️':''} · ${missDiff(M)}`,`${M.d(PLACES[m.i].n)} ${m.cash?fmt(m.cash):''} ${M.extra?'· '+M.extra:''} · +${M.rep} respeito · até ${MESES[m.until%12]}`,ok?B('Executar',`doMission(${m.id})`,0,'red'):B(`📍 Ir`,`goTo(${m.i})`,0,'alt'))});
- h+=`</div><div class="card"><h3>🕊️ APOSENTADORIA</h3>${A('Largar o crime','Termina a vida',B('Largar','retire()',0,'alt'))}</div>`;return h}
-
+ h+='</div>';return h}
+function aposentadoriaCard(){return`<div class="card"><h3>🕊️ APOSENTADORIA</h3>${A('Largar o crime','Termina a vida',B('Largar','retire()',0,'alt'))}</div>`}
+function ruaGeral(){return ruaAlerts()+missoesCard()+ameacasCard()+corresCard2()}
 // ---------- corres novos ----------
 function corresCard2(){
  const C=[['paredao','🎉','Organizar paredão',`${fmt(P(3000))} · vende da mochila`,0],['racha','🏁','Racha',car()?'aposta com teu carro':'precisa de veículo',!car()],['frete','🚚','Frete pro Paraguaio',`~${fmt(P(4000+s.rep*90))}`,0],['carteado','🃏','Carteado',`aposta ${fmt(P(500))}`,0],
@@ -5224,14 +5234,42 @@ function dadosEquip(){const f=myFace(),wc={},vc={};s.arsenal.forEach(i=>wc[i]=(w
   coletes:Object.keys(vc).map(l=>({i:+l,nome:VESTS[l].n,r:VESTS[l].r,n:vc[l]})),
   mochila:{i:b,nome:BAGS[b].n,cap:BAGS[b].cap},
   mochilas:BAGS.map((g,k)=>({i:k,nome:g.n,cap:g.cap,preco:P(g.c),rep:g.rep,tem:b>=k,pode:s.cash>=P(g.c)&&s.rep>=g.rep})).slice(1),
-  coletesLoja:VESTS.map((v,k)=>({i:k,nome:v.n,r:v.r,preco:P(v.c),rep:v.rep||0,pode:s.cash>=P(v.c)&&s.rep>=(v.rep||0)})).slice(1),
   kits:s.items.kit||0,granadas:s.items.gran||0,carga:`${invCount()}/${cap()}`,preco:P,fmt}}
 function eqSheet(){garantirRoupa();return telaEquipamento(dadosEquip())}
 function eqxSel(v){selecionar(v);drawEvent()}
-function eqxAba(a,k){abrirAba(a,k);drawEvent()}
 // equipar, comprar mochila e colete com a tela aberta: ela se redesenha
 for(const nome of ['equipWeapon','equipVest','buyBag','buyVest']){const velho=window[nome];if(typeof velho==='function')window[nome]=function(){const r=velho.apply(this,arguments);if(sheetFn===eqSheet)drawEvent();return r}}
-Object.assign(window,{eqSheet,eqxSel,eqxAba,vestirPeca,tirarPeca,comprarPeca,venderPeca});
+Object.assign(window,{eqSheet,eqxSel,vestirPeca,tirarPeca,comprarPeca,venderPeca});
+// ---------- arsenal: quem vende cada arma, estoque do mês e preço de mercado (src/game/arsenal.ts) ----------
+const idxArma=n=>WEAP.findIndex(w=>w.n===n),idxColete=n=>VESTS.findIndex(v=>v.n===n),nivelM=k=>NIVEIS_A.find(n=>n.nivel===k);
+function situacaoArmas(){const c=k=>({conhecido:!!(s.npcs[k]&&s.npcs[k].known),relacao:s.npcs[k]?s.npcs[k].rel||0:0});
+ const bl=s.bonde?(({Comando:3,Tropa:2})[bondeLevel()[0]]||1):0;
+ return{respeito:s.rep,contatos:{galego:c('galego'),paraguaio:c('paraguaio')},cargo:s.member?s.rank:null,bonde:bl}}
+function podeComprar(nivel,nome){const nv=nivelM(nivel),L=liberado(nv,situacaoArmas());if(!L.ok){toast('🔒 Falta: '+L.falta.join(', '));return false}
+ if(nome&&nv.estoque!=null&&!estoqueDoMes(nv,armasDoNivel(nivel),s.month).includes(nome)){toast(`${nv.nome} não tem essa esse mês`);return false}return true}
+function marcarCompra(nivel){if(nivel<2)return;s.heat=clamp(s.heat+REGRAS_A.oleo*(nivel-1));s.pol.inv=clamp(s.pol.inv+REGRAS_A.investigacao*(nivel-1))}
+function comprarArma(i){const w=WEAP[i];if(!w)return;const nv=nivelDaArma(w.n);if(!podeComprar(nv,w.n))return;const antes=s.cash;buyWeapon(i);if(s.cash<antes){marcarCompra(nv);save();render()}}
+function comprarColete(i){const v=VESTS[i];if(!v)return;const nv=(COLETES_M[v.n]||{nivel:5}).nivel;if(!podeComprar(nv))return;if(s.cash<P(v.c))return toast(liso());const antes=s.cash;buyVest(i);if(s.cash<antes){marcarCompra(nv);save();render()}}
+function comprarGranada(){if(!podeComprar(GRANADA_M.nivel))return;const v=P(GRANADA_M.preco);if(s.cash<v)return toast(liso());s.cash-=v;s.items.gran=(s.items.gran||0)+1;marcarCompra(GRANADA_M.nivel);log('💣 Comprou uma granada.');save();render()}
+function arsenalTab(){const S0=situacaoArmas(),wc={};s.arsenal.forEach(i=>wc[i]=(wc[i]||0)+1);
+ let h=`<div class="card"><h3>🎒 NA MÃO</h3><div class="nrow"><div style="width:72px;display:flex;justify-content:center">${s.weapon?wIcon(s.weapon,64):'<span style="font-size:34px">✊</span>'}</div><div class="nb"><b>${WEAP[s.weapon].n}</b><small>🦺 ${VESTS[s.vest].n} · 🔫 ${s.arsenal.length} guardada(s) · 💣 ${s.items.gran||0}</small></div></div><div class="btns" style="margin-top:8px">${B('🎒 Abrir equipamento','openSheet(eqSheet)')}</div>
+  <small style="display:block;margin-top:8px">Arma de fogo não se compra na esquina: cada uma tem quem venda, e o contato só tem algumas por mês. Comprar arma sobe o óleo e a investigação.</small></div>`;
+ NIVEIS_A.forEach(nv=>{const L=liberado(nv,S0),nomes=armasDoNivel(nv.nivel).filter(n=>idxArma(n)>=0),est=estoqueDoMes(nv,nomes,s.month);
+  const coletes=Object.entries(COLETES_M).filter(([n,c])=>c.nivel===nv.nivel&&idxColete(n)>=0).map(([n])=>idxColete(n)),gran=GRANADA_M.nivel===nv.nivel;
+  h+=`<div class="card"><h3>${nv.icone} ${nv.nome.toUpperCase()}</h3><small>${nv.texto}</small>`;
+  if(!L.ok){h+=`<div style="margin:8px 0;padding:8px 10px;border-radius:8px;background:rgba(255,77,94,.1);border:1px solid rgba(255,77,94,.35)"><b>🔒 Falta:</b> ${L.falta.join(' · ')}</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;opacity:.45">${nomes.map(n=>`<div style="text-align:center;min-width:0">${wIcon(idxArma(n),48)}<small style="display:block;font-size:10px;line-height:1.2;overflow-wrap:anywhere">${n}</small></div>`).join('')}</div></div>`;return}
+  if(nv.estoque!=null)h+=`<small style="display:block;margin-top:6px">📦 Esse mês tem ${est.length} de ${nomes.length}. O resto volta outro mês.</small>`;
+  h+=`<div class="wgrid">${nomes.map(n=>{const i=idxArma(n),w=WEAP[i],tem=est.includes(n),pr=P(w.c);return`<div class="wcard ${tem?'':'lock'}"><div class="we">${wIcon(i,64)}</div><b>${w.n}</b><small class="wsp">${wSpec(i)}</small>${tem?B(fmt(pr),`comprarArma(${i})`,s.cash<pr):'<small>⏳ sem estoque esse mês</small>'}</div>`}).join('')}</div>`;
+  coletes.forEach(k=>{const v=VESTS[k];h+=A(`🦺 ${v.n}`,`-${Math.round(v.r*100)}% de dano · ${fmt(P(v.c))}`,B('Comprar',`comprarColete(${k})`,s.cash<P(v.c)))});
+  if(gran)h+=A(`💣 Granada (tem ${s.items.gran||0})`,fmt(P(GRANADA_M.preco)),B('Comprar','comprarGranada()',s.cash<P(GRANADA_M.preco)));
+  h+='</div>'});
+ if(s.arsenal.length)h+=`<div class="card"><h3>💸 VENDER ARMA</h3><small>Quem compra paga metade.</small><div class="chips" style="margin-top:6px">${Object.keys(wc).map(i=>`<button class="alt" style="padding:6px 9px;font-size:11px" onclick="sellWeapon(${i})">💸 ${WEAP[i].n}${wc[i]>1?' ×'+wc[i]:''}</button>`).join('')}</div></div>`;
+ return h}
+// ---------- loja de roupas, na aba Bens ----------
+function irLoja(slot){if(slot)abrirLoja(slot);closeSheet();gsub='bens';go('grana')}
+function lojaAba(slot){abrirLoja(slot);render()}
+{const _tb=tabBens;tabBens=function(){const h=_tb.apply(this,arguments),i=h.indexOf('<div class="card">');garantirRoupa();const L=lojaRoupas(dadosEquip());return i<0?h+L:h.slice(0,i)+L+h.slice(i)}}
+Object.assign(window,{comprarArma,comprarColete,comprarGranada,irLoja,lojaAba});
 {const _na=newAmante;newAmante=function(c){if(!c)return toast('Essa pessoa não tá mais na tua lista');return _na.apply(this,arguments)}}
 
 // ===== v23: CARTEIRA COM O CONTADOR — tu deixa o dinheiro, ele investe e te mostra o retorno =====
@@ -5421,6 +5459,10 @@ function fichaDetCard(){const C=crimes();if(!C.length)return'';let mortes=0,feri
 {const _fc=fichaCrimCard;fichaCrimCard=function(){return _fc.apply(this,arguments)+fichaDetCard()}}
 
 
+
+// preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
+WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});
+VESTS.forEach(v=>{const m=COLETES_M[v.n];if(m){v.c=m.preco;v.rep=0}});
 
 // ---------- ponte para os onclick do HTML ----------
 // The page's markup calls the game from inline handlers (onclick="go('vida')", oninput="selName=..."),

@@ -1,7 +1,7 @@
 // A tela de equipamento e mochila, no layout dos cards das referências do dono: o card com retrato
-// e atributos, o quadro com a pessoa no meio e cada item equipado ligado ao lugar do corpo, o
-// inventário em grade e a loja de roupas. Gera HTML para a folha (openSheet) do jogo; os botões
-// chamam funções do jogo expostas no window (eqx*, vestirPeca, comprarPeca, equipWeapon...).
+// e atributos, o quadro com a pessoa no meio e cada item equipado ligado ao lugar do corpo, e o
+// inventário em grade. Só equipa: comprar roupa é na loja (aba Grana → Bens, lojaRoupas) e arma e
+// colete no Arsenal da Rua. Gera HTML; os botões chamam funções do jogo expostas no window.
 import { iconeURL, type Icone } from '../arte/icones';
 import { ITENS, MARCAS, SLOTS, estiloTotal, item, oleoMensal, type GuardaRoupa, type Item, type Slot } from '../game/equipamento';
 
@@ -17,18 +17,17 @@ export interface Jogo {
   coletes: { i: number; nome: string; r: number; n: number }[];
   mochila: { i: number; nome: string; cap: number };
   mochilas: { i: number; nome: string; cap: number; preco: number; rep: number; tem: boolean; pode: boolean }[];
-  coletesLoja: { i: number; nome: string; r: number; preco: number; rep: number; pode: boolean }[];
   kits: number; granadas: number; carga: string;
   preco: (v: number) => number; fmt: (v: number) => string;
 }
 
 type Lugar = Slot | 'mochila' | 'colete' | 'arma';
-let aba: 'equip' | 'loja' = 'equip';
 let sel: string | null = null;
-let lojaSlot: Slot | 'mochila' | 'colete' = 'camisa';
+let lojaSlot: Slot | 'mochila' = 'camisa';
 
 export function selecionar(v: string | null): void { sel = sel === v ? null : v; }
-export function abrirAba(a: 'equip' | 'loja', slot?: string): void { aba = a; sel = null; if (slot) lojaSlot = slot as Slot; }
+/** Abre a loja (na aba Bens) num lugar do corpo, ou nas mochilas. */
+export function abrirLoja(slot: string): void { lojaSlot = slot as Slot | 'mochila'; sel = null; }
 
 const esc = (t: string) => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const ic = (i: Icone, marca?: string) => `<img src="${iconeURL(i, marca)}" alt="">`;
@@ -90,12 +89,12 @@ function detalhe(j: Jogo): string {
   const [t, v] = sel.split(':');
   const bt = (txt: string, on: string, alt = false) => `<button class="${alt ? 'alt' : ''}" onclick="${on}">${txt}</button>`;
   const ficha = (icone: string, nome: string, linha2: string, botoes: string) => `<div class="eqx-det">${icone}<div><b>${nome}</b><small>${linha2}</small><div class="eqx-bts">${botoes}</div></div></div>`;
-  if (t === 's' && (v === 'mochila')) return ficha(ic(iconeMochila(j.mochila.i)), esc(j.mochila.nome), `Cabe ${j.mochila.cap} de mercadoria`, bt('🛍️ Trocar na loja', "eqxAba('loja','mochila')", true));
-  if (t === 's' && v === 'colete') return j.colete ? ficha(ic(iconeColete), esc(j.colete.nome), `-${Math.round(j.colete.r * 100)}% de dano na treta`, bt('Tirar', 'equipVest(0)', true)) : ficha(ic(iconeColete), 'Sem colete', 'Compre na loja', bt('🛍️ Loja', "eqxAba('loja','colete')", true));
+  if (t === 's' && (v === 'mochila')) return ficha(ic(iconeMochila(j.mochila.i)), esc(j.mochila.nome), `Cabe ${j.mochila.cap} de mercadoria`, bt('🛍️ Trocar na loja', "irLoja('mochila')", true));
+  if (t === 's' && v === 'colete') return j.colete ? ficha(ic(iconeColete), esc(j.colete.nome), `-${Math.round(j.colete.r * 100)}% de dano na treta`, bt('Tirar', 'equipVest(0)', true)) : ficha(ic(iconeColete), 'Sem colete', 'Quem vende é o contato de armas', bt('🔫 Ir pro Arsenal', "closeSheet();rsub='arsenal';go('rua')", true));
   if (t === 's' && v === 'arma') return j.arma ? ficha(j.arma.icone, esc(j.arma.nome), 'Na mão', bt('🏠 Guardar a arma', 'equipWeapon(0)', true)) : ficha('<span class="eqx-vazio">✊</span>', 'Desarmado', 'Menos risco de rodar na blitz', '');
   if (t === 's' || t === 'r') {
     const id = t === 's' ? j.roupa.veste[v as Slot] : v, it = item(id);
-    if (!it) return ficha('<span class="eqx-vazio">·</span>', SLOTS.find(s => s.id === v)?.nome ?? '', 'Nada aqui', bt('🛍️ Comprar na loja', `eqxAba('loja','${v}')`, true));
+    if (!it) return ficha('<span class="eqx-vazio">·</span>', SLOTS.find(s => s.id === v)?.nome ?? '', 'Nada aqui', bt('🛍️ Comprar na loja', `irLoja('${v}')`, true));
     const vestido = j.roupa.veste[it.slot] === it.id;
     const venda = j.fmt(Math.round(j.preco(it.preco) * 0.35));
     return ficha(ic(it.icone, it.marca), esc(it.nome), `${tagMarca(it)}<span class="eqx-est">✨ estilo +${estiloDe(it)}</span>`,
@@ -145,18 +144,17 @@ function telaEquip(j: Jogo): string {
   </div>
   ${detalhe(j)}
   ${inventario(j)}
-  <div class="eqx-rodape"><button onclick="eqxAba('loja')">🛍️ Loja de roupas</button><button class="alt" onclick="closeSheet()">Fechar</button></div>`;
+  <div class="eqx-rodape"><button onclick="irLoja()">🛍️ Comprar roupas (Grana → Bens)</button><button class="alt" onclick="closeSheet()">Fechar</button></div>`;
 }
 
-function telaLoja(j: Jogo): string {
-  const abas: [string, string][] = [...SLOTS.map(s => [s.id, s.nome] as [string, string]), ['mochila', 'Mochila'], ['colete', 'Colete']];
+/** A loja de roupas e mochilas, como cartão da aba Bens. */
+export function lojaRoupas(j: Jogo): string {
+  estilo();
+  const abas: [string, string][] = [...SLOTS.map(s => [s.id, s.nome] as [string, string]), ['mochila', 'Mochila']];
   let cards = '';
   if (lojaSlot === 'mochila') {
     cards = j.mochilas.map(m => `<div class="eqx-prod">${ic(iconeMochila(m.i))}<b>${esc(m.nome)}</b><small>Cabe ${m.cap}${m.rep ? ` · resp. ${m.rep}+` : ''}</small>
       ${m.tem ? '<span class="eqx-tem">✅ Tem</span>' : `<button onclick="buyBag(${m.i})" ${m.pode ? '' : 'disabled'}>${j.fmt(m.preco)}</button>`}</div>`).join('');
-  } else if (lojaSlot === 'colete') {
-    cards = j.coletesLoja.map(c => `<div class="eqx-prod">${ic(iconeColete)}<b>${esc(c.nome)}</b><small>-${Math.round(c.r * 100)}% dano${c.rep ? ` · resp. ${c.rep}+` : ''}</small>
-      <button onclick="buyVest(${c.i})" ${c.pode ? '' : 'disabled'}>${j.fmt(c.preco)}</button></div>`).join('');
   } else {
     cards = ITENS.filter(i => i.slot === lojaSlot).sort((a, b) => a.preco - b.preco).map(i => {
       const tem = j.roupa.tem.includes(i.id), vestido = j.roupa.veste[i.slot] === i.id, preco = j.preco(i.preco);
@@ -164,17 +162,17 @@ function telaLoja(j: Jogo): string {
         ${vestido ? '<span class="eqx-tem">✅ Vestindo</span>' : tem ? `<button class="alt" onclick="vestirPeca('${i.id}')">Vestir</button>` : `<button onclick="comprarPeca('${i.id}')" ${j.dinheiro < preco ? 'disabled' : ''}>${j.fmt(preco)}</button>`}</div>`;
     }).join('');
   }
-  return `<div class="eqx-card eqx-loja-topo"><div class="eqx-tag">Loja</div>
-    <small class="eqx-loja-txt">Roupa de marca dá estilo. <b>Ciclone</b> e <b>Senway</b> são conhecidas da polícia: aumentam o óleo.</small>
-    <div class="eqx-abas">${abas.map(([k, n]) => `<button class="${lojaSlot === k ? '' : 'alt'}" onclick="eqxAba('loja','${k}')">${n}</button>`).join('')}</div></div>
+  return `<div class="eqx eqx-loja"><div class="eqx-card eqx-loja-topo"><div class="eqx-tag">Loja de roupas</div>
+    <small class="eqx-loja-txt">Comprou, já veste. Roupa de marca dá estilo. <b>Ciclone</b> e <b>Senway</b> são conhecidas da polícia: aumentam o óleo.</small>
+    <div class="eqx-abas">${abas.map(([k, n]) => `<button class="${lojaSlot === k ? '' : 'alt'}" onclick="lojaAba('${k}')">${n}</button>`).join('')}</div></div>
   <div class="eqx-vitrine">${cards}</div>
-  <div class="eqx-rodape"><button onclick="eqxAba('equip')">🎒 Voltar pro equipamento</button><button class="alt" onclick="closeSheet()">Fechar</button></div>`;
+  <div class="eqx-rodape"><button class="alt" onclick="openSheet(eqSheet)">🎒 Ver o que tô vestindo</button></div></div>`;
 }
 
-/** O HTML da folha de equipamento (ou da loja, se for a aba aberta). */
+/** O HTML da folha de equipamento. */
 export function telaEquipamento(j: Jogo): string {
   estilo();
-  return `<div class="eqx">${aba === 'loja' ? telaLoja(j) : telaEquip(j)}</div>`;
+  return `<div class="eqx">${telaEquip(j)}</div>`;
 }
 
 let _estilo = false;
@@ -230,6 +228,7 @@ function estilo(): void {
 .eqx-cel img{width:86%;height:86%;object-fit:contain}
 .eqx-cel i{position:absolute;right:3px;bottom:2px;font-style:normal;font-size:10px;font-weight:bold;background:var(--tinta);color:#fff;border-radius:4px;padding:0 4px}
 .eqx-rodape{display:flex;gap:8px}.eqx-rodape button{flex:1}
+.eqx-loja{margin-bottom:14px}
 .eqx-loja-txt{display:block;text-align:center;margin-bottom:8px}
 .eqx-abas{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.eqx-abas button{padding:5px 9px;font-size:11px}
 .eqx-vitrine{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}

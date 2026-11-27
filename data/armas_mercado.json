@@ -1,0 +1,40 @@
+{
+  "niveis": [
+    {"nivel": 1, "nome": "Ferragem e feira", "icone": "🔪", "texto": "Arma branca: compra em qualquer lugar, sem pergunta.", "respeito": 0, "estoque": null},
+    {"nivel": 2, "nome": "Galego", "icone": "🤝", "texto": "Arma curta de segunda mão, fria. Só pra quem ele conhece.", "contato": "galego", "relacao": 20, "respeito": 10, "estoque": 2},
+    {"nivel": 3, "nome": "Paraguaio", "icone": "🧳", "texto": "Traz do Paraguai: pistola, escopeta e colete. Só vende pra cliente de confiança.", "contato": "paraguaio", "relacao": 35, "respeito": 25, "estoque": 2},
+    {"nivel": 4, "nome": "Arsenal da facção", "icone": "🏴", "texto": "Arma pesada só sai do arsenal de facção (de gerente de boca pra cima) ou do teu próprio bonde.", "faccao_cargo": 3, "bonde_nivel": 1, "respeito": 40, "estoque": 2},
+    {"nivel": 5, "nome": "Fuzil", "icone": "⚔️", "texto": "Fuzil é coisa de quem manda: cargo alto na facção ou bonde que já virou Comando.", "faccao_cargo": 5, "bonde_nivel": 3, "respeito": 60, "estoque": 1}
+  ],
+  "armas": {
+    "Soco inglês": {"nivel": 1, "preco": 80},
+    "Faca": {"nivel": 1, "preco": 40},
+    "Facão": {"nivel": 1, "preco": 70},
+    "Taco de beisebol": {"nivel": 1, "preco": 150},
+    "Revólver .38": {"nivel": 2, "preco": 5000},
+    "Pistola .380": {"nivel": 2, "preco": 8000},
+    "Escopeta cano serrado": {"nivel": 2, "preco": 7000},
+    "Pistola 9mm": {"nivel": 3, "preco": 14000},
+    "Pistola .40": {"nivel": 3, "preco": 16000},
+    "Revólver .357 Magnum": {"nivel": 3, "preco": 12000},
+    "Escopeta 12": {"nivel": 3, "preco": 12000},
+    "Pistola com silenciador": {"nivel": 3, "preco": 28000},
+    "Glock com kit rajada": {"nivel": 4, "preco": 35000},
+    "Uzi": {"nivel": 4, "preco": 40000},
+    "Submetralhadora": {"nivel": 4, "preco": 45000},
+    "Escopeta semiautomática": {"nivel": 4, "preco": 55000},
+    "Fuzil AR": {"nivel": 5, "preco": 80000},
+    "Fuzil 7.62": {"nivel": 5, "preco": 110000},
+    "AK-47": {"nivel": 5, "preco": 90000},
+    "Sniper .308": {"nivel": 5, "preco": 160000},
+    "Fuzil .50": {"nivel": 5, "preco": 350000}
+  },
+  "coletes": {
+    "Colete leve": {"nivel": 3, "preco": 2500},
+    "Colete pesado": {"nivel": 4, "preco": 7000},
+    "Colete nível III-A": {"nivel": 4, "preco": 14000}
+  },
+  "granada": {"nivel": 4, "preco": 3500},
+  "oleo_por_nivel": 3,
+  "investigacao_por_nivel": 2
+}

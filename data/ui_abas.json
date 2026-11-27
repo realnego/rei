@@ -1,18 +1,4 @@
 {
-  "RSUBS": [
-    ["geral","📋","Geral"],
-    ["equipe","👥","Equipe"],
-    ["arsenal","🎒","Arsenal"],
-    ["faccoes","🏴","Facções"],
-    ["bonde","👑","Bonde"]
-  ],
-  "RSUB2": [
-    ["geral","📋","Geral"],
-    ["faccao","🏴","Facção"],
-    ["equipe","👥","Equipe"],
-    ["arsenal","🎒","Arsenal"],
-    ["faccoes","🏆","Ranking"],
-    ["bonde","👑","Bonde"],
-    ["ficha","📊","Ficha"]
-  ]
+  "RSUBS": [["geral","📋","Geral"], ["equipe","👥","Equipe"], ["arsenal","🎒","Arsenal"], ["faccoes","🏴","Facções"], ["bonde","👑","Bonde"]],
+  "RSUB2": [["geral","📋","Geral"], ["faccoes","🏴","Facções"], ["equipe","👥","Equipe"], ["arsenal","🔫","Arsenal"], ["bonde","👑","Bonde"], ["policia","👮","Polícia"], ["ficha","📊","Ficha"]]
 }

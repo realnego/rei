@@ -30,11 +30,12 @@ test('o chip da mochila abre o equipamento com a roupa inicial vestida', async (
   expect(errors).toEqual([]);
 });
 
-test('comprar uma peça Ciclone paga, veste e sobe o óleo', async ({ page }) => {
+test('a loja fica em Grana → Bens: comprar uma peça Ciclone paga, veste e sobe o óleo', async ({ page }) => {
   const errors = await comecar(page);
   const antes = await lerSave(page);
-  await page.locator('.pill', { hasText: '/' }).first().click();
-  await page.getByText('🛍️ Loja de roupas').click();
+  await page.locator('.nav button', { hasText: 'Grana' }).click();
+  await page.locator('.gseg button', { hasText: 'Bens' }).click();
+  await expect(page.locator('.eqx-loja')).toBeVisible();
   await page.locator('.eqx-abas button', { hasText: 'Cabeça' }).click();
   await page.locator('.eqx-prod', { hasText: 'Boné Ciclone' }).locator('button').click();
   const depois = await lerSave(page);
@@ -43,6 +44,28 @@ test('comprar uma peça Ciclone paga, veste e sobe o óleo', async ({ page }) =>
   expect(antes.cash - depois.cash).toBe(bone.preco);
   expect(depois.heat - antes.heat).toBe(E.oleo_ao_vestir_marca);
   expect(depois.face.roupa.chapeu).toEqual(bone.visual.chapeu);
+  expect(errors).toEqual([]);
+});
+
+test('a tela de equipamento só equipa: não tem loja dentro', async ({ page }) => {
+  const errors = await comecar(page);
+  await page.locator('.pill', { hasText: '/' }).first().click();
+  await expect(page.locator('#md .eqx-quadro')).toBeVisible();
+  await expect(page.locator('#md .eqx-vitrine')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('arsenal: quem tá começando não compra arma de fogo, mas compra arma branca; mochila não aparece na Rua', async ({ page }) => {
+  const errors = await comecar(page);
+  await page.evaluate(() => { rsub = 'arsenal'; go('rua'); });
+  await expect(page.getByText('Falta:').first()).toBeVisible();
+  await expect(page.locator('.wcard button', { hasText: 'R$' })).toHaveCount(4); // só as 4 armas brancas
+  await expect(page.getByText('MOCHILA')).toHaveCount(0);
+  const antes = await lerSave(page);
+  await page.locator('.wcard', { hasText: 'Faca' }).first().locator('button').click();
+  const depois = await lerSave(page);
+  expect(depois.weapon || depois.arsenal.length).toBeTruthy();
+  expect(depois.heat).toBe(antes.heat); // arma branca não sobe óleo de mercado
   expect(errors).toEqual([]);
 });
 
