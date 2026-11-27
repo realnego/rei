@@ -25,6 +25,22 @@ export function curva(pts: Ponto[], fechada = true, tensao = 0.5): Forma {
   return { p, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
 }
 
+/** Pontos ao longo de uma curva suave (Catmull-Rom), mais ou menos a cada `passo`. */
+export function amostrar(pts: Ponto[], passo: number): Ponto[] {
+  const out: Ponto[] = [], n = pts.length, at = (i: number) => pts[Math.max(0, Math.min(n - 1, i))];
+  for (let i = 0; i < n - 1; i++) {
+    const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+    const m = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / passo));
+    for (let j = 0; j < m; j++) {
+      const t = j / m, t2 = t * t, t3 = t2 * t;
+      const f = (a: number, b: number, c: number, d: number) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  out.push(pts[n - 1]);
+  return out;
+}
+
 /** Espelha os pontos no eixo vertical x = cx. */
 export const espelho = (pts: Ponto[], cx: number): Ponto[] => pts.map(([x, y]) => [2 * cx - x, y]);
 

@@ -46,3 +46,34 @@ if (new URLSearchParams(location.search).get('perfil')) {
   }
   document.getElementById('tempo')!.textContent = Object.entries(t).map(([k, v]) => `${k} ${(v / 10).toFixed(1)}ms`).join(' · ');
 }
+
+// ?roupas=1: roupas montadas com o catálogo (inspiradas nas referências do dono)
+import { guardaRoupaInicial, guardar, tirar, vestir, visualDe } from '../../src/game/equipamento';
+if (new URLSearchParams(location.search).get('roupas')) {
+  area.innerHTML = '';
+  const looks: [string, string[], string[]?][] = [
+    ['listrada + estampada', ['camiseta_listrada', 'bermuda_estampada', 'cano_alto_branco', 'oculos_quadrado', 'colar_contas', 'relogio_digital']],
+    ['couro + moletom vermelho', ['camiseta_branca', 'couro_preta', 'calca_ciclone', 'runner_bolha', 'corrente_prata']],
+    ['capuz + cargo', ['camiseta_ciclone', 'moletom_capuz', 'cargo_bege', 'molinha', 'bone_senway']],
+    ['time + bucket', ['camisa_inglesa', 'bermuda_bege', 'tenis_branco', 'bucket_azul', 'bolsa_preta', 'relogio_prata']],
+    ['college + faixa', ['camiseta_listrada', 'college_vermelha', 'moletom_faixa', 'runner_bolha', 'corrente_ouro_cruz', 'oculos_escuro', 'bolsa_ciclone']],
+    ['jardineira', ['camiseta_branca', 'moletom_azul', 'jardineira', 'tenis_branco', 'touca_listrada', 'anel_ouro']],
+    ['sem camisa', ['jeans_claro', 'cano_alto_branco', 'bandana_vermelha', 'corrente_ouro_cruz', 'relogio_ouro'], ['camisa']],
+    ['basquete', ['camiseta_branca', 'college_vermelha', 'short_basquete', 'cano_alto_preto', 'bone_preto']],
+    ['tribal + capuz', ['camiseta_preta', 'moletom_capuz', 'jeans_preto', 'molinha', 'bone_preto', 'bolsa_preta']],
+    ['corta-vento', ['camiseta_branca', 'cortavento_azul', 'jeans_largo', 'tenis_branco', 'corrente_prata']],
+    ['puffer + pochete', ['camiseta_senway', 'puffer_preta', 'moletom_faixa', 'molinha', 'bone_preto', 'pochete_senway']],
+    ['regata 23', ['regata_basquete', 'short_basquete', 'cano_alto_branco', 'oculos_quadrado', 'anel_prata']],
+  ];
+  const peles = [3, 4, 1, 2, 5, 3, 4, 2, 1, 3, 4, 2];
+  looks.forEach(([nome, ids, tira], k) => {
+    let g = guardaRoupaInicial();
+    for (const id of ids) g = vestir(guardar(g, id), id);
+    for (const sl of tira ?? []) g = tirar(g, sl as never);
+    const f: RostoDoJogo = { g: 'm', sk: peles[k], hc: 0, mo: k % 4, bd: k % 3 === 0 ? 1 : 0, acc: [], sh: k % 10, bg: k % 10, roupa: visualDe(g) };
+    const fig = document.createElement('figure');
+    const corpo = new Image(); corpo.src = pessoaURL(f, 'b', 192, 448, fundo, 'x'); corpo.width = 144; corpo.height = 336; corpo.style.imageRendering = 'pixelated';
+    const cap = document.createElement('figcaption'); cap.textContent = nome;
+    fig.append(corpo, cap); area.append(fig);
+  });
+}

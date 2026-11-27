@@ -1,0 +1,106 @@
+// Roupas e acessórios: o catálogo, o que está vestido, o estilo que dá e o óleo que soma.
+// Regras puras (sem navegador), testadas no Node. Dados em data/equipamentos.json.
+// Mochila (capacidade), arma e colete continuam no estado antigo do jogo (s.bag, s.weapon,
+// s.vest); esta parte cuida das peças de roupa e dos acessórios.
+import E from '../../data/equipamentos.json';
+
+export type Slot = 'cabeca' | 'oculos' | 'pescoco' | 'camisa' | 'jaqueta' | 'relogio' | 'anel' | 'lado' | 'calca' | 'tenis';
+
+export interface Item {
+  id: string;
+  nome: string;
+  slot: Slot;
+  marca: string;
+  preco: number;
+  estilo: number;
+  /** Óleo a mais por mês, além do da marca. */
+  oleo?: number;
+  visual: Record<string, unknown>;
+  icone: { forma: string; cor: string; cor2?: string; padrao?: string };
+}
+
+export interface Marca { nome: string; estilo_extra: number; oleo: number; logo?: string }
+
+/** O guarda-roupa do jogador: o que tem e o que está vestido. */
+export interface GuardaRoupa {
+  tem: string[];
+  veste: Partial<Record<Slot, string>>;
+}
+
+export const ITENS = E.itens as Item[];
+export const MARCAS = E.marcas as Record<string, Marca>;
+export const SLOTS = E.slots as { id: Slot; nome: string; ancora: [number, number] }[];
+
+const porId = new Map(ITENS.map(i => [i.id, i]));
+export const item = (id: string | undefined): Item | undefined => (id ? porId.get(id) : undefined);
+export const marcaDe = (i: Item): Marca => MARCAS[i.marca] ?? MARCAS.sem;
+
+/** O guarda-roupa de quem começa a vida: as peças iniciais, vestidas. */
+export function guardaRoupaInicial(): GuardaRoupa {
+  const g: GuardaRoupa = { tem: [...E.inicial], veste: {} };
+  for (const id of E.inicial) { const i = item(id); if (i) g.veste[i.slot] = id; }
+  return g;
+}
+
+/** Veste uma peça que a pessoa tem: a que estava no mesmo lugar continua no guarda-roupa. */
+export function vestir(g: GuardaRoupa, id: string): GuardaRoupa {
+  const i = item(id);
+  if (!i || !g.tem.includes(id)) return g;
+  return { tem: g.tem, veste: { ...g.veste, [i.slot]: id } };
+}
+
+/** Tira o que está num lugar. */
+export function tirar(g: GuardaRoupa, slot: Slot): GuardaRoupa {
+  const veste = { ...g.veste };
+  delete veste[slot];
+  return { tem: g.tem, veste };
+}
+
+/** Guarda uma peça nova (comprada ou ganha). Peça repetida não entra duas vezes. */
+export function guardar(g: GuardaRoupa, id: string): GuardaRoupa {
+  if (!item(id) || g.tem.includes(id)) return g;
+  return { tem: [...g.tem, id], veste: g.veste };
+}
+
+/** Vende uma peça: sai do guarda-roupa e, se estiver vestida, da pessoa. */
+export function desfazer(g: GuardaRoupa, id: string): GuardaRoupa {
+  const veste = { ...g.veste };
+  for (const k of Object.keys(veste) as Slot[]) if (veste[k] === id) delete veste[k];
+  return { tem: g.tem.filter(x => x !== id), veste };
+}
+
+const vestidos = (g: GuardaRoupa): Item[] => Object.values(g.veste).map(item).filter((i): i is Item => !!i);
+
+/** O estilo de quem veste: o da peça mais o da marca. */
+export function estiloTotal(g: GuardaRoupa): number {
+  return vestidos(g).reduce((s, i) => s + i.estilo + marcaDe(i).estilo_extra, 0);
+}
+
+/** O óleo que a roupa soma por mês (marca que a polícia conhece, mais o extra da peça). */
+export function oleoMensal(g: GuardaRoupa): number {
+  return vestidos(g).reduce((s, i) => s + marcaDe(i).oleo + (i.oleo ?? 0), 0);
+}
+
+/** Quanto o respeito ganho rende a mais com o estilo (1 = sem bônus). */
+export function multiplicadorRespeito(estilo: number): number {
+  return 1 + Math.max(0, estilo) / E.estilo_respeito_divisor;
+}
+
+/** O interesse a mais de quem tu conhece no rolê. */
+export function bonusRole(estilo: number): number {
+  return Math.floor(Math.max(0, estilo) / E.estilo_role_divisor);
+}
+
+/** Óleo na hora de vestir uma peça de marca que chama atenção. */
+export function oleoAoVestir(id: string): number {
+  const i = item(id);
+  return i && marcaDe(i).oleo > 0 ? E.oleo_ao_vestir_marca : 0;
+}
+
+/** O que a roupa vestida muda na aparência (o desenhista junta isso ao rosto). */
+export function visualDe(g: GuardaRoupa): Record<string, unknown> {
+  const v: Record<string, unknown> = {};
+  for (const i of vestidos(g)) Object.assign(v, i.visual);
+  // sem camisa nem jaqueta: sem roupa de cima definida (o desenhista usa a sorteada)
+  return v;
+}

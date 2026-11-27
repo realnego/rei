@@ -1,0 +1,94 @@
+{
+  "slots": [
+    {"id": "cabeca", "nome": "Cabeça", "ancora": [0.5, 0.06]},
+    {"id": "oculos", "nome": "Óculos", "ancora": [0.5, 0.11]},
+    {"id": "pescoco", "nome": "Pescoço", "ancora": [0.5, 0.21]},
+    {"id": "camisa", "nome": "Camisa", "ancora": [0.5, 0.32]},
+    {"id": "jaqueta", "nome": "Jaqueta", "ancora": [0.66, 0.3]},
+    {"id": "relogio", "nome": "Relógio", "ancora": [0.2, 0.52]},
+    {"id": "anel", "nome": "Anel", "ancora": [0.8, 0.56]},
+    {"id": "lado", "nome": "Bolsa", "ancora": [0.68, 0.46]},
+    {"id": "calca", "nome": "Calça", "ancora": [0.5, 0.66]},
+    {"id": "tenis", "nome": "Tênis", "ancora": [0.5, 0.96]}
+  ],
+  "marcas": {
+    "sem": {"nome": "Sem marca", "estilo_extra": 0, "oleo": 0},
+    "ciclone": {"nome": "Ciclone", "estilo_extra": 6, "oleo": 1, "logo": "ciclone"},
+    "senway": {"nome": "Senway", "estilo_extra": 5, "oleo": 1, "logo": "senway"},
+    "mangue": {"nome": "Mangue Wear", "estilo_extra": 3, "oleo": 0, "logo": "caranguejo"},
+    "frevo": {"nome": "Frevo", "estilo_extra": 3, "oleo": 0, "logo": "sombrinha"},
+    "kebrada": {"nome": "Kebrada", "estilo_extra": 4, "oleo": 0, "logo": "k"}
+  },
+  "itens": [
+    {"id": "bone_preto", "nome": "Boné aba reta preto", "slot": "cabeca", "marca": "sem", "preco": 60, "estilo": 3, "visual": {"chapeu": {"tipo": "bone", "cor": "#1b1b20"}}, "icone": {"forma": "bone", "cor": "#1b1b20"}},
+    {"id": "bone_ciclone", "nome": "Boné Ciclone", "slot": "cabeca", "marca": "ciclone", "preco": 220, "estilo": 5, "visual": {"chapeu": {"tipo": "bone", "cor": "#f0eee6"}}, "icone": {"forma": "bone", "cor": "#f0eee6", "cor2": "#2b5fa8"}},
+    {"id": "bone_senway", "nome": "Boné Senway", "slot": "cabeca", "marca": "senway", "preco": 200, "estilo": 4, "visual": {"chapeu": {"tipo": "bone", "cor": "#c8813a"}}, "icone": {"forma": "bone", "cor": "#c8813a", "cor2": "#1b1b20"}},
+    {"id": "bucket_azul", "nome": "Bucket azul", "slot": "cabeca", "marca": "mangue", "preco": 140, "estilo": 5, "visual": {"chapeu": {"tipo": "bucket", "cor": "#2b4fa8"}}, "icone": {"forma": "bucket", "cor": "#2b4fa8"}},
+    {"id": "touca_listrada", "nome": "Touca listrada", "slot": "cabeca", "marca": "sem", "preco": 50, "estilo": 4, "visual": {"chapeu": {"tipo": "touca_listrada", "cor": "#ecebe6", "cor2": "#1d1d22"}}, "icone": {"forma": "touca", "cor": "#ecebe6", "cor2": "#1d1d22"}},
+    {"id": "bandana_vermelha", "nome": "Bandana vermelha", "slot": "cabeca", "marca": "sem", "preco": 30, "estilo": 3, "visual": {"chapeu": {"tipo": "bandana", "cor": "#c93a3a"}}, "icone": {"forma": "bandana", "cor": "#c93a3a"}},
+
+    {"id": "oculos_quadrado", "nome": "Óculos quadrado", "slot": "oculos", "marca": "sem", "preco": 120, "estilo": 3, "visual": {"oculos": "grau"}, "icone": {"forma": "oculos", "cor": "#1b1b20"}},
+    {"id": "oculos_escuro", "nome": "Óculos escuro retangular", "slot": "oculos", "marca": "frevo", "preco": 180, "estilo": 5, "visual": {"oculos": "escuro"}, "icone": {"forma": "oculos_escuro", "cor": "#1b1b20"}},
+    {"id": "oculos_juliet", "nome": "Óculos Juliet espelhado", "slot": "oculos", "marca": "ciclone", "preco": 380, "estilo": 8, "visual": {"oculos": "escuro"}, "icone": {"forma": "oculos_escuro", "cor": "#c9ccd4", "cor2": "#3a6fd0"}},
+
+    {"id": "colar_contas", "nome": "Colar de contas", "slot": "pescoco", "marca": "sem", "preco": 40, "estilo": 2, "visual": {"corrente": "contas"}, "icone": {"forma": "colar", "cor": "#6b3f22"}},
+    {"id": "corrente_prata", "nome": "Corrente de prata", "slot": "pescoco", "marca": "sem", "preco": 250, "estilo": 4, "visual": {"corrente": "prata"}, "icone": {"forma": "corrente", "cor": "#c9ccd4"}},
+    {"id": "corrente_ouro_cruz", "nome": "Corrente de ouro com cruz", "slot": "pescoco", "marca": "sem", "preco": 1800, "estilo": 10, "visual": {"corrente": "ouro", "pingente": true}, "icone": {"forma": "corrente_cruz", "cor": "#d9a93a"}},
+
+    {"id": "camiseta_branca", "nome": "Camiseta branca", "slot": "camisa", "marca": "sem", "preco": 30, "estilo": 1, "visual": {"topo": {"tipo": "camiseta", "cor": "#ecebe6"}}, "icone": {"forma": "camiseta", "cor": "#ecebe6"}},
+    {"id": "camiseta_preta", "nome": "Camiseta oversized preta", "slot": "camisa", "marca": "sem", "preco": 50, "estilo": 2, "visual": {"topo": {"tipo": "camiseta", "cor": "#1d1d22"}}, "icone": {"forma": "camiseta", "cor": "#1d1d22"}},
+    {"id": "camiseta_listrada", "nome": "Camiseta listrada limão", "slot": "camisa", "marca": "mangue", "preco": 120, "estilo": 5, "visual": {"topo": {"tipo": "camiseta", "cor": "#b6e23a", "cor2": "#5a8a1c", "padrao": "listras"}}, "icone": {"forma": "camiseta", "cor": "#b6e23a", "cor2": "#5a8a1c", "padrao": "listras"}},
+    {"id": "regata_basquete", "nome": "Regata de basquete vermelha", "slot": "camisa", "marca": "frevo", "preco": 160, "estilo": 6, "visual": {"topo": {"tipo": "regata", "cor": "#c93a3a", "cor2": "#f0eee6", "padrao": "numero"}}, "icone": {"forma": "regata", "cor": "#c93a3a", "cor2": "#f0eee6", "padrao": "numero"}},
+    {"id": "camisa_rubro_negra", "nome": "Camisa de time rubro-negra", "slot": "camisa", "marca": "sem", "preco": 150, "estilo": 6, "visual": {"topo": {"tipo": "camiseta", "cor": "#b0222c", "cor2": "#141418", "padrao": "listras_largas"}}, "icone": {"forma": "camisa_time", "cor": "#b0222c", "cor2": "#141418", "padrao": "listras_largas"}},
+    {"id": "camisa_amarelinha", "nome": "Camisa amarelinha", "slot": "camisa", "marca": "sem", "preco": 180, "estilo": 6, "visual": {"topo": {"tipo": "camiseta", "cor": "#f2d03a", "cor2": "#2f8a4f", "padrao": "gola"}}, "icone": {"forma": "camisa_time", "cor": "#f2d03a", "cor2": "#2f8a4f"}},
+    {"id": "camisa_inglesa", "nome": "Camisa de time branca", "slot": "camisa", "marca": "sem", "preco": 150, "estilo": 5, "visual": {"topo": {"tipo": "camiseta", "cor": "#f0eee6", "cor2": "#2b3f8a", "padrao": "gola"}}, "icone": {"forma": "camisa_time", "cor": "#f0eee6", "cor2": "#2b3f8a"}},
+    {"id": "camiseta_ciclone", "nome": "Camiseta Ciclone", "slot": "camisa", "marca": "ciclone", "preco": 320, "estilo": 8, "visual": {"topo": {"tipo": "camiseta", "cor": "#f0eee6", "cor2": "#2b5fa8", "padrao": "logo"}}, "icone": {"forma": "camiseta", "cor": "#f0eee6", "cor2": "#2b5fa8", "padrao": "logo"}},
+    {"id": "camiseta_senway", "nome": "Camiseta Senway", "slot": "camisa", "marca": "senway", "preco": 280, "estilo": 7, "visual": {"topo": {"tipo": "camiseta", "cor": "#1d1d22", "cor2": "#e6c04a", "padrao": "logo"}}, "icone": {"forma": "camiseta", "cor": "#1d1d22", "cor2": "#e6c04a", "padrao": "logo"}},
+    {"id": "camisa_social", "nome": "Camisa social branca", "slot": "camisa", "marca": "sem", "preco": 140, "estilo": 3, "visual": {"topo": {"tipo": "camisa", "cor": "#eef0f2"}}, "icone": {"forma": "camisa", "cor": "#eef0f2"}},
+
+    {"id": "moletom_capuz", "nome": "Moletom com capuz", "slot": "jaqueta", "marca": "sem", "preco": 160, "estilo": 4, "visual": {"jaqueta": {"tipo": "moletom", "cor": "#6b6e78"}}, "icone": {"forma": "moletom", "cor": "#6b6e78"}},
+    {"id": "moletom_azul", "nome": "Moletom azul de capuz", "slot": "jaqueta", "marca": "kebrada", "preco": 260, "estilo": 6, "visual": {"jaqueta": {"tipo": "moletom", "cor": "#2c3a8f", "cor2": "#d9d9d9"}}, "icone": {"forma": "moletom", "cor": "#2c3a8f", "cor2": "#d9d9d9"}},
+    {"id": "bomber_preta", "nome": "Jaqueta bomber preta", "slot": "jaqueta", "marca": "kebrada", "preco": 380, "estilo": 8, "visual": {"jaqueta": {"tipo": "bomber", "cor": "#22232a"}}, "icone": {"forma": "jaqueta", "cor": "#22232a"}},
+    {"id": "cortavento_azul", "nome": "Corta-vento azul e branco", "slot": "jaqueta", "marca": "senway", "preco": 450, "estilo": 9, "visual": {"jaqueta": {"tipo": "cortavento", "cor": "#2b5fd0", "cor2": "#f0eee6"}}, "icone": {"forma": "jaqueta", "cor": "#2b5fd0", "cor2": "#f0eee6", "padrao": "blocos"}},
+    {"id": "cortavento_amarelo", "nome": "Corta-vento amarelo", "slot": "jaqueta", "marca": "ciclone", "preco": 480, "estilo": 10, "visual": {"jaqueta": {"tipo": "cortavento", "cor": "#f0c419", "cor2": "#f0c419"}}, "icone": {"forma": "jaqueta", "cor": "#f0c419"}},
+    {"id": "puffer_preta", "nome": "Puffer preta", "slot": "jaqueta", "marca": "ciclone", "preco": 900, "estilo": 12, "visual": {"jaqueta": {"tipo": "puffer", "cor": "#1d1e24"}}, "icone": {"forma": "puffer", "cor": "#1d1e24"}},
+    {"id": "puffer_branca", "nome": "Puffer branca e cinza", "slot": "jaqueta", "marca": "senway", "preco": 850, "estilo": 11, "visual": {"jaqueta": {"tipo": "puffer", "cor": "#eeece6", "cor2": "#7d7f88"}}, "icone": {"forma": "puffer", "cor": "#eeece6", "cor2": "#7d7f88"}},
+    {"id": "college_vermelha", "nome": "Jaqueta college vermelha", "slot": "jaqueta", "marca": "frevo", "preco": 520, "estilo": 10, "visual": {"jaqueta": {"tipo": "college", "cor": "#b0222c", "cor2": "#1d1d22"}}, "icone": {"forma": "jaqueta", "cor": "#b0222c", "cor2": "#1d1d22", "padrao": "mangas"}},
+    {"id": "couro_preta", "nome": "Jaqueta de couro", "slot": "jaqueta", "marca": "sem", "preco": 700, "estilo": 9, "visual": {"jaqueta": {"tipo": "couro", "cor": "#1b1b20"}}, "icone": {"forma": "jaqueta", "cor": "#1b1b20", "padrao": "couro"}},
+
+    {"id": "jeans_largo", "nome": "Calça jeans larga", "slot": "calca", "marca": "sem", "preco": 120, "estilo": 2, "visual": {"baixo": {"tipo": "calca", "cor": "#2b3a66"}}, "icone": {"forma": "calca", "cor": "#2b3a66"}},
+    {"id": "jeans_claro", "nome": "Calça jeans clara", "slot": "calca", "marca": "sem", "preco": 130, "estilo": 3, "visual": {"baixo": {"tipo": "calca", "cor": "#7d9cc8"}}, "icone": {"forma": "calca", "cor": "#7d9cc8"}},
+    {"id": "jeans_preto", "nome": "Calça preta estampada", "slot": "calca", "marca": "kebrada", "preco": 240, "estilo": 6, "visual": {"baixo": {"tipo": "calca", "cor": "#1d1d22", "cor2": "#6a6a72", "padrao": "tribal"}}, "icone": {"forma": "calca", "cor": "#1d1d22", "cor2": "#6a6a72", "padrao": "tribal"}},
+    {"id": "moletom_faixa", "nome": "Calça de moletom com faixa", "slot": "calca", "marca": "senway", "preco": 260, "estilo": 6, "visual": {"baixo": {"tipo": "moletom", "cor": "#6b6e78", "cor2": "#eeece6", "padrao": "faixa"}}, "icone": {"forma": "calca", "cor": "#6b6e78", "cor2": "#eeece6", "padrao": "faixa"}},
+    {"id": "calca_ciclone", "nome": "Calça de moletom Ciclone", "slot": "calca", "marca": "ciclone", "preco": 420, "estilo": 9, "visual": {"baixo": {"tipo": "moletom", "cor": "#c42a33", "cor2": "#f0eee6", "padrao": "faixa"}}, "icone": {"forma": "calca", "cor": "#c42a33", "cor2": "#f0eee6", "padrao": "faixa"}},
+    {"id": "cargo_bege", "nome": "Calça cargo bege", "slot": "calca", "marca": "kebrada", "preco": 220, "estilo": 5, "visual": {"baixo": {"tipo": "cargo", "cor": "#c8a26c"}}, "icone": {"forma": "calca", "cor": "#c8a26c", "padrao": "cargo"}},
+    {"id": "jardineira", "nome": "Jardineira jeans", "slot": "calca", "marca": "kebrada", "preco": 300, "estilo": 7, "visual": {"baixo": {"tipo": "jardineira", "cor": "#3a5a9a"}}, "icone": {"forma": "jardineira", "cor": "#3a5a9a"}},
+    {"id": "bermuda_estampada", "nome": "Bermuda estampada", "slot": "calca", "marca": "mangue", "preco": 140, "estilo": 5, "visual": {"baixo": {"tipo": "bermuda", "cor": "#c8402c", "cor2": "#e0b23a", "padrao": "patchwork"}}, "icone": {"forma": "bermuda", "cor": "#c8402c", "cor2": "#e0b23a", "padrao": "patchwork"}},
+    {"id": "bermuda_tactel", "nome": "Bermuda tactel", "slot": "calca", "marca": "sem", "preco": 60, "estilo": 2, "visual": {"baixo": {"tipo": "bermuda", "cor": "#2f6b9a"}}, "icone": {"forma": "bermuda", "cor": "#2f6b9a"}},
+    {"id": "short_basquete", "nome": "Short de basquete vermelho", "slot": "calca", "marca": "frevo", "preco": 120, "estilo": 4, "visual": {"baixo": {"tipo": "bermuda", "cor": "#c42a33", "cor2": "#f0eee6", "padrao": "faixa"}}, "icone": {"forma": "bermuda", "cor": "#c42a33", "cor2": "#f0eee6", "padrao": "faixa"}},
+    {"id": "bermuda_bege", "nome": "Bermuda bege", "slot": "calca", "marca": "sem", "preco": 80, "estilo": 2, "visual": {"baixo": {"tipo": "bermuda", "cor": "#c8a26c"}}, "icone": {"forma": "bermuda", "cor": "#c8a26c"}},
+
+    {"id": "chinelo", "nome": "Chinelo de dedo", "slot": "tenis", "marca": "sem", "preco": 25, "estilo": 0, "visual": {"calcado": {"tipo": "chinelo", "cor": "#2b5fa8", "sola": "#eeeae2"}}, "icone": {"forma": "chinelo", "cor": "#2b5fa8"}},
+    {"id": "tenis_branco", "nome": "Tênis branco básico", "slot": "tenis", "marca": "sem", "preco": 120, "estilo": 2, "visual": {"calcado": {"tipo": "tenis", "cor": "#f0efe9", "sola": "#eeeae2"}}, "icone": {"forma": "tenis", "cor": "#f0efe9"}},
+    {"id": "cano_alto_branco", "nome": "Tênis cano alto branco", "slot": "tenis", "marca": "frevo", "preco": 600, "estilo": 9, "visual": {"calcado": {"tipo": "cano", "cor": "#f0efe9", "cor2": "#c42a33", "sola": "#eeeae2"}}, "icone": {"forma": "cano", "cor": "#f0efe9", "cor2": "#c42a33"}},
+    {"id": "cano_alto_preto", "nome": "Tênis cano alto preto e vermelho", "slot": "tenis", "marca": "kebrada", "preco": 650, "estilo": 10, "visual": {"calcado": {"tipo": "cano", "cor": "#1d1d22", "cor2": "#c42a33", "sola": "#c42a33"}}, "icone": {"forma": "cano", "cor": "#1d1d22", "cor2": "#c42a33"}},
+    {"id": "runner_bolha", "nome": "Tênis de bolha cinza", "slot": "tenis", "marca": "senway", "preco": 700, "estilo": 10, "visual": {"calcado": {"tipo": "runner", "cor": "#b9bcc4", "cor2": "#c42a33", "sola": "#eeeae2"}}, "icone": {"forma": "runner", "cor": "#b9bcc4", "cor2": "#c42a33"}},
+    {"id": "molinha", "nome": "Molinha preta e amarela", "slot": "tenis", "marca": "ciclone", "preco": 900, "estilo": 13, "oleo": 1, "visual": {"calcado": {"tipo": "molinha", "cor": "#1d1d22", "cor2": "#f0c419", "sola": "#1d1d22"}}, "icone": {"forma": "molinha", "cor": "#1d1d22", "cor2": "#f0c419"}},
+    {"id": "coturno", "nome": "Coturno", "slot": "tenis", "marca": "sem", "preco": 280, "estilo": 4, "visual": {"calcado": {"tipo": "coturno", "cor": "#18171b", "sola": "#7a5532"}}, "icone": {"forma": "coturno", "cor": "#18171b", "cor2": "#7a5532"}},
+
+    {"id": "relogio_digital", "nome": "Relógio digital verde", "slot": "relogio", "marca": "sem", "preco": 120, "estilo": 3, "visual": {"relogio": "#2f8a4f"}, "icone": {"forma": "relogio", "cor": "#2f8a4f"}},
+    {"id": "relogio_prata", "nome": "Relógio de prata", "slot": "relogio", "marca": "sem", "preco": 900, "estilo": 6, "visual": {"relogio": "#c9ccd4"}, "icone": {"forma": "relogio", "cor": "#c9ccd4"}},
+    {"id": "relogio_ouro", "nome": "Relógio dourado", "slot": "relogio", "marca": "sem", "preco": 2500, "estilo": 9, "visual": {"relogio": "#d9a93a"}, "icone": {"forma": "relogio", "cor": "#d9a93a"}},
+
+    {"id": "anel_prata", "nome": "Anel de prata", "slot": "anel", "marca": "sem", "preco": 150, "estilo": 2, "visual": {"anel": "#c9ccd4"}, "icone": {"forma": "anel", "cor": "#c9ccd4"}},
+    {"id": "anel_ouro", "nome": "Anel de ouro", "slot": "anel", "marca": "sem", "preco": 1200, "estilo": 6, "visual": {"anel": "#d9a93a"}, "icone": {"forma": "anel", "cor": "#d9a93a"}},
+
+    {"id": "bolsa_preta", "nome": "Bolsa transversal preta", "slot": "lado", "marca": "sem", "preco": 90, "estilo": 3, "visual": {"bolsa": {"tipo": "transversal", "cor": "#1d1d22"}}, "icone": {"forma": "bolsa", "cor": "#1d1d22"}},
+    {"id": "bolsa_ciclone", "nome": "Bolsa transversal Ciclone", "slot": "lado", "marca": "ciclone", "preco": 350, "estilo": 6, "visual": {"bolsa": {"tipo": "transversal", "cor": "#f0c419"}}, "icone": {"forma": "bolsa", "cor": "#f0c419"}},
+    {"id": "pochete_senway", "nome": "Pochete Senway", "slot": "lado", "marca": "senway", "preco": 180, "estilo": 4, "visual": {"bolsa": {"tipo": "pochete", "cor": "#2b5fa8"}}, "icone": {"forma": "pochete", "cor": "#2b5fa8"}}
+  ],
+  "inicial": ["camiseta_branca", "jeans_largo", "chinelo"],
+  "estilo_respeito_divisor": 300,
+  "estilo_role_divisor": 6,
+  "oleo_ao_vestir_marca": 2
+}

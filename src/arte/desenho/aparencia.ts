@@ -39,7 +39,7 @@ export function idadeVisual(f: RostoDoJogo): Idade {
 /** A aparência de uma pessoa do jogo no desenhista novo. */
 export function aparenciaDe(f: RostoDoJogo): Aparencia {
   const base: RostoDoJogo = { ...f };
-  delete base.kidA; delete base.ageV; delete base.art;
+  delete base.kidA; delete base.ageV; delete base.art; delete base.roupa;
   const semente = JSON.stringify(base);
   const rnd = sorteio('v4' + semente);
   const sexo = f.g === 'f' ? 'f' : 'm', idade = idadeVisual(f), acc = new Set(f.acc ?? []);
@@ -98,7 +98,7 @@ export function aparenciaDe(f: RostoDoJogo): Aparencia {
   if (acc.has('chef')) chapeu = { tipo: 'touca', cor: V.cor_touca };
 
   const olhoClaro = sk <= 1 && rnd() < V.chance_olho_claro;
-  return {
+  const a: Aparencia = {
     sexo, idade, escalaCorpo, escalaCabeca,
     pele: PX.SKIN[sk],
     olhos: olhoClaro ? um(rnd, PX.IRIS.slice(3)) : um(rnd, PX.IRIS.slice(0, 3)),
@@ -114,5 +114,26 @@ export function aparenciaDe(f: RostoDoJogo): Aparencia {
     boca: Math.max(0, Math.min(3, f.mo ?? 0)),
     piscando: false,
     semente,
+  };
+  return f.roupa && typeof f.roupa === 'object' ? vestida(a, f.roupa as Roupa, acc) : a;
+}
+
+/** A roupa que o jogador escolheu (src/game/equipamento.ts → visualDe): manda em tudo o que veste. */
+type Roupa = Partial<Pick<Aparencia, 'topo' | 'jaqueta' | 'baixo' | 'calcado' | 'chapeu' | 'oculos' | 'corrente' | 'pingente' | 'relogio' | 'anel' | 'bolsa'>>;
+function vestida(a: Aparencia, r: Roupa, acc: Set<string>): Aparencia {
+  return {
+    ...a,
+    topo: r.topo ?? { tipo: 'nenhum', cor: a.pele },
+    jaqueta: r.jaqueta ?? null,
+    gravata: null,
+    baixo: r.baixo ?? { tipo: 'bermuda', cor: '#2a2a30' },
+    calcado: r.calcado ?? { tipo: 'descalco', cor: a.pele, sola: a.pele },
+    chapeu: r.chapeu ?? null,
+    oculos: r.oculos ?? (acc.has('glasses') ? 'grau' : null),
+    corrente: r.corrente ?? null,
+    pingente: !!r.pingente,
+    relogio: r.relogio ?? null,
+    anel: r.anel ?? null,
+    bolsa: r.bolsa ?? null,
   };
 }

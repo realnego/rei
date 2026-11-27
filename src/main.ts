@@ -7,6 +7,7 @@
 import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogador, REGISTRO as REGISTRO_ARTE } from './arte/personagens';
 import { pessoaURL } from './arte/desenho/jogo';
 import { liso, glossarioParaRoteiro } from './game/girias';
+import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoMensal, oleoAoVestir, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA } from './game/equipamento';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
 import dados_armas_combate from '../data/armas_combate.json';
 import dados_arte from '../data/arte_pixel.json';
@@ -77,7 +78,7 @@ const stars=q=>'★'.repeat(Math.max(1,Math.round(q*5)))+'☆'.repeat(5-Math.max
 const once=k=>s.done[k]===s.month;
 const mark=k=>{s.done[k]=s.month};
 const rankRua=()=>{let t=RANKS_RUA[0][1];for(const [v,n] of RANKS_RUA)if(s.rep>=v)t=n;return t};
-const gainRep=d=>{s.rep=clamp(s.rep+d)};
+const gainRep=d=>{s.rep=clamp(s.rep+(d>0&&s.roupa?d*multiplicadorRespeito(estiloTotal(s.roupa)):d))};
 function toast(t){const el=$('#toast');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1900)}
 function log(t){s.log.unshift({t,a:s.age,d:dateStr()});if(s.log.length>160)s.log.length=160}
 function feed(t){s.feed.unshift({t,d:dateStr()});if(s.feed.length>40)s.feed.length=40}
@@ -5197,6 +5198,20 @@ function aplicarArte(){
  (s.fam||[]).forEach(m=>{if(!m||!m.face||m.face.art||m.dead||!(m.age>=18))return;const a=arteDoBanco({sexo:m.g==='f'?'f':'m',idade:m.age>=58?'velho':m.age>=30?'adulto':'jovem',pele:m.face.sk,semente:String(m.id)+(m.n||'')});if(a)m.face.art=a});
 }
 {const _ra=render;render=function(){try{aplicarArte()}catch(e){}return _ra.apply(this,arguments)}}
+// ---------- roupas e acessórios (src/game/equipamento.ts) ----------
+// O guarda-roupa do jogador: quem não tem (save antigo, vida nova) ganha as peças iniciais. A
+// aparência do jogador (s.face.roupa) acompanha o que está vestido.
+function roupaVisual(){if(s&&s.face&&s.roupa)s.face.roupa=visualDe(s.roupa)}
+function garantirRoupa(){if(!s||s.roupa)return;s.roupa=guardaRoupaInicial();roupaVisual()}
+{const _rg=render;render=function(){try{garantirRoupa()}catch(e){}return _rg.apply(this,arguments)}}
+// roupa de marca soma óleo todo mês (Ciclone, Senway)
+{const _mo=monthTick;monthTick=function(prison){const r=_mo.apply(this,arguments);try{if(s&&s.roupa&&!prison){const o=oleoMensal(s.roupa);if(o)s.heat=clamp(s.heat+o)}}catch(e){}return r}}
+// estilo: quem tu conhece no rolê já chega mais interessado
+{const _dr=doRole;doRole=function(){const r=_dr.apply(this,arguments);try{const b=s.roupa?bonusRole(estiloTotal(s.roupa)):0;if(b&&s.roleNow&&s.roleNow.m===s.month)s.roleNow.ppl.forEach(p=>{if(!p._eb){p._eb=1;p.int=(p.int||0)+b}})}catch(e){}return r}}
+function vestirPeca(id){if(!s.roupa)return;const antes=s.roupa.veste;s.roupa=vestir(s.roupa,id);if(s.roupa.veste!==antes){const o=oleoAoVestir(id);if(o)s.heat=clamp(s.heat+o);roupaVisual();save();render();drawEvent()}}
+function tirarPeca(slot){if(!s.roupa)return;s.roupa=tirar(s.roupa,slot);roupaVisual();save();render();drawEvent()}
+function comprarPeca(id){const i=itemRoupa(id);if(!i||!s.roupa)return;if(s.roupa.tem.includes(id))return toast('Tu já tem essa');const v=P(i.preco);if(avail()<v)return toast(liso());payAny(v);s.roupa=guardar(s.roupa,id);log(`🛍️ Comprou: ${i.nome}${MARCAS_ROUPA[i.marca]&&i.marca!=='sem'?' ('+MARCAS_ROUPA[i.marca].nome+')':''}.`);vestirPeca(id);toast('🛍️ Comprou e já tá vestindo')}
+function venderPeca(id){const i=itemRoupa(id);if(!i||!s.roupa||!s.roupa.tem.includes(id))return;const v=Math.round(P(i.preco)*.35);s.cash+=v;s.roupa=desfazer(s.roupa,id);roupaVisual();log(`💸 Vendeu ${i.nome} por ${fmt(v)}.`);save();render();drawEvent()}
 {const _na=newAmante;newAmante=function(c){if(!c)return toast('Essa pessoa não tá mais na tua lista');return _na.apply(this,arguments)}}
 
 // ===== v23: CARTEIRA COM O CONTADOR — tu deixa o dinheiro, ele investe e te mostra o retorno =====
