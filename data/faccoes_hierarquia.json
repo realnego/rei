@@ -1,0 +1,112 @@
+{
+  "GANGS": {
+    "CM": {"n":"Comando Mangue","s":"CM","c":"#3ddc84","pow":60,"boss":"Jacaré","bossN":"Josué \"Jacaré\" Ferreira","q":"Quem entra no mangue não sai do mesmo jeito.","bf":{"g":"m","sk":4,"hs":0,"bd":2,"acc":["chain","scar"],"mo":3,"brow":1,"sh":6}},
+    "BDM": {"n":"Bonde da Maré","s":"BDM","c":"#4da3ff","pow":55,"boss":"Tubarão","bossN":"Edson \"Tubarão\" Lima","q":"A maré só sobe pra quem sabe nadar.","bf":{"g":"m","sk":3,"hs":6,"bd":1,"acc":["shades","chain"],"mo":3,"brow":1,"sh":5}},
+    "TDM": {"n":"Tropa do Morro","s":"TDM","c":"#ff6b6b","pow":65,"boss":"Caveira","bossN":"Márcio \"Caveira\" Souza","q":"Lá de cima a gente vê tudo.","bf":{"g":"m","sk":2,"hs":7,"bd":3,"acc":["bandana","earring"],"mo":2,"brow":1,"sh":1}},
+    "FL": {"n":"Família Litoral","s":"FL","c":"#b67cff","pow":55,"boss":"Madame","bossN":"Rosângela \"Madame\" Alves","q":"Aqui é família. E família não perdoa traição.","bf":{"g":"f","sk":1,"hs":3,"hc":0,"acc":["shades","earring","chain"],"mo":3,"brow":1,"sh":9}}
+  },
+  "RANKS_RUA": [
+    [0,"Zé Ninguém"],
+    [8,"Conhecido"],
+    [20,"Respeitado"],
+    [35,"Sujeito Homem"],
+    [50,"Cabeça"],
+    [70,"Patrão"],
+    [90,"Lenda"]
+  ],
+  "RANKS": ["Aviãozinho","Vapor","Gerente","Frente","Braço direito"],
+  "AFF": {
+    "rato": {"n":"Bonde do Rato","l":"Rato","lf":{"g":"m","sk":2,"acc":["cap","chain"],"mo":3,"hs":1},"t":"merc","cut":0.22,"e":"📦","b":"Mercadoria","d":"Manda 1.200+ unidades de mercadoria boa todo mês direto nas suas bocas (mais 450 por boca), atacado 25% mais barato e consignado grande. Fica com 22% do lucro das suas bocas.","q":"Material nunca falta pra quem é do Rato."},
+    "crias": {"n":"Crias da Torre","l":"Neném","lf":{"g":"m","sk":4,"acc":["bandana","earring"],"mo":3,"brow":1,"hs":7},"t":"armas","cut":0.15,"e":"🔫","b":"Armamento","d":"Te arma na entrada (pistola + colete), manda uma arma nova a cada 3 meses e um soldado deles luta do seu lado nas tretas. Ainda manda 360+ un. de mercadoria por mês. Fica com 15%.","q":"Aqui ninguém anda desarmado."},
+    "muralha": {"n":"Bonde da Muralha","l":"Dona Zefa","lf":{"g":"f","sk":3,"old":true,"acc":["chain","shades"],"mo":3,"hs":4},"t":"prot","cut":0.18,"e":"🛡️","b":"Proteção","d":"-35% de batida nas bocas, ninguém te cobra pedágio, a polícia esfria mais rápido e eles entram nas tretas com você. Ainda manda 360+ un. de mercadoria por mês. Fica com 18%.","q":"Quem é da Muralha dorme tranquilo."}
+  },
+  "RAIDM": {"pay":"💸 Arrego pago","empty":"📦 Boca esvaziada","crew":"🏃 Equipe vai vazar","risk":"🎲 Arriscando"},
+  "CRANK": [
+    {"n":"Aviãozinho","e":"🛵","xp":0,"rel":0,"sal":800,"pl":[1500,3000],"cg":120},
+    {"n":"Vapor","e":"💨","xp":25,"rel":10,"sal":2000,"pl":[4000,7000],"cg":300},
+    {"n":"Gerente","e":"📋","xp":70,"rel":25,"sal":5000,"pl":[10000,16000],"cg":900},
+    {"n":"Frente","e":"🏴","xp":150,"rel":40,"sal":14000,"pl":[25000,40000],"cg":2400},
+    {"n":"Braço direito","e":"👑","xp":280,"rel":60,"sal":35000,"pl":[55000,90000],"cg":6000}
+  ],
+  "RM": [9,10,15,16,17,18,19],
+  "QUIZ": [
+    ["Quanto é 15% de 200?",["30","20","15"],0],
+    ["Capital de Pernambuco?",["Olinda","Recife","Caruaru"],1],
+    ["7 × 8 = ?",["54","56","64"],1],
+    ["Qual rio corta o Recife?",["São Francisco","Capibaribe","Amazonas"],1],
+    ["Raiz quadrada de 144?",["12","14","11"],0],
+    ["Plural de \"cidadão\"?",["cidadões","cidadãos","cidadães"],1],
+    ["Quem escreveu \"Vidas Secas\"?",["Graciliano Ramos","Machado de Assis","Jorge Amado"],0],
+    ["Água ferve a quantos °C (ao nível do mar)?",["90","100","120"],1],
+    ["Se 3 camisas custam R$ 90, 5 custam:",["R$ 120","R$ 150","R$ 180"],1],
+    ["Fórmula da água?",["CO2","H2O","O2"],1],
+    ["Ano da Independência do Brasil?",["1822","1889","1500"],0],
+    ["Ritmo pernambucano dos carnavais:",["Frevo","Samba-enredo","Axé"],0],
+    ["20% de desconto em R$ 50 dá:",["R$ 40","R$ 30","R$ 45"],0],
+    ["Maior planeta do sistema solar?",["Terra","Júpiter","Marte"],1],
+    ["\"Mas\" na frase \"Estudei, mas não passei\" indica:",["adição","oposição","conclusão"],1],
+    ["Área de um quadrado de lado 6?",["24","36","12"],1],
+    ["O que é PIB?",["Soma das riquezas produzidas","Imposto federal","Taxa de juros"],0],
+    ["Juros de 10% ao mês sobre R$ 1.000 em 1 mês:",["R$ 100","R$ 10","R$ 1.100"],0],
+    ["Quem pintou o Abaporu?",["Tarsila do Amaral","Portinari","Romero Britto"],0],
+    ["Mangue Beat surgiu com:",["Chico Science","Luiz Gonzaga","Alceu Valença"],0]
+  ],
+  "INVS": {
+    "selic": {"n":"🏛️ Tesouro Selic","d":"~1,2% ao mês · tira quando quiser","r":0.012,"v":0},
+    "lci": {"n":"🏡 LCI/LCA (sem IR)","d":"~1,15% ao mês · trava 3 meses","r":0.0115,"v":0,"lock":3},
+    "cdb": {"n":"📈 CDB 130% do CDI","d":"~1,5% ao mês · trava 12 meses","r":0.015,"v":0,"lock":12},
+    "prev": {"n":"🧓 Previdência privada","d":"~1,35% ao mês · trava 24 meses","r":0.0135,"v":0.004,"lock":24},
+    "multi": {"n":"🧭 Multimercado","d":"~1,4% ao mês · oscila pouco","r":0.014,"v":0.02},
+    "fii": {"n":"🏢 Fundos imobiliários","d":"~1% de aluguel/mês na conta + cota oscila","r":0.003,"v":0.03,"div":0.01},
+    "acoes": {"n":"📊 Ações (Ibovespa)","d":"média +1,5%/mês, mas oscila forte","r":0.015,"v":0.07},
+    "cripto": {"n":"₿ Bitcoin","d":"média +2,5%/mês, pode dobrar ou derreter","r":0.025,"v":0.18},
+    "priv": {"n":"💎 Private banking","d":"~1,8% ao mês · só com R$ 1 mi+ investido","r":0.018,"v":0.01,"min":1000000}
+  },
+  "PROPS": [
+    {"k":"kit","n":"Kitnet no Ibura","e":"🏚️","c":90000,"rent":750},
+    {"k":"apto","n":"Apê no Pina","e":"🏢","c":280000,"rent":2000},
+    {"k":"sala","n":"Sala comercial na Boa Vista","e":"🏬","c":420000,"rent":3200},
+    {"k":"casa","n":"Casa de praia em Porto de Galinhas","e":"🏖️","c":900000,"rent":7500},
+    {"k":"galpao","n":"Galpão logístico em Jaboatão","e":"🏭","c":1600000,"rent":13000}
+  ],
+  "BIZ": [
+    {"k":"barb","n":"Barbearia","e":"💈","c":60000,"luc":4500,"lav":30000},
+    {"k":"lanch","n":"Lanchonete","e":"🍔","c":120000,"luc":9000,"lav":60000},
+    {"k":"acad","n":"Academia","e":"🏋️","c":250000,"luc":16000,"lav":120000},
+    {"k":"dist","n":"Distribuidora de bebidas","e":"🍺","c":400000,"luc":26000,"lav":200000},
+    {"k":"posto","n":"Posto de gasolina","e":"⛽","c":1500000,"luc":80000,"lav":600000},
+    {"k":"loja","n":"Loja de carros","e":"🚘","c":3000000,"luc":150000,"lav":1200000}
+  ],
+  "APEL": ["Sombra","Galego","Coringa","Tubarão","Pitbull","Faísca","Lagartixa","Bigode","Magrelo","Chaveirinho","Pezão","Caveira","Fumaça","Tico","Baixinho","Cabeção","Brabo","Dentinho","Mosquito","Cobra","Gordão","Ruivo","Zóio","Marrento"],
+  "APELF": ["Loira","Baixinha","Preta Rara","Ruiva","Cigana","Patroa","Morena"],
+  "FPERS": {"🐍 Traíra":"sorri na tua frente e conspira pelas costas","🤝 Leal":"fecha contigo se tu fechar com ele","😤 Esquentado":"resolve tudo na bala","🧠 Estrategista":"pensa três jogadas na frente","💸 Ganancioso":"só pensa em dinheiro","😎 Tranquilo":"de boa, evita treta"},
+  "DIRT": ["tá desviando grana do caixa da boca","tá vendendo informação pra facção rival","tá batizando a droga e embolsando a diferença","tá devendo pra agiota e pode abrir o bico","tá combinando por fora com um PM"],
+  "FTIER": [
+    {"n":"Fornecedor de quebrada","e":"🧪","vol":0,"c":0,"max":5,"mk":1,"pm":1,"riv":3,"d":"Abastece as bocas da área e uns vizinhos."},
+    {"n":"Fornecedor do bairro","e":"🏘️","vol":200000,"c":2000000,"max":8,"mk":2.5,"pm":1.05,"riv":3,"d":"A Zona Norte inteira compra de ti. Labs até nível 8 e diretor de operações."},
+    {"n":"Atacadista regional","e":"🚚","vol":1500000,"c":15000000,"max":11,"mk":8,"pm":1.12,"riv":4,"d":"Grande Recife e interior. Labs até nível 11 e diretor comercial."},
+    {"n":"Distribuidor do Nordeste","e":"🗺️","vol":6000000,"c":60000000,"max":15,"mk":15,"pm":1.2,"riv":5,"d":"Do Ceará à Bahia. Exportação e gerente financeiro liberados."},
+    {"n":"Distribuidor nacional","e":"🇧🇷","vol":20000000,"c":200000000,"max":20,"mk":28,"pm":1.32,"riv":5,"d":"Rotas de caminhão pro Sudeste. Importação pelo porto."},
+    {"n":"Rota internacional","e":"🌎","vol":60000000,"c":700000000,"max":26,"mk":52,"pm":1.5,"riv":6,"d":"Europa e África viram rotina."},
+    {"n":"Barão do atacado","e":"👑","vol":200000000,"c":2500000000,"max":999,"mk":100,"pm":1.75,"riv":7,"d":"Sem teto. Tu dita o preço do mercado."}
+  ],
+  "BASED": {"maconha":16000,"skunk":11000,"haxixe":11000,"pedra":24000,"bala":13000,"doce":9000,"lolo":10000,"po":10000},
+  "POSTS": {
+    "dir": {"n":"Diretor de operações","e":"👔","t":1,"sal":40000,"d":"+3% de produção em todos os labs por ponto"},
+    "quim": {"n":"Químico-chefe","e":"🧪","t":0,"sal":25000,"d":"+2% de qualidade e -1% de custo por ponto"},
+    "seg": {"n":"Chefe de segurança","e":"🕶️","t":0,"sal":20000,"d":"-5% de chance da PF e de sabotagem por ponto"},
+    "log": {"n":"Chefe de logística","e":"🚚","t":1,"sal":20000,"d":"-6% de risco na exportação e no insumo por ponto"},
+    "com": {"n":"Diretor comercial","e":"🤝","t":2,"sal":35000,"d":"+4% de fatia no mercado por ponto"},
+    "fin": {"n":"Gerente financeiro","e":"💼","t":3,"sal":30000,"d":"-1,5% nos custos fixos por ponto e pega quem rouba"}
+  },
+  "CR2": [
+    {"n":"Olheiro","nc":"Fogueteiro","e":"👀","ec":"🎆","xp":0,"rel":0,"sal":600,"pl":[1000,2000],"cg":80},
+    {"n":"Aviãozinho","nc":"Soldado","e":"🛵","ec":"🔫","xp":12,"rel":5,"sal":1200,"pl":[1800,3200],"cg":150},
+    {"n":"Vapor","nc":"Segurança da boca","e":"💨","ec":"🛡️","xp":35,"rel":12,"sal":2500,"pl":[4000,7000],"cg":320},
+    {"n":"Gerente de boca","nc":"Chefe da contenção","e":"📋","ec":"🎖️","xp":75,"rel":22,"sal":5500,"pl":[9000,15000],"cg":800},
+    {"n":"Gerente geral","nc":"Frente de guerra","e":"💼","ec":"⚔️","xp":130,"rel":32,"sal":10000,"pl":[16000,26000],"cg":1600},
+    {"n":"Frente da área","nc":"Frente da área","e":"🏴","ec":"🏴","xp":200,"rel":42,"sal":18000,"pl":[28000,45000],"cg":2800},
+    {"n":"Braço direito","nc":"Braço direito","e":"🤝","ec":"🤝","xp":300,"rel":58,"sal":38000,"pl":[55000,90000],"cg":6000},
+    {"n":"Patrão","nc":"Patrão","e":"👑","ec":"👑","xp":1000000000,"rel":101,"sal":90000,"pl":[120000,200000],"cg":12000}
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "PRODUCTS": [
+    {"id":"maconha","n":"Maconha","e":"🌿","min":10,"max":30,"v":0.25},
+    {"id":"skunk","n":"Skunk","e":"🥦","min":30,"max":80,"v":0.35},
+    {"id":"lolo","n":"Loló","e":"🧴","min":15,"max":40,"party":1,"v":0.4},
+    {"id":"bala","n":"Bala","e":"💊","min":40,"max":100,"party":1,"v":0.45},
+    {"id":"doce","n":"Doce","e":"🎫","min":30,"max":80,"party":1,"v":0.3},
+    {"id":"haxixe","n":"Haxixe","e":"🟫","min":50,"max":120,"v":0.3},
+    {"id":"pedra","n":"Pedra","e":"🪨","min":20,"max":50,"v":0.9},
+    {"id":"po","n":"Pó","e":"❄️","min":50,"max":150,"v":0.7}
+  ],
+  "CLIENTS": ["Galera da faculdade","DJ do Recife Antigo","Turista paulista","Dono de barraca","Cara da academia","Galera da república","Motoboy","Garçom do bar","Menina do salão","Promoter de festa","Surfista do Pina","Taxista","Coroa de Boa Viagem","Estudante de medicina"],
+  "BAGS": [
+    {"n":"Mochila escolar","e":"🎒","cap":200,"c":0,"rep":0},
+    {"n":"Mochilão","e":"🎒","cap":400,"c":250,"rep":0},
+    {"n":"Mochila cargueira","e":"🧳","cap":750,"c":600,"rep":10},
+    {"n":"Mochila tática","e":"🪖","cap":1200,"c":5000,"rep":25}
+  ],
+  "ZAPMSG": {
+    "n": ["E aí, tem {q} de {p}? Pago {u} cada.","Salve! Preciso de {q} {p} pro fim de semana.","Mano, consegue {q} de {p}? Tô com a grana aqui.","Boa noite, ainda tem {p}? Queria {q}."],
+    "u": ["🔥 URGENTE: preciso de {q} {p} agora, pago {u} cada!","Pelo amor, me arruma {q} de {p} hoje. Pago o que for.","Tô desesperado, {q} {p}, pago bem!"]
+  },
+  "PRICES": {
+    "barato": {"n":"🐢 Barato","sales":1.35,"rev":0.8,"heat":1.2},
+    "normal": {"n":"⚖️ Normal","sales":1,"rev":1,"heat":1},
+    "caro": {"n":"💎 Caro","sales":0.7,"rev":1.25,"heat":0.85}
+  },
+  "GPROD": {"CM":"pedra","BDM":"po","TDM":"skunk","FL":"bala"},
+  "MKT": {
+    "off": {"n":"Sem marketing","f":1,"c":0},
+    "local": {"n":"Panfleto e Insta","f":1.1,"c":0.02},
+    "pesado": {"n":"Marketing pesado","f":1.25,"c":0.05}
+  },
+  "PRC": {
+    "barato": {"n":"Barato","f":1.15,"m":-0.05},
+    "normal": {"n":"Normal","f":1,"m":0},
+    "caro": {"n":"Premium","f":0.88,"m":0.06}
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "SKIN": ["#f5d6b8","#e6b48a","#c98d5f","#a46c45","#7a4a2c","#553220"],
+  "HAIRC": ["#15100c","#3a2314","#6a4224","#a5762f","#e0bd70","#8c8c8c","#ececec","#b0422c"],
+  "SHIRT": ["#2d3a5c","#7a2e3b","#2f6b4f","#5b3d8a","#c47a1c","#1f6f8b","#3b3b3b","#9c2f6e","#e9e9e9","#1d1d1d"],
+  "BGC": ["#ff9f43","#54a0ff","#8e5cf5","#1dd1a1","#ff6b6b","#feca57","#48dbfb","#ff9ff3","#00d2d3","#7f8fa6"],
+  "IRIS": ["#3b2412","#5a3a1c","#2a1a10","#6b4a22","#3f5a2a","#2f4a6a"],
+  "PXC": {},
+  "PANTS": ["#2f4f86","#1d1d24","#5d5d68","#7a6a4a","#3d5a3a","#4a2f5c","#26334f"],
+  "CAPC": ["#c0392b","#1d1d1d","#f2f2f2","#2d6cdf","#f1c40f","#16a085","#8e44ad"],
+  "SHOEC": ["#f4f4f4","#1f1f1f","#d0d0d0","#c0392b","#2d6cdf"],
+  "CHINC": ["#f1c40f","#27ae60","#2d6cdf","#e74c3c","#1d1d1d"],
+  "PXI": {
+    "heart": ["..kkk..kkk..",".krrrkkrrrk.","krwrrrrrrrrk","krwrrrrrrrrk","krrrrrrrrrRk","krrrrrrrrrRk",".krrrrrrrRk.","..krrrrrRk..","...krrrRk...","....krRk....",".....kk.....","............"],
+    "smile": ["...kkkkkk...","..kyyyyyyk..",".kyyyyyyyyk.","kyykyyyykyyk","kyykyyyykyyk","kyyyyyyyyyyk","kykyyyyyykYk","kyykyyyykyYk",".kyykkkkyYk.","..kyyyyYYk..","...kkkkkk...","............"],
+    "star": [".....kk.....","....kyyk....","....kyyk....","kkkkkyykkkkk","kyyyyyyyyyYk",".kyyyyyyyYk.","..kyyyyyyk..","..kyyyyyYk..",".kyyykkyyYk.",".kyyk..kyYk.","kyyk....kYYk","kkk......kkk"],
+    "flame": ["....k.......","...kok......","...kook..k..","..koook.kok.","..kooookook.",".koooyoooook",".kooyyyoook.",".kooyyyyook.",".koyywyyyok.","..koywwyok..","...kooook...","....kkkk...."],
+    "siren": ["k....kk....k",".k..kbbk..k.","...kbwbbk...","...kbwbbk...","..kbbbbbBk..","..kbbbbbBk..",".kkkkkkkkkk.",".kssssssssk.",".kSSSSSSSSk.",".kkkkkkkkkk.","............","............"],
+    "cash": ["............","kkkkkkkkkkkk","kgGggggggGgk","kGgggkkgggGk","kgggkgGkgggk","kgggkGgkgggk","kGgggkkgggGk","kgGggggggGgk","kkkkkkkkkkkk",".kGGGGGGGGk.","..kkkkkkkk..","............"],
+    "bank": [".....kk.....","....kllk....","..kkllllkk..",".kllllllllk.","kkkkkkkkkkkk",".klk.klk.klk",".klk.klk.klk",".klk.klk.klk",".klk.klk.klk","kkkkkkkkkkkk","kSSSSSSSSSSk","kkkkkkkkkkkk"],
+    "debt": ["..kkkkkkk...","..kwwwwwkk..","..kwkkkwwkk.","..kwwwwwwwk.","..kwkkkkkwk.","..kwwwwwwwk.","..kwkkkkkwk.","..kwwwwwrwk.","..kwwwwrrrk.","..kwwwwwrwk.","..kkkkkkkkk.","............"],
+    "bag": ["....kkkk....","...kk..kk...","...k....k...",".kkkkkkkkkk.",".kyyyyyyyYk.",".kyyyyyyyYk.",".kyykkyyyYk.",".kyyyyyyyYk.",".kyyyyyyyYk.",".kyyyyyyyYk.",".kYYYYYYYYk.",".kkkkkkkkkk."],
+    "pin": ["...kkkkkk...","..krrrrrrk..",".krrwwrrrRk.",".krwkkwrrRk.",".krwkkwrrRk.",".krrwwrrrRk.","..krrrrrRk..","..krrrrRRk..","...krrRRk...","....krRk....",".....kk.....","............"],
+    "person": ["....kkkk....","...knnnnk...","...kneenk...","...keeeek...","....keek....","..kkbbbbkk..",".kbbbbbbbBk.",".kbkbbbbkBk.",".kekbbbbkek.","...kBBBBk...","...kBkkBk...","...kk..kk..."],
+    "brief": ["............","....kkkk....","...k....k...","kkkkkkkkkkkk","knnnnnnnnnNk","knnnnnnnnnNk","kkkkkyykkkkk","knnnnyynnnNk","knnnnnnnnnNk","knnnnnnnnnNk","kNNNNNNNNNNk","kkkkkkkkkkkk"],
+    "gun": ["............",".kkkkkkkkkk.",".klllllllllk",".kssssssssk.",".kkkksskkkk.",".kSSk.kk....",".kSSkkSk....",".kSSk.......","kSSSk.......","kSSk........","kkk.........","............"],
+    "money": ["....kkkk....",".....kk.....","....kyyk....","...kyyyyk...","..kyykkyyk..",".kyykyyyyyk.",".kyyykkyyyk.",".kyyyyykyyk.",".kyykkkyyYk.",".kyyyyyyyYk.","..kYYYYYYk..","...kkkkkk..."],
+    "factory": ["..ll....ll..",".ll....ll...",".kk.....kk..",".kk.....kk..",".kkk..k.kk.k",".kSSk.kkSSkk","kSSSSkSSSSSk","kSySSSSySSSk","kSySSSSySSSk","kSSSSSSSSSSk","kSSSkkkSSSSk","kkkkkkkkkkkk"],
+    "hour": [".kkkkkkkkkk.",".kyyyyyyyYk.","..kwwwwwwk..","...kwwwwk...","....kyyk....",".....kk.....",".....kk.....","....kwyk....","...kwyyyk...","..kyyyyyyk..",".kyyyyyyyYk.",".kkkkkkkkkk."],
+    "book": ["............",".kkkkkkkkk..",".kbbbbbbbbk.",".kbwwwwwwbk.",".kbbbbbbbbk.",".kbwwwwbbbk.",".kbbbbbbbbk.",".kbbbbbbbbk.",".kBBBBBBBBk.",".kwwwwwwwwk.",".kkkkkkkkkk.","............"],
+    "jail": ["kkkkkkkkkkkk","kSkSkSkSkSkk","klk.klk.klkk","klk.klk.klkk","klk.klk.klkk","klk.klk.klkk","klk.klk.klkk","klk.klk.klkk","klk.klk.klkk","klk.klk.klkk","kSkSkSkSkSkk","kkkkkkkkkkkk"],
+    "save": ["kkkkkkkkkkk.","kbbllllllbkk","kbbllllllbbk","kbbllllllbbk","kbbbbbbbbbbk","kbbbbbbbbbbk","kbkkkkkkkkbk","kbkwwwwwwkbk","kbkwSSSSwkbk","kbkwwwwwwkbk","kbkkkkkkkkbk","kkkkkkkkkkkk"]
+  },
+  "SK8": ["#ffe0c8","#f6ceac","#e9b48b","#d49a6c","#b97a4f","#98603b","#774428","#52301c"],
+  "HC8": ["#17110e","#2e1d14","#4e3221","#7a5432","#caa064","#8e8b87","#e6e2da","#a8492b"],
+  "DYED": ["#d6385a","#e75aa6","#3b78d6","#47b98a","#8b4fd0","#efe8d6","#cf7a2e","#f1d04c","#e8e8f0"],
+  "IRIS2": ["#3b2416","#5b3a22","#6b552a","#3f6b3a","#3d6fa8","#6e7c88","#7a4a1e"],
+  "BD3": {
+    "slim": {"nk":4.6,"sh":19.5,"ch":17.5,"wa":15,"hi":16.6,"th":7.4,"kn":5.4,"ca":5.7,"an":3.6,"ua":4.3,"fa":3.7,"wr":2.9,"hd":3.6,"bu":0},
+    "normal": {"nk":5.2,"sh":21.4,"ch":19.4,"wa":16.6,"hi":17.8,"th":8.1,"kn":5.9,"ca":6.2,"an":3.9,"ua":5,"fa":4.2,"wr":3.2,"hd":3.9,"bu":0},
+    "strong": {"nk":6.2,"sh":24,"ch":22,"wa":17.4,"hi":18.4,"th":9,"kn":6.5,"ca":7,"an":4.2,"ua":6.3,"fa":5.2,"wr":3.6,"hd":4.3,"bu":0},
+    "heavy": {"nk":6.2,"sh":23,"ch":22,"wa":21,"hi":21,"th":9.7,"kn":7,"ca":7.3,"an":4.4,"ua":6,"fa":5,"wr":3.7,"hd":4.3,"bu":0,"belly":1},
+    "fslim": {"nk":4,"sh":16.6,"ch":16,"wa":12.4,"hi":17.4,"th":7.4,"kn":5.2,"ca":5.5,"an":3.3,"ua":3.6,"fa":3.1,"wr":2.6,"hd":3.3,"bu":1.2},
+    "fnormal": {"nk":4.2,"sh":17.4,"ch":17,"wa":13.4,"hi":19,"th":8.2,"kn":5.6,"ca":6,"an":3.5,"ua":3.9,"fa":3.3,"wr":2.7,"hd":3.4,"bu":1.8},
+    "fcurvy": {"nk":4.3,"sh":17.8,"ch":18,"wa":14,"hi":21.4,"th":9.4,"kn":6,"ca":6.6,"an":3.7,"ua":4.2,"fa":3.5,"wr":2.8,"hd":3.5,"bu":2.4},
+    "fheavy": {"nk":4.6,"sh":19.4,"ch":20.5,"wa":19,"hi":22.6,"th":10,"kn":6.6,"ca":7,"an":4,"ua":5,"fa":4,"wr":3,"hd":3.7,"bu":2.6,"belly":1}
+  },
+  "LOOK": {
+    "m": [{"n":"drip","w":3,"st":1,"top":["raglan","raglan","oversized","tee","jersey"],"bot":["baggy","baggy","jeans","cargo"],"shoe":["chunky","chunky","loafer","tenis","bota_am","corrida"],"pal":"bold","a":{"chain":0.65,"watch":0.5,"shadesHead":0.22,"cap":0.16,"earring":0.35,"ring":0.4}},{"n":"quebrada","w":3,"st":1,"top":["regata","jersey","tee","basquete"],"bot":["bermuda","tactel","tactel","jeans","tufao","tufao"],"shoe":["chinelo","tenis","mola","slide","slide","croc"],"pal":"bold","a":{"chain":0.5,"cap":0.42,"shadesEye":0.2,"watch":0.2,"earring":0.3}},{"n":"skate","w":2,"top":["moletom","xadrez","tee","oversized"],"bot":["cargo","baggy","jeans","camuflada"],"shoe":["tenis","cano","bota_am"],"pal":"earth","a":{"beanie":0.28,"bucket":0.15,"cap":0.12,"bag":0.25}},{"n":"basico","w":3,"top":["tee","polo","tee","camisa"],"bot":["jeans","jeans","bermuda","jogger"],"shoe":["tenis","tenis","chinelo"],"pal":"neutral","a":{"watch":0.3,"cap":0.12,"glasses":0.12}},{"n":"esporte","w":2,"st":1,"top":["jersey","regata","tee"],"bot":["jogger","tactel","bermuda","tufao"],"shoe":["tenis","mola","chunky","corrida","slide"],"pal":"sport","a":{"cap":0.35,"chain":0.25}},{"n":"social","w":1,"top":["camisa","social","polo"],"bot":["social","jeans"],"shoe":["social","loafer"],"pal":"office","a":{"watch":0.6,"glasses":0.25}},{"n":"inverno","w":1,"top":["puffer","jaqueta","college"],"bot":["jeans","cargo","jogger"],"shoe":["chunky","tenis","bota"],"pal":"earth","a":{"beanie":0.2,"chain":0.2}}],
+    "f": [{"n":"baddie","w":3,"st":1,"top":["cropped","cropped","tomara","regata"],"bot":["cargo","legging","baggy","skinny","camuflada"],"shoe":["chunky","tenis","salto","slide"],"pal":"bold","a":{"hoops":0.7,"chain":0.4,"shadesHead":0.2,"nails":0.8}},{"n":"streetf","w":2,"st":1,"top":["oversized","moletom","tee","jersey"],"bot":["baggy","cargo","jeans","short","camuflada"],"shoe":["chunky","tenis","croc","corrida"],"pal":"earth","a":{"bucket":0.18,"cap":0.14,"hoops":0.4}},{"n":"patricinha","w":2,"top":["cropped","blusa","vestido"],"bot":["saia","flare","short"],"shoe":["tenis","sapatilha","salto"],"pal":"pastel","a":{"bag":0.45,"hoops":0.5,"nails":0.7}},{"n":"basica","w":3,"top":["tee","blusa","regata"],"bot":["jeans","short","skinny","legging"],"shoe":["tenis","chinelo","sapatilha"],"pal":"neutral","a":{"hoops":0.4,"watch":0.2}},{"n":"crente","w":1,"top":["blusa","blusa","vestido"],"bot":["saialonga"],"shoe":["sapatilha","salto"],"pal":"soft","a":{"earring":0.6}},{"n":"fit","w":1,"top":["regata","cropped"],"bot":["legging","short"],"shoe":["tenis","chunky"],"pal":"sport","a":{"watch":0.4}}],
+    "om": [{"n":"coroa","w":1,"top":["camisa","polo","regata","tee"],"bot":["social","bermuda","jeans"],"shoe":["chinelo","social","tenis"],"pal":"neutral","a":{"cap":0.3,"glasses":0.4,"watch":0.5}}],
+    "of": [{"n":"coroaf","w":1,"top":["blusa","vestido","blusa"],"bot":["saialonga","jeans","social"],"shoe":["sapatilha","chinelo"],"pal":"soft","a":{"glasses":0.4,"earring":0.5}}],
+    "km": [{"n":"kid","w":1,"top":["tee","jersey","moletom","regata","tee"],"bot":["bermuda","bermuda","jeans"],"shoe":["tenis","chinelo","tenis"],"pal":"bold","a":{"bag":0.5,"cap":0.15}}],
+    "kf": [{"n":"kidf","w":1,"top":["tee","blusa","vestido","tee"],"bot":["short","jeans","saia","legging"],"shoe":["tenis","sapatilha","chinelo"],"pal":"pastel","a":{"bag":0.5,"earring":0.2}}]
+  },
+  "PALS": {
+    "bold": {"top":["#c4302b","#1d1d22","#f0efeb","#2457a8","#2f7c4d","#e8b730","#e2692e","#5b3fa0","#8e1f2c"],"pants":["den_l","den_m","grey","khaki","black","den_l"],"shoe":["black","white","white"]},
+    "earth": {"top":["#5a3a2a","#3c5426","#8b7a58","#4a4f58","#2b2b44","#7a2f42","#d7c6a3","#6b4a2a","#2f3a2a"],"pants":["olive","khaki","black","den_d","brown"],"shoe":["brown","black","white"]},
+    "neutral": {"top":["#f0efeb","#1d1d22","#4a4f58","#2b3a55","#7a8a99","#9a8f84","#3c5426","#7a2f42"],"pants":["den_m","den_d","khaki","black","den_l"],"shoe":["white","black","grey"]},
+    "sport": {"top":[["#c4302b","#1d1d22"],["#1d1d22","#f0efeb"],["#2457a8","#f0efeb"],["#2f7c4d","#f0efeb"],["#e8b730","#2457a8"],["#f0efeb","#c4302b"],["#1d1d22","#c4302b"]],"pants":["black","grey","navy","black"],"shoe":["white","black"]},
+    "office": {"top":["#f2f2f0","#cfe0f5","#e8d9c6","#f4d7d7","#dfe7d9"],"pants":["charcoal","navy","beige","black"],"shoe":["black","brown"]},
+    "pastel": {"top":["#f4a6b8","#9ec5e8","#c8b6e2","#f3e3a0","#b8e0c8","#f0efeb","#f7c9a8"],"pants":["den_l","white","den_m","pink"],"shoe":["white","white","nude"]},
+    "soft": {"top":["#7a2f42","#2b3a55","#5a6b4a","#c9a0a0","#e8d9c6","#6b5a7a","#3a5a6a"],"pants":["den_d","black","navy","beige"],"shoe":["black","brown","nude"]}
+  },
+  "PCOL": {"den_l":"#7f9cc4","den_m":"#4d6fa3","den_d":"#2c3f63","grey":"#878b93","khaki":"#9a9474","black":"#2a2b30","olive":"#5f5f40","brown":"#6b4a32","navy":"#263247","charcoal":"#3a3d44","beige":"#c9b896","white":"#e6e4de","pink":"#e7a4b4"},
+  "SHC": {"black":"#1f1f23","white":"#efefec","grey":"#a9adb4","brown":"#5a3a24","nude":"#d8b89a"},
+  "BRANDS": ["TUFAO","LOKAL","MAREZ","KOMBO","VILA","BRABO","RAIZ","081","QUEBRA","CORRE","ZN","MANGUE"],
+  "PRINTS": ["081","PE","REC","CORRE","MANGUE","OLINDA","ZN","RUA","RECIFE","081 PE","NORDESTE","DRIP"],
+  "MF": {"0":"111101101101111","1":"010110010010111","2":"111001111100111","3":"111001111001111","4":"101101111001001","5":"111100111001111","6":"111100111101111","7":"111001010010010","8":"111101111101111","9":"111101111001111","R":"110101110101101","P":"110101110100100","E":"111100110100111","C":"111100100100111","S":"111100111001111","K":"101101110101101","J":"001001001101111","B":"110101110101110","M":"101111111101101","A":"010101111101101","N":"101111111111101","F":"111100110100100","L":"100100100100111","T":"111010010010010","X":"101101010101101","V":"101101101101010"},
+  "MOTIF": {
+    "palma": ["..g.g..",".ggggg.","g.ggg.g","...b...","...b...","...b...","..bbb.."],
+    "estrela": ["...y...","..yyy..","yyyyyyy",".yyyyy.","..y.y..",".y...y."],
+    "chama": ["...r...","..rr...","..ryr..",".ryyr..",".ryyyr.","..rrr.."],
+    "caveira": [".wwwww.","wwwwwww","w.ww.ww","wwwwwww",".w.w.w."],
+    "raio": ["...yy","..yy.",".yyyy","..yy.",".yy..","yy..."],
+    "coroa": ["y.y.y","yyyyy","yyyyy","yyyyy"],
+    "sol": ["..o.o..",".ooooo.","ooooooo",".ooooo.","..o.o.."],
+    "onda": [".bbb...","b...b.b",".....bb","bbbbbbb"],
+    "coracao": [".rr.rr.","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."],
+    "dado": ["wwwww","w.w.w","wwwww","w.w.w","wwwww"],
+    "cruz": ["..w..","wwwww","..w..","..w.."],
+    "olho": [".www.","wwkww",".www."]
+  },
+  "MOTC": {"g":"#3fae5a","b":"#8a5a2c","y":"#f2c94c","r":"#e04b3c","w":"#f2f0ea","o":"#f29a3c","k":"#1b1b1b"},
+  "EYE3": {
+    "normal": {"y":45,"r":["....cccccccccc..","..kkkkkkkkkkkk..",".kkWwwIIIIIwwWk.","kkwwwwihpiiwwws.",".swwwwippiiwwws.","..swwwjjjjjwwss.","....ssssssssss.."]},
+    "intenso": {"y":45,"r":["...ccccccccccc..",".kkkkkkkkkkkkkk.",".kWWWWIIIIIWWWs.",".swwwwihpiiwwws.","..swwwjjjjjwws..","....ssssssssss.."]},
+    "amendoa": {"y":45,"r":[".......ccccccccc",".....kkkkkkkkkk.",".kkkkWWIIIIIWWk.","kkwwwwihpiiwwws.",".swwwwippiiwws..","..ssswjjjjjws...",".....sssssss...."]},
+    "grande": {"y":45,"r":["....cccccccccc..","..kkkkkkkkkkkk..",".kkWwwIIIIIwwWk.","kkwwwwihpiiwwwk.","kwwwwwippiiwwws.",".swwwwiiiiiwwws.","..swwwjjjjjwss..","....ssssssssss.."]},
+    "cansado": {"y":45,"r":["....cccccccccc..","..kkkkkkkkkkkk..",".kkWwwIIIIIwwWk.","kkwwwwihpiiwwws.",".swwwwippiiwwws.","..swwwjjjjjwwss.","...ssssssssss...","....dddddddd...."]},
+    "fem": {"y":44,"r":["k...............",".kk..cccccccc...","..kkkkkkkkkkkk..",".kkKWWIIIIIWWWk.","kkkwwwihpiiwwws.",".swwwwippiiwwws.","..swwwjjjjjwwss.","....ssssssssss.."]},
+    "femA": {"y":43,"r":[".k..............","..k..cccccccc...","...kkkkkkkkkkk..","..kkkwIIIIIIwkk.","..kwwwIhhpiIws..","...wwwIippiIws..","...swwIjjjjIws..","....sswIIIIwss..","......ssssss...."]},
+    "femB": {"y":44,"r":["..k.............","...k.ccccccc....","...kkkkkkkkkk...","..kkwwIIIIIwkk..","..kwwIhhpiIws...","...wwIippiIws...","...sswIjjjIss...",".....sssssss...."]},
+    "fem2": {"y":45,"r":[".k..............","..kkkkkkkkkkkk..",".kkkKWIIIIIWWWk.","kkKwwwihpiiwwwk.",".kwwwwippiiwwws.","..swwwjjjjjwws..","...ssssssssss..."]}
+  },
+  "BROW3": {
+    "reta": ["........bbbbbbb.","....bbbbbbbbbbbb","..bbbbbbbbbbbbbb","bbbbbb.........."],
+    "grossa": ["......bbbbbbbbb.","...bbbbbbbbbbbbb",".bbbbbbbbbbbbbbb","bbbbbbbbbb......","bb.............."],
+    "arco": ["......bbbbbb....","...bbbbbbbbbbbb.",".bbb.........bbb","b..............."],
+    "brava": ["bbbbb...........",".bbbbbbbbb......",".....bbbbbbbbbb.","..........bbbbbb"],
+    "fem3": [".......bbbbb....","....bbbbbbbbbb..","..bbb......bbbbb",".b.............."],
+    "fina": [".......bbbbbb...","....bbbbbbbbbbbb","..bb............",".b.............."],
+    "fem2": ["......bbbbbbbb..","...bbbbbbbbbbbbb",".bbbbb..........","b..............."],
+    "alta": ["....bbbbbbbb....","..bbbbbbbbbbbbb.",".bb...........bb","b..............."]
+  },
+  "NOSE3": {
+    "reto": {"y":54,"r":["........s.......",".......hs.......",".......hs.......",".......hs.......",".......hss......","......hhss......",".....hhhsss.....","....s.hhhs.s....","...s.dd..dd.s...","....ssssssss...."]},
+    "largo": {"y":55,"r":["........s.......",".......hs.......",".......hs.......",".......hss......","......hhss......",".....hhhsss.....","...ss.hhhs.ss...","..s..ddd.ddd.s..","...sssssssssss.."]},
+    "pequeno": {"y":57,"r":[".......hs.......",".......hs.......","......hhss......",".....hhhss......","....s.....s.....","....sdd..dds....",".....ssssss....."]},
+    "longo": {"y":53,"r":["........s.......","........s.......",".......hs.......",".......hs.......",".......hs.......",".......hss......","......hhss......",".....hhhsss.....","....s.hhhs.s....","...s.dd..dd.s...","....ssssssss...."]},
+    "adunco": {"y":54,"r":["........s.......","........ss......",".......hss......",".......hs.......","......hhs.......",".....hhhss......",".....hhssss.....","....s.ssss.s....","...s.dd..dd.s...","....ssssssss...."]}
+  },
+  "MOUTH3": {
+    "m": [{"y":66,"r":["......uuuuuuuu......","...mmmmmmmmmmmmmm...","....llllllllllll....","......LLLLLLLL......",".......ssssss......."]},{"y":65,"r":["..m..............m..","...mm..........mm...",".....mmmmmmmmmm.....","......llllllll......",".......LLLLLL.......","........ssss........"]},{"y":66,"r":["....................","....mmmmmmmmmmmm....","..mm............mm..",".....llllllllll.....",".......ssssss......."]},{"y":65,"r":["................m...","...mmmmmmmmmmmmm....","....lllllllllll.....","......LLLLLLL.......",".......sssss........"]},{"y":65,"r":[".....uuuuuuuuuu.....","..mmmmmmmmmmmmmmmm..","..mttttttttttttttm..","...mTTTTTTTTTTTTm...","....mmmmmmmmmmmm....","......llllllll......",".......ssssss......."]}],
+    "f": [{"y":64,"r":["......uuu..uuu......","....uuuuuuuuuuuu....","...UUUUUUUUUUUUUU...","...mmmmmmmmmmmmmm...","....LLLLLLLLLLLL....",".....LLLhhhLLLL.....",".......ssssss......."]},{"y":64,"r":["......uuu..uuu......","..m.uuuuuuuuuuuu.m..","...mUUUUUUUUUUUUm...","....mmmmmmmmmmmm....",".....LLLLLLLLLL.....","......LLhhhLLL......",".......ssssss......."]},{"y":64,"r":[".......uu..uu.......",".....uuuuuuuuuu.....",".....UUUUUUUUUU.....","....mmmmmmmmmmmm....",".....LLLLLLLLLL.....","......LLhhhLLL......",".......ssssss......."]},{"y":64,"r":["......uuu..uuu......","....uuuuuuuuuuuu.m..","...UUUUUUUUUUUUUm...","...mmmmmmmmmmmmm....","....LLLLLLLLLLLL....",".....LLLhhhLLL......",".......ssssss......."]},{"y":64,"r":["......uuu..uuu......","...uuuuuuuuuuuuuu...","..mttttttttttttttm..","...mTTTTTTTTTTTTm...","....LLLLLLLLLLLL....",".....LLLhhhLLLL.....",".......ssssss......."]}]
+  },
+  "JAW3": {
+    "femv": [[9,5],[10,7.4],[12,9.3],[15,10.4],[19,10.8],[24,10.9],[28,10.6],[31,9.8],[34,8.3],[36.5,6.5],[38.5,4.4],[39.6,2.2]],
+    "oval": [[9,5],[10,7.5],[12,9.4],[15,10.5],[19,11],[24,11.2],[28,11],[31,10.4],[34,9.2],[36.5,7.6],[38.5,5.6],[40,3.2]],
+    "square": [[9,5],[10,7.5],[12,9.4],[15,10.5],[19,11],[24,11.3],[28,11.2],[31,10.9],[34,10.2],[36.5,9],[38.5,7.2],[40,4.8],[40.6,2]],
+    "round": [[9,5],[10,7.5],[12,9.5],[15,10.7],[19,11.2],[24,11.4],[28,11.3],[31,10.9],[34,9.9],[36.5,8.2],[38.5,6],[40,3.4]]
+  }
+}

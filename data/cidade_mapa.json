@@ -1,0 +1,112 @@
+{
+  "MESES": ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
+  "PLACES": [
+    {"n":"Recife Antigo","dg":2,"pol":4,"pm":1.2,"party":1,"g":null,"x":224,"y":206},
+    {"n":"Boa Vista","dg":2,"pol":4,"pm":1,"g":null,"x":190,"y":208},
+    {"n":"Santo Amaro","dg":4,"pol":2,"pm":0.85,"g":"CM","x":200,"y":178},
+    {"n":"Boa Viagem","dg":2,"pol":4,"pm":1.35,"party":1,"g":null,"x":206,"y":305},
+    {"n":"Pina","dg":3,"pol":3,"pm":1.1,"party":1,"g":"BDM","x":214,"y":266},
+    {"n":"Brasília Teimosa","dg":3,"pol":2,"pm":0.95,"g":"BDM","x":240,"y":240},
+    {"n":"Afogados","dg":3,"pol":3,"pm":0.9,"g":"BDM","x":160,"y":242},
+    {"n":"Ibura","dg":4,"pol":2,"pm":0.8,"g":"TDM","x":138,"y":300},
+    {"n":"Jordão","dg":4,"pol":2,"pm":0.82,"g":"TDM","x":168,"y":326},
+    {"n":"Jaboatão","dg":4,"pol":2,"pm":0.85,"g":"TDM","x":112,"y":350},
+    {"n":"Camaragibe","dg":3,"pol":2,"pm":0.88,"g":"TDM","x":40,"y":178},
+    {"n":"Casa Amarela","dg":3,"pol":2,"pm":0.88,"g":"CM","x":140,"y":172},
+    {"n":"Nova Descoberta","dg":5,"pol":1,"pm":0.78,"g":"CM","x":100,"y":150},
+    {"n":"Água Fria","dg":3,"pol":2,"pm":0.85,"g":"CM","x":165,"y":148},
+    {"n":"Várzea","dg":3,"pol":2,"pm":0.9,"g":"FL","x":68,"y":228},
+    {"n":"Olinda","dg":3,"pol":3,"pm":1.1,"party":1,"g":"FL","x":236,"y":134},
+    {"n":"Peixinhos","dg":5,"pol":1,"pm":0.8,"g":"FL","x":196,"y":122},
+    {"n":"Paulista","dg":3,"pol":2,"pm":0.92,"g":"FL","x":226,"y":84},
+    {"n":"Abreu e Lima","dg":2,"pol":2,"pm":0.8,"g":null,"x":184,"y":54},
+    {"n":"Igarassu","dg":2,"pol":1,"pm":0.85,"g":null,"x":214,"y":22}
+  ],
+  "EDGES": [
+    [19,18],
+    [18,17],
+    [17,15],
+    [18,16],
+    [16,15],
+    [16,13],
+    [15,2],
+    [13,2],
+    [13,12],
+    [12,11],
+    [11,13],
+    [11,1],
+    [2,1],
+    [1,0],
+    [0,5],
+    [1,6],
+    [6,4],
+    [4,5],
+    [4,3],
+    [3,8],
+    [8,7],
+    [7,9],
+    [6,7],
+    [6,14],
+    [14,10],
+    [10,12],
+    [11,14],
+    [2,0]
+  ],
+  "LANDMARKS": [
+    ["⚓",240,218,"Marco Zero"],
+    ["⚽",158,226,"Ilha do Retiro"],
+    ["✈️",184,316,"Aeroporto"],
+    ["🏖️",232,318,"Praia"],
+    ["⛪",252,124,"Alto da Sé"],
+    ["🏟️",122,206,"Arruda"],
+    ["🚢",262,250,"Porto"],
+    ["💻",232,198,"Porto Digital"]
+  ],
+  "TRIP": {
+    "bus": {"n":"🚌 Ônibus","pc":0.3,"vc":0.35},
+    "uber": {"n":"🚖 Uber","pc":0.12,"vc":0.12},
+    "car": {"n":"🚗 Teu veículo","pc":0.25,"vc":0.2},
+    "ape": {"n":"🚶 A pé","pc":0.35,"vc":0.5}
+  },
+  "LAYERS": {
+    "fac": {"n":"🏴 Facções"},
+    "perigo": {"n":"⚠️ Perigo"},
+    "pol": {"n":"👮 Polícia"},
+    "preco": {"n":"💲 Preço"},
+    "eu": {"n":"📍 Meu corre"}
+  },
+  "TRIPS": {
+    "pg": ["🏖️ Porto de Galinhas",3500],
+    "noronha": ["🐢 Fernando de Noronha",16000],
+    "gramado": ["🍷 Gramado",9000],
+    "eur": ["🗼 Europa",65000]
+  },
+  "CITIES": ["São Paulo","Caruaru","Portugal","Rio de Janeiro","Natal","Petrolina","Fortaleza","Irlanda"],
+  "PXCOLC": {},
+  "MPX": {"x0":-30,"y0":-40,"S":2,"W":170,"H":222},
+  "PTYPE": ["centro","centro","favela","nobre","nobre","favela","suburbio","favela","favela","suburbio","suburbio","favela","favela","favela","suburbio","colonial","favela","suburbio","rural","rural"],
+  "RIOS": [
+    {"r":1.7,"seg":[[[-10,214],[40,212],[70,200],[105,196]],[[105,196],[140,192],[160,206],[190,201]],[[190,201],[220,196],[228,206],[252,208]]]},
+    {"r":1.25,"seg":[[[108,98],[140,112],[176,132],[200,152]],[[200,152],[224,172],[236,178],[254,186]]]}
+  ],
+  "MPAL": {
+    "road": "#4f535d",
+    "road2": "#5d616b",
+    "walk": "#6d717b",
+    "dirt": "#7a5f42",
+    "dirt2": "#6b523a",
+    "grass": ["#2f5a32","#376a38","#41783e","#4c8644"],
+    "tree": ["#1f4424","#2a5a2c","#3f7a3a","#5a9a48"],
+    "roofT": ["#b5583b","#c9714a","#9c4a32","#a8603f","#d08356"],
+    "roofP": ["#e8b04a","#d86a4a","#5aa0c8","#7cc08a","#e7d9b8","#c87ab8","#e0cf6a"],
+    "slab": ["#7d8088","#8e9199","#6f727a","#9a8f84"],
+    "brick": ["#a0522d","#b8693e","#8f4a2a","#c27a50"],
+    "tower": ["#c9ccd2","#b9bec6","#d7dade","#aeb7c2"]
+  },
+  "LBOFF": {
+    "0": [12,-6],
+    "1": [-8,7],
+    "5": [4,0]
+  },
+  "PINIC": {"🏠":"house","🏪":"shop","🚨":"siren","⚔️":"swords","🚔":"siren","🎯":"target","📦":"box","⚠️":"warn"}
+}

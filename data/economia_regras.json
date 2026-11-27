@@ -1,0 +1,79 @@
+{
+  "inflacao_mensal": 1.0038,
+  "juros_por_score": [
+    {
+      "score_min": 800,
+      "juros": 0.019
+    },
+    {
+      "score_min": 650,
+      "juros": 0.035
+    },
+    {
+      "score_min": 500,
+      "juros": 0.055
+    }
+  ],
+  "juros_score_baixo": 0.08,
+  "consignado_desconto": 0.01,
+  "consignado_piso": 0.012,
+  "habitacional": 0.011,
+  "inss_faixas": [
+    {
+      "ate": 1650,
+      "aliquota": 0.075
+    },
+    {
+      "ate": 2900,
+      "aliquota": 0.09
+    },
+    {
+      "ate": 4300,
+      "aliquota": 0.11
+    }
+  ],
+  "inss_teto": 0.12,
+  "custo_de_vida": {
+    "comida_base": 550,
+    "comida_por_filho": 0.45,
+    "comida_parceiro_junto": 0.6,
+    "transporte_onibus": 170,
+    "transporte_carro": 420,
+    "transporte_moto": 220,
+    "escola_por_filho": 180
+  },
+  "titulos": [
+    {
+      "patrimonio_min": 5000000,
+      "titulo": "👑 Lenda de Pernambuco"
+    },
+    {
+      "patrimonio_min": 1000000,
+      "titulo": "💎 Barão do Recife"
+    },
+    {
+      "patrimonio_min": 300000,
+      "titulo": "💼 Patrão"
+    },
+    {
+      "patrimonio_min": 80000,
+      "titulo": "🧢 Gerente da área"
+    },
+    {
+      "patrimonio_min": 15000,
+      "titulo": "🛵 Avião experiente"
+    },
+    {
+      "patrimonio_min": 0,
+      "titulo": "🚶 Zé ninguém"
+    }
+  ],
+  "titulo_dono_de_recife_chefes": 4,
+  "titulo_aposentou_patrimonio_min": 1000000,
+  "titulos_especiais": {
+    "dono_de_recife": "👑 Dono de Recife",
+    "saiu_pela_fe": "🕊️ Saiu da vida pela fé",
+    "lenda_aposentada": "👑 Lenda que saiu por cima",
+    "morreu_devendo": "💀 Morreu devendo"
+  }
+}

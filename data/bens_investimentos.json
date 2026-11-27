@@ -1,0 +1,71 @@
+{
+  "CARS": [
+    {"n":"Honda CG 160","e":"🏍️","c":17000,"cap":120,"f":0.1,"moto":1},
+    {"n":"Honda Bros 160","e":"🏍️","c":23000,"cap":150,"f":0.15,"moto":1},
+    {"n":"VW Gol","e":"🚗","c":45000,"cap":450,"f":0.08},
+    {"n":"Chevrolet Onix","e":"🚗","c":95000,"cap":540,"f":0.12},
+    {"n":"Honda Civic","e":"🚘","c":175000,"cap":600,"f":0.22},
+    {"n":"Toyota Hilux","e":"🛻","c":320000,"cap":1200,"f":0.18},
+    {"n":"BMW M3","e":"🏎️","c":850000,"cap":360,"f":0.35},
+    {"n":"Porsche 911","e":"🏎️","c":1300000,"cap":180,"f":0.45}
+  ],
+  "HOUSES": [
+    {"n":"Casa da família","e":"🏚️","rent":0,"buy":0,"stash":50,"hp":0,"at":18,"bills":150},
+    {"n":"Quarto em Boa Vista","e":"🛏️","rent":650,"stash":100,"hp":0.3,"at":1,"bills":120},
+    {"n":"Kitnet no Pina","e":"🏢","rent":1300,"stash":200,"hp":0.6,"at":4,"bills":220},
+    {"n":"Casa em Casa Amarela","e":"🏠","buy":190000,"stash":400,"hp":1,"at":11,"bills":380},
+    {"n":"Apê em Boa Viagem","e":"🏙️","buy":750000,"stash":600,"hp":1.8,"rep":5,"at":3,"bills":950},
+    {"n":"Mansão em Aldeia","e":"🏰","buy":2200000,"stash":2000,"hp":2.5,"rep":15,"at":10,"bills":3500}
+  ],
+  "LUX": [
+    {"k":"cordao","n":"Cordão de ouro 18k","e":"📿","c":35000,"rep":3,"hp":1},
+    {"k":"rolex","n":"Rolex Submariner","e":"⌚","c":95000,"rep":5,"hp":2},
+    {"k":"jet","n":"Jet ski","e":"🌊","c":90000,"rep":4,"hp":3,"mt":0.01},
+    {"k":"lancha","n":"Lancha 32 pés","e":"🛥️","c":650000,"rep":10,"hp":5,"mt":0.01},
+    {"k":"heli","n":"Helicóptero","e":"🚁","c":4800000,"rep":25,"hp":8,"mt":0.008}
+  ],
+  "BENS": [
+    {"k":"cel","cat":"🛡️ Proteção","n":"Celular criptografado","e":"📱","c":25000,"st":1,"ef":{"inv":1.5},"u":"-1,5 de investigação por mês (grampo não pega)","max":1},
+    {"k":"caes","cat":"🛡️ Proteção","n":"Cães de guarda","e":"🐕","c":30000,"mt":0.02,"st":2,"ef":{"raid":0.35},"u":"-35% de chance da polícia achar teu esconderijo","max":1},
+    {"k":"segp","cat":"🛡️ Proteção","n":"Seguranças particulares","e":"🕴️","c":120000,"mt":0.25,"st":6,"ef":{"atk":0.45},"u":"-45% de chance de ataque e sabotagem dos concorrentes","max":1},
+    {"k":"cordao","cat":"💎 Joias","n":"Cordão de ouro 18k","e":"📿","c":35000,"st":4,"ef":{"loy":1},"u":"+1 de lealdade da equipe todo mês"},
+    {"k":"rolex","cat":"💎 Joias","n":"Rolex Submariner","e":"⌚","c":95000,"st":8,"ef":{"neg":0.02},"u":"+2% no preço do atacado (tu negocia de cima)","max":1},
+    {"k":"diam","cat":"💎 Joias","n":"Anel de diamante","e":"💍","c":400000,"st":12,"ef":{"parRel":1.2},"u":"parceira +1 de relação e mais humor todo mês"},
+    {"k":"jet","cat":"🚤 Brinquedos","n":"Jet ski","e":"🌊","c":90000,"mt":0.01,"st":5,"ef":{"happy":1.5},"u":"+humor todo mês"},
+    {"k":"lancha","cat":"🚤 Brinquedos","n":"Lancha 32 pés","e":"🛥️","c":650000,"mt":0.01,"st":12,"ef":{"happy":2.5,"exp":0.3},"u":"+humor e exportação pelo mar com -30% de risco","max":1},
+    {"k":"heli","cat":"🚤 Brinquedos","n":"Helicóptero","e":"🚁","c":4800000,"mt":0.008,"st":25,"ef":{"fuga":0.25,"pf":0.15},"u":"25% de escapar quando vierem te prender e -15% de chance da PF nos labs","max":1},
+    {"k":"jato","cat":"🚤 Brinquedos","n":"Jatinho particular","e":"🛩️","c":22000000,"mt":0.006,"st":45,"ef":{"fuga":0.15,"exp":0.5,"expP":0.15,"happy":2},"u":"exporta direto: +15% no preço, -50% de risco e +15% de fuga","max":1},
+    {"k":"cobertura","cat":"🏙️ Imóveis de luxo","n":"Cobertura em Boa Viagem","e":"🏙️","c":3500000,"mt":0.003,"st":18,"ef":{"happy":2,"parRel":1},"u":"+humor, parceira mais feliz e valoriza ~0,4%/mês","val":0.004},
+    {"k":"fazenda","cat":"🏙️ Imóveis de luxo","n":"Fazenda no Agreste","e":"🐄","c":6000000,"mt":0.004,"st":15,"ef":{"heat":3},"u":"refúgio: -3 de calor/mês e lava até R$ 1,5 mi/mês na safra","val":0.003},
+    {"k":"ilha","cat":"🏙️ Imóveis de luxo","n":"Ilha particular","e":"🏝️","c":60000000,"mt":0.003,"st":60,"ef":{"heat":6,"inv":3,"happy":3},"u":"esconderijo perfeito: -6 de calor e -3 de investigação/mês","val":0.003,"max":1},
+    {"k":"arte","cat":"🖼️ Investimento de status","n":"Quadro de artista famoso","e":"🖼️","c":2000000,"st":10,"ef":{},"u":"valoriza (oscila bastante) e libera lavagem por leilão","val":0.008,"vol":0.045},
+    {"k":"vinho","cat":"🖼️ Investimento de status","n":"Adega de vinhos raros","e":"🍷","c":500000,"st":5,"ef":{"happy":1},"u":"valoriza ~0,6%/mês e dá humor","val":0.006,"vol":0.01,"max":1},
+    {"k":"radio","cat":"📡 Influência","n":"Rádio comunitária","e":"📻","c":8000000,"mt":0.01,"st":20,"ef":{"heat":3,"rep":0.6},"u":"tu controla a narrativa: -3 de calor e +respeito todo mês","max":1},
+    {"k":"vereador","cat":"📡 Influência","n":"Bancar campanha de vereador","e":"🗳️","c":5000000,"st":10,"ef":{"inv":2},"u":"o vereador te deve favor: -2 de investigação/mês","max":3},
+    {"k":"clube","cat":"📡 Influência","n":"Time de futebol","e":"⚽","c":80000000,"mt":0.012,"st":80,"ef":{"rep":1.5,"happy":2},"u":"+respeito todo mês e lava até R$ 12 mi/mês em transferências","max":1}
+  ],
+  "BONCE": ["fuga","pf","exp","expP","atk","raid","neg"],
+  "STATUS": [
+    [0,"🚶 Zé ninguém"],
+    [15,"🧢 Emergente"],
+    [40,"💸 Ostentação"],
+    [90,"💼 Patrão"],
+    [180,"💎 Magnata"],
+    [320,"👑 Lenda viva"]
+  ],
+  "STK": [
+    {"k":"PTRL3","n":"Petroleira Nacional","e":"⛽","p0":38,"mu":0.008,"vol":0.09,"dy":0.008},
+    {"k":"BNCO4","n":"Banco do Nordeste Digital","e":"🏦","p0":27,"mu":0.007,"vol":0.06,"dy":0.006},
+    {"k":"VARJ3","n":"Varejão Popular","e":"🛒","p0":12,"mu":0.006,"vol":0.13,"dy":0.002},
+    {"k":"MINR3","n":"Mineradora Vale Verde","e":"⛏️","p0":65,"mu":0.007,"vol":0.1,"dy":0.007},
+    {"k":"TECH3","n":"Recife Tech","e":"🚀","p0":9,"mu":0.014,"vol":0.2,"dy":0},
+    {"k":"SOLR3","n":"Energia Solar do Sertão","e":"☀️","p0":18,"mu":0.01,"vol":0.11,"dy":0.004}
+  ],
+  "SUP": ["🛵 App de entrega de quebrada","🍔 Hamburgueria delivery","💳 Fintech pra MEI","🎮 Estúdio de games do Porto Digital","🌱 Agtech do Sertão","🩺 Telemedicina pro interior","🛍️ Marketplace de moda","🤖 Startup de IA recifense","🛴 Patinete elétrico","📚 Cursinho pra concurso online"],
+  "CPERF": {
+    "conservador": {"n":"🛡️ Conservador","r":0.0085,"v":0.004,"al":{"🏦 Renda fixa":70,"🏢 Fundos imobiliários":20,"💵 Dólar":10}},
+    "moderado": {"n":"⚖️ Moderado","r":0.015,"v":0.02,"al":{"🏦 Renda fixa":40,"📈 Ações":35,"🏢 Fundos imobiliários":15,"💵 Dólar":10}},
+    "agressivo": {"n":"🚀 Agressivo","r":0.025,"v":0.055,"al":{"📈 Ações":45,"🪙 Cripto":25,"🏗️ Empresas":20,"🏦 Renda fixa":10}}
+  },
+  "CARC": ["#c4302b","#1d1d22","#f0efeb","#2457a8","#9aa1ab","#2f7c4d","#e8b730","#7a2f42","#e2692e","#5b3fa0"]
+}

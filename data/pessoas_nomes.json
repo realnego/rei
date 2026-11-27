@@ -1,0 +1,95 @@
+{
+  "MN": ["Lucas","Gabriel","Matheus","Pedro","João","Thiago","Rafael","Bruno","Diego","Wesley","Kevin","Renan","Igor","Caio","Davi","Ícaro","Arthur","Felipe","Vinícius","Emerson"],
+  "FN": ["Ana","Júlia","Larissa","Bruna","Camila","Jéssica","Thaís","Rafaela","Vitória","Amanda","Letícia","Rayane","Beatriz","Maria","Clara","Yasmin","Gabriela","Sabrina"],
+  "OLDF": ["Socorro","Fátima","Lúcia","Graça","Rosa","Conceição","Ivone","Marlene","Cida","Neide","Fafá","Zefinha"],
+  "OLDM": ["José","Antônio","Severino","Francisco","Raimundo","Manoel","Givaldo","Edvaldo","Josué","Genival"],
+  "NICKS": ["Baixinho","Tatu","Fumaça","Pezão","Cebola","Mosquito","Zói","Tripa","Bigode","Coruja","Grilo","Furacão","Sombra","Dentinho","Careca","Mancha","Ratinho","Batata","Chiclete","Lagartixa","Pipoca","Foguete","Biscoito","Cabeção"],
+  "CDEFS": {
+    "biel": {"n":"Biel","r":"Melhor amigo","ds":"Parceiro de infância. Com relação 70+ entra nas tretas com você.","f":{"g":"m","acc":["cap"],"mo":0,"sk":3},"rel":60,"known":1},
+    "barbosa": {"n":"Seu Barbosa","r":"Agiota","ds":"Empresta a juros altos e cobra com capanga.","f":{"g":"m","old":true,"bd":2,"acc":["chain"],"mo":3,"brow":1,"sk":1},"rel":40,"known":1},
+    "galego": {"n":"Galego","r":"Fornecedor da rua","ds":"Desconto e fiado pra quem é de confiança.","f":{"g":"m","sk":0,"hc":4,"hs":1,"mo":3},"rel":20,"hint":"Compre mercadoria na rua"},
+    "paraguaio": {"n":"Paraguaio","r":"Atacadista","ds":"Lotes grandes com qualidade máxima.","f":{"g":"m","sk":1,"bd":2,"acc":["shades"],"mo":1,"hs":1},"rel":10,"hint":"Chegue a 25 de respeito"},
+    "sgt": {"n":"Sargento Lima","r":"PM corrupto","ds":"Arrego mensal e aviso de blitz.","f":{"g":"m","sk":3,"acc":["copcap","cop"],"mo":3,"bd":3},"rel":0,"hint":"Tome uma blitz ou esquente o nome"},
+    "delegado": {"n":"Delegado Moura","r":"Polícia Civil","ds":"Junta provas contra quem cresce no crime.","f":{"g":"m","sk":1,"old":true,"acc":["tie","glasses"],"mo":1,"brow":1,"hs":6},"rel":0,"hint":"Chame atenção da polícia"},
+    "adv": {"n":"Dr. Henrique","r":"Advogado criminalista","ds":"Reduz pena e esfria investigação.","f":{"g":"m","sk":0,"acc":["tie"],"mo":3,"hs":1},"rel":20,"hint":"Tenha problema com a polícia"},
+    "dalva": {"n":"Enfermeira Dalva","r":"Enfermeira do bairro","ds":"Cuida dos machucados sem perguntar nada.","f":{"g":"f","sk":4,"old":true,"acc":["doc"],"mo":0,"hs":4},"rel":30,"hint":"Se machuque"},
+    "cabeca": {"n":"Cabeça","r":"Mecânico do desmanche","ds":"Tuna carro e faz fundo falso.","f":{"g":"m","sk":2,"hs":6,"bd":1,"mo":3},"rel":10,"hint":"Tenha um veículo ou respeito 15+"},
+    "nando": {"n":"Tio Nando","r":"Dono de bar","ds":"Lava um dinheiro por fora no bar dele.","f":{"g":"m","sk":3,"old":true,"hs":6,"bd":3,"mo":0},"rel":40,"hint":"Vá na balada ou espere uns meses"},
+    "pastor": {"n":"Pastor Cícero","r":"Pastor da comunidade","ds":"Quer te tirar dessa vida.","f":{"g":"m","sk":4,"old":true,"acc":["tie"],"mo":0,"hs":0},"rel":30,"hint":"Vá na igreja"},
+    "marcos": {"n":"Marcos","r":"Repórter policial","ds":"Programa policial na TV. Pode te queimar.","f":{"g":"m","sk":1,"acc":["glasses"],"mo":3,"hs":1},"rel":10,"hint":"Fique famoso na polícia"},
+    "playboy": {"n":"Thiago Playboy","r":"Traficante rival","ds":"Vende pra galera rica e quer o seu mercado.","f":{"g":"m","sk":0,"hc":4,"acc":["shades","chain"],"mo":3,"hs":1},"rel":-20,"hint":"Tenha 3+ clientes fixos"}
+  },
+  "CORDER": ["biel","galego","paraguaio","sgt","delegado","adv","dalva","cabeca","nando","pastor","marcos","playboy","barbosa"],
+  "TRAITS": {"trabalhadora":"Trabalha desde cedo","carinhosa":"Coração mole","braba":"Pavio curto","religiosa":"Não perde um culto","doente":"Saúde frágil","estudiosa":"Vive estudando","encrenqueiro":"Vive se metendo em confusão","sonhador":"Quer ser alguém na vida","vaidosa":"Vaidade em primeiro lugar","trabalhador":"Pega no pesado"},
+  "PPERS": {
+    "carinhosa": {"n":"💗 Carinhosa","d":"gosta de atenção e carinho","acc":45,"likes":["carinho","talk"],"gift":"flores"},
+    "ciumenta": {"n":"😤 Ciumenta","d":"desconfia de tudo, precisa de presença","acc":40,"likes":["talk","jantar"],"gift":"joia","ciume":70},
+    "ambiciosa": {"n":"💎 Ambiciosa","d":"quer crescer na vida e curte luxo","acc":65,"likes":["viagem","jantar"],"gift":"joia"},
+    "festeira": {"n":"🎉 Festeira","d":"ama rolê, praia e baile","acc":70,"likes":["role","viagem"],"gift":"perfume"},
+    "religiosa": {"n":"🙏 Religiosa","d":"valoriza família e caminho certo","acc":10,"likes":["talk","familia"],"gift":"flores"},
+    "tranquila": {"n":"🌿 Tranquila","d":"paz acima de tudo, odeia confusão","acc":30,"likes":["carinho","cinema"],"gift":"perfume"},
+    "estudiosa": {"n":"📚 Estudiosa","d":"foco nos estudos e no futuro","acc":20,"likes":["talk","cinema"],"gift":"celular"},
+    "bandida": {"n":"🔥 Da pista","d":"cresceu na quebrada, entende o corre","acc":90,"likes":["role","jantar"],"gift":"joia"}
+  },
+  "PJOBS": ["vendedora numa loja do shopping","técnica de enfermagem","cabeleireira","professora","atendente de telemarketing","estudante","caixa de supermercado","manicure","recepcionista","autônoma (vende no Insta)"],
+  "MJOBS": ["vendedor numa loja do shopping","técnico de enfermagem","barbeiro","professor","atendente de telemarketing","estudante","caixa de supermercado","mecânico","recepcionista","autônomo (vende no Insta)"],
+  "GIFTS": {
+    "flores": ["💐 Flores",150],
+    "perfume": ["🧴 Perfume",450],
+    "joia": ["💍 Joia",2500],
+    "celular": ["📱 Celular novo",5000]
+  },
+  "KPERS": ["🧠 Esperto","😇 Calmo","🔥 Agitado","🎨 Criativo","⚽ Atleta","🤪 Bagunceiro","💬 Falante","🫣 Tímido"],
+  "KTAL": [
+    ["futebol","⚽ futebol"],
+    ["estudo","📚 estudo"],
+    ["musica","🎤 música"],
+    ["arte","🎨 desenho"],
+    ["tech","💻 tecnologia"],
+    ["luta","🥊 luta"]
+  ],
+  "CSTY": [
+    ["😂 Mensagem engraçada","engracado"],
+    ["🌹 Romântica","romantico"],
+    ["😏 Direta","direto"]
+  ],
+  "SN2": ["Silva","Santos","Oliveira","Souza","Lima","Ferreira","Alves","Cavalcanti","Nascimento","Araújo","Barbosa","Rocha","Gomes","Melo"],
+  "JOBS2": ["vendedor(a)","motoboy","auxiliar administrativo","técnico(a) de enfermagem","cabeleireiro(a)","pedreiro","caixa de mercado","motorista de app","professor(a)","segurança","garçom/garçonete","atendente de call center"],
+  "ROLES2": {
+    "balada": ["🪩 Balada no Recife Antigo",150,"Música alta, luz piscando, gente bonita."],
+    "paredao": ["🔊 Paredão na comunidade",40,"Brega-funk no talo e churrasquinho."],
+    "praia": ["🏖️ Praia de Boa Viagem",50,"Sol, água de coco e muita gente."],
+    "bar": ["🍻 Bar do Tio Nando",80,"Resenha, sinuca e cerveja gelada."],
+    "show": ["🎤 Show no Marco Zero",200,"Multidão e clima de festa."],
+    "academia": ["🏋️ Academia",0,"Gente focada… mas sempre rola um olhar."],
+    "igreja": ["⛪ Culto de domingo",0,"Gente de família e de fé."],
+    "faculdade": ["🎓 Festa da faculdade",60,"Universitários e open bar."]
+  },
+  "HOOK": {
+    "balada": ["\"Tu dança ou só fica olhando?\"","\"Essa música é minha!\"","\"Já te vi aqui antes, né?\""],
+    "paredao": ["\"Bora descer até o chão?\"","\"Tu é de onde?\"","\"Me paga um espetinho?\""],
+    "praia": ["\"Me empresta o protetor?\"","\"Essa água tá uma delícia!\"","\"Tu vem sempre aqui?\""],
+    "bar": ["\"Bora uma partida de sinuca?\"","\"Essa cerveja tá quente, né?\"","\"Tu é amigo do Nando?\""],
+    "show": ["\"Não tô vendo nada daqui!\"","\"Tu curte esse cantor?\"","\"Me segura que eu vou cair!\""],
+    "academia": ["\"Tu usa esse aparelho ainda?\"","\"Me ajuda aqui no supino?\"","\"Treina todo dia?\""],
+    "igreja": ["\"A paz! Primeira vez aqui?\"","\"Lindo o louvor hoje, né?\"","\"Tu é filho da irmã de quem?\""],
+    "faculdade": ["\"Tu faz qual curso?\"","\"Tá perdido também?\"","\"Essa festa tá fraca, bora pra outra?\""]
+  },
+  "MPERS": {"😂 Brincalhão":"vive fazendo piada","🤓 Certinho":"segue tudo à risca","🐍 Fofoqueiro":"sabe da vida de todo mundo","😎 Tranquilo":"de boa com tudo","🔥 Ambicioso":"quer subir a qualquer custo","🥺 Carente":"precisa de atenção","😤 Estressado":"tá sempre no limite"},
+  "MANIA": ["torcedor fanático do Sport","torcedor do Náutico que sofre todo domingo","torcedor do Santa Cruz que não perde jogo no Arruda","viciad[o] em bet e jogo do tigrinho","fala de signo pra tudo","vive na academia","maratona novela e série coreana","gamer de Free Fire","vende Avon e Natura","canta brega no karaokê","faz bolo pra vender","coleciona tênis","cuida de planta","vive no culto","vai em todo paredão","posta indireta no status","faz unha e sobrancelha pra fora","motoqueir[o] que ama grau","pesca no fim de semana","sonha em morar em Portugal","faz curso online de tudo","tem 3 cachorros","vê vídeo de fofoca o dia todo","economiza cada centavo","gasta tudo no dia que recebe"],
+  "KFR": ["Davi","Lara","Enzo","Valentina","Heitor","Helena","Gael","Cecília","Ravi","Alice","Théo","Laura","Bento","Maitê","Noah","Lívia"],
+  "KHOB": ["futebol na rua","videogame","desenho","dança","bicicleta","música","TikTok","skate","leitura","natação","capoeira","vôlei","jiu-jitsu"],
+  "ARQF": {
+    "mae": ["mãe coruja que nega tudo que falam do filho","mãe brava que fala na lata","mãe crente que entrega tudo pra Deus","mãe que trabalha dobrado e cobra presença","mãe que passa pano pra tudo","mãe que já sofreu muito e não aguenta mais decepção"],
+    "pai": ["pai sumido querendo recuperar o tempo","pai que manda corrente e áudio de 3 minutos","pai orgulhoso das antigas","pai que bebe no fim de semana e fica sentimental","pai rígido que não aceita erro","pai que já foi do crime e se arrependeu"],
+    "avo": ["vó que só quer saber se ele comeu","vó braba sem papas na língua","vó que reza o terço por ele todo dia"],
+    "tio": ["tio que se acha esperto e dá conselho errado","tio fofoqueiro"],
+    "tia": ["tia fofoqueira que sabe da vida de todo mundo","tia que trata ele como filho"],
+    "irmao": ["irmão mais velho que cobra feito pai","irmão que imita tudo que ele faz"],
+    "irma": ["irmã que defende ele até o fim","irmã que não tem paciência com as merdas dele"]
+  },
+  "SNX": ["Silva","Santos","Oliveira","Souza","Lima","Ferreira","Alves","Cavalcanti","Nascimento","Araújo","Barbosa","Rocha","Gomes","Ribeiro","Carvalho","Melo","Albuquerque","Monteiro","Bezerra","Freitas","Moura","Andrade","Vasconcelos","Pereira","Costa","Batista","Farias","Tavares","Siqueira","Queiroz","Brito","Leite","Correia","Pessoa","Galvão","Medeiros","Holanda","Lins","Arruda","Wanderley","Teixeira","Macedo","Pimentel","Rêgo","Torres","Xavier","Dantas","Fontes","Nóbrega","Paiva"],
+  "MNX": ["Kauã","Davi","Arthur","Heitor","Miguel","Ravi","Enzo","Lorenzo","Cauê","Ryan","Igor","Caio","Vitor","Renan","Breno","Yuri","Luan","Ícaro","Thalles","Wellington","Jefferson","Anderson","Alisson","Emerson","Elton","Jonas","Samuel","Otávio","Henrique","Nícolas"],
+  "FNX": ["Maria Eduarda","Isabela","Sofia","Alice","Lívia","Yasmin","Ketlyn","Mirella","Raissa","Thayná","Emily","Bianca","Gabriely","Nathália","Daniela","Joyce","Jaqueline","Michele","Taís","Rayane","Évelyn","Lorena","Heloísa","Manuela","Valentina","Débora","Tamires","Kelly","Suellen","Andressa"],
+  "APEL2": ["Gordo","Magrão","Neguinho","Branco","Baixinho","Cabeça","Pelé","Biel","Galego","Paraíba","Dinho","Tonho","Caveirinha","Russo","Lelo","Bigode","Nego Bala","Fumaça","Juninho","Tico"]
+}

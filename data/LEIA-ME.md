@@ -1,0 +1,50 @@
+# Dados do jogo
+
+Os números e textos do jogo, fora do código. Editar um arquivo daqui muda o jogo no próximo
+`npm run dev` ou `npm run build`; JSON quebrado quebra o build (`npx tsc --noEmit` avisa).
+
+## Dois formatos
+
+**Regras novas (snake_case, documentadas campo a campo):** os sistemas que já saíram do código
+antigo para `src/game/` em TypeScript. Hoje: `economia_regras.json`.
+
+**Tabelas herdadas (formato antigo):** as 173 tabelas que estavam dentro do `index.html` do
+protótipo, copiadas sem mudar nada (cada uma confere igual, valor por valor, ao que era no código).
+Cada tabela é uma chave de topo com o NOME EM MAIÚSCULAS que o código antigo usa
+(`src/main.ts`: `const PRODUCTS=dados_mercado_produtos.PRODUCTS;`), e os campos têm os nomes
+curtos de lá. Quando um sistema sair do código antigo, as tabelas dele ganham nomes em snake_case
+e um tipo em TypeScript, e este arquivo é atualizado.
+
+Campos curtos que se repetem nas tabelas herdadas:
+
+| Campo | Quer dizer |
+|---|---|
+| `n` | nome que aparece na tela |
+| `e` | emoji |
+| `d`, `ds` | descrição |
+| `c` | custo em reais de jan/2026 (o jogo corrige pela inflação com `P()`), ou cor em `#hex` nas tabelas de arte |
+| `rep` | respeito mínimo para liberar |
+| `sal` | salário por mês, em reais de jan/2026 |
+| `min`, `max` | faixa de preço (mercado) |
+| `r` | proteção do colete (0 a 1), ou papel/cargo nas pessoas |
+
+## Arquivos
+
+| Arquivo | O que tem |
+|---|---|
+| `economia_regras.json` | inflação ao mês, juros do banco por score, consignado e habitacional, faixas do INSS, custo de vida, títulos do fim da vida (lido por `src/game/economia.ts`) |
+| `cidade_mapa.json` | meses, bairros (`PLACES`: `n` nome, `dg` perigo, `pol` polícia, `pm` multiplicador de preço, `party` tem festa, `g` facção dona no início, `x`/`y` no mapa), ligações do mapa, pontos de referência, meios de transporte e viagens, desenho do mapa pixelado |
+| `mercado_produtos.json` | produtos e preços, clientes, mensagens do zap, mochilas, produto de cada facção, marketing e faixas de preço |
+| `negocios_bocas.json` | níveis e melhorias da boca, papéis e traços da equipe, laboratório e funcionários, empresas e lavagem, contador, ações de venda e contenção, rivais |
+| `faccoes_hierarquia.json` | facções fictícias (`GANGS`), patentes, bondes parceiros, propostas, perguntas de entrada, negócios, hierarquia do fornecedor, organograma, parceiros |
+| `armas_combate.json` | armas (`WEAP`), coletes, melhorias do bonde, munição, tipos de inimigo e intenções no combate por turnos |
+| `bens_investimentos.json` | carros, casas, luxo, bens e status, ações da bolsa, startups, perfis de investimento |
+| `pessoas_nomes.json` | nomes e sobrenomes, apelidos, contatos fixos (`CDEFS`), traços, profissões, filhos, estilos de mensagem, presentes e passeios, rolês |
+| `pessoas_mente_fala.json` | personalidade (Big Five, apego, conflito, vícios, medos, gatilhos), vozes e frases, reações faladas, pensamentos |
+| `trampo_estudos.json` | chefes e colegas, vantagens de profissão, cursos livres, técnicos e faculdades, modos de estudar |
+| `policia_cadeia.json` | presídios, tipos de crime e penas, causas de morte |
+| `ui_abas.json` | sub-abas da Rua |
+| `arte_pixel.json` | cores e partes dos rostos e corpos em pixel art (pele, cabelo, olhos, nariz, boca, roupas) e ícones |
+
+Fica no código por enquanto: `LCAT` (não cabe igual em JSON), e as tabelas que têm funções dentro
+(eventos, missões, carreiras, concursos...): elas mudam junto com o sistema delas.

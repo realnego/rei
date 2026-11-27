@@ -1,102 +1,54 @@
-// The game: the one-shot's script as an ES module, same behaviour. Changed from the one-shot:
-// the 100 function declarations a later one overrode are gone (the last one always won), three
-// implicit globals in the first tabRua are declared, and the bridge at the end keeps the inline
-// onclick handlers working. The grow step splits it by what the code does and moves it to TypeScript.
+// @ts-nocheck -- the legacy core: the one-shot's script, untyped for now. Each system moves out
+// of here into typed modules (src/game/ for rules, data/ for tables), one big change at a time.
+// Changed from the one-shot, with the same behaviour: the 100 function declarations a later one
+// overrode are gone (the last one always won), three implicit globals in the first tabRua are
+// declared, its 173 data tables live in data/*.json, and the bridge at the end keeps the inline
+// onclick handlers working.
+import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
+import dados_armas_combate from '../data/armas_combate.json';
+import dados_arte from '../data/arte_pixel.json';
+import dados_bens_investimentos from '../data/bens_investimentos.json';
+import dados_cidade from '../data/cidade_mapa.json';
+import dados_faccoes from '../data/faccoes_hierarquia.json';
+import dados_mente_e_fala from '../data/pessoas_mente_fala.json';
+import dados_mercado from '../data/mercado_produtos.json';
+import dados_negocios from '../data/negocios_bocas.json';
+import dados_pessoas from '../data/pessoas_nomes.json';
+import dados_policia_cadeia from '../data/policia_cadeia.json';
+import dados_trampo_estudos from '../data/trampo_estudos.json';
+import dados_ui from '../data/ui_abas.json';
+
 
 const VOL=3;
 const KEY='ocorre_recife_v5';
-const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const PRODUCTS=[
- {id:'maconha',n:'Maconha',e:'🌿',min:10,max:30,v:.25},
- {id:'skunk',n:'Skunk',e:'🥦',min:30,max:80,v:.35},
- {id:'lolo',n:'Loló',e:'🧴',min:15,max:40,party:1,v:.4},
- {id:'bala',n:'Bala',e:'💊',min:40,max:100,party:1,v:.45},
- {id:'doce',n:'Doce',e:'🎫',min:30,max:80,party:1,v:.3},
- {id:'haxixe',n:'Haxixe',e:'🟫',min:50,max:120,v:.3},
- {id:'pedra',n:'Pedra',e:'🪨',min:20,max:50,v:.9},
- {id:'po',n:'Pó',e:'❄️',min:50,max:150,v:.7}
-];
-const GANGS={
- CM:{n:'Comando Mangue',s:'CM',c:'#3ddc84',pow:60,boss:'Jacaré',bossN:'Josué "Jacaré" Ferreira',q:'Quem entra no mangue não sai do mesmo jeito.',bf:{g:'m',sk:4,hs:0,bd:2,acc:['chain','scar'],mo:3,brow:1,sh:6}},
- BDM:{n:'Bonde da Maré',s:'BDM',c:'#4da3ff',pow:55,boss:'Tubarão',bossN:'Edson "Tubarão" Lima',q:'A maré só sobe pra quem sabe nadar.',bf:{g:'m',sk:3,hs:6,bd:1,acc:['shades','chain'],mo:3,brow:1,sh:5}},
- TDM:{n:'Tropa do Morro',s:'TDM',c:'#ff6b6b',pow:65,boss:'Caveira',bossN:'Márcio "Caveira" Souza',q:'Lá de cima a gente vê tudo.',bf:{g:'m',sk:2,hs:7,bd:3,acc:['bandana','earring'],mo:2,brow:1,sh:1}},
- FL:{n:'Família Litoral',s:'FL',c:'#b67cff',pow:55,boss:'Madame',bossN:'Rosângela "Madame" Alves',q:'Aqui é família. E família não perdoa traição.',bf:{g:'f',sk:1,hs:3,hc:0,acc:['shades','earring','chain'],mo:3,brow:1,sh:9}}
-};
-const PLACES=[
- {n:'Recife Antigo',dg:2,pol:4,pm:1.2,party:1,g:null,x:224,y:206},
- {n:'Boa Vista',dg:2,pol:4,pm:1.0,g:null,x:190,y:208},
- {n:'Santo Amaro',dg:4,pol:2,pm:.85,g:'CM',x:200,y:178},
- {n:'Boa Viagem',dg:2,pol:4,pm:1.35,party:1,g:null,x:206,y:305},
- {n:'Pina',dg:3,pol:3,pm:1.1,party:1,g:'BDM',x:214,y:266},
- {n:'Brasília Teimosa',dg:3,pol:2,pm:.95,g:'BDM',x:240,y:240},
- {n:'Afogados',dg:3,pol:3,pm:.9,g:'BDM',x:160,y:242},
- {n:'Ibura',dg:4,pol:2,pm:.8,g:'TDM',x:138,y:300},
- {n:'Jordão',dg:4,pol:2,pm:.82,g:'TDM',x:168,y:326},
- {n:'Jaboatão',dg:4,pol:2,pm:.85,g:'TDM',x:112,y:350},
- {n:'Camaragibe',dg:3,pol:2,pm:.88,g:'TDM',x:40,y:178},
- {n:'Casa Amarela',dg:3,pol:2,pm:.88,g:'CM',x:140,y:172},
- {n:'Nova Descoberta',dg:5,pol:1,pm:.78,g:'CM',x:100,y:150},
- {n:'Água Fria',dg:3,pol:2,pm:.85,g:'CM',x:165,y:148},
- {n:'Várzea',dg:3,pol:2,pm:.9,g:'FL',x:68,y:228},
- {n:'Olinda',dg:3,pol:3,pm:1.1,party:1,g:'FL',x:236,y:134},
- {n:'Peixinhos',dg:5,pol:1,pm:.8,g:'FL',x:196,y:122},
- {n:'Paulista',dg:3,pol:2,pm:.92,g:'FL',x:226,y:84},
- {n:'Abreu e Lima',dg:2,pol:2,pm:.8,g:null,x:184,y:54},
- {n:'Igarassu',dg:2,pol:1,pm:.85,g:null,x:214,y:22}
-];
-const EDGES=[[19,18],[18,17],[17,15],[18,16],[16,15],[16,13],[15,2],[13,2],[13,12],[12,11],[11,13],[11,1],[2,1],[1,0],[0,5],[1,6],[6,4],[4,5],[4,3],[3,8],[8,7],[7,9],[6,7],[6,14],[14,10],[10,12],[11,14],[2,0]];
-const LANDMARKS=[['⚓',240,218,'Marco Zero'],['⚽',158,226,'Ilha do Retiro'],['✈️',184,316,'Aeroporto'],['🏖️',232,318,'Praia'],['⛪',252,124,'Alto da Sé'],['🏟️',122,206,'Arruda'],['🚢',262,250,'Porto'],['💻',232,198,'Porto Digital']];
+const MESES=dados_cidade.MESES;
+const PRODUCTS=dados_mercado.PRODUCTS;
+const GANGS=dados_faccoes.GANGS;
+const PLACES=dados_cidade.PLACES;
+const EDGES=dados_cidade.EDGES;
+const LANDMARKS=dados_cidade.LANDMARKS;
 const START_PLACE=18;
-const WEAP=[
- {n:'Mão limpa',p:0,c:0,rep:0,d:[3,7],acc:.6,hv:0,e:'✊'},
- {n:'Soco inglês',p:3,c:60,rep:0,d:[5,9],acc:.65,hv:0,e:'🥊'},
- {n:'Faca',p:5,c:50,rep:0,d:[6,12],acc:.65,hv:0,e:'🔪'},
- {n:'Facão',p:8,c:90,rep:5,d:[8,15],acc:.6,hv:1,e:'🗡️'},
- {n:'Revólver .38',p:15,c:4500,rep:10,d:[10,18],acc:.6,hv:1,e:'🔫'},
- {n:'Pistola 9mm',p:20,c:9000,rep:18,d:[12,20],acc:.7,hv:1,e:'🔫'},
- {n:'Pistola .40',p:24,c:12000,rep:25,d:[14,22],acc:.7,hv:1,e:'🔫'},
- {n:'Escopeta 12',p:30,c:10000,rep:32,d:[18,32],acc:.55,hv:2,e:'💥'},
- {n:'Submetralhadora',p:36,c:30000,rep:42,d:[20,32],acc:.62,hv:2,e:'💥'},
- {n:'Fuzil AR',p:45,c:55000,rep:55,d:[22,34],acc:.75,hv:3,e:'🎯'},
- {n:'Fuzil 7.62',p:52,c:80000,rep:65,d:[26,40],acc:.72,hv:3,e:'🎯'}
-];
-const VESTS=[{n:'Sem colete',r:0},{n:'Colete leve',r:.3,c:3000,rep:5},{n:'Colete pesado',r:.5,c:9000,rep:30}];
-const CARS=[
- {n:'Honda CG 160',e:'🏍️',c:17000,cap:120,f:.10,moto:1},
- {n:'Honda Bros 160',e:'🏍️',c:23000,cap:150,f:.15,moto:1},
- {n:'VW Gol',e:'🚗',c:45000,cap:450,f:.08},
- {n:'Chevrolet Onix',e:'🚗',c:95000,cap:540,f:.12},
- {n:'Honda Civic',e:'🚘',c:175000,cap:600,f:.22},
- {n:'Toyota Hilux',e:'🛻',c:320000,cap:1200,f:.18},
- {n:'BMW M3',e:'🏎️',c:850000,cap:360,f:.35},
- {n:'Porsche 911',e:'🏎️',c:1300000,cap:180,f:.45}
-];
-const HOUSES=[
- {n:'Casa da família',e:'🏚️',rent:0,buy:0,stash:50,hp:0,at:18,bills:150},
- {n:'Quarto em Boa Vista',e:'🛏️',rent:650,stash:100,hp:.3,at:1,bills:120},
- {n:'Kitnet no Pina',e:'🏢',rent:1300,stash:200,hp:.6,at:4,bills:220},
- {n:'Casa em Casa Amarela',e:'🏠',buy:190000,stash:400,hp:1,at:11,bills:380},
- {n:'Apê em Boa Viagem',e:'🏙️',buy:750000,stash:600,hp:1.8,rep:5,at:3,bills:950},
- {n:'Mansão em Aldeia',e:'🏰',buy:2200000,stash:2000,hp:2.5,rep:15,at:10,bills:3500}
-];
-const MN=['Lucas','Gabriel','Matheus','Pedro','João','Thiago','Rafael','Bruno','Diego','Wesley','Kevin','Renan','Igor','Caio','Davi','Ícaro','Arthur','Felipe','Vinícius','Emerson'];
-const FN=['Ana','Júlia','Larissa','Bruna','Camila','Jéssica','Thaís','Rafaela','Vitória','Amanda','Letícia','Rayane','Beatriz','Maria','Clara','Yasmin','Gabriela','Sabrina'];
-const OLDF=['Socorro','Fátima','Lúcia','Graça','Rosa','Conceição','Ivone','Marlene','Cida','Neide','Fafá','Zefinha'];
-const OLDM=['José','Antônio','Severino','Francisco','Raimundo','Manoel','Givaldo','Edvaldo','Josué','Genival'];
-const NICKS=['Baixinho','Tatu','Fumaça','Pezão','Cebola','Mosquito','Zói','Tripa','Bigode','Coruja','Grilo','Furacão','Sombra','Dentinho','Careca','Mancha','Ratinho','Batata','Chiclete','Lagartixa','Pipoca','Foguete','Biscoito','Cabeção'];
-const CLIENTS=['Galera da faculdade','DJ do Recife Antigo','Turista paulista','Dono de barraca','Cara da academia','Galera da república','Motoboy','Garçom do bar','Menina do salão','Promoter de festa','Surfista do Pina','Taxista','Coroa de Boa Viagem','Estudante de medicina'];
-const RANKS_RUA=[[0,'Zé Ninguém'],[8,'Conhecido'],[20,'Respeitado'],[35,'Sujeito Homem'],[50,'Cabeça'],[70,'Patrão'],[90,'Lenda']];
+const WEAP=dados_armas_combate.WEAP;
+const VESTS=dados_armas_combate.VESTS;
+const CARS=dados_bens_investimentos.CARS;
+const HOUSES=dados_bens_investimentos.HOUSES;
+const MN=dados_pessoas.MN;
+const FN=dados_pessoas.FN;
+const OLDF=dados_pessoas.OLDF;
+const OLDM=dados_pessoas.OLDM;
+const NICKS=dados_pessoas.NICKS;
+const CLIENTS=dados_mercado.CLIENTS;
+const RANKS_RUA=dados_faccoes.RANKS_RUA;
 
 let s=null,tab='corre',queue=[],combat=null,sheetFn=null,gsub='banco',lastCash=null,_anim=true,selName='Kauã',selFace=null,faceOpts=null;
 const $=q=>typeof document==='undefined'?null:document.querySelector(q);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const ri=(a,b)=>Math.floor(rnd(a,b+1));
 const pick=a=>a[ri(0,a.length-1)];
-const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
 const fmt=n=>(n<0?'-':'')+'R$ '+Math.floor(Math.abs(n)).toLocaleString('pt-BR');
 const pct=r=>(r*100).toFixed(1).replace('.',',')+'%';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P=x=>Math.round(x*(s?s.infl:1));
+const P=x=>comInflacao(x,s?s.infl:1);
 const prod=id=>PRODUCTS.find(p=>p.id===id);
 const mid=id=>(prod(id).min+prod(id).max)/2*(s?s.infl:1);
 const pl=()=>PLACES[s.place];
@@ -106,7 +58,7 @@ const val=o=>Object.entries(o||{}).reduce((a,[id,q])=>a+q*mid(id),0);
 const car=()=>s.car>=0&&s.cars[s.car]?CARS[s.cars[s.car].i]:null;
 const carObj=()=>s.car>=0?s.cars[s.car]:null;
 const carFuga=()=>car()?car().f+(carObj().tun?.12:0):0;
-const BAGS=[{n:'Mochila escolar',e:'🎒',cap:200,c:0,rep:0},{n:'Mochilão',e:'🎒',cap:400,c:250,rep:0},{n:'Mochila cargueira',e:'🧳',cap:750,c:600,rep:10},{n:'Mochila tática',e:'🪖',cap:1200,c:5000,rep:25}];
+const BAGS=dados_mercado.BAGS;
 const cap=()=>BAGS[s.bag||0].cap+(car()?car().cap:0)+(typeof escolta==='function'?escolta().length*45:0);
 const depCount=()=>cnt(s.dep);
 const stashCap=()=>Math.round((HOUSES[s.house].stash+(s.bups&&s.bups.qg?300:0))*(s.hup&&s.hupH===s.house&&s.hup.cofre?1.5:1));
@@ -132,10 +84,10 @@ const A=(t,d,btn)=>`<div class="act"><div><b>${t}</b>${d?`<small>${d}</small>`:'
 const B=(t,on,dis,c='')=>`<button class="${c}" ${dis?'disabled':''} onclick="${on}">${t}</button>`;
 
 /* ================= ROSTOS ================= */
-const SKIN=['#f5d6b8','#e6b48a','#c98d5f','#a46c45','#7a4a2c','#553220'];
-const HAIRC=['#15100c','#3a2314','#6a4224','#a5762f','#e0bd70','#8c8c8c','#ececec','#b0422c'];
-const SHIRT=['#2d3a5c','#7a2e3b','#2f6b4f','#5b3d8a','#c47a1c','#1f6f8b','#3b3b3b','#9c2f6e','#e9e9e9','#1d1d1d'];
-const BGC=['#ff9f43','#54a0ff','#8e5cf5','#1dd1a1','#ff6b6b','#feca57','#48dbfb','#ff9ff3','#00d2d3','#7f8fa6'];
+const SKIN=dados_arte.SKIN;
+const HAIRC=dados_arte.HAIRC;
+const SHIRT=dados_arte.SHIRT;
+const BGC=dados_arte.BGC;
 function srand(seed){let h=2166136261>>>0;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
 function shade(hex,p){const n=parseInt(hex.slice(1),16);const c=v=>Math.max(0,Math.min(255,v));const r=c((n>>16)+p),g=c(((n>>8)&255)+p),b=c((n&255)+p);return'#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
 function mkFace(seed,o={}){
@@ -148,22 +100,8 @@ let _fid=0;
 const myFace=()=>s.prison?{...s.face,acc:[...(s.face.acc||[]).filter(a=>a!=='cap'),'stripes'],num:s.prison.num}:s.face;
 
 /* ================= PESSOAS ================= */
-const CDEFS={
- biel:{n:'Biel',r:'Melhor amigo',ds:'Parceiro de infância. Com relação 70+ entra nas tretas com você.',f:{g:'m',acc:['cap'],mo:0,sk:3},rel:60,known:1},
- barbosa:{n:'Seu Barbosa',r:'Agiota',ds:'Empresta a juros altos e cobra com capanga.',f:{g:'m',old:true,bd:2,acc:['chain'],mo:3,brow:1,sk:1},rel:40,known:1},
- galego:{n:'Galego',r:'Fornecedor da rua',ds:'Desconto e fiado pra quem é de confiança.',f:{g:'m',sk:0,hc:4,hs:1,mo:3},rel:20,hint:'Compre mercadoria na rua'},
- paraguaio:{n:'Paraguaio',r:'Atacadista',ds:'Lotes grandes com qualidade máxima.',f:{g:'m',sk:1,bd:2,acc:['shades'],mo:1,hs:1},rel:10,hint:'Chegue a 25 de respeito'},
- sgt:{n:'Sargento Lima',r:'PM corrupto',ds:'Arrego mensal e aviso de blitz.',f:{g:'m',sk:3,acc:['copcap','cop'],mo:3,bd:3},rel:0,hint:'Tome uma blitz ou esquente o nome'},
- delegado:{n:'Delegado Moura',r:'Polícia Civil',ds:'Junta provas contra quem cresce no crime.',f:{g:'m',sk:1,old:true,acc:['tie','glasses'],mo:1,brow:1,hs:6},rel:0,hint:'Chame atenção da polícia'},
- adv:{n:'Dr. Henrique',r:'Advogado criminalista',ds:'Reduz pena e esfria investigação.',f:{g:'m',sk:0,acc:['tie'],mo:3,hs:1},rel:20,hint:'Tenha problema com a polícia'},
- dalva:{n:'Enfermeira Dalva',r:'Enfermeira do bairro',ds:'Cuida dos machucados sem perguntar nada.',f:{g:'f',sk:4,old:true,acc:['doc'],mo:0,hs:4},rel:30,hint:'Se machuque'},
- cabeca:{n:'Cabeça',r:'Mecânico do desmanche',ds:'Tuna carro e faz fundo falso.',f:{g:'m',sk:2,hs:6,bd:1,mo:3},rel:10,hint:'Tenha um veículo ou respeito 15+'},
- nando:{n:'Tio Nando',r:'Dono de bar',ds:'Lava um dinheiro por fora no bar dele.',f:{g:'m',sk:3,old:true,hs:6,bd:3,mo:0},rel:40,hint:'Vá na balada ou espere uns meses'},
- pastor:{n:'Pastor Cícero',r:'Pastor da comunidade',ds:'Quer te tirar dessa vida.',f:{g:'m',sk:4,old:true,acc:['tie'],mo:0,hs:0},rel:30,hint:'Vá na igreja'},
- marcos:{n:'Marcos',r:'Repórter policial',ds:'Programa policial na TV. Pode te queimar.',f:{g:'m',sk:1,acc:['glasses'],mo:3,hs:1},rel:10,hint:'Fique famoso na polícia'},
- playboy:{n:'Thiago Playboy',r:'Traficante rival',ds:'Vende pra galera rica e quer o seu mercado.',f:{g:'m',sk:0,hc:4,acc:['shades','chain'],mo:3,hs:1},rel:-20,hint:'Tenha 3+ clientes fixos'}
-};
-const CORDER=['biel','galego','paraguaio','sgt','delegado','adv','dalva','cabeca','nando','pastor','marcos','playboy','barbosa'];
+const CDEFS=dados_pessoas.CDEFS;
+const CORDER=dados_pessoas.CORDER;
 function mkContacts(){const o={};for(const k in CDEFS){const d=CDEFS[k];o[k]={n:d.n,r:d.r,rel:d.rel,known:!!d.known,face:mkFace(k+'#'+Math.random(),d.f)}}return o}
 function unlock(id,why){const n=s.npcs[id];if(!n||n.known)return;n.known=true;log(`🔓 Novo contato: ${n.n} (${n.r})${why?' · '+why:''}.`);toast(`🔓 Novo contato: ${n.n}`)}
 function checkUnlocks(){
@@ -178,7 +116,7 @@ function checkUnlocks(){
  if(s.arrests||s.pol.inv>=25)unlock('adv');
 }
 /* ---------- família ---------- */
-const TRAITS={trabalhadora:'Trabalha desde cedo',carinhosa:'Coração mole',braba:'Pavio curto',religiosa:'Não perde um culto',doente:'Saúde frágil',estudiosa:'Vive estudando',encrenqueiro:'Vive se metendo em confusão',sonhador:'Quer ser alguém na vida',vaidosa:'Vaidade em primeiro lugar',trabalhador:'Pega no pesado'};
+const TRAITS=dados_pessoas.TRAITS;
 function mkRel(id,o){return{id,...o,known:true,face:mkFace(id+o.n+Math.random(),{g:o.g,old:o.age>=58,young:o.age<18})}}
 function genFamily(){
  const fam=[],r=Math.random,sn=pick(['Silva','Santos','Oliveira','Souza','Lima','Ferreira','Alves','Cavalcanti','Nascimento','Araújo']);
@@ -443,7 +381,7 @@ function toMochila(id,q){
 function allToCasa(){for(const id of Object.keys(s.inv)){const room=stashCap()-cnt(s.stash);if(room<=0)break;const q=Math.min(room,s.inv[id]);s.stash[id]=(s.stash[id]||0)+q;remInv(id,q)}log('🏠 Guardou o que cabia em casa.');save();render()}
 function allToMochila(){for(const id of Object.keys(s.stash)){const room=cap()-invCount();if(room<=0)break;const q=Math.min(room,s.stash[id]);const c=s.inv[id]||0;s.avg[id]=Math.round(((s.avg[id]||0)*c+mid(id)*.6*q)/(c+q));s.inv[id]=c+q;s.stash[id]-=q;if(!s.stash[id])delete s.stash[id]}log('🎒 Pegou o que cabia de casa.');save();render()}
 /* ---------- encomendas no zap ---------- */
-const ZAPMSG={n:['E aí, tem {q} de {p}? Pago {u} cada.','Salve! Preciso de {q} {p} pro fim de semana.','Mano, consegue {q} de {p}? Tô com a grana aqui.','Boa noite, ainda tem {p}? Queria {q}.'],u:['🔥 URGENTE: preciso de {q} {p} agora, pago {u} cada!','Pelo amor, me arruma {q} de {p} hoje. Pago o que for.','Tô desesperado, {q} {p}, pago bem!']};
+const ZAPMSG=dados_mercado.ZAPMSG;
 function pickByVicio(){const w=PRODUCTS.map(p=>.3+p.v*1.2),t=w.reduce((a,b)=>a+b,0);let r=Math.random()*t;for(let k=0;k<w.length;k++){r-=w[k];if(r<=0)return PRODUCTS[k]}return PRODUCTS[0]}
 function genOffers(){
  s.offers=s.offers.filter(o=>o.until>=s.month);
@@ -490,7 +428,7 @@ function depToCasa(id){const room=stashCap()-cnt(s.stash),q=Math.min(room,s.dep[
 function allDepToMochila(){for(const id of Object.keys(s.dep)){if(cap()-invCount()<=0)break;depToMochila(id)}}
 
 /* ================= EQUIPE ================= */
-const ROLES={aviao:{n:'Avião',e:'🛵',d:'vende na boca'},soldado:{n:'Soldado',e:'💪',d:'protege e luta'},gerente:{n:'Gerente',e:'🧠',d:'toca a boca (+vendas, -risco)'}};
+const ROLES=dados_negocios.ROLES;
 const crewMax=()=>2+Math.floor(s.rep/8)+(s.bups&&s.bups.qg?3:0);
 const memb=id=>s.crew.find(c=>c.id===id);
 const escolta=()=>s.crew.filter(c=>c.loc==='escolta'&&c.role!=='aviao');
@@ -551,11 +489,11 @@ function openBoca(){
  s.cash-=v;const b={id:'b'+s.uid++,i:s.place,stock:{},price:'normal',last:{sold:0,rev:0,com:0,net:0,profit:0},total:0,totalP:0,m:0,hist:[],avgc:{},soldBy:{}};s.bocas.push(b);gainRep(5);
  log(`🏪 Abriu uma boca em ${pl().n}. Mande aviões e mercadoria pra ela vender.`);feed(`🏪 Movimento novo em ${pl().n}.`);openSheet(()=>bocaSheet(b.id));save();render();
 }
-const BLV=[{n:'🏚️ Barraco',m:1,p:1,x:1,c:0,rep:0},{n:'🏪 Ponto',m:2,p:1.15,x:2.3,c:10000,rep:10},{n:'🏬 Boca forte',m:3.5,p:1.35,x:4.7,c:35000,rep:25},{n:'🏰 Complexo',m:6,p:1.7,x:10,c:100000,rep:45}];
-const BUPS_B={radio:{n:'📻 Rádio e olheiros',d:'-30% de risco de batida',c:6000},cofre:{n:'🔒 Cofre escondido',d:'na batida só perde 40% do estoque',c:10000},delivery:{n:'🛵 Delivery',d:'+25% de vendas (motoboys entregando)',c:15000},casa:{n:'💎 Produto da casa',d:'+15% no preço (clientela fiel)',c:12000}};
+const BLV=dados_negocios.BLV;
+const BUPS_B=dados_negocios.BUPS_B;
 const avCap=c=>Math.round((24+c.skill*12)*5*(1+((c.sales||5)-5)*.06));
 function bocaUp(bid,k){const b=s.bocas.find(x=>x.id===bid);if(!b)return;b.up=b.up||{};if(k==='lvl'){const n=BLV[(b.lvl||0)+1];if(!n)return;if(s.rep<n.rep)return toast(`Precisa de ${n.rep} de respeito`);if(avail()<P(n.c))return toast('Sem grana');payAny(P(n.c));b.lvl=(b.lvl||0)+1;gainRep(3);log(`🏗️ A boca de ${PLACES[b.i].n} virou ${n.n}.`)}else{const u=BUPS_B[k];if(b.up[k])return;if(avail()<P(u.c))return toast('Sem grana');payAny(P(u.c));b.up[k]=1;gainRep(1);log(`🏗️ ${u.n} na boca de ${PLACES[b.i].n}.`)}save();render()}
-const PRICES={barato:{n:'🐢 Barato',sales:1.35,rev:.8,heat:1.2},normal:{n:'⚖️ Normal',sales:1,rev:1,heat:1},caro:{n:'💎 Caro',sales:.7,rev:1.25,heat:.85}};
+const PRICES=dados_mercado.PRICES;
 function bocaRisk(b){const ger=bocaCrew(b).some(c=>c.role==='gerente'),vv=cnt(b.stock)?Object.entries(b.stock).reduce((a,[id,q])=>a+VI(id)*q,0)/cnt(b.stock):.4;return Math.min(.45,.6*(.012*effPol(b.i)+s.heat/800+s.pol.inv/700+(opAt(b.i)?.18:0))*PRICES[b.price].heat*(ger?.8:1)*(.7+vv*.6)*(s.bups&&s.bups.olheiros?.7:1)*((b.up||{}).radio?.7:1)*(bocaCrew(b).some(c=>c.eye)?.75:1)*(1+(b.lvl||0)*.08)*(s.aff&&s.aff.t==='prot'?.65:1))}
 function bocaCapacity(b){const cr=bocaCrew(b),av=cr.filter(c=>c.role==='aviao'),ger=cr.some(c=>c.role==='gerente'),up=b.up||{};return Math.round(av.reduce((a,c)=>a+avCap(c),0)*(1+effDg(b.i)*.06)*PRICES[b.price].sales*(ger?1.3:1)*BLV[b.lvl||0].m*(up.delivery?1.25:1))}
 function supplyBoca(bid,src){
@@ -665,11 +603,10 @@ function encSheet(bid){const b=s.bocas.find(x=>x.id===bid);if(!b)return'';
 
 /* ================= ECONOMIA ================= */
 function livingCost(){
- const H=HOUSES[s.house],kids=s.kids.length,par=s.partner&&s.partner.liveIn;
- const food=P(550*(1+kids*.45+(par?.6:0))),trans=car()?P(car().moto?220:420):P(170),bills=P(H.bills),rent=P(H.rent||0),school=P(kids*180);
- return{food,trans,bills,rent,school,total:food+trans+bills+rent+school};
+ const H=HOUSES[s.house],c=car();
+ return custoDeVida({bills:H.bills,rent:H.rent||0},s.kids.length,!!(s.partner&&s.partner.liveIn),c?{moto:!!c.moto}:null,s.infl);
 }
-const inssRate=g=>g<=P(1650)?.075:g<=P(2900)?.09:g<=P(4300)?.11:.12;
+const inssRate=g=>aliquotaInss(g,s?s.infl:1);
 const loanSaldo=()=>s.bk.loans.reduce((a,l)=>a+l.parc*l.rest,0);
 const totalDebt=()=>(s.agi.alive?s.agi.debt:0)+s.galDebt+loanSaldo()+Math.max(0,-s.bk.conta);
 const avail=()=>s.cash+Math.max(0,s.bk.conta);
@@ -677,8 +614,8 @@ function payBills(v){if(s.bk.conta>=v)s.bk.conta-=v;else{const r=v-Math.max(0,s.
 function payAny(v){if(s.cash>=v)s.cash-=v;else{const r=v-s.cash;s.cash=0;s.bk.conta-=r}}
 function hospital(){if(typeof perk==='function'&&(perk('medico')||perk('enfermeiro'))){s.health=60;s.happy=clamp(s.happy-4);log('🏥 Foi atendido no teu próprio hospital, de graça.');return}s.happy=clamp(s.happy-8);unlock('dalva','cuidou de você depois');if(s.cash+Math.max(0,s.bk.conta)>=P(2500)){payAny(P(2500));s.health=40;log(`🏥 Foi parar no hospital particular. Conta de ${fmt(P(2500))}.`)}else{s.health=22;log('🏥 Foi parar no Hospital da Restauração pelo SUS. Saiu inteiro... mais ou menos.')}}
 /* ================= BANCO ================= */
-function scoreRate(){const sc=s.bk.score;return sc>=800?.019:sc>=650?.035:sc>=500?.055:.08}
-function rateFor(k){if(k==='c')return Math.max(.012,scoreRate()-.01);if(k==='h')return .011;return scoreRate()}
+function scoreRate(){return jurosPorScore(s.bk.score)}
+function rateFor(k){return jurosEmprestimo(k,s.bk.score)}
 const parcela=(Pv,i,n)=>Math.round(Pv*i/(1-Math.pow(1+i,-n)));
 function addLoan(k,label,parc,n,ref){s.bk.loans.push({id:s.uid++,k,n:label,parc,rest:n,atr:0,ref})}
 const renda=()=>jobNet()+s.fronts*P(2000)+(s.barSocio?P(1500):0)+bizLuc();
@@ -745,15 +682,15 @@ function buyMochila(){buyBag(Math.min(3,(s.bag||0)+1))}
 function buyFront(){if(s.fronts>=5||s.cash<P(25000))return;s.cash-=P(25000);s.fronts++;gainRep(2);log(`🧽 Abriu um lava-jato de fachada (${s.fronts}).`);save();render()}
 
 /* ================= ESTUDOS ================= */
-const LIVRES={barbeiro:{n:'Curso de barbeiro',e:'💈',m:2,c:600},vigilante:{n:'Formação de vigilante',e:'🦺',m:1,c:900},info:{n:'Informática básica',e:'🖥️',m:2,c:350},cnh:{n:'Autoescola (CNH)',e:'🚗',m:3,c:900},cozinha:{n:'Curso de cozinha',e:'🍳',m:2,c:500},ingles:{n:'Inglês básico',e:'🇺🇸',m:6,c:250}};
-const TECS={logistica:'Logística',sst:'Segurança do Trabalho',eletro:'Eletrotécnica',enf:'Enfermagem',ti:'Informática'};
-const FACS={adm:'Administração',enf:'Enfermagem',dir:'Direito',ti:'Sistemas de Informação',ped:'Pedagogia'};
+const LIVRES=dados_trampo_estudos.LIVRES;
+const TECS=dados_trampo_estudos.TECS;
+const FACS=dados_trampo_estudos.FACS;
 const CONCURSOS={pm:{n:'Polícia Militar de PE',e:'👮',req:()=>s.edu.medio&&!s.arrests&&s.health>=60,why:'médio, ficha limpa e saúde 60+'},gm:{n:'Guarda Municipal do Recife',e:'🛡️',req:()=>s.edu.medio&&!s.arrests,why:'médio e ficha limpa'},agente:{n:'Agente administrativo da Prefeitura',e:'🏛️',req:()=>s.edu.medio,why:'ensino médio'}};
 function eduLevel(){const e=s.edu;return e.fac&&Object.keys(e.fac).length?'Superior':Object.keys(e.tec).length?'Técnico':e.medio?'Médio completo':'Médio incompleto'}
 function trancar(){const e=s.edu;if(!e.cur)return;log(`📚 Trancou ${e.cur.n}.`);e.cur=null;save();render()}
 function oab(){const e=s.edu;if(!e.fac.dir||e.oab)return;if(once('oab'))return toast('Próxima prova no mês que vem');mark('oab');if(Math.random()<.35+e.prep/300){e.oab=true;log('⚖️ Passou na OAB!');toast('⚖️ Aprovado na OAB!')}else log('📝 Reprovou na OAB. Tenta de novo.');save();render()}
 /* ================= EMPREGOS ================= */
-const BOSSF={robot:{acc:['robot']},m1:{g:'m',sk:1,acc:['tie'],mo:1},f1:{g:'f',sk:0,acc:['glasses'],mo:1},obra:{g:'m',sk:3,acc:['hardhat'],bd:1},chef:{g:'m',sk:0,acc:['chef'],mo:3},f2:{g:'f',sk:3,mo:0},m2:{g:'m',sk:4,old:true,mo:1},pm:{g:'m',sk:2,acc:['copcap','cop'],mo:1,brow:1},doc:{g:'f',sk:2,acc:['doc','glasses'],mo:1}};
+const BOSSF=dados_trampo_estudos.BOSSF;
 const CAREERS={
  entregador:{n:'Entregador de app',e:'🛵',lv:['Entregador','Entregador Ouro','Entregador Diamante'],pay:[1700,2200,2900],boss:'O algoritmo do app',bf:'robot'},
  caixa:{n:'Supermercado',e:'🛒',lv:['Operador de caixa','Fiscal de caixa','Encarregado','Gerente de loja'],pay:[1650,2000,2900,5300],boss:'Seu Raimundo',bf:'m2',need:{2:'medio',3:'fac'}},
@@ -781,7 +718,7 @@ const CAREERS={
  gm:{n:'Guarda Municipal do Recife',e:'🛡️',lv:['Guarda municipal','Guarda classe especial','Inspetor'],pay:[4300,5700,7200],boss:'Inspetor Carlos',bf:'pm',concurso:1},
  agente:{n:'Prefeitura do Recife',e:'🏛️',lv:['Agente administrativo','Chefe de setor','Diretor de departamento'],pay:[3900,5700,8500],boss:'Secretária Lívia',bf:'f1',concurso:1,need:{2:'fac'}}
 };
-const MATES=['Joana','Rafa','Dudu','Carla','Wesley','Priscila','Neto','Bia','Juninho','Tati','Jefferson','Kelly'];
+const MATES=dados_trampo_estudos.MATES;
 const mkMate=()=>{const n=pick(MATES);return{n,face:mkFace('mt'+n+Math.random())}};
 const jobPay=()=>s.job?P(CAREERS[s.job.k].pay[s.job.lvl]*(1+s.job.bonus)):0;
 const jobNet=()=>s.job?Math.round(jobPay()*(1-inssRate(jobPay()))):0;
@@ -842,7 +779,7 @@ function workEvent(){
 }
 
 /* ================= POLÍCIA ================= */
-const PRISONS=['Presídio do Mangue','Penitenciária da Ilha','Cadeia Pública de Abreu','Complexo Penal do Agreste'];
+const PRISONS=dados_policia_cadeia.PRISONS;
 const copFace=()=>mkFace('cop'+Math.random(),{g:Math.random()<.85?'m':'f',acc:['copcap','cop'],mo:pick([1,2]),brow:1});
 function monthlyPolice(){
  const p=s.pol,before=p.inv;
@@ -972,7 +909,7 @@ function choose(i){
  save();render();drawEvent();
 }
 function pickEv(list){const pool=list.map(f=>f()).filter(Boolean);if(pool.length)showEvent(pick(pool))}
-const DEATH={saude:'Seu corpo não aguentou o ritmo.',velhice:'Morreu dormindo, de velhice.',violencia:'Não sobreviveu a uma treta na rua.',aposentou:'Largou o crime e foi viver em paz.'};
+const DEATH=dados_policia_cadeia.DEATH;
 function die(cause){s.alive=false;s.cause=cause;log(`🪦 ${DEATH[cause]}`)}
 /* ---------- eventos fixos ---------- */
 function agiotaEvent(){
@@ -1122,7 +1059,7 @@ function newGame(name){
 }
 /* ================= TEMPO ================= */
 function monthTick(prison){
- s.month++;s.infl*=1.0038;const bk=s.bk;
+ s.month++;s.infl=inflacaoDoMes(s.infl);const bk=s.bk;
  if(s.month%12===0){s.age++;log(`🎂 Fez ${s.age} anos.`);s.fam.forEach(f=>{if(f.dead)return;f.age++;if(f.age>=72&&Math.random()<.06+(f.trait==='doente'?.06:0)){f.dead=true;s.happy=clamp(s.happy-20);log(`🕊️ ${f.n} faleceu. Descanse em paz.`);if(!prison)showEvent({title:`🕊️ ${f.n} faleceu`,face:f.face,text:'A família toda se reuniu pra despedida.',choices:[{t:'🥀 Ir no velório'}]})}});s.kids.forEach(k=>k.age++);log(`📈 Inflação do ano: ${((Math.pow(1.0038,12)-1)*100).toFixed(1).replace('.',',')}%.`)}
  if(s.agi.alive&&s.agi.debt>0)s.agi.debt=Math.round(s.agi.debt*(1+agiRate()));
  if(s.galDebt>0)s.galDebt=Math.round(s.galDebt*1.05);
@@ -1222,22 +1159,15 @@ function takeV(mid){const c=memb(mid);if(!c||!c.v)return;s.vestInv.push(c.v);c.v
 function giveKit(mid){const c=memb(mid);if(!c||!s.items.kit)return;s.items.kit--;c.kits=(c.kits||0)+1;save();render()}
 function equipVest(l){if(l===s.vest)return;if(l&&!takeOne(s.vestInv,l))return;if(s.vest)s.vestInv.push(s.vest);s.vest=l;save();render()}
 function buyBag(i){const g=BAGS[i];if(i<=s.bag)return;if(s.rep<g.rep)return toast(`Precisa de ${g.rep} de respeito`);if(s.cash<P(g.c))return toast('Sem grana');s.cash-=P(g.c);s.bag=i;log(`${g.e} Comprou ${g.n} (cabe ${g.cap}).`);save();render()}
-const BUPS=[
- {id:'qg',n:'🏠 QG do bonde',d:'+3 vagas na equipe e +100 no esconderijo',c:40000,rep:45},
- {id:'olheiros',n:'👀 Olheiros nas bocas',d:'-30% de risco de batida',c:25000,rep:50},
- {id:'rede',n:'📱 Rede de clientes',d:'+2 encomendas no zap por mês',c:30000,rep:50},
- {id:'frota',n:'🛻 Frota de entrega',d:'manda mercadoria pras bocas sem risco e sem avião',c:60000,rep:55},
- {id:'contador',n:'🧾 Contador do bonde',d:'COAF tolera 3x mais depósito',c:30000,rep:55},
- {id:'escola',n:'🎯 Treino da tropa',d:'novos membros já chegam +1 estrela',c:35000,rep:60}
-];
+const BUPS=dados_armas_combate.BUPS;
 function buyBup(id){const u=BUPS.find(x=>x.id===id);if(!s.bonde||s.bups[id])return;if(s.rep<u.rep)return toast(`Precisa de ${u.rep} de respeito`);if(s.cash<P(u.c))return toast('Sem grana');s.cash-=P(u.c);s.bups[id]=true;gainRep(3);log(`👑 Bonde melhorou: ${u.n}.`);feed(`👑 ${s.bonde.n} tá crescendo.`);save();render()}
 function bondeLevel(){const b=s.bocas.length,t=s.terr.filter(x=>x==='EU').length,u=Object.keys(s.bups).length;return b>=5&&t>=3&&u>=4?['Comando','👑👑👑']:b>=3||t>=1||u>=2?['Tropa','👑👑']:['Bonde','👑']}
 function buyVest(i){const v=VESTS[i];if(s.cash<P(v.c)||s.rep<v.rep)return;s.cash-=P(v.c);if(s.vest<i){if(s.vest)s.vestInv.push(s.vest);s.vest=i}else s.vestInv.push(i);log(`🦺 Comprou ${v.n}.`);save();render()}
 function buyGran(){if(s.rep<35||s.cash<P(2500))return;s.cash-=P(2500);s.items.gran++;save();render()}
-const TL=[15000,40000,90000];
+const TL=dados_armas_combate.TL;
 function upTL(){const c=TL[s.tl];if(c==null||s.cash<P(c))return;s.cash-=P(c);s.tl++;gainRep(2);log(`🔫 Armou a tropa (nível ${s.tl}).`);save();render()}
 /* ================= FACÇÕES ================= */
-const RANKS=['Aviãozinho','Vapor','Gerente','Frente','Braço direito'];
+const RANKS=dados_faccoes.RANKS;
 function gTier(r){return r>=80?['🔥 Irmandade','var(--gr)']:r>=50?['🤝 Aliada','var(--gr)']:r>=15?['😐 Neutra','var(--ac)']:r>=-30?['😒 Desconfiada','#ff9f43']:['💢 Inimiga','var(--rd)']}
 const bossFaceG=g=>mkFace('boss'+g,GANGS[g].bf);
 function joinGang(g){if(s.aff)leaveAff(true);s.member=g;s.rank=0;s.gangRel[g]=clamp(s.gangRel[g]+20,-100);for(const o in s.gangRel)if(o!==g)s.gangRel[o]=clamp(Math.min(s.gangRel[o],-30),-100);gainRep(5);log(`🤝 Fechou com a ${GANGS[g].n}. Caixinha de ${fmt(P(1000))}/mês.`);feed(`🏴 Novo nome reforça a ${GANGS[g].n}.`);save();render()}
@@ -1516,10 +1446,7 @@ function renderStart(){
  <div class="card"><h3>💡 DICAS</h3><small>• ⏳ no meio passa 1 mês ou 1 ano.<br>• Abra uma boca, mande aviões e mercadoria. Ela vende sozinha.<br>• Respeito vem de vender, entregar encomenda, missão, treta e boca rodando.<br>• 🔎 Investigação em 100 = operação com mandado.<br>• Facções, chefes e NPCs são fictícios.</small></div></div>`;
 }
 function title(){
- const n=netWorth();
- if(s.bosses>=4)return'👑 Dono de Recife';if(s.pastorExit)return'🕊️ Saiu da vida pela fé';
- if(s.cause==='aposentou'&&n>=P(1e6))return'👑 Lenda que saiu por cima';
- if(n>=P(5e6))return'👑 Lenda de Pernambuco';if(n>=P(1e6))return'💎 Barão do Recife';if(n>=P(300000))return'💼 Patrão';if(n>=P(80000))return'🧢 Gerente da área';if(n>=P(15000))return'🛵 Avião experiente';if(n>=0)return'🚶 Zé ninguém';return'💀 Morreu devendo';
+ return tituloDaVida(netWorth(),{bosses:s.bosses,pastorExit:!!s.pastorExit,cause:s.cause},s?s.infl:1);
 }
 function renderEnd(){
  $('#app').innerHTML=`<div class="wrap anim"><div class="hero"><div style="display:flex;justify-content:center">${face(s.face,96,s.cause==='aposentou'?'ring':'dead')}</div><h1 style="font-size:26px;margin-top:10px">${esc(s.name)} ${esc(s.sn)}</h1><p>${DEATH[s.cause]}<br>Fim aos ${s.age} anos.</p></div>
@@ -1539,14 +1466,7 @@ if(typeof document!=='undefined'){
 
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ================= BONDES PARCEIROS ================= */
-const AFF={
- rato:{n:'Bonde do Rato',l:'Rato',lf:{g:'m',sk:2,acc:['cap','chain'],mo:3,hs:1},t:'merc',cut:.22,e:'📦',b:'Mercadoria',
-  d:'Manda 1.200+ unidades de mercadoria boa todo mês direto nas suas bocas (mais 450 por boca), atacado 25% mais barato e consignado grande. Fica com 22% do lucro das suas bocas.',q:'Material nunca falta pra quem é do Rato.'},
- crias:{n:'Crias da Torre',l:'Neném',lf:{g:'m',sk:4,acc:['bandana','earring'],mo:3,brow:1,hs:7},t:'armas',cut:.15,e:'🔫',b:'Armamento',
-  d:'Te arma na entrada (pistola + colete), manda uma arma nova a cada 3 meses e um soldado deles luta do seu lado nas tretas. Ainda manda 360+ un. de mercadoria por mês. Fica com 15%.',q:'Aqui ninguém anda desarmado.'},
- muralha:{n:'Bonde da Muralha',l:'Dona Zefa',lf:{g:'f',sk:3,old:true,acc:['chain','shades'],mo:3,hs:4},t:'prot',cut:.18,e:'🛡️',b:'Proteção',
-  d:'-35% de batida nas bocas, ninguém te cobra pedágio, a polícia esfria mais rápido e eles entram nas tretas com você. Ainda manda 360+ un. de mercadoria por mês. Fica com 18%.',q:'Quem é da Muralha dorme tranquilo.'}
-};
+const AFF=dados_faccoes.AFF;
 const affFace=id=>mkFace('aff'+id,AFF[id].lf);
 const canAff=()=>!s.aff&&!s.bonde&&!s.member;
 function affProposal(id,asked){
@@ -1626,11 +1546,11 @@ function corresCard(){
 
 // ===== v10: batidas com aviso, invasões anunciadas, propostas de facção =====
 const bossF=g=>mkFace('boss'+g,GANGS[g].bf);
-const GPROD={CM:'pedra',BDM:'po',TDM:'skunk',FL:'bala'};
+const GPROD=dados_mercado.GPROD;
 const arregoCost=b=>P(3000)+Math.round(((b.last&&b.last.rev)||0)*.15);
 const raidFalse=b=>(typeof isCop==='function'&&isCop()&&s.job.k==='pm'?.35:0)+.4+((b.up||{}).radio?.15:0)+(bocaCrew(b).some(c=>c.role==='gerente')?.1:0);
 const arregoOk=b=>.85+((b.up||{}).radio?.1:0);
-const RAIDM={pay:'💸 Arrego pago',empty:'📦 Boca esvaziada',crew:'🏃 Equipe vai vazar',risk:'🎲 Arriscando'};
+const RAIDM=dados_faccoes.RAIDM;
 function warnRaid(b){b.raidAt=s.month+1;b.raidMode=null;feed(`👀 Movimentação estranha da PM perto de ${PLACES[b.i].n}.`);
  showEvent({title:`🚨 Olheiro avisou: batida em ${PLACES[b.i].n}`,face:mkFace('olheiro'+b.id,{g:'m',acc:['cap'],mo:2,sh:3}),text:`"Patrão, a PM tá rondando a boca de ${PLACES[b.i].n}. Vão bater no próximo mês, certeza." Tem ${cnt(b.stock)} un. lá e ${bocaCrew(b).length} da equipe. Dá pra decidir agora ou depois na tela da boca.`,choices:raidChoices(b)})}
 function raidChoices(b){const c=arregoCost(b);return[
@@ -1736,8 +1656,8 @@ function ameacasCard(){const ws=s.city.wars.filter(w=>w.b==='EU'),ts=s.threats||
  return h+'</div>'}
 
 // ===== v10: carreira dentro de facção =====
-const CRANK=[{n:'Aviãozinho',e:'🛵',xp:0,rel:0,sal:800,pl:[1500,3000],cg:120},{n:'Vapor',e:'💨',xp:25,rel:10,sal:2000,pl:[4000,7000],cg:300},{n:'Gerente',e:'📋',xp:70,rel:25,sal:5000,pl:[10000,16000],cg:900},{n:'Frente',e:'🏴',xp:150,rel:40,sal:14000,pl:[25000,40000],cg:2400},{n:'Braço direito',e:'👑',xp:280,rel:60,sal:35000,pl:[55000,90000],cg:6000}];
-const FUNC={venda:{n:'🛒 Venda',d:'plantão rende +60%, carga maior'},cont:{n:'🔫 Contenção',d:'salário +50%, missões de guerra, +força'}};
+const CRANK=dados_faccoes.CRANK;
+const FUNC=dados_negocios.FUNC;
 const crk=()=>CRANK[Math.min(s.rank||0,CRANK.length-1)];
 const fSal=()=>P(crk().sal)*(s.func==='cont'?1.5:1);
 const FMIS={
@@ -1794,9 +1714,9 @@ function fxAnim(html,ms){if(typeof document==='undefined'||!document.body)return
 
 
 // ===== v10: viagem na hora + interações no mapa =====
-const RM=[9,10,15,16,17,18,19];
+const RM=dados_faccoes.RM;
 const tripD=i=>{const A0=PLACES[s.place],B0=PLACES[i];return Math.hypot(A0.x-B0.x,A0.y-B0.y)};
-const TRIP={bus:{n:'🚌 Ônibus',pc:.3,vc:.35},uber:{n:'🚖 Uber',pc:.12,vc:.12},car:{n:'🚗 Teu veículo',pc:.25,vc:.2},ape:{n:'🚶 A pé',pc:.35,vc:.5}};
+const TRIP=dados_cidade.TRIP;
 function tripCost(i,m){if(typeof perk==='function'&&(perk('motoapp')||perk('moto')||perk('motoboy'))&&m!=='uber')return 0;const d=tripD(i),far=RM.includes(i)!==RM.includes(s.place)||d>120;
  if(m==='ape')return 0;if(m==='bus')return P(far?5.9:4.3);if(m==='uber')return P(Math.round(9+d*.25));if(m==='car')return P(Math.round(4+d*.12));return 0}
 const canWalk=i=>tripD(i)<70;
@@ -1846,7 +1766,7 @@ Object.assign(CAREERS,{
  personal:{n:'Academia em Boa Viagem',e:'🏋️',lv:['Instrutor','Personal trainer','Dono da academia'],pay:[2200,5200,11000],boss:'Dona Márcia',bf:'f1',req:()=>s.edu.fac.edf,why:'Educação Física'},
  engenheiro:{n:'Construtora',e:'🏗️',lv:['Engenheiro júnior','Engenheiro pleno','Engenheiro sênior','Diretor de obras'],pay:[6800,10500,15500,24000],boss:'Eng. Paulo',bf:'obra',req:()=>s.edu.fac.eng,why:'Engenharia Civil'},
  medico:{n:'Hospital / UPA',e:'🥼',lv:['Médico plantonista','Médico residente','Médico especialista','Diretor clínico'],pay:[14000,18000,30000,45000],boss:'Dra. Patrícia',bf:'doc',req:()=>s.edu.fac.med,why:'Medicina'}});
-const QUIZ=[['Quanto é 15% de 200?',['30','20','15'],0],['Capital de Pernambuco?',['Olinda','Recife','Caruaru'],1],['7 × 8 = ?',['54','56','64'],1],['Qual rio corta o Recife?',['São Francisco','Capibaribe','Amazonas'],1],['Raiz quadrada de 144?',['12','14','11'],0],['Plural de "cidadão"?',['cidadões','cidadãos','cidadães'],1],['Quem escreveu "Vidas Secas"?',['Graciliano Ramos','Machado de Assis','Jorge Amado'],0],['Água ferve a quantos °C (ao nível do mar)?',['90','100','120'],1],['Se 3 camisas custam R$ 90, 5 custam:',['R$ 120','R$ 150','R$ 180'],1],['Fórmula da água?',['CO2','H2O','O2'],1],['Ano da Independência do Brasil?',['1822','1889','1500'],0],['Ritmo pernambucano dos carnavais:',['Frevo','Samba-enredo','Axé'],0],['20% de desconto em R$ 50 dá:',['R$ 40','R$ 30','R$ 45'],0],['Maior planeta do sistema solar?',['Terra','Júpiter','Marte'],1],['"Mas" na frase "Estudei, mas não passei" indica:',['adição','oposição','conclusão'],1],['Área de um quadrado de lado 6?',['24','36','12'],1],['O que é PIB?',['Soma das riquezas produzidas','Imposto federal','Taxa de juros'],0],['Juros de 10% ao mês sobre R$ 1.000 em 1 mês:',['R$ 100','R$ 10','R$ 1.100'],0],['Quem pintou o Abaporu?',['Tarsila do Amaral','Portinari','Romero Britto'],0],['Mangue Beat surgiu com:',['Chico Science','Luiz Gonzaga','Alceu Valença'],0]];
+const QUIZ=dados_faccoes.QUIZ;
 function enroll(t,k,ead,via){
  const e=s.edu;if(e.cur)return toast('Você já tá estudando. Termine ou tranque primeiro.');if((t==='livre'&&!LIVRES[k])||(t==='tec'&&!TECS[k])||(t==='fac'&&!FACS[k]))return;
  if(t==='eja'){e.cur={t,k:'eja',n:'Supletivo (EJA)',m:0,dur:6,cost:0,nota:60}}
@@ -1904,18 +1824,9 @@ function itemSheet(id,where){const p=prod(id),o=where==='inv'?s.inv:where==='cas
  return h+`<div class="btns">${acts.join('')}</div><div class="btns" style="margin-top:10px">${B('⬅️ Voltar','openSheet(estoqueSheet)',0,'alt')}</div>`}
 
 // ===== v11: investimentos, negócios, lavagem, limpar a ficha =====
-const INVS={
- selic:{n:'🏛️ Tesouro Selic',d:'~1,2% ao mês · tira quando quiser',r:.012,v:0},
- lci:{n:'🏡 LCI/LCA (sem IR)',d:'~1,15% ao mês · trava 3 meses',r:.0115,v:0,lock:3},
- cdb:{n:'📈 CDB 130% do CDI',d:'~1,5% ao mês · trava 12 meses',r:.015,v:0,lock:12},
- prev:{n:'🧓 Previdência privada',d:'~1,35% ao mês · trava 24 meses',r:.0135,v:.004,lock:24},
- multi:{n:'🧭 Multimercado',d:'~1,4% ao mês · oscila pouco',r:.014,v:.02},
- fii:{n:'🏢 Fundos imobiliários',d:'~1% de aluguel/mês na conta + cota oscila',r:.003,v:.03,div:.01},
- acoes:{n:'📊 Ações (Ibovespa)',d:'média +1,5%/mês, mas oscila forte',r:.015,v:.07},
- cripto:{n:'₿ Bitcoin',d:'média +2,5%/mês, pode dobrar ou derreter',r:.025,v:.18},
- priv:{n:'💎 Private banking',d:'~1,8% ao mês · só com R$ 1 mi+ investido',r:.018,v:.01,min:1000000}};
-const PROPS=[{k:'kit',n:'Kitnet no Ibura',e:'🏚️',c:90000,rent:750},{k:'apto',n:'Apê no Pina',e:'🏢',c:280000,rent:2000},{k:'sala',n:'Sala comercial na Boa Vista',e:'🏬',c:420000,rent:3200},{k:'casa',n:'Casa de praia em Porto de Galinhas',e:'🏖️',c:900000,rent:7500},{k:'galpao',n:'Galpão logístico em Jaboatão',e:'🏭',c:1600000,rent:13000}];
-const BIZ=[{k:'barb',n:'Barbearia',e:'💈',c:60000,luc:4500,lav:30000},{k:'lanch',n:'Lanchonete',e:'🍔',c:120000,luc:9000,lav:60000},{k:'acad',n:'Academia',e:'🏋️',c:250000,luc:16000,lav:120000},{k:'dist',n:'Distribuidora de bebidas',e:'🍺',c:400000,luc:26000,lav:200000},{k:'posto',n:'Posto de gasolina',e:'⛽',c:1500000,luc:80000,lav:600000},{k:'loja',n:'Loja de carros',e:'🚘',c:3000000,luc:150000,lav:1200000}];
+const INVS=dados_faccoes.INVS;
+const PROPS=dados_faccoes.PROPS;
+const BIZ=dados_faccoes.BIZ;
 const gs=()=>{s.iv=s.iv||{};s.props=s.props||{};s.biz=s.biz||{};return s};
 const ivTot=()=>{gs();return Object.values(s.iv).reduce((a,x)=>a+(x.v||0),0)};
 const propsTot=()=>{gs();return PROPS.reduce((a,p)=>a+(s.props[p.k]||0)*P(p.c)*(s.propV||1),0)};
@@ -1962,7 +1873,7 @@ WEAP.push(
  {n:'Uzi',p:34,c:26000,rep:40,d:[13,22],acc:.58,hv:2,e:'💥',auto:1},
  {n:'AK-47',p:50,c:75000,rep:60,d:[24,38],acc:.7,hv:3,e:'🎯',auto:1},
  {n:'Fuzil .50',p:68,c:190000,rep:85,d:[40,65],acc:.68,hv:3,e:'🎯'});
-const WX={4:{mag:6},5:{mag:15},6:{mag:13},7:{mag:5,spread:1},8:{mag:30,auto:1},9:{mag:30,auto:1},10:{mag:20},12:{mag:7},13:{mag:6},14:{mag:2},15:{mag:30},16:{mag:32},17:{mag:30},18:{mag:10}};
+const WX=dados_armas_combate.WX;
 WEAP.forEach((w,i)=>{Object.assign(w,WX[i]||{});if(!w.mag)w.mag=w.hv?12:0});
 VESTS.push({n:'Colete nível III-A',r:.6,c:16000,rep:45});
 CARS.push(
@@ -1979,14 +1890,14 @@ HOUSES.push(
  {n:'Casarão em Olinda',e:'🏛️',buy:650000,stash:600,hp:1.7,rep:4,at:15,bills:700},
  {n:'Sítio em Aldeia',e:'🌳',buy:1100000,stash:1500,hp:2,rep:10,at:10,bills:1500},
  {n:'Cobertura em Boa Viagem',e:'🌇',buy:3200000,stash:900,hp:3,rep:25,at:3,bills:6000});
-const HUP={cofre:{n:'🔒 Cofre escondido',d:'+50% de esconderijo, polícia acha menos',c:12000},cam:{n:'📹 Câmeras e olheiro',d:'-50% de chance de batida em casa',c:8000},seg:{n:'🕶️ Segurança na porta',d:'-calor e ninguém te pega em casa',c:20000,m:3500},lazer:{n:'🏊 Piscina e churrasqueira',d:'+humor todo mês',c:35000,own:1},blind:{n:'🛡️ Portão blindado',d:'operação da polícia demora mais pra entrar (+fuga)',c:30000,own:1}};
+const HUP=dados_negocios.HUP;
 const hup=()=>{s.hup=s.hup||{};if(s.hupH!==s.house){s.hup={};s.hupH=s.house}return s.hup};
 function buyHup(k){const U=HUP[k],H=hup();if(H[k])return;if(U.own&&!s.houseOwned&&HOUSES[s.house].rent)return toast('Só em casa própria');if(avail()<P(U.c))return toast('Sem grana');payAny(P(U.c));H[k]=1;log(`🏠 Instalou ${U.n} em casa.`);save();render()}
 function monthlyHouse(){const H=hup();if(H.seg){if(avail()>=P(HUP.seg.m)){payAny(P(HUP.seg.m));s.heat=clamp(s.heat-3)}else{H.seg=0;log('🕶️ Sem grana pro segurança.')}}if(H.lazer)s.happy=clamp(s.happy+4)}
 function houseCard(){const Hs=HOUSES[s.house],H=hup();return`<div class="card"><h3>🏠 MINHA CASA</h3><div class="nrow"><div style="font-size:46px">${Hs.e}</div><div class="nb"><b>${Hs.n}</b><small>${s.houseOwned?'🔑 Própria':Hs.rent?`📄 Alugada · ${fmt(P(Hs.rent))}/mês`:'👨‍👩‍👧 Da família'} · 📍 ${PLACES[Hs.at].n}</small><small>📦 Esconderijo ${cnt(s.stash)}/${stashCap()} · 😊 conforto ${Hs.hp} · 💡 contas ${fmt(P(Hs.bills))}</small></div></div>
  <h3 class="sh3">🔧 MELHORIAS</h3>${Object.keys(HUP).map(k=>{const U=HUP[k],lock=U.own&&!s.houseOwned;return A(`${U.n}${H[k]?' ✅':''}`,`${U.d} · ${fmt(P(U.c))}${U.m?` + ${fmt(P(U.m))}/mês`:''}${lock?' · 🔒 casa própria':''}`,H[k]?'':B('Instalar',`buyHup('${k}')`,lock||avail()<P(U.c),'alt'))}).join('')}<small>Melhoria fica na casa: se mudar, perde.</small></div>`}
 // recrutamento
-const CTRAITS=[['🧊 Frio','mira +2 em treta',{aim:2}],['🔥 Esquentado','força +2, lealdade -10',{str:2,loy:-10}],['🗣️ Lábia','vende +25%',{sales:3}],['🎖️ Ex-militar','mira +3, força +2',{aim:3,str:2}],['🏍️ Motoqueiro','vende +15%, foge melhor',{sales:2}],['👀 Olheiro','menos batida onde trabalha',{eye:1}],['🐍 Duas caras','lealdade escondida baixa',{loy:-25}],['🤝 Fiel','lealdade +20',{loy:20}],['🧠 Cabeça','gerente melhor',{sales:2,aim:1}],['💪 Brutamonte','força +4',{str:4}]];
+const CTRAITS=dados_negocios.CTRAITS;
 function mkCand(){const used=[...s.crew,...(s.cands||[])].map(c=>c.n),free=NICKS.filter(k=>!used.some(u=>u.includes('"'+k+'"'))),g=Math.random()<.8?'m':'f',fn=pick(g==='m'?MN:FN),nick=pick(free.length?free:NICKS);
  const tier=Math.random()<.08?2:Math.random()<.3?1:0,skill=Math.min(5,ri(1,3)+tier+(s.rep>40?1:0)+(s.bups&&s.bups.escola?1:0));
  const tr=CTRAITS[ri(0,CTRAITS.length-1)],x=tr[2],aim=Math.min(10,ri(2,7)+(x.aim||0)+tier),str=Math.min(10,ri(2,7)+(x.str||0)+tier),sales=Math.min(10,ri(2,7)+(x.sales||0)+tier);
@@ -2003,8 +1914,8 @@ function candRow(c){return`<div class="cand">${face(c.face,46)}<div class="nb"><
 function hireSheet(id){const c=s.cands.find(x=>x.id===id);if(!c)return'';return`<div class="sh-hero" style="--hc:#3b2f5a">${face(c.face,68)}<div><b>${esc(c.n)}</b><small>${c.tr} · ${c.trd}</small></div></div><div class="stcs big">${st('🎯 Mira',c.aim)}${st('💪 Força',c.str)}${st('🗣️ Lábia',c.sales)}</div><small style="display:block;margin:8px 0">Contratar por ${fmt(c.fee)} como:</small><div class="btns">${Object.keys(ROLES).map(r=>B(`${ROLES[r].e} ${ROLES[r].n}${r===c.role?' ⭐':''}`,`hireCand('${id}','${r}')`,s.cash<c.fee||(r==='gerente'&&c.skill<3)||(r==='repr'&&c.skill<2),r===c.role?'':'alt')).join('')}</div><small>Gerente precisa de ⭐3+. A estrela marca a função que ele prefere.</small>`}
 
 // ===== v11: combate moderno =====
-const ETY={normal:{n:'',e:''},atirador:{n:'Atirador',e:'🎯',acc:.12},tanque:{n:'Parrudo',e:'🛡️',hp:1.45},rapido:{n:'Liso',e:'💨',dodge:.18},doido:{n:'Doidão',e:'🔥',dmg:1.3,acc:-.08}};
-const INTS={atk:{e:'🔫',t:'vai atirar'},aim:{e:'🎯',t:'mirando (dano alto)'},cover:{e:'🧱',t:'na cobertura'},rush:{e:'⚡',t:'vai partir pra cima'}};
+const ETY=dados_armas_combate.ETY;
+const INTS=dados_armas_combate.INTS;
 
 // ===== v11: ficha criminal, domínio de área, eventos de boca, fábrica =====
 // ---------- ficha na prisão ----------
@@ -2059,10 +1970,7 @@ function bocaEvent(b){const P0=PLACES[b.i].n,cr=bocaCrew(b),av=cr.filter(c=>c.ro
  const pool=E.map(f=>f()).filter(Boolean);if(pool.length)showEvent(pick(pool))}
 function monthlyBocaEv(prison){if(prison)return;s.bocas.forEach(b=>{if(Math.random()<.18)bocaEvent(b)})}
 // ---------- FÁBRICA ----------
-const LABS={estufa:{n:'🌿 Estufa hidropônica',p:['skunk','maconha','haxixe'],c:150000,cap:6000,uc:.16,fix:7000,rep:40},
- cozinha:{n:'🪨 Cozinha de pedra',p:['pedra'],c:300000,cap:10000,uc:.18,fix:12000,rep:50},
- sint:{n:'💊 Lab de sintéticos',p:['bala','doce','lolo'],c:450000,cap:6000,uc:.2,fix:15000,rep:55},
- refino:{n:'❄️ Refino',p:['po'],c:800000,cap:4000,uc:.22,fix:24000,rep:65}};
+const LABS=dados_negocios.LABS;
 const LVM=[1,1.8,3,4.5,6.5],fabOn=()=>s.rep>=40||s.bocas.length>=2||!!(s.fab&&Object.keys(s.fab.labs||{}).length);
 const fab=()=>{s.fab=s.fab||{labs:{},stock:{},cost:{},ct:[],offers:[],last:null};return s.fab};
 const labCap=k=>{const L=fab().labs[k];return L?Math.round(LABS[k].cap*LVM[L.lvl-1]):0};
@@ -2070,7 +1978,7 @@ const labSt=L=>{L.st=L.st||{quim:0,seg:0,ger:0};return L.st};
 const labUC=(k,pid)=>{const L=fab().labs[k];return Math.round(mid(pid)*LABS[k].uc*(L&&L.lvl>=3?.85:1)*(L?1-.07*labSt(L).quim:1)*(fab().insumo?.85:1))};
 const labQ=k=>{const L=fab().labs[k];return L?Math.min(1,.7+.1*labSt(L).quim+(L.lvl>=4?.05:0)):.7};
 const labPM=k=>.9+(labQ(k)-.7)*.8;
-const LSTAFF={quim:{n:'🧑‍🔬 Químico',d:'-7% custo, +qualidade (preço maior)',sal:6000,max:3},seg:{n:'🕶️ Segurança',d:'-20% de chance da PF',sal:3000,max:3},ger:{n:'🧑‍💼 Gerente de produção',d:'testa de ferro: a PF não chega em ti',sal:9000,max:1}};
+const LSTAFF=dados_negocios.LSTAFF;
 const labSal=k=>{const L=fab().labs[k];if(!L)return 0;const S=labSt(L);return Object.keys(LSTAFF).reduce((a,r)=>a+S[r]*P(LSTAFF[r].sal),0)};
 const hasFach=()=>!!(s.emp&&s.emp.some(e=>['dist','posto','loja'].includes(e.k)));
 const labAdm=k=>{const L=fab().labs[k];if(!L)return 0;const S=labSt(L);return Math.min(100,15+S.seg*15+S.ger*30+(L.seg?15:0)+(hasFach()?10:0))};
@@ -2150,10 +2058,9 @@ function blindCard(){const P0=blindParts(),b=blindPct();return`<div class="card"
  ${A(`🧍 Testa de ferro (${s.laranjas||0}/3)`,`bota bens e empresas no nome de outro · ${fmt(P(25000))} + ${fmt(P(2000))}/mês`,B('Arranjar','buyLaranja()',(s.laranjas||0)>=3||avail()<P(25000),'alt'))}</div>`}
 function buyLaranja(){if((s.laranjas||0)>=3)return;if(avail()<P(25000))return toast('Sem grana');payAny(P(25000));s.laranjas=(s.laranjas||0)+1;log('🧍 Arranjou um testa de ferro pra botar coisa no nome dele.');save();render()}
 // ---------- EMPRESAS ----------
-const EMPT={barb:{n:'Barbearia',e:'💈',c:60000,fat:18000,mg:.25},lanch:{n:'Lanchonete',e:'🍔',c:120000,fat:45000,mg:.2},acad:{n:'Academia',e:'🏋️',c:250000,fat:70000,mg:.23},dist:{n:'Distribuidora de bebidas',e:'🍺',c:400000,fat:160000,mg:.16},posto:{n:'Posto de gasolina',e:'⛽',c:1500000,fat:600000,mg:.13},loja:{n:'Loja de carros',e:'🚘',c:3000000,fat:1000000,mg:.15},
- trans:{n:'Transportadora',e:'🚚',c:900000,fat:300000,mg:.14},constr:{n:'Construtora',e:'🏗️',c:2000000,fat:700000,mg:.17},boate:{n:'Boate',e:'🪩',c:700000,fat:220000,mg:.24}};
-const MKT={off:{n:'Sem marketing',f:1,c:0},local:{n:'Panfleto e Insta',f:1.1,c:.02},pesado:{n:'Marketing pesado',f:1.25,c:.05}};
-const PRC={barato:{n:'Barato',f:1.15,m:-.05},normal:{n:'Normal',f:1,m:0},caro:{n:'Premium',f:.88,m:.06}};
+const EMPT=dados_negocios.EMPT;
+const MKT=dados_mercado.MKT;
+const PRC=dados_mercado.PRC;
 function empInit(){s.emp=s.emp||[];if(s.biz&&!s.bizMig){s.bizMig=1;for(const k in s.biz)for(let n=0;n<s.biz[k];n++)if(EMPT[k==='dist'?'dist':k])s.emp.push(newEmp(k));}s.econ=s.econ||1;return s.emp}
 const newEmp=k=>({id:'e'+s.uid++,k:k==='dist'?'dist':k,lvl:1,mkt:'off',prc:'normal',gest:0,m:0,last:null,hist:[],mod:null});
 const empFat=e=>{const T=EMPT[e.k];return P(T.fat)*(1+.4*(e.lvl-1))*MKT[e.mkt].f*PRC[e.prc].f};
@@ -2171,7 +2078,7 @@ function empEvent(e){const T=EMPT[e.k],f=empFat(e),E=[
  {title:`💼 Proposta de compra`,text:`Um empresário quer comprar tua ${T.n} por ${fmt(Math.round(P(T.c)*(1.2+.2*e.lvl)))}.`,choices:[{t:'🤝 Vender',fn:()=>{s.bk.conta+=Math.round(P(T.c)*(1.2+.2*e.lvl));s.emp=s.emp.filter(x=>x!==e);log(`🤝 Vendeu ${T.n} com lucro.`)}},{t:'🙅 Não vendo'}]}];
  const ev=pick(E);if(e.gest){const c=ev.choices[0];c.fn&&c.fn();log(`🧑‍💼 O gerente da ${T.n} resolveu: ${ev.title.replace(/^\S+ /,'')}.`)}else showEvent(ev)}
 // ---------- LUXO e GARAGEM ----------
-const LUX=[{k:'cordao',n:'Cordão de ouro 18k',e:'📿',c:35000,rep:3,hp:1},{k:'rolex',n:'Rolex Submariner',e:'⌚',c:95000,rep:5,hp:2},{k:'jet',n:'Jet ski',e:'🌊',c:90000,rep:4,hp:3,mt:.01},{k:'lancha',n:'Lancha 32 pés',e:'🛥️',c:650000,rep:10,hp:5,mt:.01},{k:'heli',n:'Helicóptero',e:'🚁',c:4800000,rep:25,hp:8,mt:.008}];
+const LUX=dados_bens_investimentos.LUX;
 function buyLux(k,how){const L=LUX.find(x=>x.k===k),v=P(L.c);if(how==='conta'){if(s.bk.conta<v)return toast('Sem saldo');s.bk.conta-=v}else{if(s.cash<v)return toast('Sem dinheiro vivo');s.cash-=v;s.heat=clamp(s.heat+v/12000)}s.lux=s.lux||{};s.lux[k]=(s.lux[k]||0)+1;gainRep(L.rep);s.happy=clamp(s.happy+L.hp*3);log(`${L.e} Comprou ${L.n}!`);feed(`${L.e} ${s.name} apareceu com ${L.n} novo.`);save();render()}
 function sellLux(k){const L=LUX.find(x=>x.k===k);if(!s.lux||!s.lux[k])return;s.lux[k]--;s.bk.conta+=Math.round(P(L.c)*.7);log(`🏷️ Vendeu ${L.n}.`);save();render()}
 const luxTot=()=>LUX.reduce((a,L)=>a+((s.lux||{})[L.k]||0)*P(L.c)*.7,0);
@@ -2186,7 +2093,7 @@ function rankCard(compact){const R=rankData(),mx=Math.max(1,...R.map(r=>r.pts)),
  return`<div class="card"><h3>🏆 RANKING DAS FACÇÕES</h3>${R.map((r,k)=>`<div class="rk ${r.g==='EU'||r.g===s.member?'me':''}"><span class="pos">${med[k]||k+1+'º'}</span><div class="nb"><b style="color:${r.c}">${esc(r.n)}${r.g===s.member?' (tua)':''}</b><div class="rel" style="width:100%"><div style="width:${r.pts/mx*100}%;background:${r.c}"></div></div>${compact?'':`<small>🗺️ ${r.bs} bairros · ⏳ ~${r.tm} meses de domínio · 💰 ~${fmt(r.luc)}/mês</small>`}</div><b class="pts">${r.pts}<small>pts</small></b></div>`).join('')}<small>Pontos = bairros dominados, tempo segurando cada um, perigo e riqueza da área, força da tropa. Lucro é estimativa.</small></div>`}
 // ---------- RUA em sub-abas ----------
 let rsub='geral';
-const RSUBS=[['geral','📋','Geral'],['equipe','👥','Equipe'],['arsenal','🎒','Arsenal'],['faccoes','🏴','Facções'],['bonde','👑','Bonde']];
+const RSUBS=dados_ui.RSUBS;
 function orgBoard(){const G=[['escolta','🛡️ Escolta (luta contigo)'],['livre','💤 Livres'],...s.bocas.map(b=>[b.id,`🏪 Boca ${PLACES[b.i].n}`]),...s.terr.map((g,i)=>g==='EU'?['T'+i,`🏴 Guarda ${PLACES[i].n}`]:null).filter(Boolean)];
  let h=`<div class="card"><h3>🗂️ ORGANIZAÇÃO DA EQUIPE</h3><small>Toque em alguém pra mover ou ver a ficha.</small>`;
  G.forEach(([loc,t])=>{const ms=s.crew.filter(c=>c.loc===loc);h+=`<div class="org"><div class="orgh">${t}<i>${ms.length}</i></div><div class="orgm">${ms.length?ms.map(c=>`<div class="orgc" onclick="openSheet(()=>moveSheet('${c.id}'))">${face(c.face,30)}<span>${ROLES[c.role].e} ${esc(c.n.split(' ')[0])}<small>💪${mPow(c)} ❤️${Math.round(c.hp??100)}</small></span></div>`).join(''):'<small>ninguém</small>'}</div></div>`});
@@ -2222,7 +2129,7 @@ function chainFall(){const pool=s.crew.filter(c=>c.role==='repr').concat(s.crew.
 function monthlyPresos(){s.presos=(s.presos||[]).filter(p=>{if(p.until>s.month)return true;log(`🚪 ${p.n} saiu da cadeia.`);if(p.loy>=50&&s.crew.length<crewMax()){s.crew.push({id:'m'+s.uid++,n:p.n,face:p.face,role:'soldado',loc:'livre',loy:p.loy+10,skill:3,m:0,w:0,v:0,kits:0,hp:100,kills:0,fights:0});log(`🤝 ${p.n} voltou pra equipe, mais fiel ainda.`)}return false})}
 
 // ===== v13: personagens novos (mais detalhe e carisma) =====
-const IRIS=['#3b2412','#5a3a1c','#2a1a10','#6b4a22','#3f5a2a','#2f4a6a'];
+const IRIS=dados_arte.IRIS;
 // ---------- ícones das armas ----------
 const WM='#c9ced6',WD='#7d8592',WW='#8a5a2b',WB='#2b2f36';
 const WSVG={
@@ -2255,7 +2162,7 @@ function cells(){if(_cells)return _cells;const B=[[-30,-40],[340,-40],[340,430],
   P=clipPoly(P,1,.075,253);
   P=clipPoly(P,-1,0,0-(-12));P=clipPoly(P,1,0,300);P=clipPoly(P,0,-1,25);P=clipPoly(P,0,1,400);
   const d=Math.min(70,Math.max(...P.map(p=>Math.hypot(p[0]-A.x,p[1]-A.y))));P=P.map(p=>{const dx=p[0]-A.x,dy=p[1]-A.y,L=Math.hypot(dx,dy);return L>d?[A.x+dx/L*d,A.y+dy/L*d]:p});return P});return _cells}
-const LAYERS={fac:{n:'🏴 Facções'},perigo:{n:'⚠️ Perigo'},pol:{n:'👮 Polícia'},preco:{n:'💲 Preço'},eu:{n:'📍 Meu corre'}};
+const LAYERS=dados_cidade.LAYERS;
 function cellCol(i){const g=s.terr[i];
  if(mLayer==='fac')return g?gCol(g):'#3a3f4c';
  if(mLayer==='perigo'){const v=effDg(i)/5;return`hsl(${120-v*120},65%,${30+v*10}%)`}
@@ -2376,16 +2283,7 @@ function tabDiario(){
 
 // ===== v14: polícia de verdade, porte de arma, benefícios por profissão =====
 const isCop=()=>s.job&&['pm','gm','delegado'].includes(s.job.k);
-const PERKS={
- pm:['🔫 Porte funcional: anda armado sem rodar','🧊 Calor esfria 2x mais rápido','🪪 Mostra a funcional na blitz','🚔 Avisado de toda operação nas tuas bocas','🎯 Operações valem promoção e bônus'],
- gm:['🔫 Porte funcional','🧊 Calor esfria 1,5x mais rápido','🪪 Mostra a funcional na blitz'],
- vigilante:['🔫 Porte em serviço (calibre .38/9mm)','🧊 Calor esfria um pouco mais'],segvip:['🔫 Porte em serviço','💪 +10 de força nas tretas'],
- advogado:['⚖️ Se rodar, pena -40%','🛡️ Teus representantes seguram mais a bronca'],
- medico:['🏥 Hospital de graça e recupera mais','🩹 Kit médico pela metade do preço'],enfermeiro:['🏥 Hospital de graça','🩹 Kit médico mais barato'],tecenf:['🩹 Kit médico mais barato'],
- contador:['🧼 Lavagem com taxa de 5%','📈 Empresas lavam +30%'],admin:['🧼 Lavagem com taxa de 7%'],
- motoapp:['🚗 Viagens de graça','🏃 Foge melhor de blitz'],moto:['🏍️ Viagens de graça','🏃 Foge melhor'],motoboy:['🏍️ Viagens de graça'],
- mecanico:['🔧 Tunar, fundo falso e blindar pela metade'],dev:['💻 Lavagem por cripto: doleiro cobra 12%'],
- logistica:['🚚 Logística da fábrica sem risco de apreensão'],portuario:['🚢 Exportação com risco menor (4%)']};
+const PERKS=dados_trampo_estudos.PERKS;
 const perk=k=>s.job&&s.job.k===k;
 function heatPerk(){if(perk('pm'))s.heat=clamp(s.heat-Math.max(6,s.heat*.25));else if(perk('gm'))s.heat=clamp(s.heat-Math.max(4,s.heat*.15));else if(perk('vigilante')||perk('segvip'))s.heat=clamp(s.heat-3)}
 const armedOk=()=>isCop()||(s.porte&&s.porte.ok&&WEAP[s.weapon].hv<=1)||((perk('vigilante')||perk('segvip'))&&[4,5,12].includes(s.weapon));
@@ -2406,18 +2304,10 @@ function perksCard(){const k=s.job&&s.job.k,L=k&&PERKS[k];const pr=s.porte;
 const strip=t=>String(t).replace(/^\S+\s/,'');
 // ===== v15: RELACIONAMENTOS VIVOS =====
 // ---------- base de personalidade ----------
-const PPERS={
- carinhosa:{n:'💗 Carinhosa',d:'gosta de atenção e carinho',acc:45,likes:['carinho','talk'],gift:'flores'},
- ciumenta:{n:'😤 Ciumenta',d:'desconfia de tudo, precisa de presença',acc:40,likes:['talk','jantar'],gift:'joia',ciume:70},
- ambiciosa:{n:'💎 Ambiciosa',d:'quer crescer na vida e curte luxo',acc:65,likes:['viagem','jantar'],gift:'joia'},
- festeira:{n:'🎉 Festeira',d:'ama rolê, praia e baile',acc:70,likes:['role','viagem'],gift:'perfume'},
- religiosa:{n:'🙏 Religiosa',d:'valoriza família e caminho certo',acc:10,likes:['talk','familia'],gift:'flores'},
- tranquila:{n:'🌿 Tranquila',d:'paz acima de tudo, odeia confusão',acc:30,likes:['carinho','cinema'],gift:'perfume'},
- estudiosa:{n:'📚 Estudiosa',d:'foco nos estudos e no futuro',acc:20,likes:['talk','cinema'],gift:'celular'},
- bandida:{n:'🔥 Da pista',d:'cresceu na quebrada, entende o corre',acc:90,likes:['role','jantar'],gift:'joia'}};
+const PPERS=dados_pessoas.PPERS;
 const SONHOS=[['casa','🏠 ter uma casa própria',()=>s.houseOwned],['viajar','✈️ conhecer outro país',()=>(s.partner||{}).eur],['filho','👶 ser mãe/pai',()=>s.kids.some(k=>k.mae===(s.partner||{}).n)],['negocio','🏪 ter um negócio',()=>(s.emp||[]).length>0],['estudo','🎓 fazer faculdade',()=>(s.partner||{}).fac],['casar','💍 casar de véu e grinalda',()=>(s.partner||{}).married]];
-const PJOBS=['vendedora numa loja do shopping','técnica de enfermagem','cabeleireira','professora','atendente de telemarketing','estudante','caixa de supermercado','manicure','recepcionista','autônoma (vende no Insta)'];
-const MJOBS=['vendedor numa loja do shopping','técnico de enfermagem','barbeiro','professor','atendente de telemarketing','estudante','caixa de supermercado','mecânico','recepcionista','autônomo (vende no Insta)'];
+const PJOBS=dados_pessoas.PJOBS;
+const MJOBS=dados_pessoas.MJOBS;
 const mood=v=>v>=75?'😄 Feliz':v>=50?'🙂 De boa':v>=30?'😕 Chateada':'😠 Irritada';
 const moodM=(p,v)=>{const t=mood(v);return p.g==='m'?t.replace('Chateada','Chateado').replace('Irritada','Irritado'):t};
 const ao=p=>p.g==='f'?'a':'o';
@@ -2464,8 +2354,8 @@ function revealCrime(){if(!s.partner)return;const p=relInit(s.partner,'par');p.s
  else{p.rel=clamp(p.rel-25);p.mood=10;remember(p,'descobriu que tu é do crime');showEvent({title:'💔 Ultimato',face:p.face,text:`<div class="speech">"Ou tu larga essa vida, ou eu vou embora."</div>`,choices:[{t:'🕊️ "Vou largar"',fn:()=>{p.promise=s.month;p.ult=s.month+6;p.rel=clamp(p.rel+15);log(`💔 Prometeu pra ${p.n} sair do crime em 6 meses.`)}},{t:'💔 "Não vou largar"',fn:()=>{breakUp('não aceitou tu no crime')}}]})}
  save();render()}
 // ---------- ações do casal ----------
-const GIFTS={flores:['💐 Flores',150],perfume:['🧴 Perfume',450],joia:['💍 Joia',2500],celular:['📱 Celular novo',5000]};
-const TRIPS={pg:['🏖️ Porto de Galinhas',3500],noronha:['🐢 Fernando de Noronha',16000],gramado:['🍷 Gramado',9000],eur:['🗼 Europa',65000]};
+const GIFTS=dados_pessoas.GIFTS;
+const TRIPS=dados_cidade.TRIPS;
 function parDo(a,x){if(!s.partner)return;const p=relInit(s.partner,'par');const P0=PPERS[p.pers],like=P0.likes.includes(a),R=(d,m)=>{p.rel=clamp(p.rel+d*(like?1.5:1));p.mood=clamp(p.mood+(m??d)*(like?1.5:1));p.attM=s.month};
  const k='pd_'+a;if(['carinho','jantar','cinema','role','familia'].includes(a)&&once(k))return toast('Já fizeram isso esse mês');
  switch(a){
@@ -2491,8 +2381,8 @@ function breakUp(why){const p=s.partner;if(!p)return;const kids=s.kids.filter(k=
  if(kids.length){s.pensao=(s.pensao||0)+kids.length;kids.forEach(k=>{k.guard='mae';k.rel=clamp(k.rel-10)});log(`⚖️ As crianças ficaram com ${p.n}. Pensão de ${fmt(P(900)*kids.length)}/mês.`)}
  (s.exes=s.exes||[]).push({n:p.n,face:p.face,m:s.month});save();render()}
 // ---------- filhos ----------
-const KPERS=['🧠 Esperto','😇 Calmo','🔥 Agitado','🎨 Criativo','⚽ Atleta','🤪 Bagunceiro','💬 Falante','🫣 Tímido'];
-const KTAL=[['futebol','⚽ futebol'],['estudo','📚 estudo'],['musica','🎤 música'],['arte','🎨 desenho'],['tech','💻 tecnologia'],['luta','🥊 luta']];
+const KPERS=dados_pessoas.KPERS;
+const KTAL=dados_pessoas.KTAL;
 const kidAge=k=>{if(k.bm==null)k.bm=s.month-(k.age||0)*12;return Math.max(0,Math.floor((s.month-k.bm)/12))};
 function kidInit(k){if(k._ki)return k;k._ki=1;k.id=k.id||'k'+s.uid++;kidAge(k);k.pers=k.pers||pick(KPERS);k.tal=k.tal||pick(KTAL)[0];k.esc=k.esc||'publica';k.nota=k.nota??60;k.feliz=k.feliz??70;k.rel=k.rel??70;k.cam=k.cam??60;k.tv=k.tv||0;return k}
 const kStage=a=>a<3?'👶 Bebê':a<12?'🧒 Criança':a<18?'🧑 Adolescente':'🧔 Adulto';
@@ -2576,7 +2466,7 @@ function partnerEvent(p){const P0=PPERS[p.pers],E=[];
  if(p.rel<40&&p.trust<35&&Math.random()<.4)E.push({title:'💔 Traição',face:p.face,text:`Tu descobriu que ${p.n} tá saindo com outra pessoa.`,choices:[{t:'💔 Terminar',fn:()=>breakUp('traição')},{t:'🙏 Dar outra chance',fn:()=>{p.trust=10;p.rel=clamp(p.rel+5);s.happy=clamp(s.happy-15)}}]});
  showEvent(pick(E))}
 // ---------- paqueras ----------
-const CSTY=[['😂 Mensagem engraçada','engracado'],['🌹 Romântica','romantico'],['😏 Direta','direto']];
+const CSTY=dados_pessoas.CSTY;
 function crushMsg(id){const c=s.crushes.find(x=>x.id===id);if(!c)return;if(once('c_'+id+'_msg'))return toast('Já mandou mensagem esse mês');c.sty=c.sty||pick(CSTY)[1];
  showEvent({title:`📱 Mandar mensagem pra ${c.n}`,face:c.face,text:`<small>Cada pessoa curte um estilo. Tu vai descobrindo.</small>${c.hint?`<div class="speech">💡 ${c.n} parece curtir mensagem ${c.sty==='engracado'?'engraçada':c.sty==='romantico'?'romântica':'direta'}.</div>`:''}`,choices:CSTY.map(([t,k])=>({t,fn:()=>{mark('c_'+id+'_msg');const hit=k===c.sty;c.rel=clamp(c.rel+(hit?ri(10,15):ri(1,4)));if(hit)c.hint=1;log(hit?`📱 ${c.n} respondeu cheia de emoji. 😍`:`📱 ${c.n} respondeu só "kkk".`);save();render()}}))})}
 // ---------- UI ----------
@@ -2629,9 +2519,9 @@ function npcLine(id){const n=s.npcs[id];if(!n)return'';const r=n.rel;
  return(L[id]||[''])[0]}
 
 // ===== v16: VIDA REAL — pessoas, vida própria, amante, traição, rolê =====
-const SN2=['Silva','Santos','Oliveira','Souza','Lima','Ferreira','Alves','Cavalcanti','Nascimento','Araújo','Barbosa','Rocha','Gomes','Melo'];
-const CITIES=['São Paulo','Caruaru','Portugal','Rio de Janeiro','Natal','Petrolina','Fortaleza','Irlanda'];
-const JOBS2=['vendedor(a)','motoboy','auxiliar administrativo','técnico(a) de enfermagem','cabeleireiro(a)','pedreiro','caixa de mercado','motorista de app','professor(a)','segurança','garçom/garçonete','atendente de call center'];
+const SN2=dados_pessoas.SN2;
+const CITIES=dados_cidade.CITIES;
+const JOBS2=dados_pessoas.JOBS2;
 const hearts=r=>'❤️'.repeat(Math.max(0,Math.round(r/20)))+'🤍'.repeat(5-Math.max(0,Math.round(r/20)));
 const life=p=>{p.life=p.life||{city:'Recife',st:p.married?'casado':'solteiro',job:p.job&&typeof p.job==='string'?p.job:null,kids:0};return p.life};
 function pushNews(p,t,e){const it={m:s.month,n:p.n,t,e:e||'📰',f:p.face};(s.news2=s.news2||[]).unshift(it);if(s.news2.length>80)s.news2.length=80;p.news=p.news||[];p.news.unshift({m:s.month,t});if(p.news.length>6)p.news.length=6}
@@ -2709,8 +2599,8 @@ function meanDo(a){if(!s.partner)return;const p=relInit(s.partner,'par');if(once
  if(a==='xingar'&&Math.random()<.35)showEvent({title:`😡 ${p.n} revidou`,face:p.face,text:`<div class="speech">"${pick(['Tu é um lixo. Não sei o que eu vi em tu.','Fala assim comigo de novo e tu vai ver.','Vou pra casa da minha mãe!'])}"</div>`,choices:[{t:'🙏 Pedir desculpa',fn:()=>{p.mood=clamp(p.mood+8)}},{t:'😤 Bater a porta e sair',fn:()=>{p.rel=clamp(p.rel-6)}}]});
  save();render()}
 // ---------- ROLÊ ----------
-const ROLES2={balada:['🪩 Balada no Recife Antigo',150,'Música alta, luz piscando, gente bonita.'],paredao:['🔊 Paredão na comunidade',40,'Brega-funk no talo e churrasquinho.'],praia:['🏖️ Praia de Boa Viagem',50,'Sol, água de coco e muita gente.'],bar:['🍻 Bar do Tio Nando',80,'Resenha, sinuca e cerveja gelada.'],show:['🎤 Show no Marco Zero',200,'Multidão e clima de festa.'],academia:['🏋️ Academia',0,'Gente focada… mas sempre rola um olhar.'],igreja:['⛪ Culto de domingo',0,'Gente de família e de fé.'],faculdade:['🎓 Festa da faculdade',60,'Universitários e open bar.']};
-const HOOK={balada:['"Tu dança ou só fica olhando?"','"Essa música é minha!"','"Já te vi aqui antes, né?"'],paredao:['"Bora descer até o chão?"','"Tu é de onde?"','"Me paga um espetinho?"'],praia:['"Me empresta o protetor?"','"Essa água tá uma delícia!"','"Tu vem sempre aqui?"'],bar:['"Bora uma partida de sinuca?"','"Essa cerveja tá quente, né?"','"Tu é amigo do Nando?"'],show:['"Não tô vendo nada daqui!"','"Tu curte esse cantor?"','"Me segura que eu vou cair!"'],academia:['"Tu usa esse aparelho ainda?"','"Me ajuda aqui no supino?"','"Treina todo dia?"'],igreja:['"A paz! Primeira vez aqui?"','"Lindo o louvor hoje, né?"','"Tu é filho da irmã de quem?"'],faculdade:['"Tu faz qual curso?"','"Tá perdido também?"','"Essa festa tá fraca, bora pra outra?"']};
+const ROLES2=dados_pessoas.ROLES2;
+const HOOK=dados_pessoas.HOOK;
 function doRole(k){const R=ROLES2[k];if((s.roleN||0)>=2&&s.roleM===s.month)return toast('Já deu 2 rolês esse mês');if(avail()<P(R[1]))return toast('Sem grana');payAny(P(R[1]));if(s.roleM!==s.month){s.roleM=s.month;s.roleN=0}s.roleN++;s.happy=clamp(s.happy+6);
  const n=ri(2,4),ppl=Array.from({length:n},()=>{const p=mkPerson(R[0].slice(R[0].indexOf(' ')+1).toLowerCase().replace(/^(.)/,c=>c)),g=p.g;p.hook=pick(HOOK[k]);p.where='no '+R[0].split(' ').slice(1).join(' ');return p});
  s.roleNow={k,m:s.month,ppl,ev:null};
@@ -2801,7 +2691,7 @@ function passYear(){if(!s||!s.alive)return;const pr0=!!s.prison;s._py=1;s._autoO
  newPrices();save();render();
  showEvent({title:`📜 Resumo: ${age0} → ${s.age} anos${s.prison?' (tu tá preso)':pr0?' (saiu da cadeia)':''}`,face:myFace(),text:html,choices:[{t:'📊 Ver evolução completa',fn:()=>{dsub='evol';go('diario')}},{t:'🚀 Bora'}]})}
 // ---------- ESTUDOS NOVOS ----------
-const EMODE={faltar:['😴 Faltar','0 de progresso · +humor · nota cai',0,-3],normal:['📖 Normal','1 mês de progresso',1,0],puxado:['🔥 Puxado','1,5 mês de progresso · nota sobe · cansa',1.5,2]};
+const EMODE=dados_trampo_estudos.EMODE;
 function setModo(m){const c=s.edu.cur;if(!c)return;c.modo=m;save();render()}
 function monthlyEdu(prison){const e=s.edu;
  if(e.prepOn){if(avail()>=P(250)){payAny(P(250));e.prep=clamp(e.prep+6)}else{e.prepOn=false;log('📚 Largou o cursinho por falta de grana.')}}
@@ -3093,7 +2983,7 @@ const _dom17=dominar;dominar=function(){SC('dom');return _dom17.apply(this,argum
 const _mt17=monthTick;monthTick=function(prison){if(prison)SC('cadeiaM');return _mt17.apply(this,arguments)};
 
 // ===== v17: aba Rua recriada + corres novos + ficha criminal completa =====
-const RSUB2=[['geral','📋','Geral'],['faccao','🏴','Facção'],['equipe','👥','Equipe'],['arsenal','🎒','Arsenal'],['faccoes','🏆','Ranking'],['bonde','👑','Bonde'],['ficha','📊','Ficha']];
+const RSUB2=dados_ui.RSUB2;
 function ruaSeg(){return''}
 const _tabRua16=tabRua;
 function ruaTitle(){let t=RANKS_RUA[0],n=null;for(let k=0;k<RANKS_RUA.length;k++){if(s.rep>=RANKS_RUA[k][0]){t=RANKS_RUA[k];n=RANKS_RUA[k+1]||null}}return{t:t[1],n,lo:t[0]}}
@@ -3186,15 +3076,7 @@ function fichaTab(){const t=k=>stv(k),vit=t('vit'),tot=vit+t('der')+t('fuga'),ac
 const fmtN=v=>Math.round(v).toLocaleString('pt-BR');
 
 // ===== v17: hierarquia do crime, contenção completa e parceiros de facção =====
-const CR2=[
- {n:'Olheiro',nc:'Fogueteiro',e:'👀',ec:'🎆',xp:0,rel:0,sal:600,pl:[1000,2000],cg:80},
- {n:'Aviãozinho',nc:'Soldado',e:'🛵',ec:'🔫',xp:12,rel:5,sal:1200,pl:[1800,3200],cg:150},
- {n:'Vapor',nc:'Segurança da boca',e:'💨',ec:'🛡️',xp:35,rel:12,sal:2500,pl:[4000,7000],cg:320},
- {n:'Gerente de boca',nc:'Chefe da contenção',e:'📋',ec:'🎖️',xp:75,rel:22,sal:5500,pl:[9000,15000],cg:800},
- {n:'Gerente geral',nc:'Frente de guerra',e:'💼',ec:'⚔️',xp:130,rel:32,sal:10000,pl:[16000,26000],cg:1600},
- {n:'Frente da área',nc:'Frente da área',e:'🏴',ec:'🏴',xp:200,rel:42,sal:18000,pl:[28000,45000],cg:2800},
- {n:'Braço direito',nc:'Braço direito',e:'🤝',ec:'🤝',xp:300,rel:58,sal:38000,pl:[55000,90000],cg:6000},
- {n:'Patrão',nc:'Patrão',e:'👑',ec:'👑',xp:1e9,rel:101,sal:90000,pl:[120000,200000],cg:12000}];
+const CR2=dados_faccoes.CR2;
 CRANK.splice(0,CRANK.length,...CR2);RANKS.splice(0,RANKS.length,...CR2.map(r=>r.n));
 FMIS.tomar.min=2;FMIS.defender.min=2;FMIS.invadir.min=3;
 FUNC.venda.d='plantão rende +60%, carga maior, corres de venda';FUNC.cont.d='salário +50%, missões de guerra, +força, ações de contenção';
@@ -3209,9 +3091,9 @@ function promote(nr){const g=s.member;s.rank=nr;fGear(nr);gainRep(6);promoAnim({
 function fGear(nr){const gift=[0,4,5,0,9,0,17,0][nr];if(gift&&WEAP[s.weapon].p<WEAP[gift].p){if(s.weapon)s.arsenal.push(s.weapon);s.weapon=gift;log(`🔫 A facção te armou: ${WEAP[gift].n}.`)}else if(gift)s.arsenal.push(gift);if(nr===3||nr===5){s.vestInv.push(nr===5?2:1);log('🦺 Ganhou um colete da facção.')}}
 
 // ---------- parceiros de facção (NPCs da hierarquia) ----------
-const APEL=['Sombra','Galego','Coringa','Tubarão','Pitbull','Faísca','Lagartixa','Bigode','Magrelo','Chaveirinho','Pezão','Caveira','Fumaça','Tico','Baixinho','Cabeção','Brabo','Dentinho','Mosquito','Cobra','Gordão','Ruivo','Zóio','Marrento'];
-const APELF=['Loira','Baixinha','Preta Rara','Ruiva','Cigana','Patroa','Morena'];
-const FPERS={'🐍 Traíra':'sorri na tua frente e conspira pelas costas','🤝 Leal':'fecha contigo se tu fechar com ele','😤 Esquentado':'resolve tudo na bala','🧠 Estrategista':'pensa três jogadas na frente','💸 Ganancioso':'só pensa em dinheiro','😎 Tranquilo':'de boa, evita treta'};
+const APEL=dados_faccoes.APEL;
+const APELF=dados_faccoes.APELF;
+const FPERS=dados_faccoes.FPERS;
 function mkFnpc(r){const g=Math.random()<.2?'f':'m',n=pick(g==='m'?MN:FN),ap=pick(g==='m'?APEL:APELF);return{id:'fn'+s.uid++,n:`${n} ${ap}`,g,age:ri(19,45),face:mkFace('fn'+n+ap+Math.random(),{g,mo:pick([1,2]),brow:Math.random()<.6?1:0,acc:Math.random()<.6?[pick(['cap','bandana','chain','shades','earring'])]:[]}),r,rel:ri(25,55),pers:pick(Object.keys(FPERS)),func:Math.random()<.5?'venda':'cont',loyB:ri(40,95),mem:[]}}
 function fnInit(){if(!s.member){s.fnpc=null;return}if(s.fnpcG!==s.member||!s.fnpc){s.fnpcG=s.member;s.fnpc=[6,5,5,4,4,3,3,2,1].map(mkFnpc)}const ranks=[6,5,4,3,2,1];ranks.forEach(r=>{if(!s.fnpc.some(n=>n.r===r)&&Math.random()<.5)s.fnpc.push(mkFnpc(r))});return s.fnpc}
 const fnBy=id=>(s.fnpc||[]).find(n=>n.id===id);
@@ -3230,7 +3112,7 @@ function fnAct(id,a){const n=fnBy(id),g=s.member;if(!n||!g)return;const k='fn_'+
    if(s.partner){newAmante(c);log(`🤫 Começou um caso escondido com ${n.n}, da facção.`)}else{if(s.crushes.length>=3)s.crushes.shift();c.rel=Math.max(55,n.rel);s.crushes.push(c);log(`💘 Rolou um clima com ${n.n}. Tá na tua lista de paquera.`)}sheetFn=null;break}
  }
  save();if(sheetFn)openSheet(()=>fnSheet(id));render()}
-const DIRT=['tá desviando grana do caixa da boca','tá vendendo informação pra facção rival','tá batizando a droga e embolsando a diferença','tá devendo pra agiota e pode abrir o bico','tá combinando por fora com um PM'];
+const DIRT=dados_faccoes.DIRT;
 function fnLine(n){const L=[];if(n.enemy)return'"Tu cagoetou. Isso não vai ficar assim."';if(n.rel>=75)L.push('"Contigo eu vou pra qualquer guerra."','"Se precisar de indicação pro patrão, fala comigo."');else if(n.rel>=50)L.push('"Tu é firmeza."','"Bora fazer um corre junto?"');else if(n.rel>=25)L.push('"Fala, parceiro."','"Vamo ver se tu aguenta o tranco."');else L.push('"Tô de olho em tu."','"Novato aqui fala pouco."');
  if(n.pers==='🐍 Traíra'&&n.rel<60)L.push('"O patrão anda perguntando de tu... sei de nada não."');if(n.pers==='💸 Ganancioso')L.push('"Tem dinheiro nessa? Então tô dentro."');if(n.pers==='😤 Esquentado')L.push('"Se a rival encostar, eu passo o rodo."');return pick(L)}
 function fnSheet(id){const n=fnBy(id);if(!n)return'';const g=s.member,above=n.r>(s.rank||0),R=CRANK[n.r];
@@ -3259,8 +3141,8 @@ function becomePatrao(g){s.rank=7;s.patraoG=g;GANGS[g].boss=s.name+' (tu)';gainR
 function tomarComando(){const g=s.member;if(!g||s.rank!==6)return;if(s.gangRel[g]<40)return toast('Precisa de relação 40+ com a facção');const G=GANGS[g];
  showEvent({title:`🗡️ Tomar o comando da ${G.s}?`,face:bossFaceG(g),text:`Vai ser tu e quem fechar contigo contra o ${G.boss} e os seguranças dele. Não tem volta.`,choices:[{t:'🗡️ Bora',lethal:1,fn:()=>{const sup=(s.fnpc||[]).filter(n=>n.rel>=65).length;startCombat({title:`🗡️ Golpe na ${G.s}`,lethal:1,deadly:1,enemies:[bossOf(g),gangSol(g),gangSol(g),...(sup>=2?[]:[gangSol(g)])],intro:sup?`${sup} parceiro(s) fecharam contigo.`:'Ninguém fechou contigo. É tu e tua tropa.',onWin:()=>{SC('golpe');becomePatrao(g)},onLose:()=>{s.gangRel[g]=-80;leaveGangQuiet(g)}})}},{t:'Melhor não'}]})}
 // ---------- ações de venda e contenção ----------
-const VACT=[['plantao','🛒','Plantão',0],['fcarga','📦','Carga no consignado',0],['delivery','📲','Delivery da facção',1],['festa','🎉','Ponto na festa',1],['caixa','🧾','Fechar o caixa',2],['treinav','🎓','Treinar os aviões',3],['fornec','🤝','Negociar fornecedor',3],['reuniao','📊','Reunião de gerentes',4]];
-const CACT=[['vigia','🔭','Vigia na laje',0],['fogos','🎆','Soltar fogos',0],['tiro','🎯','Treino de tiro',0],['barricada','🚧','Barricada',1],['escolta','🚙','Escoltar carga',1],['ronda','🧭','Ronda na divisa',1],['segpat','🕶️','Segurança do patrão',2],['tropa','🎖️','Treinar a tropa',3],['radinho','📻','Rede de radinho',3]];
+const VACT=dados_negocios.VACT;
+const CACT=dados_negocios.CACT;
 function fAct(a){const g=s.member;if(!g)return;if(a==='plantao')return plantao();if(a==='fcarga')return fCarga();const k='fa_'+a;if(once(k)&&a!=='radinho')return toast('Já fez isso esse mês');const R=crk(),sal=fSal(),xp=n=>{s.fxp=(s.fxp||0)+n},rel=n=>{s.gangRel[g]=clamp(s.gangRel[g]+n,-100)},riv=rivalOf(g);
  switch(a){
   case'delivery':{mark(k);if(Math.random()<.06+s.heat/700){s.heat=clamp(s.heat+8);log('🚓 Enquadro no delivery!');policeEvent();break}const v=Math.round(sal*rnd(.5,.9));s.cash+=v;xp(3);s.heat=clamp(s.heat+2);log(`📲 Fez as entregas do zap da facção: +${fmt(v)}.`);toast(`📲 +${fmt(v)}`);break}
@@ -3332,15 +3214,15 @@ LIVRES.comiss={n:'Curso de comissário de bordo',e:'✈️',m:3,c:3500};
 CONCURSOS.bombeiro={n:'Corpo de Bombeiros Militar',e:'🚒',req:()=>s.edu.medio&&!s.arrests&&s.health>=70,why:'médio, ficha limpa e saúde 70+'};
 CONCURSOS.juiz={n:'Magistratura (Juiz de Direito)',e:'👨‍⚖️',req:()=>s.edu.fac.dir&&s.edu.oab&&!s.arrests&&s.age>=25,why:'Direito, OAB, ficha limpa e 25+ anos',hard:.45};
 Object.assign(PERKS,{exercito:['💪 +15 de força nas tretas','🎯 Mira melhora sozinha com o tempo','🧊 Calor esfria mais rápido'],bombeiro:['🏥 Atendimento grátis no hospital','⭐ A comunidade te respeita (+respeito todo mês)'],bancario:['🧾 Operação no caixa: lava dinheiro sem taxa','📈 Conta rende +0,3% ao mês'],juiz:['🛡️ Foro privilegiado: difícil te prender','🔓 Solta teus presos','🗂️ Engaveta inquérito'],politico:['🛡️ Imunidade (deputado pra cima)','🧊 Calor e investigação esfriam no mandato','🤝 Acordo com facção'],comiss:['✈️ Voo internacional todo mês','🧳 Leva encomenda na mala'],caminhao:['🚛 Viagens que pagam bem','📦 Leva carga escondida'],mc:['⭐ Fama traz grana de show','💘 Fã atrás de ti'],dj:['⭐ Fama traz grana de festa','💘 Mais gente no rolê'],influ:['💼 Publi paga pelo tamanho do teu público'],jogador:['⚽ Salário explode se tu virar craque','🌍 Pode ir jogar na Europa']});
-const VCAT=[['todas','📋 Todas'],['comeco','🚀 Começo'],['tec','🛠️ Curso/técnico'],['fac','🎓 Faculdade'],['fama','⭐ Fama'],['farda','🪖 Farda'],['poder','🏛️ Poder']];
-const CATK={comeco:['entregador','caixa','vendedor','obra','garcom','cozinha','ambulante','feira','autopecas','porteiro','limpeza','tele','callcenter','estoque','frentista'],tec:['barbeiro','motoapp','moto','vigilante','admin','logistica','sst','eletricista','tecenf','mecanico','tattoo','segvip','portuario','caminhao','comiss','personal','motoboy','eletpred','confeit','mecat'],fac:['enfermeiro','dev','professor','advogado','contador','engenheiro','medico','dentista','vet','bancario'],fama:['mc','dj','influ','jogador'],farda:['exercito','pm','gm','bombeiro','delegado'],poder:['politico','juiz','agente']};
+const VCAT=dados_negocios.VCAT;
+const CATK=dados_negocios.CATK;
 const jobCat=k=>Object.keys(CATK).find(c=>CATK[c].includes(k))||'comeco';
 let tsub='emprego',vcat='todas';
-const SPN={fama:'⭐ Fama',seg:'📱 Seguidores',forma:'⚽ Forma',pop:'🗳️ Popularidade'};
+const SPN=dados_negocios.SPN;
 const spC=()=>s.job&&CAREERS[s.job.k].sp;
 
 // ---------- colegas ----------
-const MPERS={'😂 Brincalhão':'vive fazendo piada','🤓 Certinho':'segue tudo à risca','🐍 Fofoqueiro':'sabe da vida de todo mundo','😎 Tranquilo':'de boa com tudo','🔥 Ambicioso':'quer subir a qualquer custo','🥺 Carente':'precisa de atenção','😤 Estressado':'tá sempre no limite'};
+const MPERS=dados_pessoas.MPERS;
 function mkMate2(J,role){const g=Math.random()<.5?'m':'f',n=pick(g==='m'?MN:FN);return{id:'mt'+s.uid++,n:`${n} ${pick(SN2)}`,g,age:clamp(s.age+ri(-8,14),18,64),face:mkFace('mt'+n+Math.random(),{g,acc:Math.random()<.35?[pick(['glasses','earring','cap','chain'])]:[]}),pers:pick(Object.keys(MPERS)),rel:ri(30,50),att:ri(0,20),amb:ri(15,90),hon:ri(20,95),score:ri(45,75),role:role||'colega',mem:[]}}
 function mateInit(J){if(!J||!CAREERS[J.k])return;J.mates=(J.mates||[]).map(m=>{if(m.id)return m;const x=mkMate2(J);x.n=m.n+' '+pick(SN2);x.face=m.face;x.g=FN.includes(m.n)||/a$/.test(m.n)?'f':'m';return x});while(J.mates.length<4)J.mates.push(mkMate2(J));
  if(!J.mates.some(m=>m.role==='rival')){const r=[...J.mates].filter(m=>m.role==='colega').sort((a,b)=>b.amb-a.amb)[0];if(r)r.role='rival'}if(J.sp==null){const C=CAREERS[J.k];J.sp=C.sp==='forma'?ri(25,40):C.sp==='pop'?ri(8,15):5}J.cnj=J.cnj||0}
@@ -3694,24 +3576,17 @@ const _mig17b=migrate;migrate=function(){_mig17b.apply(this,arguments);if(!s)ret
  if(s.fnpc){const ids=[s.partner&&s.partner.id,s.amante&&s.amante.id].filter(Boolean);s.fnpc=s.fnpc.filter(n=>!ids.includes(n.id))}};
 
 // ===== v18: mente dos NPCs — personalidade completa, memória sobre ti, reação aos teus atos =====
-const B5={O:['tradicional, desconfia de novidade','curios[o], cheio de ideia, topa coisa nova'],C:['bagunçad[o] e impulsiv[o], esquece o que promete','organizad[o], cumpre o que fala e cobra responsabilidade'],E:['na del[e], responde curto, some às vezes','falante, manda várias mensagens seguidas, ama rolê'],A:['desconfiad[o], rebate tudo e guarda rancor','gentil, perdoa fácil, evita briga'],N:['calm[o], quase nada abala','ansios[o], ciumento, muda de humor rápido e leva tudo pro pessoal']};
-const APEGO={seguro:'fala o que sente sem joguinho',ansioso:'se ele demora a responder já acha que tem coisa; manda mensagem dupla e pede prova de carinho',evitativo:'foge de conversa séria, fica seco quando o assunto aperta, precisa de espaço',desorganizado:'oscila: grudento num minuto, frio no outro'};
-const CONFL={compete:'quer ganhar toda discussão',colabora:'tenta resolver conversando',cede:'engole e cede pra não brigar',evita:'muda de assunto e foge da briga',negocia:'propõe acordo, "faz isso que eu faço aquilo"'};
-const VICIO={critica:'ataca com "tu sempre…/tu nunca…"',desprezo:'debocha, ironiza, revira o olho',defensiva:'se defende jogando a culpa nele',muro:'quando briga para de responder e deixa no vácuo',nenhum:'briga limpo, sem baixaria'};
-const AMOR={palavras:'se sente amad[o] com elogio e mensagem carinhosa',tempo:'quer presença e tempo junto',presentes:'liga pra presente e lembrança',ajuda:'valoriza ajuda prática',toque:'é de abraço e carinho'};
-const HUMOR={zoeiro:'zoeira o tempo todo',sarcastico:'humor ácido e sarcástico',figurinha:'besteirol, figurinha e meme',seco:'quase sem humor, direto',autodep:'tira onda de si mesm[o]'};
-const ESCR=['manda áudio às vezes (escreve como 🎤 *áudio 0:47*: e a transcrição)','escreve tudo minúsculo e sem pontuação','kkkkk em quase tudo','emoji demais 😭🙏🔥','textão quando tá sentid[o]','seco: "ok", "hm", "blz", "sei"','abrevia (vc, tb, pq, msm, oq, tlgd)','CAPS LOCK quando fica com raiva','manda várias mensagens curtinhas seguidas (separa com ||)','escreve certinho, com pontuação'];
-const VALOR={familia:['família acima de tudo',55],dinheiro:['dinheiro e status',25],fe:['fé em Deus, igreja',75],quebrada:['lealdade à quebrada, não cagueta ninguém',10],lei:['fazer o certo, respeita a lei',90],curticao:['liberdade e curtição',35],estudo:['subir na vida estudando/trabalhando',70]};
-const MEDOS=['ser abandonad[o]','ver ele morto ou preso','passar necessidade','ser humilhad[o] em público','polícia batendo na porta','ficar sozinh[o] na velhice','ser traíd[o]'];
-const GATILHOS=['ser ignorad[o] / deixado no vácuo','mentira','falta de respeito com a família','ciúme e controle','ser cobrad[o] de dinheiro','grosseria','promessa quebrada','ser comparad[o] com outra pessoa'];
-const ARQ={par:['a ciumenta que stalkeia o insta','a parceira leal que segura qualquer barra','a interesseira que gosta do conforto','a independente que não depende de homem','a carente que quer atenção 24h','a madura que dá conselho e puxa a orelha','a romântica sonhadora','a bandida de fé que entende o corre','a crente que reza pra ele sair do crime'],
- fam:['mãe coruja que nega tudo que falam do filho','mãe brava que fala na lata','mãe crente que entrega tudo pra Deus','pai sumido querendo recuperar o tempo','pai que manda corrente e áudio de 3 minutos','pai orgulhoso das antigas','vó que só quer saber se ele comeu','vó braba sem papas na língua','tia fofoqueira que sabe da vida de todo mundo','irmão que imita tudo que ele faz'],
- fr:['parceiro de infância','amigo interesseiro que só aparece pra pedir','amigo que virou crente e quer te salvar','amigo da resenha e do paredão','amiga conselheira','amigo invejoso que sorri na frente'],
- cr:['a misteriosa que responde quando quer','a que se faz de difícil','a fogo no parquinho','a tímida que se solta aos poucos'],
- am:['a amante que quer ser a oficial','a amante que só quer curtir sem compromisso','a amante ciumenta da namorada dele'],
- mt:['o puxa-saco do chefe','o fofoqueiro do setor','o que reclama de tudo','a eficiente que carrega o setor nas costas','o tiozão das piadas ruins','a novinha ambiciosa','o que vive de atestado'],
- fn:['o frio calculista','o sangue no olho','o falastrão que fala demais','o leal até o fim','o ganancioso de olho na vaga dos outros','o veterano que já viu de tudo'],
- npc:['profissional e desconfiado','malandro das antigas','gente boa mas interesseiro'],kid:['criança espontânea','adolescente rebelde','filho que quer orgulhar o pai']};
+const B5=dados_mente_e_fala.B5;
+const APEGO=dados_mente_e_fala.APEGO;
+const CONFL=dados_mente_e_fala.CONFL;
+const VICIO=dados_mente_e_fala.VICIO;
+const AMOR=dados_mente_e_fala.AMOR;
+const HUMOR=dados_mente_e_fala.HUMOR;
+const ESCR=dados_mente_e_fala.ESCR;
+const VALOR=dados_mente_e_fala.VALOR;
+const MEDOS=dados_mente_e_fala.MEDOS;
+const GATILHOS=dados_mente_e_fala.GATILHOS;
+const ARQ=dados_mente_e_fala.ARQ;
 function rngOf(seed){let h=2166136261;for(const c of String(seed))h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 const gnd=(t,p)=>String(t).replace(/\[o\]/g,p&&p.g==='f'?'a':'o').replace(/del\[e\]/g,p&&p.g==='f'?'dela':'dele');
 function psyOf(p,kind){if(!p)return null;if(p.psy)return p.psy;const r=rngOf((p.id||'')+p.n),pk=a=>a[Math.floor(r()*a.length)],sc=()=>Math.round(10+r()*80);
@@ -3770,8 +3645,7 @@ const _ms18=mateSheet;mateSheet=function(id){return injMind(_ms18.apply(this,arg
 const _fs18=fnSheet;fnSheet=function(id){return injMind(_fs18.apply(this,arguments),'fn:'+id)};
 
 // ===== v18: ficha criminal investigada pela polícia + brigar / finalizar nos relacionamentos =====
-const CRT={hom:{n:'Homicídio',e:'💀',pena:48,base:2.2},pol:{n:'Homicídio de policial',e:'👮',pena:84,base:4},lesao:{n:'Lesão corporal',e:'🤕',pena:8,base:1.5},vdom:{n:'Violência doméstica',e:'🚨',pena:14,base:3},roubo:{n:'Roubo de carga',e:'📦',pena:24,base:1.5},
- trafico:{n:'Tráfico de drogas',e:'💊',pena:36,base:0},assoc:{n:'Associação para o tráfico',e:'🏪',pena:24,base:0},orcrim:{n:'Organização criminosa',e:'🏴',pena:30,base:0},lav:{n:'Lavagem de dinheiro',e:'🧼',pena:30,base:0},fab:{n:'Fabricação de drogas',e:'🏭',pena:42,base:0},mand:{n:'Mandante de homicídio',e:'🎯',pena:60,base:1.6}};
+const CRT=dados_policia_cadeia.CRT;
 const crimes=()=>(s.crimes=s.crimes||[]);
 function addCrime(tp,o){o=o||{};const c={id:'cr'+s.uid++,tp,m:s.month,loc:o.loc??s.place,vit:o.vit||[],k:o.k||1,ev:o.ev||5,tw:o.tw??ri(0,2),st:'oculto',nota:o.nota||''};crimes().unshift(c);if(crimes().length>80)s.crimes=crimes().filter((x,i)=>i<80||x.st==='indiciado');SC('crimes_'+tp);return c}
 function contCrime(tp,inc){let c=crimes().find(x=>x.tp===tp&&['oculto','investigado'].includes(x.st));if(!c)c=addCrime(tp,{ev:2,tw:0});c.k=(c.k||0)+1;c.ev=Math.min(99,c.ev+inc);c.last=s.month;return c}
@@ -3884,7 +3758,7 @@ ARQ.fn.push('o que quer sair do crime mas não consegue','o novinho que quer mos
 ARQ.npc.push('cansado do serviço e de mau humor','das antigas, conhece todo mundo','novo na área e desconfiado');ARQ.kid.push('criança grudenta que imita o pai','criança tímida que desenha o dia todo','pré-adolescente esperto e respondão','adolescente que quer ser influencer','adolescente estudioso que quer orgulhar a família','adolescente que anda com gente errada');
 ESCR.push('manda figurinha no lugar de resposta (descreve como [figurinha: ...])','responde com áudio quando tá com preguiça de digitar','usa "kkkkkkk" quando tá sem graça','manda "?" quando quer resposta','escreve "rsrs" e "bjs"','manda bom dia com imagem de flor e versículo','escreve errado de propósito pra zoar','responde em uma palavra quando tá chateado');
 GATILHOS.push('ver ele bebendo demais','dinheiro sumindo sem explicação','ele chegar tarde sem avisar','falar mal do time dele','ser chamad[o] de burr[o]','ser deixad[o] de fora dos planos');MEDOS.push('a polícia invadir a casa','perder o emprego','ficar doente sem plano de saúde','o filho seguir o caminho errado','que ele se torne igual ao pai dele');
-const MANIA=['torcedor fanático do Sport','torcedor do Náutico que sofre todo domingo','torcedor do Santa Cruz que não perde jogo no Arruda','viciad[o] em bet e jogo do tigrinho','fala de signo pra tudo','vive na academia','maratona novela e série coreana','gamer de Free Fire','vende Avon e Natura','canta brega no karaokê','faz bolo pra vender','coleciona tênis','cuida de planta','vive no culto','vai em todo paredão','posta indireta no status','faz unha e sobrancelha pra fora','motoqueir[o] que ama grau','pesca no fim de semana','sonha em morar em Portugal','faz curso online de tudo','tem 3 cachorros','vê vídeo de fofoca o dia todo','economiza cada centavo','gasta tudo no dia que recebe'];
+const MANIA=dados_pessoas.MANIA;
 const _po18=psyOf;psyOf=function(p,kind){const q=_po18.apply(this,arguments);if(q&&!q.mn){const r=rngOf('mn'+(p.id||'')+p.n);q.mn=[MANIA[Math.floor(r()*MANIA.length)],MANIA[Math.floor(r()*MANIA.length)]].filter((v,i,a)=>a.indexOf(v)===i);q.hum=Math.round(r()*100)}return q};
 const _pt18=psyText;psyText=function(p,kind){const q=psyOf(p,kind);return _pt18.apply(this,arguments)+`\nManias e coisas da tua vida: ${q.mn.map(x=>gnd(x,p)).join('; ')}. Humor do dia varia (hoje: ${['de lua','normal','animad'+(p.g==='f'?'a':'o'),'cansad'+(p.g==='f'?'a':'o'),'estressad'+(p.g==='f'?'a':'o')][(s.month+q.hum)%5]}).`};
 // ---------- mais profissões pros NPCs ----------
@@ -3892,8 +3766,8 @@ JOBS2.push('cozinheiro(a)','garçom/garçonete','repositor(a) de supermercado','
 PJOBS.push('manicure','diarista','professora de escola pública','enfermeira','advogada','dentista','atendente de farmácia','cuidadora de idoso','designer','bancária','policial militar','influencer','estudante de Direito','dona de salão','vendedora de Avon e Natura','confeiteira','costureira','corretora de imóveis','fisioterapeuta','servidora pública');
 MJOBS.push('pedreiro','mecânico','eletricista','vigilante','motorista de app','motorista de ônibus','policial militar','professor','advogado','programador','barbeiro','tatuador','feirante','pescador','caminhoneiro','personal trainer','DJ','estudante de Engenharia','servidor público','dono de lava-jato');
 // ---------- filhos com vida própria ----------
-const KFR=['Davi','Lara','Enzo','Valentina','Heitor','Helena','Gael','Cecília','Ravi','Alice','Théo','Laura','Bento','Maitê','Noah','Lívia'];
-const KHOB=['futebol na rua','videogame','desenho','dança','bicicleta','música','TikTok','skate','leitura','natação','capoeira','vôlei','jiu-jitsu'];
+const KFR=dados_pessoas.KFR;
+const KHOB=dados_pessoas.KHOB;
 function kidNews(k,t,e){const keep=(k.news||[]).slice();pushNews(k,t,e||'🧒');k.news=[{m:s.month,t},...keep].slice(0,14)}
 function kidLife(k,prison){kidInit(k);const ag=kidAge(k),N=(t,e)=>kidNews(k,t,e),P0=Math.random();if(!k.hob)k.hob=pick(KHOB);
  if(ag<3){if(!k.passos&&ag>=1&&P0<.15){k.passos=1;N(`deu os primeiros passos${k.tv===s.month?' na tua frente 🥹':''}`,'👣')}else if(!k.fala&&ag>=1&&P0<.15){k.fala=1;const w=pick(['papai','mamãe','vovó','água','não','gol']);N(`falou a primeira palavra: "${w}"`,'🗣️');if(w==='papai'){k.rel=clamp(k.rel+6)}}return null}
@@ -3964,13 +3838,13 @@ peopleTab=_pt17;
 // ===== v18.2: conversas com vida — sem loop, sem sermão, sem passar pano, intimidade, voz própria =====
 let CHAT_TIER='default';
 // ---------- tipos de família certos por papel ----------
-const ARQF={mae:['mãe coruja que nega tudo que falam do filho','mãe brava que fala na lata','mãe crente que entrega tudo pra Deus','mãe que trabalha dobrado e cobra presença','mãe que passa pano pra tudo','mãe que já sofreu muito e não aguenta mais decepção'],pai:['pai sumido querendo recuperar o tempo','pai que manda corrente e áudio de 3 minutos','pai orgulhoso das antigas','pai que bebe no fim de semana e fica sentimental','pai rígido que não aceita erro','pai que já foi do crime e se arrependeu'],avo:['vó que só quer saber se ele comeu','vó braba sem papas na língua','vó que reza o terço por ele todo dia'],tio:['tio que se acha esperto e dá conselho errado','tio fofoqueiro'],tia:['tia fofoqueira que sabe da vida de todo mundo','tia que trata ele como filho'],irmao:['irmão mais velho que cobra feito pai','irmão que imita tudo que ele faz'],irma:['irmã que defende ele até o fim','irmã que não tem paciência com as merdas dele']};
+const ARQF=dados_pessoas.ARQF;
 function famRole(p){const r=(p.role||'').toLowerCase();return/mãe|mae/.test(r)?'mae':/pai/.test(r)?'pai':/avó|avo|vó/.test(r)?'avo':/tia/.test(r)?'tia':/tio/.test(r)?'tio':/irmã/.test(r)?'irma':/irm/.test(r)?'irmao':null}
 const _po18c=psyOf;psyOf=function(p,kind){const q=_po18c.apply(this,arguments);if(q&&kind==='fam'&&!q.arqF){const fr=famRole(p);if(fr&&ARQF[fr]){const r=rngOf('af'+p.n);q.arq=ARQF[fr][Math.floor(r()*ARQF[fr].length)]}q.arqF=1}return q};
 // ---------- voz: frases de exemplo por jeito ----------
-const VOZ={seco:['hm','e daí?','sei','tá.','vê aí'],zoeiro:['kkkkkkk para','tu é doido né','oxe mas tu é palhaço mesmo'],sarcastico:['ah tá, claro, acredito muito','parabéns pra ti 👏','nossa que novidade'],ciumes:['quem é essa?','tava falando com quem até agora?','visualizou e não respondeu né'],carinho:['saudade de tu viu','tu comeu hoje?','vem cá logo'],brava:['TU TÁ DE BRINCADEIRA COMIGO?','não fala comigo assim não','vai procurar o que fazer'],crente:['Deus tá vendo, meu filho','vou orar por ti','misericórdia'],rua:['tamo junto','fechou','pega a visão','tá ligado né'],velho:['meu filho, escuta','valha-me Deus','no meu tempo não era assim'],safada:['hmm e o que tu quer comigo hoje?','tu é ousado né 😏','vem logo então'],fria:['tanto faz','faz o que quiser','não tô a fim']};
+const VOZ=dados_mente_e_fala.VOZ;
 function vozOf(p,kind){const q=psyOf(p,kind==='fam'?'fam':kind),V=[];if(q.es.some(e=>/seco/.test(e)))V.push(...VOZ.seco.slice(0,2));if(q.hu==='zoeiro'||q.hu==='figurinha')V.push(VOZ.zoeiro[0]);if(q.hu==='sarcastico'||q.vc==='desprezo')V.push(VOZ.sarcastico[0]);if(q.b.N>65&&['par','am','cr'].includes(kind))V.push(VOZ.ciumes[0]);if(q.b.A>65)V.push(VOZ.carinho[0]);if(q.b.A<35)V.push(VOZ.brava[1]);if(q.vals.includes('fe'))V.push(VOZ.crente[0]);if(kind==='fn'||q.vals.includes('quebrada'))V.push(VOZ.rua[0],VOZ.rua[2]);if((p.age||30)>=55)V.push(VOZ.velho[0]);if(q.b.E<35)V.push(VOZ.fria[0]);return[...new Set(V)].slice(0,5)}
-const AGORA={par:['deitada no sofá vendo série','no salão fazendo a unha','voltando do trampo no ônibus lotado','fazendo janta','no banho','vendo o jogo','na casa da mãe dela','arrumando a casa','rolando o insta'],fam:['vendo novela','na igreja','fazendo o almoço','cochilando depois do almoço','na fila do posto de saúde','na calçada conversando com a vizinha','vendo o jogo na TV'],fn:['na contenção, de olho no movimento','contando dinheiro da boca','na laje','no corre','bebendo no bar da esquina'],mt:['no trampo, morrendo de tédio','no intervalo do almoço','preso numa reunião chata'],fr:['no bar','no trampo','jogando bola','em casa de boa','no paredão'],kid:['jogando no celular','na escola','vendo desenho','brincando na rua']};
+const AGORA=dados_mente_e_fala.AGORA;
 function agoraOf(kind){const L=AGORA[kind]||AGORA.fr;return L[Math.floor(Math.random()*L.length)]}
 function desejoOf(p,kind){const q=psyOf(p,kind==='fam'?'fam':kind);if(kind==='par'){const S=SONHOS.find(x=>x[0]===p.sonho);return[S?S[1].replace(/^\S+\s/,''):'mais atenção dele',`${AMOR[q.am].replace(/\[o\]/g,p.g==='f'?'a':'o')}`][Math.floor(Math.random()*2)]}if(kind==='fam')return pick(['que ele apareça mais','que ele largue essa vida','ajuda com as contas','notícia boa dele pra variar']);if(kind==='fn')return pick(['subir na facção','ganhar mais','que ninguém vacile']);return pick(['resenha','que ele retribua os favores','fofoca nova'])}
 // ---------- prompt com vida ----------
@@ -4026,29 +3900,7 @@ const _mig18d=migrate;migrate=function(){_mig18d.apply(this,arguments);fixRel()}
 const _cra18d=crushAct;crushAct=function(id,a){const r=_cra18d.apply(this,arguments);if(a==='date'&&s.partner&&s.partner.id===id){s.partner._ri=0;s.partner.stage='namoro';relInit(s.partner,'par');fixRel()}return r};
 const _pact18d=parAct;parAct=function(a){if(a==='terminar')return breakUp();if(a==='filho')return tryBaby();return _pact18d.apply(this,arguments)};
 // ---------- reações faladas ----------
-const REA={
- carinho:{pos:['ai que coisa boa 🥰','fica mais um pouquinho aqui','tu tá carinhoso hoje, quer o quê? kkk','assim tu me desmonta'],neg:['tô sem clima hoje','sai, tô estressada','hm'],neu:['tá bom, tá bom kkk']},
- jantar:{pos:['que lugar massa, amei','comi demais, me carrega pra casa kkk','tu sabe me agradar viu','próxima eu escolho o lugar 😏'],neg:['podia ter escolhido melhor né','tava caro e ruim, mas valeu'],neu:['foi bom, obrigada']},
- cinema:{pos:['eu chorei no final e tu ficou rindo de mim 😭','filme massa, mas tu dormiu né kkk'],neg:['que filme chato da peste'],neu:['foi ok']},
- role:{pos:['que noite arretada!','dancei até o pé doer kkk','repete semana que vem?'],neg:['tu ficou olhando pras outras a noite toda','nunca mais vou contigo pra esse lugar'],neu:['foi legal']},
- familia:{pos:['tua mãe é um amor','teu pai me zoou o almoço todo kkk'],neg:['tua família não vai com a minha cara','senti que tavam me julgando'],neu:['foi tranquilo']},
- gift:{pos:['OXE, QUE LINDO 😍','tu acertou em cheio dessa vez','vou usar amanhã mesmo'],neg:['hm, obrigada','de novo isso?','tu nem sabe do que eu gosto né'],neu:['brigada ❤️']},
- trip:{pos:['melhor viagem da minha vida','não quero voltar nunca mais','olha essa foto nossa 😍'],neg:['tu passou a viagem no celular'],neu:['foi bom descansar']},
- dr:{pos:['ainda bem que a gente conversou','tá, tô mais leve agora'],neg:['tu não escutou nada do que eu falei','sempre a mesma coisa'],neu:['vamos ver se muda']},
- cpl:{pos:['amei isso','tu tá caprichando hein','faz mais vezes assim 🥰','tô me sentindo a mulher mais sortuda de Recife'],neg:['tu fez de má vontade, deu pra ver','tô cansada, deixa pra outro dia'],neu:['foi legal']},
- xingar:{neg:['tu me respeita!','nunca mais fala assim comigo','VAI XINGAR TUA MÃE','tô de mala pronta, visse'],pos:['…'],neu:['tá bom, Kauã. tá bom.']},
- ignorar:{neg:['tá bom, finge que eu não existo então','depois não reclama'],pos:['…'],neu:['ok']},
- ciume:{neg:['ah é assim? então tá','quem é essa? fala logo','tu acha que eu sou besta?'],pos:['kkkk tu tá querendo me provocar?'],neu:['hm']},
- proibir:{neg:['tu não manda em mim não','vou sair sim e quero ver tu fazer o quê'],pos:['tá, eu fico… mas só hoje'],neu:['vou pensar']},
- desculpa:{pos:['tá… desculpo, mas não repete','vem cá, seu chato'],neg:['desculpa não conserta tudo','vou pensar se te desculpo'],neu:['ok']},
- amor:{pos:['ainda tô sem ar 😮‍💨','tu não presta… repete amanhã? 😏','nossa, que saudade que eu tava disso','acho que os vizinhos ouviram kkkk','fica aqui, não vai embora agora'],neu:['foi bom… mas tu tava com a cabeça longe','já acabou? kkk brincadeira'],neg:['hoje não, tô sem clima','tira a mão, tô chateada contigo']},
- beijo:{pos:['assim tu me deixa doida 😏','que beijo foi esse, rapaz','de novo'],neg:['tá com bafo de cachaça','agora não'],neu:['😘']},
- provocar:{pos:['tu tá pedindo, né? 😏','continua que tu vai ver','para que eu tô no trampo kkkk 🔥'],neg:['sai, não tô pra isso','tu só pensa nisso?'],neu:['kkkk bobo']},
- conchinha:{pos:['dormi tão bem contigo','fica assim mais 5 minutos'],neg:['tá calor demais pra isso'],neu:['boa noite ❤️']},
- fam:{pos:['obrigado, meu filho','Deus te abençoe','tu é um filho de ouro, viu?'],neg:['não precisava','tu só aparece quando quer alguma coisa'],neu:['tá certo']},
- fr:{pos:['tmj demais','tu é parceiro mesmo','resenha boa da porra kkk'],neg:['tu sumiu e agora aparece?','depois a gente vê'],neu:['fechou']},
- cr:{pos:['gostei de sair contigo 😊','quando vai ser o próximo?','tu é engraçado viu'],neg:['achei meio estranho, sei lá','tô ocupada essa semana'],neu:['foi legal']},
- am:{pos:['quando tu vem de novo?','apaga as mensagens, viu? 😏','tô com saudade já'],neg:['cansei de ser a segunda opção','tu só me procura quando quer'],neu:['ok, me avisa']}};
+const REA=dados_mente_e_fala.REA;
 function flavor(t,p,kind){const q=psyOf(p,kind==='fam'?'fam':kind);let x=t;if(q.es.some(e=>/minúsculo/.test(e)))x=x.toLowerCase().replace(/[.!?,]/g,'');if(q.es.some(e=>/kkkkk/.test(e))&&!/kkk/.test(x)&&Math.random()<.5)x+=' kkkk';if(q.es.some(e=>/emoji/.test(e))&&Math.random()<.6)x+=' '+pick(['😭','🙏','🔥','😍','🥺']);if(q.es.some(e=>/abrevia/.test(e)))x=x.replace(/\bvocê\b/g,'vc').replace(/\bporque\b/g,'pq').replace(/\btambém\b/g,'tb');if((p.age||30)>=55&&Math.random()<.4)x+=', visse?';if(p.g==='m')x=x.replace(/\bdoida\b/,'doido').replace(/\bchateada\b/,'chateado').replace(/\bestressada\b/,'estressado').replace(/\bcansada\b/,'cansado').replace(/\bobrigada\b/,'obrigado').replace(/\bbrigada\b/,'brigado').replace(/\bocupada\b/,'ocupado').replace(/a mulher mais sortuda/,'o cara mais sortudo');return x}
 function react(ref,p,key,tone){if(!p||p.dead)return;const B=REA[key]||REA.cpl,L=B[tone]||B.neu||B.pos;p._rl=p._rl||[];const opts=L.filter(x=>!p._rl.includes(x));const line0=(opts.length?pick(opts):pick(L));p._rl.unshift(line0);if(p._rl.length>6)p._rl.length=6;
  const kind=ref.split(':')[0]==='f'?'fam':ref.split(':')[0]==='fr'?'fr':ref.split(':')[0]==='par'?'par':ref.split(':')[0]==='am'?'am':ref.split(':')[0]==='cr'?'cr':ref.split(':')[0],line=flavor(line0.replace(/Kauã/g,s.name),p,kind);
@@ -4117,19 +3969,12 @@ const fmtK=v=>{const a=Math.abs(v),sg=v<0?'-':'',f=(x,d)=>x.toLocaleString('pt-B
 const fmtU=v=>v>=1e6?(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':v>=1e4?Math.round(v/1e3)+' mil':Math.round(v).toLocaleString('pt-BR');
 const pctS=v=>Math.round(v*100)+'%';
 // ---------- hierarquia do fornecedor ----------
-const FTIER=[
- {n:'Fornecedor de quebrada',e:'🧪',vol:0,c:0,max:5,mk:1,pm:1,riv:3,d:'Abastece as bocas da área e uns vizinhos.'},
- {n:'Fornecedor do bairro',e:'🏘️',vol:2e5,c:2e6,max:8,mk:2.5,pm:1.05,riv:3,d:'A Zona Norte inteira compra de ti. Labs até nível 8 e diretor de operações.'},
- {n:'Atacadista regional',e:'🚚',vol:1.5e6,c:1.5e7,max:11,mk:8,pm:1.12,riv:4,d:'Grande Recife e interior. Labs até nível 11 e diretor comercial.'},
- {n:'Distribuidor do Nordeste',e:'🗺️',vol:6e6,c:6e7,max:15,mk:15,pm:1.2,riv:5,d:'Do Ceará à Bahia. Exportação e gerente financeiro liberados.'},
- {n:'Distribuidor nacional',e:'🇧🇷',vol:2e7,c:2e8,max:20,mk:28,pm:1.32,riv:5,d:'Rotas de caminhão pro Sudeste. Importação pelo porto.'},
- {n:'Rota internacional',e:'🌎',vol:6e7,c:7e8,max:26,mk:52,pm:1.5,riv:6,d:'Europa e África viram rotina.'},
- {n:'Barão do atacado',e:'👑',vol:2e8,c:2.5e9,max:999,mk:100,pm:1.75,riv:7,d:'Sem teto. Tu dita o preço do mercado.'}];
+const FTIER=dados_faccoes.FTIER;
 const ftier=()=>FTIER[fab().tier||0];
-const BASED={maconha:16000,skunk:11000,haxixe:11000,pedra:24000,bala:13000,doce:9000,lolo:10000,po:10000};
+const BASED=dados_faccoes.BASED;
 // ---------- níveis sem teto ----------
 const lvMul=l=>l<=5?LVM[l-1]:6.5*Math.pow(1.3,l-5);
-const MODS={auto:{n:'⚙️ Automação',d:'+12% de produção'},pur:{n:'💎 Pureza',d:'+4% no preço'},emb:{n:'📦 Embalagem e disfarce',d:'-12% de calor'},cam:{n:'🕳️ Camuflagem',d:'-15% de chance da PF'}};
+const MODS=dados_negocios.MODS;
 const modLv=(k,m)=>((fab().labs[k]||{}).mod||{})[m]||0;
 const modCost=(k,m)=>P(LABS[k].c*.35*Math.pow(1.75,modLv(k,m)));
 const upCost=k=>{const L=fab().labs[k];return P(LABS[k].c*.8*L.lvl*Math.pow(1.22,Math.max(0,L.lvl-5)))};
@@ -4148,12 +3993,7 @@ const FORN={nenhum:{n:'🛒 Compra picada',d:'Material no preço cheio, sem risc
  imp:{n:'🚢 Importação pelo porto',d:'-45% no material e o melhor insumo. Precisa de esquema no porto.',uc:.55,q:.06,risk:.035,fee:900000,t:4}};
 function setForn(k){const F=fab(),N=FORN[k];if(!N)return;if((F.tier||0)<N.t)return toast(`Precisa ser ${FTIER[N.t].n}`);if(N.req&&!N.req())return toast('Precisa ter 2 empresas de fachada');F.forn=k;log(`🧪 Novo fornecedor de insumo: ${N.n}.`);save();render()}
 // ---------- organograma ----------
-const POSTS={dir:{n:'Diretor de operações',e:'👔',t:1,sal:40000,d:'+3% de produção em todos os labs por ponto'},
- quim:{n:'Químico-chefe',e:'🧪',t:0,sal:25000,d:'+2% de qualidade e -1% de custo por ponto'},
- seg:{n:'Chefe de segurança',e:'🕶️',t:0,sal:20000,d:'-5% de chance da PF e de sabotagem por ponto'},
- log:{n:'Chefe de logística',e:'🚚',t:1,sal:20000,d:'-6% de risco na exportação e no insumo por ponto'},
- com:{n:'Diretor comercial',e:'🤝',t:2,sal:35000,d:'+4% de fatia no mercado por ponto'},
- fin:{n:'Gerente financeiro',e:'💼',t:3,sal:30000,d:'-1,5% nos custos fixos por ponto e pega quem rouba'}};
+const POSTS=dados_faccoes.POSTS;
 const skOf=p=>{const F=s&&s.fab;const x=F&&F.org&&F.org[p];return x?x.sk:0};
 function mkStaff(post){const g=Math.random()<.75?'m':'f',n=pick(g==='m'?MN:FN),t=(fab().tier||0),sk=clamp(ri(2,7)+Math.round(rnd(0,t*.6)),1,10);
  return{id:'fo'+s.uid++,post,n:`${n} ${pick(g==='m'?APEL:APELF)}`,g,age:ri(24,58),face:mkFace('fo'+n+Math.random(),{g,acc:Math.random()<.5?[pick(['glasses','chain','shades','tie'])]:[]}),sk,loy:ri(40,75),hon:ri(10,95),sal:P(POSTS[post].sal*(.55+sk*.12)),m:0,rel:ri(35,60),mem:[]}}
@@ -4183,7 +4023,7 @@ function orgMonth(R){const F=fab();F.org=F.org||{};let tot=0;
   if(x.loy<22&&Math.random()<.12&&(F.riv||[]).length){const r=pick(F.riv);F.org[p]=null;r.sc*=1.15;r.intel=Math.max(r.intel||0,60);log(`😤 ${x.n} largou a firma e foi pra ${r.n}.`);fabNews(`😤 ${sN(x.n)} trocou de lado e foi pra ${r.n}.`)}}
  R.org=tot;if(!F.cands||!F.cands.length||Math.random()<.5)refreshCands()}
 // ---------- concorrência ----------
-const RIVN=['Os Irmãos Calado','Família Brandão','Conexão Suape','Cartel do Agreste','Grupo Malvinas','Os Paraibanos','Turma do Cais','Firma do Galego Véio','Clã Monteiro','Conexão Bolívia','Os Baianos','Máfia do Sertão','Consórcio Atlântico','Rede Fortaleza','Os Potiguares','Firma do Capibaribe'];
+const RIVN=dados_negocios.RIVN;
 function mkRival(t){const F=fab(),used=(F.riv||[]).map(r=>r.n),free=RIVN.filter(x=>!used.includes(x)),n=free.length?pick(free):'Firma '+ri(10,99),g=Math.random()<.85?'m':'f',bn=pick(g==='m'?MN:FN),ids=Object.keys(BASED),pr=[];
  const k=ri(2,4);while(pr.length<k){const p=pick(ids);if(!pr.includes(p))pr.push(p)}
  return{id:'rv'+s.uid++,n,pr,sc:rnd(.3,.75)*(1+t*.32),agr:ri(20,80),rel:ri(-20,20),intel:0,boss:{n:`${bn} ${pick(g==='m'?APEL:APELF)}`,g,age:ri(30,60),face:mkFace('rb'+bn+Math.random(),{g,mo:pick([1,2,3]),brow:1,acc:[pick(['chain','shades','cap'])]})}}}
@@ -4354,26 +4194,8 @@ function vendasTab(){const F=fab();let h='';const stockQ=Object.values(F.stock).
 // ===== v19: GRANA NOVA — resumo, investimentos corrigidos, ações, startups, lavagem com vários caminhos, contador, bens com utilidade =====
 const gz=()=>(Math.random()+Math.random()+Math.random()-1.5)*2;
 // ---------- BENS ----------
-const BENS=[
- {k:'cel',cat:'🛡️ Proteção',n:'Celular criptografado',e:'📱',c:25000,st:1,ef:{inv:1.5},u:'-1,5 de investigação por mês (grampo não pega)',max:1},
- {k:'caes',cat:'🛡️ Proteção',n:'Cães de guarda',e:'🐕',c:30000,mt:.02,st:2,ef:{raid:.35},u:'-35% de chance da polícia achar teu esconderijo',max:1},
- {k:'segp',cat:'🛡️ Proteção',n:'Seguranças particulares',e:'🕴️',c:120000,mt:.25,st:6,ef:{atk:.45},u:'-45% de chance de ataque e sabotagem dos concorrentes',max:1},
- {k:'cordao',cat:'💎 Joias',n:'Cordão de ouro 18k',e:'📿',c:35000,st:4,ef:{loy:1},u:'+1 de lealdade da equipe todo mês'},
- {k:'rolex',cat:'💎 Joias',n:'Rolex Submariner',e:'⌚',c:95000,st:8,ef:{neg:.02},u:'+2% no preço do atacado (tu negocia de cima)',max:1},
- {k:'diam',cat:'💎 Joias',n:'Anel de diamante',e:'💍',c:400000,st:12,ef:{parRel:1.2},u:'parceira +1 de relação e mais humor todo mês'},
- {k:'jet',cat:'🚤 Brinquedos',n:'Jet ski',e:'🌊',c:90000,mt:.01,st:5,ef:{happy:1.5},u:'+humor todo mês'},
- {k:'lancha',cat:'🚤 Brinquedos',n:'Lancha 32 pés',e:'🛥️',c:650000,mt:.01,st:12,ef:{happy:2.5,exp:.3},u:'+humor e exportação pelo mar com -30% de risco',max:1},
- {k:'heli',cat:'🚤 Brinquedos',n:'Helicóptero',e:'🚁',c:4800000,mt:.008,st:25,ef:{fuga:.25,pf:.15},u:'25% de escapar quando vierem te prender e -15% de chance da PF nos labs',max:1},
- {k:'jato',cat:'🚤 Brinquedos',n:'Jatinho particular',e:'🛩️',c:22000000,mt:.006,st:45,ef:{fuga:.15,exp:.5,expP:.15,happy:2},u:'exporta direto: +15% no preço, -50% de risco e +15% de fuga',max:1},
- {k:'cobertura',cat:'🏙️ Imóveis de luxo',n:'Cobertura em Boa Viagem',e:'🏙️',c:3500000,mt:.003,st:18,ef:{happy:2,parRel:1},u:'+humor, parceira mais feliz e valoriza ~0,4%/mês',val:.004},
- {k:'fazenda',cat:'🏙️ Imóveis de luxo',n:'Fazenda no Agreste',e:'🐄',c:6000000,mt:.004,st:15,ef:{heat:3},u:'refúgio: -3 de calor/mês e lava até R$ 1,5 mi/mês na safra',val:.003},
- {k:'ilha',cat:'🏙️ Imóveis de luxo',n:'Ilha particular',e:'🏝️',c:60000000,mt:.003,st:60,ef:{heat:6,inv:3,happy:3},u:'esconderijo perfeito: -6 de calor e -3 de investigação/mês',val:.003,max:1},
- {k:'arte',cat:'🖼️ Investimento de status',n:'Quadro de artista famoso',e:'🖼️',c:2000000,st:10,ef:{},u:'valoriza (oscila bastante) e libera lavagem por leilão',val:.008,vol:.045},
- {k:'vinho',cat:'🖼️ Investimento de status',n:'Adega de vinhos raros',e:'🍷',c:500000,st:5,ef:{happy:1},u:'valoriza ~0,6%/mês e dá humor',val:.006,vol:.01,max:1},
- {k:'radio',cat:'📡 Influência',n:'Rádio comunitária',e:'📻',c:8000000,mt:.01,st:20,ef:{heat:3,rep:.6},u:'tu controla a narrativa: -3 de calor e +respeito todo mês',max:1},
- {k:'vereador',cat:'📡 Influência',n:'Bancar campanha de vereador',e:'🗳️',c:5000000,st:10,ef:{inv:2},u:'o vereador te deve favor: -2 de investigação/mês',max:3},
- {k:'clube',cat:'📡 Influência',n:'Time de futebol',e:'⚽',c:80000000,mt:.012,st:80,ef:{rep:1.5,happy:2},u:'+respeito todo mês e lava até R$ 12 mi/mês em transferências',max:1}];
-const BONCE=['fuga','pf','exp','expP','atk','raid','neg'];
+const BENS=dados_bens_investimentos.BENS;
+const BONCE=dados_bens_investimentos.BONCE;
 const bn=k=>((s&&s.bens)||{})[k]||0;
 function bensInit(){s.bens=s.bens||{};s.bensV=s.bensV||{};if(s.lux&&!s.luxMig){s.luxMig=1;for(const k in s.lux)if(s.lux[k])s.bens[k]=(s.bens[k]||0)+s.lux[k];s.lux={}}return s.bens}
 function bfx(key){if(!s||!s.bens)return 0;let v=0;for(const X of BENS){const n=s.bens[X.k]||0;if(n&&X.ef[key])v+=X.ef[key]*(BONCE.includes(key)?1:n)}return BONCE.includes(key)?Math.min(.8,v):v}
@@ -4384,7 +4206,7 @@ function buyBem(k,how){bensInit();const X=BENS.find(x=>x.k===k);if(!X)return;if(
  if(how==='conta'){if(s.bk.conta<v)return toast('Sem saldo na conta');s.bk.conta-=v;bkTx('out',`${X.e} ${X.n}`,v)}else{if(s.cash<v)return toast('Sem dinheiro vivo');s.cash-=v;s.heat=clamp(s.heat+Math.min(30,v/P(12000)));s.pol.inv=clamp(s.pol.inv+Math.min(10,v/P(2e6)))}
  s.bens[k]=(s.bens[k]||0)+1;gainRep(Math.min(10,X.st/3));s.happy=clamp(s.happy+Math.min(15,X.st/2));log(`${X.e} Comprou ${X.n}${how==='conta'?'':' em dinheiro vivo (chamou atenção)'}!`);if(X.st>=10)feed(`${X.e} ${s.name} apareceu com ${X.n.toLowerCase()} novo.`);save();render()}
 function sellBem(k){const X=BENS.find(x=>x.k===k);if(!bn(k))return;const v=Math.round(bemPrice(X)*.8);s.bens[k]--;s.bk.conta+=v;bkTx('in',`🏷️ Venda ${X.n}`,v);log(`🏷️ Vendeu ${X.n} por ${fmtK(v)}.`);save();render()}
-const STATUS=[[0,'🚶 Zé ninguém'],[15,'🧢 Emergente'],[40,'💸 Ostentação'],[90,'💼 Patrão'],[180,'💎 Magnata'],[320,'👑 Lenda viva']];
+const STATUS=dados_bens_investimentos.STATUS;
 function statusPts(){if(!s)return 0;let v=BENS.reduce((a,X)=>a+((s.bens||{})[X.k]||0)*X.st,0)+(s.house||0)*4+Math.min(40,(s.cars||[]).reduce((a,c)=>a+CARS[c.i].c/60000,0))+((s.fab&&s.fab.tier)||0)*8+Math.min(20,(s.emp||[]).length*2);return Math.round(v)}
 const statusB=()=>Math.min(.25,statusPts()/1200);
 const statusT=()=>{const p=statusPts();let i=0;STATUS.forEach((x,k)=>{if(p>=x[0])i=k});return i};
@@ -4411,7 +4233,7 @@ function ivMonth(){gs();let tot=0,dv=0;for(const k in s.iv){const I=INVS[k],o=s.
  if(dv)bkTx('in','🏢 Aluguel dos fundos imobiliários',dv);stkMonth();anjoMonth();s.ivLast=tot+(s.stkLast||0)}
 const ivProj=()=>{gs();let v=0;for(const k in s.iv){const I=INVS[k];if(I)v+=(s.iv[k].v||0)*Math.pow(1+I.r+(I.div||0),12)}return v};
 // ações
-const STK=[{k:'PTRL3',n:'Petroleira Nacional',e:'⛽',p0:38,mu:.008,vol:.09,dy:.008},{k:'BNCO4',n:'Banco do Nordeste Digital',e:'🏦',p0:27,mu:.007,vol:.06,dy:.006},{k:'VARJ3',n:'Varejão Popular',e:'🛒',p0:12,mu:.006,vol:.13,dy:.002},{k:'MINR3',n:'Mineradora Vale Verde',e:'⛏️',p0:65,mu:.007,vol:.1,dy:.007},{k:'TECH3',n:'Recife Tech',e:'🚀',p0:9,mu:.014,vol:.2,dy:0},{k:'SOLR3',n:'Energia Solar do Sertão',e:'☀️',p0:18,mu:.01,vol:.11,dy:.004}];
+const STK=dados_bens_investimentos.STK;
 function stk(){s.stk=s.stk||{};STK.forEach(x=>{if(!s.stk[x.k])s.stk[x.k]={p:+(x.p0*(s.infl||1)).toFixed(2),n:0,pm:0,h:[]}});return s.stk}
 const stkTot=()=>s&&s.stk?STK.reduce((a,x)=>a+((s.stk[x.k]||{}).n||0)*((s.stk[x.k]||{}).p||0),0):0;
 function stkMonth(){const S=stk();let zM=gz()*.035;const ev=Math.random();s.mktNews='';if(ev<.025){zM=-.16;feed('📉 Crise na bolsa: Ibovespa despenca.');s.mktNews='📉 Crise: a bolsa despencou esse mês.'}else if(ev<.05){zM=.12;feed('📈 Bolsa em euforia: recorde de alta.');s.mktNews='📈 Euforia: a bolsa bateu recorde.'}let div=0,dv=0;
@@ -4421,14 +4243,14 @@ function stkBuy(k){const o=stk()[k],x=STK.find(y=>y.k===k),max=Math.floor(Math.m
 function stkSell(k){const o=stk()[k],x=STK.find(y=>y.k===k);if(!o.n)return;qtyModal(`${x.e} Vender ${x.k} a ${fmt(o.p)}`,o.n,o.p,n=>{const v=Math.round(n*o.p),luc=(o.p-o.pm)*n,ir=luc>0?Math.round(luc*.15):0;s.bk.conta+=v-ir;o.n-=n;if(!o.n)o.pm=0;bkTx('in',`📊 Venda ${x.k}`,v-ir);if(ir)bkTx('out','🧾 IR sobre o lucro (15%)',ir);log(`📊 Vendeu ${n.toLocaleString('pt-BR')} ${x.k} por ${fmtK(v)}${ir?` (IR ${fmt(ir)})`:''}${luc<0?` · prejuízo de ${fmtK(-luc)}`:''}.`);save();render()},'Vender')}
 const spark=(h,w,hh)=>{if(!h||h.length<2)return'';const mn=Math.min(...h),mx=Math.max(...h),r=mx-mn||1,pts=h.map((v,i)=>`${(i/(h.length-1)*w).toFixed(1)},${(hh-(v-mn)/r*hh).toFixed(1)}`).join(' ');return`<svg class="spark" viewBox="0 0 ${w} ${hh}" width="${w}" height="${hh}"><polyline fill="none" stroke="${h[h.length-1]>=h[0]?'#3ddc84':'#ff4d5e'}" stroke-width="2" points="${pts}"/></svg>`};
 // startups
-const SUP=['🛵 App de entrega de quebrada','🍔 Hamburgueria delivery','💳 Fintech pra MEI','🎮 Estúdio de games do Porto Digital','🌱 Agtech do Sertão','🩺 Telemedicina pro interior','🛍️ Marketplace de moda','🤖 Startup de IA recifense','🛴 Patinete elétrico','📚 Cursinho pra concurso online'];
+const SUP=dados_bens_investimentos.SUP;
 function anjoOffers(){s.anjoO=Array.from({length:2},()=>({id:'sp'+s.uid++,n:pick(SUP),min:P(pick([50e3,100e3,250e3,500e3,1e6,2e6])),risk:pick(['🟢 já fatura','🟡 crescendo','🔴 ideia no papel'])}))}
 const anjoTot=()=>((s&&s.anjo)||[]).reduce((a,x)=>a+x.v,0);
 function anjoIn(id){const o=(s.anjoO||[]).find(x=>x.id===id);if(!o)return;if(s.bk.conta<o.min)return toast(`Precisa de ${fmt(o.min)} na conta`);qtyModal(`🚀 ${o.n.replace(/^\S+ /,'')} · mínimo ${fmtK(o.min)}`,Math.floor(Math.max(0,s.bk.conta)),0,v=>{if(v<o.min)return toast(`O mínimo é ${fmt(o.min)}`);s.bk.conta-=v;const r=Math.random(),R=o.risk[0]==='🟢'?[.35,.42,.18]:o.risk[0]==='🟡'?[.5,.3,.14]:[.65,.18,.1],x=r<R[0]?rnd(0,.3):r<R[0]+R[1]?rnd(1,3):r<R[0]+R[1]+R[2]?rnd(4,10):rnd(15,40);(s.anjo=s.anjo||[]).push({n:o.n,v,m:s.month,u:s.month+ri(12,36),x});s.anjoO=s.anjoO.filter(y=>y!==o);bkTx('out','🚀 Investimento anjo',v);log(`🚀 Investiu ${fmtK(v)} na ${o.n.replace(/^\S+ /,'')}. Resultado sai em 1 a 3 anos.`);save();render()},'Investir')}
 function anjoMonth(){if(!s.anjoO||Math.random()<.35)anjoOffers();s.anjo=(s.anjo||[]).filter(a=>{if(a.u>s.month)return true;const v=Math.round(a.v*a.x);s.bk.conta+=v;bkTx('in',`🚀 Saída da ${a.n.replace(/^\S+ /,'')}`,v);const t=a.x<.4?`💀 A ${a.n.replace(/^\S+ /,'')} quebrou. Sobrou ${fmtK(v)} de ${fmtK(a.v)}.`:a.x<4?`🙂 Venderam a ${a.n.replace(/^\S+ /,'')}: tu recebeu ${fmtK(v)} (${a.x.toFixed(1)}x).`:`🦄 A ${a.n.replace(/^\S+ /,'')} explodiu! Tu recebeu ${fmtK(v)} (${a.x.toFixed(0)}x o que botou).`;log(t);if(!s.prison)showEvent({title:a.x>=4?'🦄 Startup estourou!':a.x<.4?'💀 Startup quebrou':'🚀 Startup vendida',text:t,choices:[{t:a.x>=1?'🤑':'😩'}]});return false})}
 // ---------- EMPRESAS (mais tipos, nível até 10) ----------
 Object.assign(EMPT,{rest:{n:'Restaurante chique',e:'🍽️',c:1200000,fat:400000,mg:.2},imob:{n:'Imobiliária',e:'🏘️',c:1800000,fat:500000,mg:.2},clinica:{n:'Clínica de estética',e:'💉',c:3000000,fat:900000,mg:.22},bet:{n:'Casa de apostas',e:'🎰',c:5000000,fat:2200000,mg:.28},hotel:{n:'Hotel em Boa Viagem',e:'🏨',c:12000000,fat:3000000,mg:.2},shop:{n:'Shopping center',e:'🛍️',c:80000000,fat:15000000,mg:.18}});
-const EMPLAV={bet:1.2,imob:.8,boate:.7,posto:.6,loja:.7};
+const EMPLAV=dados_negocios.EMPLAV;
 const empLavF=e=>EMPLAV[e.k]||.5;
 const empUp=e=>P(EMPT[e.k].c*.6*e.lvl*Math.pow(1.15,Math.max(0,e.lvl-5)));
 function empSet(id,f,v){const e=(s.emp||[]).find(x=>x.id===id);if(!e)return;
@@ -4481,14 +4303,10 @@ function autoLavar(){if(!s.autoLav||s.prison)return;let pool=Math.floor(s.cash*(
  for(const M of ord){if(pool<P(1000))break;const v=Math.min(pool,lavLeft2(M.k));if(v<P(1000))continue;const g=doLav(M.k,v,true);if(g){tot+=v;got+=g;pool-=v}}if(tot)log(`🔁 Lavagem automática: ${fmtK(tot)} → ${fmtK(got)} limpo.`)}
 function lavCard(){return lavTab()}
 // ---------- CONTADOR ----------
-const CTIPO={certinho:{n:'📑 Certinho',d:'Trabalha dentro da lei. Imposto em dia, nada de esquema. Se perceber muita sujeira, pode pular fora ou até te entregar.',sec:'tu é honesto e trabalha dentro da lei: desconfia de dinheiro vivo sem nota, recusa esquema, mas é educado e profissional. Se o jogador insistir em coisa errada, tu ameaça sair'},
- jeitoso:{n:'😉 Jeitoso',d:'Faz vista grossa e topa uns esquemas se pagar bem. Fala por meias palavras.',sec:'tu faz vista grossa, topa uns esquemas se pagar bem e fala em código e meias palavras, nunca diz nada direto por mensagem'},
- bandido:{n:'🦈 Contador do crime',d:'Especialista em sumir com dinheiro. Abre offshore e laranja. Mas pode estar desviando de ti.',sec:'tu é contador do crime: lava dinheiro, abre offshore e empresa de laranja, é confiante e frio. Às vezes desvia um pouco pra ti e NUNCA admite'}};
-const CLUE={certinho:['Organizei tuas notas fiscais. Tá tudo nos conformes, do jeito que tem que ser 📑','Entrou muito dinheiro vivo nas empresas. Preciso de nota de tudo, viu? Não assino nada sem lastro.','Vou ser sincero: se tiver coisa errada aí, eu não entro. Tenho CRC e família.'],
- jeitoso:['Organizei tudo. Umas notas eu "arredondei" pra cima, ninguém percebe 😉','Se precisar passar mais grana pelas empresas, a gente dá um jeito. Só custa um pouquinho mais.','Conheço um pessoal que abre conta lá fora. Se pagar bem, eu faço a ponte.'],
- bandido:['Já fiz isso pra gente bem maior que tu. Fica tranquilo.','Quer que eu abra umas empresas no nome de uns laranjas? Tenho uma lista.','Offshore nas Ilhas Virgens em 15 dias. É só falar.']};
-const SONDA={certinho:['Imposto em dia é o melhor seguro que existe.','Tu tem as notas dessas vendas aí, né?','Não gosto de dinheiro que eu não sei de onde veio.','Minha mãe dizia: o que é do homem o bicho não come. Prefiro dormir tranquilo.'],jeitoso:['Todo mundo dá um jeitinho. A questão é não ser guloso.','Receita só pega quem é burro.','Tem coisa que é melhor eu não saber, né? 😅','Pagando direitinho, eu não faço pergunta.'],bandido:['Dinheiro não tem cheiro, patrão.','Me dá 15 dias e tua grana some do radar.','Tenho uns amigos no cartório.','Tu tá deixando dinheiro na mesa. Posso fazer isso render bem mais.']};
-const CVH={certinho:['Ex-auditor da Receita Federal','Atende igreja e associação de moradores','Escritório no Derby há 20 anos'],jeitoso:['Cuida da contabilidade de umas boates','Diz que "resolve qualquer coisa"','Escritório no Derby há 20 anos'],bandido:['Indicado por um conhecido da firma','Atende uns empresários do Pina que ninguém sabe de onde tiram dinheiro','Diz que "resolve qualquer coisa"']};
+const CTIPO=dados_negocios.CTIPO;
+const CLUE=dados_negocios.CLUE;
+const SONDA=dados_negocios.SONDA;
+const CVH=dados_negocios.CVH;
 function mkCont(){const g=Math.random()<.6?'m':'f',fn=pick(g==='m'?MN:FN),t=pick(['certinho','certinho','jeitoso','jeitoso','bandido']),sk=ri(3,9);
  return{id:'ct'+s.uid++,n:`${g==='m'?'Dr.':'Dra.'} ${fn} ${pick(SN2)}`,g,age:ri(28,62),face:mkFace('ct'+fn+Math.random(),{g,acc:['glasses',...(Math.random()<.5&&g==='m'?['tie']:[])]}),sk,tipo:t,hon:t==='certinho'?ri(75,98):t==='jeitoso'?ri(40,72):ri(5,38),greed:t==='bandido'?ri(35,90):t==='jeitoso'?ri(10,45):ri(0,10),sal:P(8000+sk*2500),rel:ri(40,60),disc:0,clue:0,desv:0,k:0,sus:0,m:0,off:false,mem:[],cv:pick(CVH[t])}}
 function ctCands(){if(!s.contC||!s.contC.length||Math.random()<.3)s.contC=[mkCont(),mkCont(),mkCont()];return s.contC}
@@ -4584,11 +4402,11 @@ function bensTop(){return''}
 
 // ===== v20: PIXEL ART — personagens de corpo inteiro, armas e ícones =====
 const PXO='#1a1216';
-const PXC={};
-const PANTS=['#2f4f86','#1d1d24','#5d5d68','#7a6a4a','#3d5a3a','#4a2f5c','#26334f'];
-const CAPC=['#c0392b','#1d1d1d','#f2f2f2','#2d6cdf','#f1c40f','#16a085','#8e44ad'];
-const SHOEC=['#f4f4f4','#1f1f1f','#d0d0d0','#c0392b','#2d6cdf'];
-const CHINC=['#f1c40f','#27ae60','#2d6cdf','#e74c3c','#1d1d1d'];
+const PXC=dados_arte.PXC;
+const PANTS=dados_arte.PANTS;
+const CAPC=dados_arte.CAPC;
+const SHOEC=dados_arte.SHOEC;
+const CHINC=dados_arte.CHINC;
 function pxGrid(W,H){const col=new Array(W*H).fill(null),part=new Array(W*H).fill(0);const set=(x,y,c,p)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H||!c)return;col[y*W+x]=c;part[y*W+x]=p||0};
  return{W,H,col,part,set,rect:(x,y,w,h,c,p)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)set(x+i,y+j,c,p)},get:(x,y)=>x<0||y<0||x>=W||y>=H?null:col[y*W+x],pt:(x,y)=>x<0||y<0||x>=W||y>=H?-1:part[y*W+x],clear:(x,y)=>{if(x>=0&&y>=0&&x<W&&y<H){col[y*W+x]=null;part[y*W+x]=0}}}}
 function pxFinish(G,noShade){const{W,H,col,part}=G,out=col.slice();
@@ -4682,7 +4500,7 @@ function pxPerson(f){const G=pxGrid(32,48),{set,rect,clear}=G,r=srand('px'+JSON.
 function pxDraw(cols,W,H,bg){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');if(bg)bg(x);for(let y=0;y<H;y++)for(let i=0;i<W;i++){const v=cols[y*W+i];if(v){x.fillStyle=v;x.fillRect(i,y,1,1)}}return c}
 function faceSVG(f,sz){if(typeof document==='undefined')return'';return`<img class="pxi" src="${pxURL(f,'p')}" width="${sz}" height="${sz}">`}
 // ---------- armas ----------
-const WPX={d:'#33363d',m:'#585d66',l:'#8f96a1',w:'#7a4a24',W:'#a0652f',k:'#1e1e22',g:'#d4af37',s:'#c9ced6',r:'#c0392b',t:'#2c2c2c'};
+const WPX=dados_armas_combate.WPX;
 function pxWeapon(i){const G=pxGrid(32,14),{rect,set}=G,c=WPX;
  const pistol=(sl,gr,ext,o)=>{o=o||{};rect(7,3,o.len||17,3,sl,2);rect(7,6,13,1,shade(sl,-20),2);rect(7+(o.len||17)-1,4,1,1,c.k,10);rect(8,7,4,2,gr,3);rect(7,9,4,2,gr,3);rect(6,11,4,1,gr,3);rect(12,7,4,1,c.k,4);set(15,8,c.k,4);set(13,8,c.d,4);if(ext)rect(7,12,3,2,c.k,5);rect(9,3,1,1,shade(sl,30),10);rect(20,2,1,1,c.k,10)};
  const rev=(blen,gr,big)=>{rect(13,3,blen,big?3:2,c.m,2);rect(13+blen-1,2,1,1,c.k,10);rect(8,2,6,6,c.l,3);for(const[x,y]of[[9,3],[11,3],[9,5],[11,5]])set(x,y,c.d,10);rect(7,1,2,2,c.d,10);rect(7,7,3,2,gr,4);rect(5,9,4,2,gr,4);rect(4,11,4,1,gr,4);rect(10,8,4,1,c.k,5);set(13,9,c.k,5)};
@@ -4715,26 +4533,7 @@ function pxWeapon(i){const G=pxGrid(32,14),{rect,set}=G,c=WPX;
 function wIcon(i,w=56){i=+i;if(typeof document==='undefined')return'';const k=w>=80?3:w>=40?2:1,key='w'+i;if(!PXC[key])PXC[key]=pxDraw(pxWeapon(i),32,14).toDataURL();return`<img class="pxi wpx" src="${PXC[key]}" width="${32*k}" height="${14*k}">`}
 // ---------- ícones ----------
 const PXP={k:PXO,w:'#ffffff',r:'#e74c3c',R:'#a32a2a',y:'#ffc93c',Y:'#c98b12',g:'#3ddc84',G:'#1f8a52',b:'#4da3ff',B:'#2560a8',p:'#b67cff',P:'#6b3fb0',o:'#ff9f2e',n:'#9a6230',N:'#5a3a1c',s:'#9aa3b2',S:'#5b6270',l:'#d6dce6',e:'#e6b48a'};
-const PXI={
- heart:['..kkk..kkk..','.krrrkkrrrk.','krwrrrrrrrrk','krwrrrrrrrrk','krrrrrrrrrRk','krrrrrrrrrRk','.krrrrrrrRk.','..krrrrrRk..','...krrrRk...','....krRk....','.....kk.....','............'],
- smile:['...kkkkkk...','..kyyyyyyk..','.kyyyyyyyyk.','kyykyyyykyyk','kyykyyyykyyk','kyyyyyyyyyyk','kykyyyyyykYk','kyykyyyykyYk','.kyykkkkyYk.','..kyyyyYYk..','...kkkkkk...','............'],
- star:['.....kk.....','....kyyk....','....kyyk....','kkkkkyykkkkk','kyyyyyyyyyYk','.kyyyyyyyYk.','..kyyyyyyk..','..kyyyyyYk..','.kyyykkyyYk.','.kyyk..kyYk.','kyyk....kYYk','kkk......kkk'],
- flame:['....k.......','...kok......','...kook..k..','..koook.kok.','..kooookook.','.koooyoooook','.kooyyyoook.','.kooyyyyook.','.koyywyyyok.','..koywwyok..','...kooook...','....kkkk....'],
- siren:['k....kk....k','.k..kbbk..k.','...kbwbbk...','...kbwbbk...','..kbbbbbBk..','..kbbbbbBk..','.kkkkkkkkkk.','.kssssssssk.','.kSSSSSSSSk.','.kkkkkkkkkk.','............','............'],
- cash:['............','kkkkkkkkkkkk','kgGggggggGgk','kGgggkkgggGk','kgggkgGkgggk','kgggkGgkgggk','kGgggkkgggGk','kgGggggggGgk','kkkkkkkkkkkk','.kGGGGGGGGk.','..kkkkkkkk..','............'],
- bank:['.....kk.....','....kllk....','..kkllllkk..','.kllllllllk.','kkkkkkkkkkkk','.klk.klk.klk','.klk.klk.klk','.klk.klk.klk','.klk.klk.klk','kkkkkkkkkkkk','kSSSSSSSSSSk','kkkkkkkkkkkk'],
- debt:['..kkkkkkk...','..kwwwwwkk..','..kwkkkwwkk.','..kwwwwwwwk.','..kwkkkkkwk.','..kwwwwwwwk.','..kwkkkkkwk.','..kwwwwwrwk.','..kwwwwrrrk.','..kwwwwwrwk.','..kkkkkkkkk.','............'],
- bag:['....kkkk....','...kk..kk...','...k....k...','.kkkkkkkkkk.','.kyyyyyyyYk.','.kyyyyyyyYk.','.kyykkyyyYk.','.kyyyyyyyYk.','.kyyyyyyyYk.','.kyyyyyyyYk.','.kYYYYYYYYk.','.kkkkkkkkkk.'],
- pin:['...kkkkkk...','..krrrrrrk..','.krrwwrrrRk.','.krwkkwrrRk.','.krwkkwrrRk.','.krrwwrrrRk.','..krrrrrRk..','..krrrrRRk..','...krrRRk...','....krRk....','.....kk.....','............'],
- person:['....kkkk....','...knnnnk...','...kneenk...','...keeeek...','....keek....','..kkbbbbkk..','.kbbbbbbbBk.','.kbkbbbbkBk.','.kekbbbbkek.','...kBBBBk...','...kBkkBk...','...kk..kk...'],
- brief:['............','....kkkk....','...k....k...','kkkkkkkkkkkk','knnnnnnnnnNk','knnnnnnnnnNk','kkkkkyykkkkk','knnnnyynnnNk','knnnnnnnnnNk','knnnnnnnnnNk','kNNNNNNNNNNk','kkkkkkkkkkkk'],
- gun:['............','.kkkkkkkkkk.','.klllllllllk','.kssssssssk.','.kkkksskkkk.','.kSSk.kk....','.kSSkkSk....','.kSSk.......','kSSSk.......','kSSk........','kkk.........','............'],
- money:['....kkkk....','.....kk.....','....kyyk....','...kyyyyk...','..kyykkyyk..','.kyykyyyyyk.','.kyyykkyyyk.','.kyyyyykyyk.','.kyykkkyyYk.','.kyyyyyyyYk.','..kYYYYYYk..','...kkkkkk...'],
- factory:['..ll....ll..','.ll....ll...','.kk.....kk..','.kk.....kk..','.kkk..k.kk.k','.kSSk.kkSSkk','kSSSSkSSSSSk','kSySSSSySSSk','kSySSSSySSSk','kSSSSSSSSSSk','kSSSkkkSSSSk','kkkkkkkkkkkk'],
- hour:['.kkkkkkkkkk.','.kyyyyyyyYk.','..kwwwwwwk..','...kwwwwk...','....kyyk....','.....kk.....','.....kk.....','....kwyk....','...kwyyyk...','..kyyyyyyk..','.kyyyyyyyYk.','.kkkkkkkkkk.'],
- book:['............','.kkkkkkkkk..','.kbbbbbbbbk.','.kbwwwwwwbk.','.kbbbbbbbbk.','.kbwwwwbbbk.','.kbbbbbbbbk.','.kbbbbbbbbk.','.kBBBBBBBBk.','.kwwwwwwwwk.','.kkkkkkkkkk.','............'],
- jail:['kkkkkkkkkkkk','kSkSkSkSkSkk','klk.klk.klkk','klk.klk.klkk','klk.klk.klkk','klk.klk.klkk','klk.klk.klkk','klk.klk.klkk','klk.klk.klkk','klk.klk.klkk','kSkSkSkSkSkk','kkkkkkkkkkkk'],
- save:['kkkkkkkkkkk.','kbbllllllbkk','kbbllllllbbk','kbbllllllbbk','kbbbbbbbbbbk','kbbbbbbbbbbk','kbkkkkkkkkbk','kbkwwwwwwkbk','kbkwSSSSwkbk','kbkwwwwwwkbk','kbkkkkkkkkbk','kkkkkkkkkkkk']};
+const PXI=dados_arte.PXI;
 
 // ===== v20: HUD PIXEL — header, navegação, ficha de pessoa =====
 const fmtH=v=>Math.abs(v)>=1e6?fmtK(v):fmt(v);
@@ -4761,9 +4560,9 @@ function render(){
  $('#app').innerHTML=header()+`<div class="wrap ${_anim?'anim':''}">${body}</div><div class="nav">${nb('corre','bag','Corre'+(s.offers.length?`<i class="badge">${s.offers.length}</i>`:''))}${nb('mapa','pin','Cidade')}${nb('vida','person','Vida')}${fabB}${nb('trampo','brief','Trampo')}${nb('rua','gun','Rua')}${nb('grana','money','Grana')}${fabOn()?nb('fab','factory','Fábrica'):''}</div>`;
  _anim=false;if(tab==='mapa')bindMap();if(sheetFn&&!queue.length&&!combat)drawEvent()}
 // ---------- ficha de pessoa: menos jargão, sem repetição ----------
-const ATTH={seguro:['Seguro','Segura','no relacionamento'],ansioso:['Carente','Carente',', precisa de atenção'],evitativo:['Frio','Fria',', foge de conversa séria'],desorganizado:['Imprevisível','Imprevisível','']};
-const CFH={cede:'numa briga, costuma ceder',compete:'numa briga, parte pra cima',negocia:'numa briga, tenta conversar',evita:'numa briga, some',colabora:'numa briga, busca acordo'};
-const VCH={critica:'quando tá com raiva, joga na cara',desprezo:'quando tá com raiva, debocha',defensiva:'quando tá com raiva, se defende e devolve a culpa',muro:'quando tá com raiva, para de responder'};
+const ATTH=dados_mente_e_fala.ATTH;
+const CFH=dados_mente_e_fala.CFH;
+const VCH=dados_mente_e_fala.VCH;
 function mindCard(ref){const T=chatTarget(ref);if(!T||T.p.dead)return'';const p=T.p,k=T.kind;if(k==='kid'&&kidAge(p)<6)return'';const q=psyOf(p,k==='fam'?'fam':k),M=mind(p),fe=p.g==='f';
  const A0=ATTH[q.att],att=A0?A0[fe?1:0]+(A0[2].startsWith(',')?A0[2]:' '+A0[2]).trimEnd():'',ln=[att,CFH[q.cf],q.vc!=='nenhum'?VCH[q.vc]:''].filter(Boolean);
  const vals=q.vals.map(v=>VALOR[v][0].split(',')[0]).join(' e ');
@@ -4780,7 +4579,7 @@ function hx2rgb(h){const n=parseInt(h.slice(1),16);return[n>>16,(n>>8)&255,n&255
 function rgb2hx(r,g,b){const c=v=>Math.max(0,Math.min(255,Math.round(v)));return'#'+((1<<24)+(c(r)<<16)+(c(g)<<8)+c(b)).toString(16).slice(1)}
 function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0;const l=(mx+mn)/2;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}return[h*360,s,l]}
 function hsl2hx(h,s,l){h=(((h%360)+360)%360)/360;s=Math.max(0,Math.min(1,s));l=Math.max(0,Math.min(1,l));if(!s)return rgb2hx(l*255,l*255,l*255);const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{if(t<0)t+=1;if(t>1)t-=1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return rgb2hx(f(h+1/3)*255,f(h)*255,f(h-1/3)*255)}
-const TONEC={};
+const TONEC=dados_mente_e_fala.TONEC;
 function tn(hex,k){if(!hex||!k)return hex;const key=hex+k;if(TONEC[key])return TONEC[key];let[r,g,b]=hx2rgb(hex);
  if(k<0){for(let n=0;n<-k;n++){const lum=(r+g+b)/765;r=r*.85-2;g=g*.8-3;b=b*.87+(lum<.25?3:0)}}else{for(let n=0;n<k;n++){r+=(255-r)*.17;g+=(247-g)*.16;b+=(226-b)*.13}}
  return TONEC[key]=rgb2hx(r,g,b)}
@@ -4829,84 +4628,32 @@ function C3(hh){const W=RW,H=hh||RH,sid=new Int32Array(W*H),SH=[{}];let cur=0,mo
    for(let k=0;k<r2.length;k+=2)if(!col[r2[k]])col[r2[k]]=r2[k+1]}};
  return G}
 // ---------- tabelas ----------
-const SK8=['#ffe0c8','#f6ceac','#e9b48b','#d49a6c','#b97a4f','#98603b','#774428','#52301c'];
-const HC8=['#17110e','#2e1d14','#4e3221','#7a5432','#caa064','#8e8b87','#e6e2da','#a8492b'];
-const DYED=['#d6385a','#e75aa6','#3b78d6','#47b98a','#8b4fd0','#efe8d6','#cf7a2e','#f1d04c','#e8e8f0'];
-const IRIS2=['#3b2416','#5b3a22','#6b552a','#3f6b3a','#3d6fa8','#6e7c88','#7a4a1e'];
-const BD3={slim:{nk:4.6,sh:19.5,ch:17.5,wa:15,hi:16.6,th:7.4,kn:5.4,ca:5.7,an:3.6,ua:4.3,fa:3.7,wr:2.9,hd:3.6,bu:0},normal:{nk:5.2,sh:21.4,ch:19.4,wa:16.6,hi:17.8,th:8.1,kn:5.9,ca:6.2,an:3.9,ua:5,fa:4.2,wr:3.2,hd:3.9,bu:0},
- strong:{nk:6.2,sh:24,ch:22,wa:17.4,hi:18.4,th:9,kn:6.5,ca:7,an:4.2,ua:6.3,fa:5.2,wr:3.6,hd:4.3,bu:0},heavy:{nk:6.2,sh:23,ch:22,wa:21,hi:21,th:9.7,kn:7,ca:7.3,an:4.4,ua:6,fa:5,wr:3.7,hd:4.3,bu:0,belly:1},
- fslim:{nk:4,sh:16.6,ch:16,wa:12.4,hi:17.4,th:7.4,kn:5.2,ca:5.5,an:3.3,ua:3.6,fa:3.1,wr:2.6,hd:3.3,bu:1.2},fnormal:{nk:4.2,sh:17.4,ch:17,wa:13.4,hi:19,th:8.2,kn:5.6,ca:6,an:3.5,ua:3.9,fa:3.3,wr:2.7,hd:3.4,bu:1.8},
- fcurvy:{nk:4.3,sh:17.8,ch:18,wa:14,hi:21.4,th:9.4,kn:6,ca:6.6,an:3.7,ua:4.2,fa:3.5,wr:2.8,hd:3.5,bu:2.4},fheavy:{nk:4.6,sh:19.4,ch:20.5,wa:19,hi:22.6,th:10,kn:6.6,ca:7,an:4,ua:5,fa:4,wr:3,hd:3.7,bu:2.6,belly:1}};
+const SK8=dados_arte.SK8;
+const HC8=dados_arte.HC8;
+const DYED=dados_arte.DYED;
+const IRIS2=dados_arte.IRIS2;
+const BD3=dados_arte.BD3;
 // estilos (cada um com peças e paleta que combinam)
-const LOOK={
- m:[{n:'drip',w:3,st:1,top:['raglan','raglan','oversized','tee','jersey'],bot:['baggy','baggy','jeans','cargo'],shoe:['chunky','chunky','loafer','tenis','bota_am','corrida'],pal:'bold',a:{chain:.65,watch:.5,shadesHead:.22,cap:.16,earring:.35,ring:.4}},
-  {n:'quebrada',w:3,st:1,top:['regata','jersey','tee','basquete'],bot:['bermuda','tactel','tactel','jeans','tufao','tufao'],shoe:['chinelo','tenis','mola','slide','slide','croc'],pal:'bold',a:{chain:.5,cap:.42,shadesEye:.2,watch:.2,earring:.3}},
-  {n:'skate',w:2,top:['moletom','xadrez','tee','oversized'],bot:['cargo','baggy','jeans','camuflada'],shoe:['tenis','cano','bota_am'],pal:'earth',a:{beanie:.28,bucket:.15,cap:.12,bag:.25}},
-  {n:'basico',w:3,top:['tee','polo','tee','camisa'],bot:['jeans','jeans','bermuda','jogger'],shoe:['tenis','tenis','chinelo'],pal:'neutral',a:{watch:.3,cap:.12,glasses:.12}},
-  {n:'esporte',w:2,st:1,top:['jersey','regata','tee'],bot:['jogger','tactel','bermuda','tufao'],shoe:['tenis','mola','chunky','corrida','slide'],pal:'sport',a:{cap:.35,chain:.25}},
-  {n:'social',w:1,top:['camisa','social','polo'],bot:['social','jeans'],shoe:['social','loafer'],pal:'office',a:{watch:.6,glasses:.25}},
-  {n:'inverno',w:1,top:['puffer','jaqueta','college'],bot:['jeans','cargo','jogger'],shoe:['chunky','tenis','bota'],pal:'earth',a:{beanie:.2,chain:.2}}],
- f:[{n:'baddie',w:3,st:1,top:['cropped','cropped','tomara','regata'],bot:['cargo','legging','baggy','skinny','camuflada'],shoe:['chunky','tenis','salto','slide'],pal:'bold',a:{hoops:.7,chain:.4,shadesHead:.2,nails:.8}},
-  {n:'streetf',w:2,st:1,top:['oversized','moletom','tee','jersey'],bot:['baggy','cargo','jeans','short','camuflada'],shoe:['chunky','tenis','croc','corrida'],pal:'earth',a:{bucket:.18,cap:.14,hoops:.4}},
-  {n:'patricinha',w:2,top:['cropped','blusa','vestido'],bot:['saia','flare','short'],shoe:['tenis','sapatilha','salto'],pal:'pastel',a:{bag:.45,hoops:.5,nails:.7}},
-  {n:'basica',w:3,top:['tee','blusa','regata'],bot:['jeans','short','skinny','legging'],shoe:['tenis','chinelo','sapatilha'],pal:'neutral',a:{hoops:.4,watch:.2}},
-  {n:'crente',w:1,top:['blusa','blusa','vestido'],bot:['saialonga'],shoe:['sapatilha','salto'],pal:'soft',a:{earring:.6}},
-  {n:'fit',w:1,top:['regata','cropped'],bot:['legging','short'],shoe:['tenis','chunky'],pal:'sport',a:{watch:.4}}],
- om:[{n:'coroa',w:1,top:['camisa','polo','regata','tee'],bot:['social','bermuda','jeans'],shoe:['chinelo','social','tenis'],pal:'neutral',a:{cap:.3,glasses:.4,watch:.5}}],
- of:[{n:'coroaf',w:1,top:['blusa','vestido','blusa'],bot:['saialonga','jeans','social'],shoe:['sapatilha','chinelo'],pal:'soft',a:{glasses:.4,earring:.5}}],
- km:[{n:'kid',w:1,top:['tee','jersey','moletom','regata','tee'],bot:['bermuda','bermuda','jeans'],shoe:['tenis','chinelo','tenis'],pal:'bold',a:{bag:.5,cap:.15}}],
- kf:[{n:'kidf',w:1,top:['tee','blusa','vestido','tee'],bot:['short','jeans','saia','legging'],shoe:['tenis','sapatilha','chinelo'],pal:'pastel',a:{bag:.5,earring:.2}}]};
-const PALS={bold:{top:['#c4302b','#1d1d22','#f0efeb','#2457a8','#2f7c4d','#e8b730','#e2692e','#5b3fa0','#8e1f2c'],pants:['den_l','den_m','grey','khaki','black','den_l'],shoe:['black','white','white']},
- earth:{top:['#5a3a2a','#3c5426','#8b7a58','#4a4f58','#2b2b44','#7a2f42','#d7c6a3','#6b4a2a','#2f3a2a'],pants:['olive','khaki','black','den_d','brown'],shoe:['brown','black','white']},
- neutral:{top:['#f0efeb','#1d1d22','#4a4f58','#2b3a55','#7a8a99','#9a8f84','#3c5426','#7a2f42'],pants:['den_m','den_d','khaki','black','den_l'],shoe:['white','black','grey']},
- sport:{top:[['#c4302b','#1d1d22'],['#1d1d22','#f0efeb'],['#2457a8','#f0efeb'],['#2f7c4d','#f0efeb'],['#e8b730','#2457a8'],['#f0efeb','#c4302b'],['#1d1d22','#c4302b']],pants:['black','grey','navy','black'],shoe:['white','black']},
- office:{top:['#f2f2f0','#cfe0f5','#e8d9c6','#f4d7d7','#dfe7d9'],pants:['charcoal','navy','beige','black'],shoe:['black','brown']},
- pastel:{top:['#f4a6b8','#9ec5e8','#c8b6e2','#f3e3a0','#b8e0c8','#f0efeb','#f7c9a8'],pants:['den_l','white','den_m','pink'],shoe:['white','white','nude']},
- soft:{top:['#7a2f42','#2b3a55','#5a6b4a','#c9a0a0','#e8d9c6','#6b5a7a','#3a5a6a'],pants:['den_d','black','navy','beige'],shoe:['black','brown','nude']}};
-const PCOL={den_l:'#7f9cc4',den_m:'#4d6fa3',den_d:'#2c3f63',grey:'#878b93',khaki:'#9a9474',black:'#2a2b30',olive:'#5f5f40',brown:'#6b4a32',navy:'#263247',charcoal:'#3a3d44',beige:'#c9b896',white:'#e6e4de',pink:'#e7a4b4'};
-const SHC={black:'#1f1f23',white:'#efefec',grey:'#a9adb4',brown:'#5a3a24',nude:'#d8b89a'};
-const BRANDS=['TUFAO','LOKAL','MAREZ','KOMBO','VILA','BRABO','RAIZ','081','QUEBRA','CORRE','ZN','MANGUE'];
-const PRINTS=['081','PE','REC','CORRE','MANGUE','OLINDA','ZN','RUA','RECIFE','081 PE','NORDESTE','DRIP'];
-const MF={0:'111101101101111',1:'010110010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001010010010',8:'111101111101111',9:'111101111001111',R:'110101110101101',P:'110101110100100',E:'111100110100111',C:'111100100100111',S:'111100111001111',K:'101101110101101',J:'001001001101111',B:'110101110101110',M:'101111111101101',A:'010101111101101',N:'101111111111101',F:'111100110100100',L:'100100100100111',T:'111010010010010',X:'101101010101101',V:'101101101101010'};
-const MOTIF={palma:['..g.g..','.ggggg.','g.ggg.g','...b...','...b...','...b...','..bbb..'],estrela:['...y...','..yyy..','yyyyyyy','.yyyyy.','..y.y..','.y...y.'],chama:['...r...','..rr...','..ryr..','.ryyr..','.ryyyr.','..rrr..'],caveira:['.wwwww.','wwwwwww','w.ww.ww','wwwwwww','.w.w.w.'],raio:['...yy','..yy.','.yyyy','..yy.','.yy..','yy...'],coroa:['y.y.y','yyyyy','yyyyy','yyyyy'],sol:['..o.o..','.ooooo.','ooooooo','.ooooo.','..o.o..'],onda:['.bbb...','b...b.b','.....bb','bbbbbbb'],coracao:['.rr.rr.','rrrrrrr','rrrrrrr','.rrrrr.','..rrr..','...r...'],dado:['wwwww','w.w.w','wwwww','w.w.w','wwwww'],cruz:['..w..','wwwww','..w..','..w..'],olho:['.www.','wwkww','.www.']};
-const MOTC={g:'#3fae5a',b:'#8a5a2c',y:'#f2c94c',r:'#e04b3c',w:'#f2f0ea',o:'#f29a3c',k:'#1b1b1b'};
+const LOOK=dados_arte.LOOK;
+const PALS=dados_arte.PALS;
+const PCOL=dados_arte.PCOL;
+const SHC=dados_arte.SHC;
+const BRANDS=dados_arte.BRANDS;
+const PRINTS=dados_arte.PRINTS;
+const MF=dados_arte.MF;
+const MOTIF=dados_arte.MOTIF;
+const MOTC=dados_arte.MOTC;
 // ---------- rosto (lado esquerdo; o direito é espelhado x -> 95-x) ----------
 // olhos: colunas x=38..44; a linha com 'k' principal fica em y=24
 // --- olhos (lado esquerdo, x=76..89; o direito é espelhado x -> 191-x) ---
-const EYE3={normal:{y:45,r:['....cccccccccc..','..kkkkkkkkkkkk..','.kkWwwIIIIIwwWk.','kkwwwwihpiiwwws.','.swwwwippiiwwws.','..swwwjjjjjwwss.','....ssssssssss..']},
- intenso:{y:45,r:['...ccccccccccc..','.kkkkkkkkkkkkkk.','.kWWWWIIIIIWWWs.','.swwwwihpiiwwws.','..swwwjjjjjwws..','....ssssssssss..']},
- amendoa:{y:45,r:['.......ccccccccc','.....kkkkkkkkkk.','.kkkkWWIIIIIWWk.','kkwwwwihpiiwwws.','.swwwwippiiwws..','..ssswjjjjjws...','.....sssssss....']},
- grande:{y:45,r:['....cccccccccc..','..kkkkkkkkkkkk..','.kkWwwIIIIIwwWk.','kkwwwwihpiiwwwk.','kwwwwwippiiwwws.','.swwwwiiiiiwwws.','..swwwjjjjjwss..','....ssssssssss..']},
- cansado:{y:45,r:['....cccccccccc..','..kkkkkkkkkkkk..','.kkWwwIIIIIwwWk.','kkwwwwihpiiwwws.','.swwwwippiiwwws.','..swwwjjjjjwwss.','...ssssssssss...','....dddddddd....']},
- fem:{y:44,r:['k...............','.kk..cccccccc...','..kkkkkkkkkkkk..','.kkKWWIIIIIWWWk.','kkkwwwihpiiwwws.','.swwwwippiiwwws.','..swwwjjjjjwwss.','....ssssssssss..']},
- femA:{y:43,r:['.k..............','..k..cccccccc...','...kkkkkkkkkkk..','..kkkwIIIIIIwkk.','..kwwwIhhpiIws..','...wwwIippiIws..','...swwIjjjjIws..','....sswIIIIwss..','......ssssss....']},
- femB:{y:44,r:['..k.............','...k.ccccccc....','...kkkkkkkkkk...','..kkwwIIIIIwkk..','..kwwIhhpiIws...','...wwIippiIws...','...sswIjjjIss...','.....sssssss....']},
- fem2:{y:45,r:['.k..............','..kkkkkkkkkkkk..','.kkkKWIIIIIWWWk.','kkKwwwihpiiwwwk.','.kwwwwippiiwwws.','..swwwjjjjjwws..','...ssssssssss...']}};
+const EYE3=dados_arte.EYE3;
 // --- sobrancelhas (x=74..89, y=39..) ---
-const BROW3={reta:['........bbbbbbb.','....bbbbbbbbbbbb','..bbbbbbbbbbbbbb','bbbbbb..........'],grossa:['......bbbbbbbbb.','...bbbbbbbbbbbbb','.bbbbbbbbbbbbbbb','bbbbbbbbbb......','bb..............'],
- arco:['......bbbbbb....','...bbbbbbbbbbbb.','.bbb.........bbb','b...............'],brava:['bbbbb...........','.bbbbbbbbb......','.....bbbbbbbbbb.','..........bbbbbb'],
- fem3:['.......bbbbb....','....bbbbbbbbbb..','..bbb......bbbbb','.b..............'],fina:['.......bbbbbb...','....bbbbbbbbbbbb','..bb............','.b..............'],fem2:['......bbbbbbbb..','...bbbbbbbbbbbbb','.bbbbb..........','b...............'],
- alta:['....bbbbbbbb....','..bbbbbbbbbbbbb.','.bb...........bb','b...............']};
+const BROW3=dados_arte.BROW3;
 // --- nariz (x=88..103) ---
-const NOSE3={reto:{y:54,r:['........s.......','.......hs.......','.......hs.......','.......hs.......','.......hss......','......hhss......','.....hhhsss.....','....s.hhhs.s....','...s.dd..dd.s...','....ssssssss....']},
- largo:{y:55,r:['........s.......','.......hs.......','.......hs.......','.......hss......','......hhss......','.....hhhsss.....','...ss.hhhs.ss...','..s..ddd.ddd.s..','...sssssssssss..']},
- pequeno:{y:57,r:['.......hs.......','.......hs.......','......hhss......','.....hhhss......','....s.....s.....','....sdd..dds....','.....ssssss.....']},
- longo:{y:53,r:['........s.......','........s.......','.......hs.......','.......hs.......','.......hs.......','.......hss......','......hhss......','.....hhhsss.....','....s.hhhs.s....','...s.dd..dd.s...','....ssssssss....']},
- adunco:{y:54,r:['........s.......','........ss......','.......hss......','.......hs.......','......hhs.......','.....hhhss......','.....hhssss.....','....s.ssss.s....','...s.dd..dd.s...','....ssssssss....']}};
+const NOSE3=dados_arte.NOSE3;
 // --- boca (x=86..105) ---
-const MOUTH3={m:[{y:66,r:['......uuuuuuuu......','...mmmmmmmmmmmmmm...','....llllllllllll....','......LLLLLLLL......','.......ssssss.......']},
-  {y:65,r:['..m..............m..','...mm..........mm...','.....mmmmmmmmmm.....','......llllllll......','.......LLLLLL.......','........ssss........']},
-  {y:66,r:['....................','....mmmmmmmmmmmm....','..mm............mm..','.....llllllllll.....','.......ssssss.......']},
-  {y:65,r:['................m...','...mmmmmmmmmmmmm....','....lllllllllll.....','......LLLLLLL.......','.......sssss........']},
-  {y:65,r:['.....uuuuuuuuuu.....','..mmmmmmmmmmmmmmmm..','..mttttttttttttttm..','...mTTTTTTTTTTTTm...','....mmmmmmmmmmmm....','......llllllll......','.......ssssss.......']}],
- f:[{y:64,r:['......uuu..uuu......','....uuuuuuuuuuuu....','...UUUUUUUUUUUUUU...','...mmmmmmmmmmmmmm...','....LLLLLLLLLLLL....','.....LLLhhhLLLL.....','.......ssssss.......']},
-  {y:64,r:['......uuu..uuu......','..m.uuuuuuuuuuuu.m..','...mUUUUUUUUUUUUm...','....mmmmmmmmmmmm....','.....LLLLLLLLLL.....','......LLhhhLLL......','.......ssssss.......']},
-  {y:64,r:['.......uu..uu.......','.....uuuuuuuuuu.....','.....UUUUUUUUUU.....','....mmmmmmmmmmmm....','.....LLLLLLLLLL.....','......LLhhhLLL......','.......ssssss.......']},
-  {y:64,r:['......uuu..uuu......','....uuuuuuuuuuuu.m..','...UUUUUUUUUUUUUm...','...mmmmmmmmmmmmm....','....LLLLLLLLLLLL....','.....LLLhhhLLL......','.......ssssss.......']},
-  {y:64,r:['......uuu..uuu......','...uuuuuuuuuuuuuu...','..mttttttttttttttm..','...mTTTTTTTTTTTTm...','....LLLLLLLLLLLL....','.....LLLhhhLLLL.....','.......ssssss.......']}]};
-const JAW3={femv:[[9,5],[10,7.4],[12,9.3],[15,10.4],[19,10.8],[24,10.9],[28,10.6],[31,9.8],[34,8.3],[36.5,6.5],[38.5,4.4],[39.6,2.2]],oval:[[9,5],[10,7.5],[12,9.4],[15,10.5],[19,11],[24,11.2],[28,11],[31,10.4],[34,9.2],[36.5,7.6],[38.5,5.6],[40,3.2]],
- square:[[9,5],[10,7.5],[12,9.4],[15,10.5],[19,11],[24,11.3],[28,11.2],[31,10.9],[34,10.2],[36.5,9],[38.5,7.2],[40,4.8],[40.6,2]],
- round:[[9,5],[10,7.5],[12,9.5],[15,10.7],[19,11.2],[24,11.4],[28,11.3],[31,10.9],[34,9.9],[36.5,8.2],[38.5,6],[40,3.4]]};
+const MOUTH3=dados_arte.MOUTH3;
+const JAW3=dados_arte.JAW3;
 // letras extras pra estampa
 Object.assign(MF,{O:'111101101101111',I:'111010010010111',D:'110101101101110',G:'111100101101111',U:'101101101101111',Z:'111001010100111',H:'101101111101101',W:'101101111111101',Y:'101101010010010'});
 const HAIRS=[
@@ -5256,7 +5003,7 @@ function pxRobot3(head){const G=C3();G.mode('body');const M2='#9aa7bd',D='#6b789
  G.mode('head');G.sh({});G.rect(28,12,40,40,M2);G.sh({});G.rect(32,24,32,16,'#1d2433');G.sh({});G.rect(46,0,4,12,D);G.ell(48,2,4,4,'#ff6b6b');G.shade();G.inner();G.sh({shade:'flat',ol:0});
  for(const x of[38,39,40,41,54,55,56,57])for(const y of[30,31,32,33])G.px(x,y,E);for(let x=38;x<=57;x++)if(x%2)G.px(x,44,'#3a4252');G.mode('body');for(let x=40;x<56;x++)G.px(x,88,E);G.px(44,96,'#ff6b6b');G.px(50,96,'#feca57');G.outer();return{col:G.col,blink:null,dy:0,meta:{hair:'robô',top:'robo',bot:'',shoe:'',build:'',beard:0,hat:0,look:'robo',pose:''}}}
 // ---------- render ----------
-const PXCOLC={};
+const PXCOLC=dados_cidade.PXCOLC;
 function pxCanvas(cols,W,H,x0=0,y0=0,w=W,h=H){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),id=x.createImageData(w,h),d=id.data;for(let yy=0;yy<h;yy++){const sy=yy+y0;if(sy<0||sy>=H)continue;for(let xx=0;xx<w;xx++){const sx=xx+x0;if(sx<0||sx>=W)continue;const v=cols[sy*W+sx];if(!v)continue;let q=PXCOLC[v];if(!q)q=PXCOLC[v]=hx2rgb(v);const o=(yy*w+xx)*4;d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2];d[o+3]=255}}x.putImageData(id,0,0);return c}
 function pxData(f,head){const js=JSON.stringify(f);if(PXC['g3'+js])return PXC['g3'+js];if(head){return PXC['h3'+js]||(PXC['h3'+js]=pxPerson2(f,true))}return PXC['g3'+js]=pxPerson2(f,false)}
 function pxURL(f,mode){const js=JSON.stringify(f),key='v3'+mode+js;if(PXC[key])return PXC[key];const port=mode==='p'||mode==='pb',D=pxData(f,port),bk=mode==='bb'||mode==='pb',cols=bk?(D.blink||D.col):D.col;let url;
@@ -5275,19 +5022,18 @@ const _ki21=typeof kidInit==='function'?kidInit:null;if(_ki21)kidInit=function(k
 
 // ===== v21: MAPA EM PIXEL ART =====
 // 1 pixel = 2 unidades do mundo. Terreno gerado uma vez; camadas (facção/perigo/...) pintadas por cima.
-const MPX={x0:-30,y0:-40,S:2,W:170,H:222};
-const PTYPE=['centro','centro','favela','nobre','nobre','favela','suburbio','favela','favela','suburbio','suburbio','favela','favela','favela','suburbio','colonial','favela','suburbio','rural','rural'];
+const MPX=dados_cidade.MPX;
+const PTYPE=dados_cidade.PTYPE;
 let _mbase=null,_mcell=null,_movK='',_movU='';
 const mh=(x,y,s)=>{const v=Math.sin(x*12.9898+y*78.233+(s||0)*37.719)*43758.5453;return v-Math.floor(v)};
 function bzP(a,b,c,d,t){const u=1-t;return[u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]}
-const RIOS=[{r:1.7,seg:[[[-10,214],[40,212],[70,200],[105,196]],[[105,196],[140,192],[160,206],[190,201]],[[190,201],[220,196],[228,206],[252,208]]]},{r:1.25,seg:[[[108,98],[140,112],[176,132],[200,152]],[[200,152],[224,172],[236,178],[254,186]]]}];
+const RIOS=dados_cidade.RIOS;
 const mW2P=(wx,wy)=>[(wx-MPX.x0)/MPX.S,(wy-MPX.y0)/MPX.S];
 function mCells(){if(_mcell)return _mcell;const{W,H,S,x0,y0}=MPX,a=new Int8Array(W*H).fill(-1);
  for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const wx=x0+X*S+1,wy=y0+Y*S+1;if(wx>coastX(wy)||wx<-12||wx>300||wy<-25||wy>400)continue;let bi=-1,bd=1e9;for(let i=0;i<PLACES.length;i++){const P=PLACES[i],d=(P.x-wx)**2+(P.y-wy)**2;if(d<bd){bd=d;bi=i}}if(bd<=4900)a[Y*W+X]=bi}
  return _mcell=a}
 // paletas
-const MPAL={road:'#4f535d',road2:'#5d616b',walk:'#6d717b',dirt:'#7a5f42',dirt2:'#6b523a',grass:['#2f5a32','#376a38','#41783e','#4c8644'],tree:['#1f4424','#2a5a2c','#3f7a3a','#5a9a48'],
- roofT:['#b5583b','#c9714a','#9c4a32','#a8603f','#d08356'],roofP:['#e8b04a','#d86a4a','#5aa0c8','#7cc08a','#e7d9b8','#c87ab8','#e0cf6a'],slab:['#7d8088','#8e9199','#6f727a','#9a8f84'],brick:['#a0522d','#b8693e','#8f4a2a','#c27a50'],tower:['#c9ccd2','#b9bec6','#d7dade','#aeb7c2']};
+const MPAL=dados_cidade.MPAL;
 const mp=(a,r)=>a[Math.floor(r*a.length)%a.length];
 function mTile(t,X,Y,ci){const ox=ci>=0?(ci*5)%7:0,oy=ci>=0?(ci*3)%5:0,u=X+ox,v=Y+oy,r=mh(X,Y,ci+5),md=(a,m)=>((a%m)+m)%m;
  if(t==='mato'){const cl=mh(Math.floor(X/3),Math.floor(Y/3),2);return cl<.35?(r<.5?MPAL.tree[0]:MPAL.tree[1]):r<.15?MPAL.tree[1]:r<.6?MPAL.grass[0]:MPAL.grass[1]}
@@ -5364,8 +5110,8 @@ Object.assign(PXI,{
  swords:['k.........k.','kl.......lk.','.kl.....lk..','..kl...lk...','...kl.lk....','....klk.....','....klk.....','...kl.lk....','.nkk...kkn..','.nn.....nn..','nn.......nn.','............'],
  crown:['............','k...k...k...','ky.kyk.ky...','kyykyyykyy..','kyyyyyyyyy..','kyywyyrwyy..','kyyyyyyyyy..','kYYYYYYYYY..','kkkkkkkkkk..','............','............','............']});
 function pxIconURL(n){pxIcon(n);return PXC['i'+n]||''}
-const LBOFF={0:[12,-6],1:[-8,7],5:[4,0]};
-const PINIC={'🏠':'house','🏪':'shop','🚨':'siren','⚔️':'swords','🚔':'siren','🎯':'target','📦':'box','⚠️':'warn'};
+const LBOFF=dados_cidade.LBOFF;
+const PINIC=dados_cidade.PINIC;
 function minimap(){if(typeof document==='undefined')return'<svg class="map2" id="mapsvg"></svg>';const V=mV,C=cells();
  let g=`<svg class="map2 mappx" id="mapsvg" viewBox="${V.x} ${V.y} ${V.w} ${V.h}" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" shape-rendering="crispEdges"><rect x="-80" y="-80" width="480" height="580" fill="#17507d"/>
  <image href="${mapImg()}" x="${MPX.x0}" y="${MPX.y0}" width="${MPX.W*MPX.S}" height="${MPX.H*MPX.S}" preserveAspectRatio="none" style="image-rendering:pixelated"/>`;
@@ -5393,9 +5139,9 @@ function relDedupe(){if(typeof s==='undefined'||!s)return;const same=(a,b)=>a&&b
 {const _jc=joinCrewFrom;joinCrewFrom=function(p){if(!p)return toast('Essa pessoa não tá mais na tua lista');return _jc.apply(this,arguments)}}
 {const _tv=travel;travel=function(){const r=_tv.apply(this,arguments);try{relDedupe()}catch(e){}return r}}
 // ---------- pensamentos ----------
-const TH_SONHO=[['Sonha em abrir um salão de beleza no bairro.','f'],['Junta dinheiro pra comprar uma moto.',''],['Quer voltar a estudar e terminar o ensino médio.',''],['Sonha em morar em Boa Viagem, de frente pro mar.',''],['Quer ter a casa própria e sair do aluguel.',''],['Sonha em conhecer o Rio de Janeiro.',''],['Quer viajar pra fora do país um dia.',''],['Quer abrir uma barbearia.','m'],['Sonha em virar cantor de brega.','m'],['Sonha em virar cantora de brega.','f'],['Quer fazer faculdade de enfermagem.',''],['Quer passar num concurso e ter estabilidade.',''],['Quer montar uma lanchonete.',''],['Quer comprar um carro rebaixado.','m'],['Quer fazer intercâmbio.','']];
-const TH_HOBBY=['Passa o domingo na praia de Boa Viagem.','Não perde um jogo de futebol na TV.','Vive ouvindo brega funk.','Tá viciad@ numa série nova.','Joga bola toda quinta com a galera.','Passa horas no celular vendo vídeo.','Adora um forró no fim de semana.','Vai pra igreja todo domingo.','Cozinha muito bem e ama receber gente.','Tá aprendendo a tocar violão.','Faz academia todo dia cedo.','Ama ir pro Recife Antigo no sábado.'];
-const TH_MEDO=['Tá preocupad@ com a violência no bairro.','Anda estressad@ com dinheiro.','Tem medo de perder o emprego.','Se preocupa com a saúde da família.','Anda sem dormir direito.','Tá cansad@ da rotina.','Tem medo de te perder pro crime.','Anda ansios@ com o futuro.'];
+const TH_SONHO=dados_mente_e_fala.TH_SONHO;
+const TH_HOBBY=dados_mente_e_fala.TH_HOBBY;
+const TH_MEDO=dados_mente_e_fala.TH_MEDO;
 function thoughts(p,kind){const T=[],L=life(p),par=s.partner,am=s.amante,a=ao(p),g=t=>t.replace(/@/g,a),rr=srand('th'+(p.id||p.n)+'|'+Math.floor(s.month/6)),pick2=A=>A[Math.floor(rr()*A.length)],pf=s.face&&s.face.g==='f';
  const crime=s.heat>40||(s.bocas||[]).length||s.member||s.bonde,legit=s.job||(s.edu&&s.edu.cur),acc=p.acc??40,rel=p.rel??50;
  // o que pensa de tu
@@ -5435,9 +5181,7 @@ function syncAges(){if(typeof s==='undefined'||!s||s.month==null)return;const al
 {const _na=newAmante;newAmante=function(c){if(!c)return toast('Essa pessoa não tá mais na tua lista');return _na.apply(this,arguments)}}
 
 // ===== v23: CARTEIRA COM O CONTADOR — tu deixa o dinheiro, ele investe e te mostra o retorno =====
-const CPERF={conservador:{n:'🛡️ Conservador',r:.0085,v:.004,al:{'🏦 Renda fixa':70,'🏢 Fundos imobiliários':20,'💵 Dólar':10}},
- moderado:{n:'⚖️ Moderado',r:.015,v:.02,al:{'🏦 Renda fixa':40,'📈 Ações':35,'🏢 Fundos imobiliários':15,'💵 Dólar':10}},
- agressivo:{n:'🚀 Agressivo',r:.025,v:.055,al:{'📈 Ações':45,'🪙 Cripto':25,'🏗️ Empresas':20,'🏦 Renda fixa':10}}};
+const CPERF=dados_bens_investimentos.CPERF;
 function cartOf(){const C=s.cont;if(!C)return null;C.cart=C.cart||{v:0,show:0,ap:0,ganho:0,perf:'moderado',hist:[]};return C.cart}
 function cartRate(C,K){const P0=CPERF[K.perf];return P0.r+(C.sk||5)*.0007+(C.tipo==='jeitoso'?.003:0)}
 function cartPut(v){const C=s.cont,K=cartOf();if(!K)return;gs();v=Math.round(Math.min(v,Math.max(0,s.bk.conta)));if(v<P(1000))return toast('Pouco dinheiro na conta pra deixar com o contador');s.bk.conta-=v;bkTx('out',`💼 Deixou com ${C.n} pra investir`,v);K.v+=v;K.show+=v;K.ap+=v;log(`💼 Tu deixou ${fmtK(v)} com ${C.n} pra investir.`);ctSay(pick(['Pode deixar comigo, patrão. Já vou alocar.','Recebido. Até o fim do mês tá tudo aplicado.','Fechou. Vou montar tua carteira do jeito certo.']));save();render();if(typeof sheetFn!=='undefined'&&sheetFn)openSheet(ctSheet)}
@@ -5521,9 +5265,9 @@ _mcell=null;_mbase=null;_cells=null;
  if(s.terr&&s.terr.length<PLACES.length){const had=s.terr.length;for(let i=had;i<PLACES.length;i++)s.terr.push(PLACES[i].g);if(!s.terr.includes('CA')&&s.terr[10]&&s.terr[10]!=='EU')s.terr[10]='CA';if(!s.terr.includes('LB')&&s.terr[16]&&s.terr[16]!=='EU')s.terr[16]='LB'}
  if(s.home0!=null)HOUSES[0].at=s.home0;try{syncAges()}catch(e){}}}
 // ---- início: bairro aleatório + nome/sobrenome aleatórios (dá pra trocar)
-const SNX=['Silva','Santos','Oliveira','Souza','Lima','Ferreira','Alves','Cavalcanti','Nascimento','Araújo','Barbosa','Rocha','Gomes','Ribeiro','Carvalho','Melo','Albuquerque','Monteiro','Bezerra','Freitas','Moura','Andrade','Vasconcelos','Pereira','Costa','Batista','Farias','Tavares','Siqueira','Queiroz','Brito','Leite','Correia','Pessoa','Galvão','Medeiros','Holanda','Lins','Arruda','Wanderley','Teixeira','Macedo','Pimentel','Rêgo','Torres','Xavier','Dantas','Fontes','Nóbrega','Paiva'];
-const MNX=['Kauã','Davi','Arthur','Heitor','Miguel','Ravi','Enzo','Lorenzo','Cauê','Ryan','Igor','Caio','Vitor','Renan','Breno','Yuri','Luan','Ícaro','Thalles','Wellington','Jefferson','Anderson','Alisson','Emerson','Elton','Jonas','Samuel','Otávio','Henrique','Nícolas'];
-const FNX=['Maria Eduarda','Isabela','Sofia','Alice','Lívia','Yasmin','Ketlyn','Mirella','Raissa','Thayná','Emily','Bianca','Gabriely','Nathália','Daniela','Joyce','Jaqueline','Michele','Taís','Rayane','Évelyn','Lorena','Heloísa','Manuela','Valentina','Débora','Tamires','Kelly','Suellen','Andressa'];
+const SNX=dados_pessoas.SNX;
+const MNX=dados_pessoas.MNX;
+const FNX=dados_pessoas.FNX;
 let selSur=null,selPlace=null;
 function rollName(){const g=selFace&&selFace.g==='f'?'f':'m';selName=pick(g==='f'?FNX.concat(FN):MNX.concat(MN))}
 function rollSur(){selSur=pick(SNX)}
@@ -5536,7 +5280,7 @@ CARS.push({n:'Honda Biz 125',e:'🛵',c:14000,cap:90,f:.08,moto:1,t:'moto'},{n:'
  {n:'Hyundai HB20',e:'🚗',c:85000,cap:500,f:.1,t:'hatch'},{n:'Jeep Compass',e:'🚙',c:210000,cap:700,f:.18,t:'suv'},{n:'VW Amarok V6',e:'🛻',c:330000,cap:1300,f:.2,t:'pick'},{n:'Fiat Ducato (van)',e:'🚐',c:240000,cap:2200,f:.04,t:'van'},
  {n:'Land Rover Defender',e:'🚙',c:650000,cap:900,f:.24,t:'suv'},{n:'Mercedes Classe C',e:'🚘',c:420000,cap:560,f:.26,t:'sedan'},{n:'Range Rover Sport',e:'🚙',c:980000,cap:850,f:.3,t:'suv'},{n:'Audi R8',e:'🏎️',c:1600000,cap:150,f:.5,t:'sport'},{n:'Lamborghini Huracán',e:'🏎️',c:3200000,cap:120,f:.6,t:'sport'});
 CARS.forEach(C=>{if(!C.t)C.t=C.moto?'moto':/Hilux|Strada|Saveiro|Amarok/.test(C.n)?'pick':/SW4|G63|Compass|Defender|Range/.test(C.n)?'suv':/BMW|Porsche|R8|Lamborghini|Ninja/.test(C.n)?'sport':/Civic|Corolla|Classe/.test(C.n)?'sedan':'hatch'});CARS.forEach(C=>{if(/Ninja|XRE/.test(C.n))C.t='moto'});
-const CARC=['#c4302b','#1d1d22','#f0efeb','#2457a8','#9aa1ab','#2f7c4d','#e8b730','#7a2f42','#e2692e','#5b3fa0'];
+const CARC=dados_bens_investimentos.CARC;
 function carPx(i,sz){const C=CARS[i];if(!C||typeof document==='undefined')return C?C.e:'';const key='car'+i;if(!PXC[key]){const W=40,H=20,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),r=srand('car'+C.n),col=C.blind||/G63|Defender/.test(C.n)?'#1d1d22':CARC[Math.floor(r()*CARC.length)],dk=tn(col,-2),lt=tn(col,2),gl='#6f9ad0',gd='#3a5a8a',k='#0e0c10',T=C.t||'hatch';
  const R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)},whl=(cx,cy,rr)=>{R(cx-rr,cy-rr+1,rr*2,rr*2-2,k);R(cx-rr+1,cy-rr,rr*2-2,rr*2,k);R(cx-rr+2,cy-rr+2,rr*2-4,rr*2-4,'#8a9098');R(cx-1,cy-1,2,2,'#cfd4da')};
  if(T==='moto'){R(10,9,20,3,col);R(14,7,9,3,col);R(22,6,5,2,k);R(12,11,16,2,dk);R(26,4,2,4,'#9aa1ab');R(9,8,4,2,k);whl(9,15,4);whl(31,15,4);R(16,5,4,3,'#2a2a2e')}
@@ -5589,7 +5333,7 @@ WEAP.push({n:'Pistola com silenciador',p:28,c:18000,rep:30,d:[13,21],acc:.76,hv:
  {n:'Escopeta semiautomática',p:42,c:45000,rep:50,d:[24,40],acc:.56,hv:2,e:'💥',mag:8,spread:1},
  {n:'Sniper .308',p:58,c:140000,rep:70,d:[60,90],acc:.84,hv:3,e:'🎯',mag:5,sniper:1});
 WEAP[18].sniper=1;WEAP[18].mag=5;WEAP[18].auto=0;
-const WALIAS={19:5,20:7,21:18};
+const WALIAS=dados_armas_combate.WALIAS;
 {const _wi=wIcon;wIcon=function(i,w){i=+i;return _wi(WALIAS[i]!=null?WALIAS[i]:i,w)}}
 // arma de fogo mata de verdade
 WEAP.forEach(w=>{if(w.mag&&!w._v23){w._v23=1;w.d=[Math.round(w.d[0]*1.45),Math.round(w.d[1]*1.45)];if(/Pistola/.test(w.n))w.acc=Math.min(.9,w.acc+.05)}});
@@ -5601,7 +5345,7 @@ function wSpec(i){const w=WEAP[i];if(!w)return'';if(w.sniper)return'🎯 Especia
 // silenciador: tiroteio esquenta menos
 {const _ec=endCombat;endCombat=function(r){const c=combat,W=WEAP[s.weapon]||{},h0=s.heat;const before=new Set((typeof crimes==='function'?crimes():[]).map(x=>x.id));const snap=c?{en:c.en.map(e=>({n:e.n,hp:e.hp,max:e.max||e.hp0||e.hp,fled:e.fled,rend:e.rend,boss:e.boss,ty:e.ty,dmg:(c.hits&&0)||0})),title:c.title,lethal:c.lethal,st:Object.assign({},c.st||{}),allies:(c.allies||[]).map(a=>a.n||a)}:null;
  const res=_ec.apply(this,arguments);try{if(W.sil&&s.heat>h0)s.heat=Math.round(h0+(s.heat-h0)*.5);if(snap)enrichCrimes(before,snap,W)}catch(e){}return res}}
-const APEL2=['Gordo','Magrão','Neguinho','Branco','Baixinho','Cabeça','Pelé','Biel','Galego','Paraíba','Dinho','Tonho','Caveirinha','Russo','Lelo','Bigode','Nego Bala','Fumaça','Juninho','Tico'];
+const APEL2=dados_pessoas.APEL2;
 function vitNome(e,i){const r=srand('vit'+s.month+e.n+i+s.uid);const fem=/Policial(?!.*o)|Dona|Mulher/.test(e.n)&&r()<.5,fn=fem?FN:MN;const nm=fn[Math.floor(r()*fn.length)],sn=(typeof SNX!=='undefined'?SNX:SN2)[Math.floor(r()*(typeof SNX!=='undefined'?SNX.length:SN2.length))];
  const cop=/^PM$|Polícia|ROTAM|BOPE|Civil|Soldado PM/i.test(e.n);return{n:cop?`${e.n} ${sn}`:`${nm} "${APEL2[Math.floor(r()*APEL2.length)]}" ${sn}`,idade:cop?24+Math.floor(r()*20):16+Math.floor(r()*24),papel:cop?'policial em serviço':e.boss?'chefe':/Vapor/.test(e.n)?'vapor do tráfico':/Olheiro/.test(e.n)?'olheiro':/Segurança|Capanga/.test(e.n)?'capanga armado':/Assaltante/.test(e.n)?'assaltante':'bandido armado'}}
 function enrichCrimes(before,snap,W){const novos=crimes().filter(c=>!before.has(c.id));if(!novos.length)return;

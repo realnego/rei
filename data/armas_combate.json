@@ -1,0 +1,60 @@
+{
+  "WEAP": [
+    {"n":"Mão limpa","p":0,"c":0,"rep":0,"d":[3,7],"acc":0.6,"hv":0,"e":"✊"},
+    {"n":"Soco inglês","p":3,"c":60,"rep":0,"d":[5,9],"acc":0.65,"hv":0,"e":"🥊"},
+    {"n":"Faca","p":5,"c":50,"rep":0,"d":[6,12],"acc":0.65,"hv":0,"e":"🔪"},
+    {"n":"Facão","p":8,"c":90,"rep":5,"d":[8,15],"acc":0.6,"hv":1,"e":"🗡️"},
+    {"n":"Revólver .38","p":15,"c":4500,"rep":10,"d":[10,18],"acc":0.6,"hv":1,"e":"🔫"},
+    {"n":"Pistola 9mm","p":20,"c":9000,"rep":18,"d":[12,20],"acc":0.7,"hv":1,"e":"🔫"},
+    {"n":"Pistola .40","p":24,"c":12000,"rep":25,"d":[14,22],"acc":0.7,"hv":1,"e":"🔫"},
+    {"n":"Escopeta 12","p":30,"c":10000,"rep":32,"d":[18,32],"acc":0.55,"hv":2,"e":"💥"},
+    {"n":"Submetralhadora","p":36,"c":30000,"rep":42,"d":[20,32],"acc":0.62,"hv":2,"e":"💥"},
+    {"n":"Fuzil AR","p":45,"c":55000,"rep":55,"d":[22,34],"acc":0.75,"hv":3,"e":"🎯"},
+    {"n":"Fuzil 7.62","p":52,"c":80000,"rep":65,"d":[26,40],"acc":0.72,"hv":3,"e":"🎯"}
+  ],
+  "VESTS": [
+    {"n":"Sem colete","r":0},
+    {"n":"Colete leve","r":0.3,"c":3000,"rep":5},
+    {"n":"Colete pesado","r":0.5,"c":9000,"rep":30}
+  ],
+  "BUPS": [
+    {"id":"qg","n":"🏠 QG do bonde","d":"+3 vagas na equipe e +100 no esconderijo","c":40000,"rep":45},
+    {"id":"olheiros","n":"👀 Olheiros nas bocas","d":"-30% de risco de batida","c":25000,"rep":50},
+    {"id":"rede","n":"📱 Rede de clientes","d":"+2 encomendas no zap por mês","c":30000,"rep":50},
+    {"id":"frota","n":"🛻 Frota de entrega","d":"manda mercadoria pras bocas sem risco e sem avião","c":60000,"rep":55},
+    {"id":"contador","n":"🧾 Contador do bonde","d":"COAF tolera 3x mais depósito","c":30000,"rep":55},
+    {"id":"escola","n":"🎯 Treino da tropa","d":"novos membros já chegam +1 estrela","c":35000,"rep":60}
+  ],
+  "TL": [15000,40000,90000],
+  "WX": {
+    "4": {"mag":6},
+    "5": {"mag":15},
+    "6": {"mag":13},
+    "7": {"mag":5,"spread":1},
+    "8": {"mag":30,"auto":1},
+    "9": {"mag":30,"auto":1},
+    "10": {"mag":20},
+    "12": {"mag":7},
+    "13": {"mag":6},
+    "14": {"mag":2},
+    "15": {"mag":30},
+    "16": {"mag":32},
+    "17": {"mag":30},
+    "18": {"mag":10}
+  },
+  "ETY": {
+    "normal": {"n":"","e":""},
+    "atirador": {"n":"Atirador","e":"🎯","acc":0.12},
+    "tanque": {"n":"Parrudo","e":"🛡️","hp":1.45},
+    "rapido": {"n":"Liso","e":"💨","dodge":0.18},
+    "doido": {"n":"Doidão","e":"🔥","dmg":1.3,"acc":-0.08}
+  },
+  "INTS": {
+    "atk": {"e":"🔫","t":"vai atirar"},
+    "aim": {"e":"🎯","t":"mirando (dano alto)"},
+    "cover": {"e":"🧱","t":"na cobertura"},
+    "rush": {"e":"⚡","t":"vai partir pra cima"}
+  },
+  "WPX": {"d":"#33363d","m":"#585d66","l":"#8f96a1","w":"#7a4a24","W":"#a0652f","k":"#1e1e22","g":"#d4af37","s":"#c9ced6","r":"#c0392b","t":"#2c2c2c"},
+  "WALIAS": {"19":5,"20":7,"21":18}
+}

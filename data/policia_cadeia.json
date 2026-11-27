@@ -1,0 +1,17 @@
+{
+  "PRISONS": ["Presídio do Mangue","Penitenciária da Ilha","Cadeia Pública de Abreu","Complexo Penal do Agreste"],
+  "DEATH": {"saude":"Seu corpo não aguentou o ritmo.","velhice":"Morreu dormindo, de velhice.","violencia":"Não sobreviveu a uma treta na rua.","aposentou":"Largou o crime e foi viver em paz."},
+  "CRT": {
+    "hom": {"n":"Homicídio","e":"💀","pena":48,"base":2.2},
+    "pol": {"n":"Homicídio de policial","e":"👮","pena":84,"base":4},
+    "lesao": {"n":"Lesão corporal","e":"🤕","pena":8,"base":1.5},
+    "vdom": {"n":"Violência doméstica","e":"🚨","pena":14,"base":3},
+    "roubo": {"n":"Roubo de carga","e":"📦","pena":24,"base":1.5},
+    "trafico": {"n":"Tráfico de drogas","e":"💊","pena":36,"base":0},
+    "assoc": {"n":"Associação para o tráfico","e":"🏪","pena":24,"base":0},
+    "orcrim": {"n":"Organização criminosa","e":"🏴","pena":30,"base":0},
+    "lav": {"n":"Lavagem de dinheiro","e":"🧼","pena":30,"base":0},
+    "fab": {"n":"Fabricação de drogas","e":"🏭","pena":42,"base":0},
+    "mand": {"n":"Mandante de homicídio","e":"🎯","pena":60,"base":1.6}
+  }
+}

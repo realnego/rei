@@ -1,0 +1,48 @@
+{
+  "LIVRES": {
+    "barbeiro": {"n":"Curso de barbeiro","e":"💈","m":2,"c":600},
+    "vigilante": {"n":"Formação de vigilante","e":"🦺","m":1,"c":900},
+    "info": {"n":"Informática básica","e":"🖥️","m":2,"c":350},
+    "cnh": {"n":"Autoescola (CNH)","e":"🚗","m":3,"c":900},
+    "cozinha": {"n":"Curso de cozinha","e":"🍳","m":2,"c":500},
+    "ingles": {"n":"Inglês básico","e":"🇺🇸","m":6,"c":250}
+  },
+  "TECS": {"logistica":"Logística","sst":"Segurança do Trabalho","eletro":"Eletrotécnica","enf":"Enfermagem","ti":"Informática"},
+  "FACS": {"adm":"Administração","enf":"Enfermagem","dir":"Direito","ti":"Sistemas de Informação","ped":"Pedagogia"},
+  "BOSSF": {
+    "robot": {"acc":["robot"]},
+    "m1": {"g":"m","sk":1,"acc":["tie"],"mo":1},
+    "f1": {"g":"f","sk":0,"acc":["glasses"],"mo":1},
+    "obra": {"g":"m","sk":3,"acc":["hardhat"],"bd":1},
+    "chef": {"g":"m","sk":0,"acc":["chef"],"mo":3},
+    "f2": {"g":"f","sk":3,"mo":0},
+    "m2": {"g":"m","sk":4,"old":true,"mo":1},
+    "pm": {"g":"m","sk":2,"acc":["copcap","cop"],"mo":1,"brow":1},
+    "doc": {"g":"f","sk":2,"acc":["doc","glasses"],"mo":1}
+  },
+  "MATES": ["Joana","Rafa","Dudu","Carla","Wesley","Priscila","Neto","Bia","Juninho","Tati","Jefferson","Kelly"],
+  "PERKS": {
+    "pm": ["🔫 Porte funcional: anda armado sem rodar","🧊 Calor esfria 2x mais rápido","🪪 Mostra a funcional na blitz","🚔 Avisado de toda operação nas tuas bocas","🎯 Operações valem promoção e bônus"],
+    "gm": ["🔫 Porte funcional","🧊 Calor esfria 1,5x mais rápido","🪪 Mostra a funcional na blitz"],
+    "vigilante": ["🔫 Porte em serviço (calibre .38/9mm)","🧊 Calor esfria um pouco mais"],
+    "segvip": ["🔫 Porte em serviço","💪 +10 de força nas tretas"],
+    "advogado": ["⚖️ Se rodar, pena -40%","🛡️ Teus representantes seguram mais a bronca"],
+    "medico": ["🏥 Hospital de graça e recupera mais","🩹 Kit médico pela metade do preço"],
+    "enfermeiro": ["🏥 Hospital de graça","🩹 Kit médico mais barato"],
+    "tecenf": ["🩹 Kit médico mais barato"],
+    "contador": ["🧼 Lavagem com taxa de 5%","📈 Empresas lavam +30%"],
+    "admin": ["🧼 Lavagem com taxa de 7%"],
+    "motoapp": ["🚗 Viagens de graça","🏃 Foge melhor de blitz"],
+    "moto": ["🏍️ Viagens de graça","🏃 Foge melhor"],
+    "motoboy": ["🏍️ Viagens de graça"],
+    "mecanico": ["🔧 Tunar, fundo falso e blindar pela metade"],
+    "dev": ["💻 Lavagem por cripto: doleiro cobra 12%"],
+    "logistica": ["🚚 Logística da fábrica sem risco de apreensão"],
+    "portuario": ["🚢 Exportação com risco menor (4%)"]
+  },
+  "EMODE": {
+    "faltar": ["😴 Faltar","0 de progresso · +humor · nota cai",0,-3],
+    "normal": ["📖 Normal","1 mês de progresso",1,0],
+    "puxado": ["🔥 Puxado","1,5 mês de progresso · nota sobe · cansa",1.5,2]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "ROLES": {
+    "aviao": {"n":"Avião","e":"🛵","d":"vende na boca"},
+    "soldado": {"n":"Soldado","e":"💪","d":"protege e luta"},
+    "gerente": {"n":"Gerente","e":"🧠","d":"toca a boca (+vendas, -risco)"}
+  },
+  "BLV": [
+    {"n":"🏚️ Barraco","m":1,"p":1,"x":1,"c":0,"rep":0},
+    {"n":"🏪 Ponto","m":2,"p":1.15,"x":2.3,"c":10000,"rep":10},
+    {"n":"🏬 Boca forte","m":3.5,"p":1.35,"x":4.7,"c":35000,"rep":25},
+    {"n":"🏰 Complexo","m":6,"p":1.7,"x":10,"c":100000,"rep":45}
+  ],
+  "BUPS_B": {
+    "radio": {"n":"📻 Rádio e olheiros","d":"-30% de risco de batida","c":6000},
+    "cofre": {"n":"🔒 Cofre escondido","d":"na batida só perde 40% do estoque","c":10000},
+    "delivery": {"n":"🛵 Delivery","d":"+25% de vendas (motoboys entregando)","c":15000},
+    "casa": {"n":"💎 Produto da casa","d":"+15% no preço (clientela fiel)","c":12000}
+  },
+  "FUNC": {
+    "venda": {"n":"🛒 Venda","d":"plantão rende +60%, carga maior"},
+    "cont": {"n":"🔫 Contenção","d":"salário +50%, missões de guerra, +força"}
+  },
+  "HUP": {
+    "cofre": {"n":"🔒 Cofre escondido","d":"+50% de esconderijo, polícia acha menos","c":12000},
+    "cam": {"n":"📹 Câmeras e olheiro","d":"-50% de chance de batida em casa","c":8000},
+    "seg": {"n":"🕶️ Segurança na porta","d":"-calor e ninguém te pega em casa","c":20000,"m":3500},
+    "lazer": {"n":"🏊 Piscina e churrasqueira","d":"+humor todo mês","c":35000,"own":1},
+    "blind": {"n":"🛡️ Portão blindado","d":"operação da polícia demora mais pra entrar (+fuga)","c":30000,"own":1}
+  },
+  "LABS": {
+    "estufa": {"n":"🌿 Estufa hidropônica","p":["skunk","maconha","haxixe"],"c":150000,"cap":6000,"uc":0.16,"fix":7000,"rep":40},
+    "cozinha": {"n":"🪨 Cozinha de pedra","p":["pedra"],"c":300000,"cap":10000,"uc":0.18,"fix":12000,"rep":50},
+    "sint": {"n":"💊 Lab de sintéticos","p":["bala","doce","lolo"],"c":450000,"cap":6000,"uc":0.2,"fix":15000,"rep":55},
+    "refino": {"n":"❄️ Refino","p":["po"],"c":800000,"cap":4000,"uc":0.22,"fix":24000,"rep":65}
+  },
+  "LSTAFF": {
+    "quim": {"n":"🧑‍🔬 Químico","d":"-7% custo, +qualidade (preço maior)","sal":6000,"max":3},
+    "seg": {"n":"🕶️ Segurança","d":"-20% de chance da PF","sal":3000,"max":3},
+    "ger": {"n":"🧑‍💼 Gerente de produção","d":"testa de ferro: a PF não chega em ti","sal":9000,"max":1}
+  },
+  "EMPT": {
+    "barb": {"n":"Barbearia","e":"💈","c":60000,"fat":18000,"mg":0.25},
+    "lanch": {"n":"Lanchonete","e":"🍔","c":120000,"fat":45000,"mg":0.2},
+    "acad": {"n":"Academia","e":"🏋️","c":250000,"fat":70000,"mg":0.23},
+    "dist": {"n":"Distribuidora de bebidas","e":"🍺","c":400000,"fat":160000,"mg":0.16},
+    "posto": {"n":"Posto de gasolina","e":"⛽","c":1500000,"fat":600000,"mg":0.13},
+    "loja": {"n":"Loja de carros","e":"🚘","c":3000000,"fat":1000000,"mg":0.15},
+    "trans": {"n":"Transportadora","e":"🚚","c":900000,"fat":300000,"mg":0.14},
+    "constr": {"n":"Construtora","e":"🏗️","c":2000000,"fat":700000,"mg":0.17},
+    "boate": {"n":"Boate","e":"🪩","c":700000,"fat":220000,"mg":0.24}
+  },
+  "VACT": [
+    ["plantao","🛒","Plantão",0],
+    ["fcarga","📦","Carga no consignado",0],
+    ["delivery","📲","Delivery da facção",1],
+    ["festa","🎉","Ponto na festa",1],
+    ["caixa","🧾","Fechar o caixa",2],
+    ["treinav","🎓","Treinar os aviões",3],
+    ["fornec","🤝","Negociar fornecedor",3],
+    ["reuniao","📊","Reunião de gerentes",4]
+  ],
+  "CACT": [
+    ["vigia","🔭","Vigia na laje",0],
+    ["fogos","🎆","Soltar fogos",0],
+    ["tiro","🎯","Treino de tiro",0],
+    ["barricada","🚧","Barricada",1],
+    ["escolta","🚙","Escoltar carga",1],
+    ["ronda","🧭","Ronda na divisa",1],
+    ["segpat","🕶️","Segurança do patrão",2],
+    ["tropa","🎖️","Treinar a tropa",3],
+    ["radinho","📻","Rede de radinho",3]
+  ],
+  "VCAT": [
+    ["todas","📋 Todas"],
+    ["comeco","🚀 Começo"],
+    ["tec","🛠️ Curso/técnico"],
+    ["fac","🎓 Faculdade"],
+    ["fama","⭐ Fama"],
+    ["farda","🪖 Farda"],
+    ["poder","🏛️ Poder"]
+  ],
+  "CATK": {
+    "comeco": ["entregador","caixa","vendedor","obra","garcom","cozinha","ambulante","feira","autopecas","porteiro","limpeza","tele","callcenter","estoque","frentista"],
+    "tec": ["barbeiro","motoapp","moto","vigilante","admin","logistica","sst","eletricista","tecenf","mecanico","tattoo","segvip","portuario","caminhao","comiss","personal","motoboy","eletpred","confeit","mecat"],
+    "fac": ["enfermeiro","dev","professor","advogado","contador","engenheiro","medico","dentista","vet","bancario"],
+    "fama": ["mc","dj","influ","jogador"],
+    "farda": ["exercito","pm","gm","bombeiro","delegado"],
+    "poder": ["politico","juiz","agente"]
+  },
+  "SPN": {"fama":"⭐ Fama","seg":"📱 Seguidores","forma":"⚽ Forma","pop":"🗳️ Popularidade"},
+  "MODS": {
+    "auto": {"n":"⚙️ Automação","d":"+12% de produção"},
+    "pur": {"n":"💎 Pureza","d":"+4% no preço"},
+    "emb": {"n":"📦 Embalagem e disfarce","d":"-12% de calor"},
+    "cam": {"n":"🕳️ Camuflagem","d":"-15% de chance da PF"}
+  },
+  "RIVN": ["Os Irmãos Calado","Família Brandão","Conexão Suape","Cartel do Agreste","Grupo Malvinas","Os Paraibanos","Turma do Cais","Firma do Galego Véio","Clã Monteiro","Conexão Bolívia","Os Baianos","Máfia do Sertão","Consórcio Atlântico","Rede Fortaleza","Os Potiguares","Firma do Capibaribe"],
+  "EMPLAV": {"bet":1.2,"imob":0.8,"boate":0.7,"posto":0.6,"loja":0.7},
+  "CTIPO": {
+    "certinho": {"n":"📑 Certinho","d":"Trabalha dentro da lei. Imposto em dia, nada de esquema. Se perceber muita sujeira, pode pular fora ou até te entregar.","sec":"tu é honesto e trabalha dentro da lei: desconfia de dinheiro vivo sem nota, recusa esquema, mas é educado e profissional. Se o jogador insistir em coisa errada, tu ameaça sair"},
+    "jeitoso": {"n":"😉 Jeitoso","d":"Faz vista grossa e topa uns esquemas se pagar bem. Fala por meias palavras.","sec":"tu faz vista grossa, topa uns esquemas se pagar bem e fala em código e meias palavras, nunca diz nada direto por mensagem"},
+    "bandido": {"n":"🦈 Contador do crime","d":"Especialista em sumir com dinheiro. Abre offshore e laranja. Mas pode estar desviando de ti.","sec":"tu é contador do crime: lava dinheiro, abre offshore e empresa de laranja, é confiante e frio. Às vezes desvia um pouco pra ti e NUNCA admite"}
+  },
+  "CLUE": {
+    "certinho": ["Organizei tuas notas fiscais. Tá tudo nos conformes, do jeito que tem que ser 📑","Entrou muito dinheiro vivo nas empresas. Preciso de nota de tudo, viu? Não assino nada sem lastro.","Vou ser sincero: se tiver coisa errada aí, eu não entro. Tenho CRC e família."],
+    "jeitoso": ["Organizei tudo. Umas notas eu \"arredondei\" pra cima, ninguém percebe 😉","Se precisar passar mais grana pelas empresas, a gente dá um jeito. Só custa um pouquinho mais.","Conheço um pessoal que abre conta lá fora. Se pagar bem, eu faço a ponte."],
+    "bandido": ["Já fiz isso pra gente bem maior que tu. Fica tranquilo.","Quer que eu abra umas empresas no nome de uns laranjas? Tenho uma lista.","Offshore nas Ilhas Virgens em 15 dias. É só falar."]
+  },
+  "SONDA": {
+    "certinho": ["Imposto em dia é o melhor seguro que existe.","Tu tem as notas dessas vendas aí, né?","Não gosto de dinheiro que eu não sei de onde veio.","Minha mãe dizia: o que é do homem o bicho não come. Prefiro dormir tranquilo."],
+    "jeitoso": ["Todo mundo dá um jeitinho. A questão é não ser guloso.","Receita só pega quem é burro.","Tem coisa que é melhor eu não saber, né? 😅","Pagando direitinho, eu não faço pergunta."],
+    "bandido": ["Dinheiro não tem cheiro, patrão.","Me dá 15 dias e tua grana some do radar.","Tenho uns amigos no cartório.","Tu tá deixando dinheiro na mesa. Posso fazer isso render bem mais."]
+  },
+  "CVH": {
+    "certinho": ["Ex-auditor da Receita Federal","Atende igreja e associação de moradores","Escritório no Derby há 20 anos"],
+    "jeitoso": ["Cuida da contabilidade de umas boates","Diz que \"resolve qualquer coisa\"","Escritório no Derby há 20 anos"],
+    "bandido": ["Indicado por um conhecido da firma","Atende uns empresários do Pina que ninguém sabe de onde tiram dinheiro","Diz que \"resolve qualquer coisa\""]
+  },
+  "CTRAITS": [
+    ["🧊 Frio","mira +2 em treta",{"aim":2}],
+    ["🔥 Esquentado","força +2, lealdade -10",{"str":2,"loy":-10}],
+    ["🗣️ Lábia","vende +25%",{"sales":3}],
+    ["🎖️ Ex-militar","mira +3, força +2",{"aim":3,"str":2}],
+    ["🏍️ Motoqueiro","vende +15%, foge melhor",{"sales":2}],
+    ["👀 Olheiro","menos batida onde trabalha",{"eye":1}],
+    ["🐍 Duas caras","lealdade escondida baixa",{"loy":-25}],
+    ["🤝 Fiel","lealdade +20",{"loy":20}],
+    ["🧠 Cabeça","gerente melhor",{"sales":2,"aim":1}],
+    ["💪 Brutamonte","força +4",{"str":4}]
+  ]
+}

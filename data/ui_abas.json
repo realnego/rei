@@ -1,0 +1,18 @@
+{
+  "RSUBS": [
+    ["geral","📋","Geral"],
+    ["equipe","👥","Equipe"],
+    ["arsenal","🎒","Arsenal"],
+    ["faccoes","🏴","Facções"],
+    ["bonde","👑","Bonde"]
+  ],
+  "RSUB2": [
+    ["geral","📋","Geral"],
+    ["faccao","🏴","Facção"],
+    ["equipe","👥","Equipe"],
+    ["arsenal","🎒","Arsenal"],
+    ["faccoes","🏆","Ranking"],
+    ["bonde","👑","Bonde"],
+    ["ficha","📊","Ficha"]
+  ]
+}
