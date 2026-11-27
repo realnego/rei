@@ -202,11 +202,14 @@ export function reduzir(fonte: HTMLCanvasElement, W: number, H: number): ImageDa
   x.imageSmoothingEnabled = true;
   x.imageSmoothingQuality = 'high';
   // reduz em dois passos (4× → 2× → 1×): média mais limpa do que direto
-  const m = document.createElement('canvas');
-  m.width = W * 2; m.height = H * 2;
-  const mx = m.getContext('2d')!;
-  mx.imageSmoothingQuality = 'high';
-  mx.drawImage(fonte, 0, 0, W * 2, H * 2);
+  let m: HTMLCanvasElement = fonte;
+  if (fonte.width > W * 2) {
+    m = document.createElement('canvas');
+    m.width = W * 2; m.height = H * 2;
+    const mx = m.getContext('2d')!;
+    mx.imageSmoothingQuality = 'high';
+    mx.drawImage(fonte, 0, 0, W * 2, H * 2);
+  }
   x.drawImage(m, 0, 0, W, H);
   const d = x.getImageData(0, 0, W, H);
   for (let i = 3; i < d.data.length; i += 4) {
@@ -220,28 +223,40 @@ export function reduzir(fonte: HTMLCanvasElement, W: number, H: number): ImageDa
   return d;
 }
 
-/** Limita a paleta (k-médias no espaço RGB), para o desenho ficar com cara de pixel art. */
-export function quantizar(d: ImageData, k = 40, voltas = 8): void {
-  const px: number[] = [];
-  for (let i = 0; i < d.data.length; i += 4) if (d.data[i + 3]) px.push(i);
-  if (px.length <= k) return;
-  const cs: number[][] = [];
-  for (let j = 0; j < k; j++) { const i = px[Math.floor((j + 0.5) * px.length / k)]; cs.push([d.data[i], d.data[i + 1], d.data[i + 2]]); }
-  // ordena por brilho para os iniciais cobrirem a faixa toda
-  const lum = (i: number) => d.data[i] * 0.3 + d.data[i + 1] * 0.59 + d.data[i + 2] * 0.11;
-  const ord = px.slice().sort((a, b) => lum(a) - lum(b));
-  for (let j = 0; j < k; j++) { const i = ord[Math.floor((j + 0.5) * ord.length / k)]; cs[j] = [d.data[i], d.data[i + 1], d.data[i + 2]]; }
-  const dono = new Int32Array(px.length);
-  for (let v = 0; v < voltas; v++) {
-    const soma = cs.map(() => [0, 0, 0, 0]);
-    px.forEach((i, n) => {
-      let best = 0, bd = 1e9;
-      for (let j = 0; j < k; j++) { const c = cs[j], a = d.data[i] - c[0], b = d.data[i + 1] - c[1], e = d.data[i + 2] - c[2], dd = a * a * 3 + b * b * 4 + e * e * 2; if (dd < bd) { bd = dd; best = j; } }
-      dono[n] = best; const s = soma[best]; s[0] += d.data[i]; s[1] += d.data[i + 1]; s[2] += d.data[i + 2]; s[3]++;
-    });
-    soma.forEach((s, j) => { if (s[3]) cs[j] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+/** Limita a paleta (k-médias no espaço RGB, sobre as cores distintas com o peso de cada uma). */
+export function quantizar(d: ImageData, k = 40, voltas = 7): void {
+  const conta = new Map<number, number>();
+  for (let i = 0; i < d.data.length; i += 4) if (d.data[i + 3]) {
+    const c = (d.data[i] << 16) | (d.data[i + 1] << 8) | d.data[i + 2];
+    conta.set(c, (conta.get(c) ?? 0) + 1);
   }
-  px.forEach((i, n) => { const c = cs[dono[n]]; d.data[i] = c[0]; d.data[i + 1] = c[1]; d.data[i + 2] = c[2]; });
+  const n = conta.size;
+  if (n <= k) return;
+  const R = new Float32Array(n), G = new Float32Array(n), B = new Float32Array(n), W = new Float32Array(n);
+  let j = 0;
+  for (const [c, w] of conta) { R[j] = c >> 16; G[j] = (c >> 8) & 255; B[j] = c & 255; W[j] = w; j++; }
+  // começa com cores espalhadas pelo brilho
+  const ord = Array.from({ length: n }, (_, i) => i).sort((a, b) => (R[a] * 3 + G[a] * 6 + B[a]) - (R[b] * 3 + G[b] * 6 + B[b]));
+  const cr = new Float32Array(k), cg = new Float32Array(k), cb = new Float32Array(k);
+  for (let q = 0; q < k; q++) { const i = ord[Math.floor((q + 0.5) * n / k)]; cr[q] = R[i]; cg[q] = G[i]; cb[q] = B[i]; }
+  const dono = new Int32Array(n);
+  const sr = new Float64Array(k), sg = new Float64Array(k), sb = new Float64Array(k), sw = new Float64Array(k);
+  for (let v = 0; v < voltas; v++) {
+    sr.fill(0); sg.fill(0); sb.fill(0); sw.fill(0);
+    for (let i = 0; i < n; i++) {
+      let best = 0, bd = 1e12;
+      for (let q = 0; q < k; q++) { const a = R[i] - cr[q], b = G[i] - cg[q], e = B[i] - cb[q], dd = a * a * 3 + b * b * 4 + e * e * 2; if (dd < bd) { bd = dd; best = q; } }
+      dono[i] = best; const w = W[i]; sr[best] += R[i] * w; sg[best] += G[i] * w; sb[best] += B[i] * w; sw[best] += w;
+    }
+    for (let q = 0; q < k; q++) if (sw[q]) { cr[q] = sr[q] / sw[q]; cg[q] = sg[q] / sw[q]; cb[q] = sb[q] / sw[q]; }
+  }
+  const mapa = new Map<number, number>();
+  j = 0;
+  for (const c of conta.keys()) { const q = dono[j++]; mapa.set(c, (Math.round(cr[q]) << 16) | (Math.round(cg[q]) << 8) | Math.round(cb[q])); }
+  for (let i = 0; i < d.data.length; i += 4) if (d.data[i + 3]) {
+    const m = mapa.get((d.data[i] << 16) | (d.data[i + 1] << 8) | d.data[i + 2])!;
+    d.data[i] = m >> 16; d.data[i + 1] = (m >> 8) & 255; d.data[i + 2] = m & 255;
+  }
 }
 
 /** Contorno de pixel art: o pixel da borda da figura escurece, puxando para a cor dele (selout). */
@@ -274,17 +289,28 @@ function temp(w: number, h: number): CanvasRenderingContext2D {
   if (!_tmp) _tmp = document.createElement('canvas');
   if (_tmp.width !== w || _tmp.height !== h) { _tmp.width = w; _tmp.height = h; }
   const t = _tmp.getContext('2d')!;
-  t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, w, h);
+  t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = 'source-over';
   return t;
 }
 
 /** Pinta a parte da forma que a mesma forma, deslocada (dx, dy), não cobre: uma faixa na borda oposta. */
 export function faixa(x: Ctx, f: Forma, cor: string | CanvasPattern, dx: number, dy: number): void {
   const t = temp(x.canvas.width, x.canvas.height);
+  // só a área da forma (mais a margem do deslocamento), já no sistema de coordenadas do desenho
+  const m = x.getTransform();
+  t.setTransform(m);
   t.fillStyle = cor; t.fill(f.p);
   t.globalCompositeOperation = 'destination-out';
   t.translate(dx, dy); t.fill(f.p);
-  x.drawImage(t.canvas, 0, 0);
+  const p0 = m.transformPoint(new DOMPoint(f.x0 - 8, f.y0 - 8)), p1 = m.transformPoint(new DOMPoint(f.x1 + 8, f.y1 + 8));
+  const sx = Math.max(0, Math.floor(Math.min(p0.x, p1.x))), sy = Math.max(0, Math.floor(Math.min(p0.y, p1.y)));
+  const sw = Math.min(t.canvas.width - sx, Math.ceil(Math.abs(p1.x - p0.x)) + 2), sh = Math.min(t.canvas.height - sy, Math.ceil(Math.abs(p1.y - p0.y)) + 2);
+  if (sw > 0 && sh > 0) {
+    x.save(); x.setTransform(1, 0, 0, 1, 0, 0);
+    x.drawImage(t.canvas, sx, sy, sw, sh, sx, sy, sw, sh);
+    x.restore();
+    t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = 'source-over'; t.clearRect(sx, sy, sw, sh);
+  }
 }
 
 export interface Cel {

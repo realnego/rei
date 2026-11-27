@@ -1,0 +1,41 @@
+{
+  "cabelo_m": {
+    "jovem": {"franja": 3, "raspado": 3, "black": 2, "twists": 2, "nago": 1},
+    "adulto": {"raspado": 4, "franja": 2, "black": 2, "careca": 1, "lateral": 1},
+    "velho": {"careca": 3, "lateral": 4, "raspado": 3},
+    "crianca": {"raspado": 3, "franja": 3, "black": 2}
+  },
+  "cabelo_f": {
+    "jovem": {"longo": 4, "cacheado": 3, "trancas": 2, "coque": 2, "chanel": 1},
+    "adulto": {"longo": 3, "cacheado": 3, "coque": 2, "chanel": 2, "trancas": 1},
+    "velho": {"coque": 4, "chanel": 4, "cacheado": 2},
+    "crianca": {"longo": 3, "coque": 2, "trancas": 2, "cacheado": 2}
+  },
+  "estilos_de_pele_escura": ["black", "twists", "nago", "trancas"],
+  "pele_escura_minima": 3,
+  "topo_m": {"camiseta": 8, "moletom": 4, "regata": 3, "camisa": 2, "puffer": 2},
+  "topo_f": {"camiseta": 8, "regata": 4, "moletom": 4, "camisa": 2, "puffer": 2},
+  "topo_velho": {"camisa": 5, "camiseta": 4, "regata": 1},
+  "baixo_m": {"calca": 5, "cargo": 2, "bermuda": 3},
+  "baixo_f": {"calca": 6, "bermuda": 4},
+  "baixo_velho": {"calca": 7, "bermuda": 3},
+  "calcado": {"tenis": 5, "coturno": 2, "chinelo": 3},
+  "cores_calca": ["#1f2a4a", "#2b3550", "#1b1b1f", "#55606e", "#3a4a6a", "#b8a98c", "#4b4f3a", "#6d7686"],
+  "cores_tenis": ["#f0efe9", "#1b1b20", "#c94040", "#2b5fa8", "#d9d2c0"],
+  "cores_chinelo": ["#2b5fa8", "#e9c93a", "#2f8a4f", "#1b1b20", "#d8d8d8"],
+  "cores_bone": ["#1b1b20", "#f0eee6", "#2b5fa8", "#c94040", "#2f8a4f", "#d9b23a"],
+  "cores_camisa_social": ["#eef0f2", "#cfe0f2", "#f2efe4"],
+  "cor_jaleco": "#eef0f2",
+  "cor_farda": "#3f4f6a",
+  "cor_quepe": "#2a3550",
+  "cor_capacete": "#e8b52c",
+  "cor_touca": "#f2f2f2",
+  "cor_sola_coturno": "#7a5532",
+  "cor_sola_tenis": "#eeeae2",
+  "cabelo_grisalho": "#9a9893",
+  "cabelo_branco": "#d8d6d0",
+  "chance_olho_claro": 0.2,
+  "chance_barriga_velho": 0.4,
+  "chance_barriga_adulto": 0.15,
+  "chance_corrente_ouro": 0.7
+}

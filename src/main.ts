@@ -5,6 +5,7 @@
 // declared, its 173 data tables live in data/*.json, and the bridge at the end keeps the inline
 // onclick handlers working.
 import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogador, REGISTRO as REGISTRO_ARTE } from './arte/personagens';
+import { pessoaURL } from './arte/desenho/jogo';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
 import dados_armas_combate from '../data/armas_combate.json';
 import dados_arte from '../data/arte_pixel.json';
@@ -5007,7 +5008,12 @@ function pxRobot3(head){const G=C3();G.mode('body');const M2='#9aa7bd',D='#6b789
 const PXCOLC=dados_cidade.PXCOLC;
 function pxCanvas(cols,W,H,x0=0,y0=0,w=W,h=H){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),id=x.createImageData(w,h),d=id.data;for(let yy=0;yy<h;yy++){const sy=yy+y0;if(sy<0||sy>=H)continue;for(let xx=0;xx<w;xx++){const sx=xx+x0;if(sx<0||sx>=W)continue;const v=cols[sy*W+sx];if(!v)continue;let q=PXCOLC[v];if(!q)q=PXCOLC[v]=hx2rgb(v);const o=(yy*w+xx)*4;d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2];d[o+3]=255}}x.putImageData(id,0,0);return c}
 function pxData(f,head){const js=JSON.stringify(f);if(PXC['g3'+js])return PXC['g3'+js];if(head){return PXC['h3'+js]||(PXC['h3'+js]=pxPerson2(f,true))}return PXC['g3'+js]=pxPerson2(f,false)}
-function pxURL(f,mode){if(temArte(f.art)){if(mode!=='p'&&mode!=='pb')return corpoURL(f.art,RW,RH);const bg=BGC[f.bg]||BGC[0];return retratoURL(f.art,x=>{const g=x.createLinearGradient(0,0,0,96);g.addColorStop(0,shade(bg,-35));g.addColorStop(1,shade(bg,-90));x.fillStyle=g;x.fillRect(0,0,96,96);x.fillStyle=shade(bg,-18);for(let i=0;i<96;i+=7)x.fillRect(i,(i*7)%23,2,2)},bg)}
+// o fundo do retrato (degradê na cor da pessoa, com pontinhos)
+const pxFundo=bg=>x=>{const g=x.createLinearGradient(0,0,0,96);g.addColorStop(0,shade(bg,-35));g.addColorStop(1,shade(bg,-90));x.fillStyle=g;x.fillRect(0,0,96,96);x.fillStyle=shade(bg,-18);for(let i=0;i<96;i+=7)x.fillRect(i,(i*7)%23,2,2)};
+// quem desenha: a imagem registrada, senão o desenhista novo (src/arte/desenho), e o robô no desenho antigo
+const pxRobo=f=>(f.acc||[]).includes('robot');
+function pxURL(f,mode){if(temArte(f.art)){if(mode!=='p'&&mode!=='pb')return corpoURL(f.art,RW,RH);const bg=BGC[f.bg]||BGC[0];return retratoURL(f.art,pxFundo(bg),bg)}
+ if(!pxRobo(f)){const bg=BGC[f.bg]||BGC[0];return pessoaURL(f,mode,RW,RH,pxFundo(bg),bg)}
  const js=JSON.stringify(f),key='v3'+mode+js;if(PXC[key])return PXC[key];const port=mode==='p'||mode==='pb',D=pxData(f,port),bk=mode==='bb'||mode==='pb',cols=bk?(D.blink||D.col):D.col;let url;
  if(!port)url=pxCanvas(cols,RW,RH).toDataURL();
  else{const c=document.createElement('canvas');c.width=96;c.height=96;const x=c.getContext('2d'),bg=BGC[f.bg]||BGC[0];const g=x.createLinearGradient(0,0,0,96);g.addColorStop(0,shade(bg,-35));g.addColorStop(1,shade(bg,-90));x.fillStyle=g;x.fillRect(0,0,96,96);x.fillStyle=shade(bg,-18);for(let i=0;i<96;i+=7)x.fillRect(i,(i*7)%23,2,2);x.drawImage(pxCanvas(cols,RW,RH,48,Math.max(0,(D.dy+2)*S2),96,96),0,0);url=c.toDataURL()}
@@ -5015,9 +5021,9 @@ function pxURL(f,mode){if(temArte(f.art)){if(mode!=='p'&&mode!=='pb')return corp
 function pxLife(f){const r=srand('life'+JSON.stringify(f));return{bd:(3.2+r()*3.4).toFixed(2),bo:(-r()*6).toFixed(2),rd:(2.6+r()*1.6).toFixed(2),ro:(-r()*3).toFixed(2)}}
 function face(x,sz=44,cls=''){let f=typeof x==='string'?mkFace(x):x;try{if(typeof s!=='undefined'&&s&&x===s.face&&s.age>=40)f=Object.assign({},x,{ageV:Math.floor(s.age/4)*4})}catch(e){}if(typeof document==='undefined')return`<div class="fc-av ${cls}"></div>`;
  const L=pxLife(f),still=/\bdead\b/.test(cls);
- if(sz>=64&&!/\bmini\b/.test(cls)){const k=sz>=70?.75:.5,W=RW*k,H=RH*k,D=temArte(f.art)?{}:pxData(f,false);
+ if(sz>=64&&!/\bmini\b/.test(cls)){const k=sz>=70?.75:.5,W=RW*k,H=RH*k,D=temArte(f.art)?{}:pxRobo(f)?pxData(f,false):{blink:1};
   return`<div class="fc-body ${cls}" style="width:${W+8}px;height:${H}px"><span class="pxw${still?'':' br'}" style="width:${W}px;height:${H}px;animation-duration:${L.rd}s;animation-delay:${L.ro}s"><img class="pxi" src="${pxURL(f,'b')}" width="${W}" height="${H}">${D.blink&&!still?`<img class="pxi pxbk" src="${pxURL(f,'bb')}" width="${W}" height="${H}" style="animation-duration:${L.bd}s;animation-delay:${L.bo}s">`:''}</span></div>`}
- const S=Math.round(sz),D=temArte(f.art)?{}:pxData(f,true),bl=S>=40&&D.blink&&!still;return`<div class="fc-av px ${cls}" style="width:${S}px;height:${S}px"><img class="pxi" src="${pxURL(f,'p')}" width="${S}" height="${S}">${bl?`<img class="pxi pxbk" src="${pxURL(f,'pb')}" width="${S}" height="${S}" style="animation-duration:${L.bd}s;animation-delay:${L.bo}s">`:''}</div>`}
+ const S=Math.round(sz),D=temArte(f.art)?{}:pxRobo(f)?pxData(f,true):{blink:1},bl=S>=40&&D.blink&&!still;return`<div class="fc-av px ${cls}" style="width:${S}px;height:${S}px"><img class="pxi" src="${pxURL(f,'p')}" width="${S}" height="${S}">${bl?`<img class="pxi pxbk" src="${pxURL(f,'pb')}" width="${S}" height="${S}" style="animation-duration:${L.bd}s;animation-delay:${L.bo}s">`:''}</div>`}
 function bodyPx(f,k){if(typeof document==='undefined')return'';return`<img class="pxi" src="${pxURL(f,'b')}" width="${RW*k/4}" height="${RH*k/4}">`}
 // filhos crescem na aparência
 const _ki21=typeof kidInit==='function'?kidInit:null;if(_ki21)kidInit=function(k){const r=_ki21.apply(this,arguments);try{if(k&&k.face){const a=kidAge(k);k.face.kidA=a<15?a:undefined}}catch(e){}return r};

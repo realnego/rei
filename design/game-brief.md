@@ -20,6 +20,7 @@ Começa com 18 anos em Abreu e Lima, devendo pro agiota. Tem: bairros com nível
 ## Look and references
 - Look: pixel art com fonte pixelada própria; fundo de parede de tijolo; cards escuros com destaques amarelos; personagem de corpo inteiro e rostos desenhados em SVG; mapa pixelado da Região Metropolitana com as cores das facções. *(inferred (strong))*
 - References: BitLife (a vida em menus e o passar o ano) *(guessed)*
+- Personagens hoje: o desenhista novo é temporário; "ainda continuam com muitas falhas, mas está bem melhor que antes" *(you said)*
 - Personagens: "no mínimo no nível dessas imagens: a qualidade dos personagens, o estilo do corpo, o formato do corpo, a qualidade do rosto" (duas imagens de pixel art detalhada estilo arcade 16-bit; só referência) *(you said)*
 - View: 2D · Camera: telas de menu, sem câmera
 
@@ -51,6 +52,7 @@ Não tem pressão no primeiro minuto: o perigo chega quando o jogador entra no c
 - [x] Trampo, carreira e estudos (EJA, técnico, faculdade, concursos)
 - [x] Armas e combate por turnos; carros, casas e bens
 - [x] Save no navegador (localStorage) e código de save
+- [x] Personagens no desenhista novo (src/arte/desenho): estilo temporário aprovado pelo dono "por enquanto", com variedade de sexo, idade, pele, cabelo, roupa e acessórios
 - [ ] Personagens com arte em imagem no nível das referências do dono (o jogo já aceita: falta gerar as imagens, ver design/arte/guia-personagens.md)
 
 ## Your systems
