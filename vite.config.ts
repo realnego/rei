@@ -4,6 +4,17 @@
 // Vitest reads the test block; Playwright has its own config.
 import { defineConfig } from 'vitest/config';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import { execSync } from 'node:child_process';
+
+// The test version shown on the start screen: the commit the build came from, a mark when the
+// working tree has changes not committed yet, and the build's date and time (Recife).
+function versao(): string {
+  const git = (cmd: string) => { try { return execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } };
+  const commit = git('git rev-parse --short HEAD') || 'sem-git';
+  const sujo = git('git status --porcelain -- src data index.html') ? '+mudanças' : '';
+  const quando = new Date().toLocaleString('pt-BR', { timeZone: 'America/Recife', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  return `${commit}${sujo} · ${quando}`;
+}
 
 export default defineConfig(({ mode }) => ({
   // Relative paths, so the build works from any folder, itch.io included.
@@ -13,6 +24,7 @@ export default defineConfig(({ mode }) => ({
   // not be inlined, so there is none.
   publicDir: false,
   plugins: mode === 'single' ? [viteSingleFile()] : [],
+  define: { __VERSAO__: JSON.stringify(versao()) },
   // The game's page only: other pages in the project (one-shots in prototypes/)
   // are not scanned for packages.
   optimizeDeps: { entries: ['index.html'] },

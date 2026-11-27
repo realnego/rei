@@ -1443,7 +1443,7 @@ function renderStart(){
  <input type="text" id="nm" maxlength="20" placeholder="Seu nome" value="${esc(selName)}">
  <p class="mu" style="font-size:14px;margin-bottom:10px">Você tem 18 anos e mora em Abreu e Lima. Sua família, seus estudos e a sorte são sorteados. Os contatos aparecem conforme você vive.</p>
  <button style="width:100%;padding:14px" onclick="newGame(document.getElementById('nm').value.trim())">🚀 Começar a vida</button></div>
- <div class="card"><h3>💡 DICAS</h3><small>• ⏳ no meio passa 1 mês ou 1 ano.<br>• Abra uma boca, mande aviões e mercadoria. Ela vende sozinha.<br>• Respeito vem de vender, entregar encomenda, missão, treta e boca rodando.<br>• 🔎 Investigação em 100 = operação com mandado.<br>• Facções, chefes e NPCs são fictícios.</small></div></div>`;
+ <div class="card"><h3>💡 DICAS</h3><small>• ⏳ no meio passa 1 mês ou 1 ano.<br>• Abra uma boca, mande aviões e mercadoria. Ela vende sozinha.<br>• Respeito vem de vender, entregar encomenda, missão, treta e boca rodando.<br>• 🔎 Investigação em 100 = operação com mandado.<br>• Facções, chefes e NPCs são fictícios.</small></div><p class="mu" id="versao" style="text-align:center;font-size:12px;margin:14px 0 4px">🧪 versão de teste ${__VERSAO__}</p></div>`;
 }
 function title(){
  return tituloDaVida(netWorth(),{bosses:s.bosses,pastorExit:!!s.pastorExit,cause:s.cause},s?s.infl:1);
