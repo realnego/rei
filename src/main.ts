@@ -6,6 +6,7 @@
 // onclick handlers working.
 import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogador, REGISTRO as REGISTRO_ARTE } from './arte/personagens';
 import { pessoaURL } from './arte/desenho/jogo';
+import { liso, glossarioParaRoteiro } from './game/girias';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
 import dados_armas_combate from '../data/armas_combate.json';
 import dados_arte from '../data/arte_pixel.json';
@@ -135,12 +136,12 @@ function famAct(id,a){
  if(['talk','conselho','grana','passeio','estudo'].includes(a)&&once(k))return toast('Já fez isso esse mês');
  switch(a){
   case'talk':R(5);s.happy=clamp(s.happy+2);log(`💬 Conversou com ${f.n}.`);break;
-  case'gift':if(s.cash<P(150))return toast('Sem grana');s.cash-=P(150);R(10);log(`🎁 Deu um presente pra ${f.n}.`);break;
-  case'ajuda':if(s.cash<P(500))return toast('Sem grana');s.cash-=P(500);R(12);gainRep(.5);log(`💸 Ajudou ${f.n} com ${fmt(P(500))}.`);break;
+  case'gift':if(s.cash<P(150))return toast(liso());s.cash-=P(150);R(10);log(`🎁 Deu um presente pra ${f.n}.`);break;
+  case'ajuda':if(s.cash<P(500))return toast(liso());s.cash-=P(500);R(12);gainRep(.5);log(`💸 Ajudou ${f.n} com ${fmt(P(500))}.`);break;
   case'conselho':R(3);s.happy=clamp(s.happy+7);s.heat=clamp(s.heat-2);log(`🙏 ${f.n} te deu um conselho e uma bênção.`);break;
   case'grana':if(f.rel<50)return toast(`${f.n} não confia em você`);{const v=P(ri(2,8)*100);s.cash+=v;R(-8);log(`💸 ${f.n} te deu ${fmt(v)}.`)}break;
-  case'passeio':if(s.cash<P(250))return toast('Sem grana');s.cash-=P(250);R(10);s.happy=clamp(s.happy+8);log(`🛍️ Levou ${f.n} pra passear no shopping.`);break;
-  case'estudo':if(s.cash<P(300))return toast('Sem grana');s.cash-=P(300);R(12);f.study=(f.study||0)+1;log(`📚 Pagou reforço escolar pra ${f.n}.`);break;
+  case'passeio':if(s.cash<P(250))return toast(liso());s.cash-=P(250);R(10);s.happy=clamp(s.happy+8);log(`🛍️ Levou ${f.n} pra passear no shopping.`);break;
+  case'estudo':if(s.cash<P(300))return toast(liso());s.cash-=P(300);R(12);f.study=(f.study||0)+1;log(`📚 Pagou reforço escolar pra ${f.n}.`);break;
   case'briga':R(-20);s.happy=clamp(s.happy-5);log(`😡 Discutiu feio com ${f.n}.`);break;
  }
  mark(k);save();render();
@@ -167,7 +168,7 @@ function crushAct(id,a){
  if(a!=='forget'&&a!=='date'&&once(k))return toast('Já fez isso esse mês');
  switch(a){
   case'msg':c.rel=clamp(c.rel+ri(3,9));log(`📱 Trocou mensagem com ${c.n}.`);break;
-  case'sair':if(s.cash<P(150))return toast('Sem grana');if(once(k))return;s.cash-=P(150);c.rel=clamp(c.rel+ri(8,16));s.happy=clamp(s.happy+6);log(`🍹 Saiu com ${c.n}.`);break;
+  case'sair':if(s.cash<P(150))return toast(liso());if(once(k))return;s.cash-=P(150);c.rel=clamp(c.rel+ri(8,16));s.happy=clamp(s.happy+6);log(`🍹 Saiu com ${c.n}.`);break;
   case'date':if(s.partner)return toast('Você já tá namorando');if(c.rel<50)return toast('Precisa de mais intimidade (50+)');if(Math.random()<c.rel/110){s.partner={...c,rel:60,married:false,liveIn:false,m:0};s.crushes=s.crushes.filter(x=>x!==c);s.happy=clamp(s.happy+12);log(`💑 Agora você namora ${c.n}!`);showEvent({title:'💑 Tão namorando!',face:c.face,text:`${c.n} aceitou namorar com você.`,choices:[{t:'🥰'}]})}else{c.rel=clamp(c.rel-15);log(`💔 ${c.n} disse que ainda não tá pronto(a).`)}break;
   case'forget':s.crushes=s.crushes.filter(x=>x!==c);break;
  }
@@ -178,8 +179,8 @@ function parAct(a){
  if(['talk','jantar'].includes(a)&&once(k))return toast('Já fez isso esse mês');
  switch(a){
   case'talk':p.rel=clamp(p.rel+4);s.happy=clamp(s.happy+2);log(`💬 Conversou com ${p.n}.`);break;
-  case'jantar':if(s.cash<P(200))return toast('Sem grana');s.cash-=P(200);p.rel=clamp(p.rel+9);s.happy=clamp(s.happy+8);log(`🍽️ Levou ${p.n} pra jantar.`);break;
-  case'presente':if(s.cash<P(600))return toast('Sem grana');s.cash-=P(600);p.rel=clamp(p.rel+14);log(`💐 Deu presente pra ${p.n}.`);break;
+  case'jantar':if(s.cash<P(200))return toast(liso());s.cash-=P(200);p.rel=clamp(p.rel+9);s.happy=clamp(s.happy+8);log(`🍽️ Levou ${p.n} pra jantar.`);break;
+  case'presente':if(s.cash<P(600))return toast(liso());s.cash-=P(600);p.rel=clamp(p.rel+14);log(`💐 Deu presente pra ${p.n}.`);break;
   case'morar':if(s.house===0)return toast('Precisa de uma casa sua (aba Grana > Bens)');p.liveIn=true;p.rel=clamp(p.rel+10);log(`🏠 ${p.n} veio morar com você.`);break;
   case'casar':if(p.rel<80)return toast('Relação 80+');if(s.cash<P(6000))return toast(`Precisa de ${fmt(P(6000))}`);showEvent({title:'💍 Pedir em casamento?',face:p.face,text:`Aliança e festa: ${fmt(P(6000))}.`,choices:[{t:'💍 Pedir!',fn:()=>{s.cash-=P(6000);if(Math.random()<.85){p.married=true;p.liveIn=s.house>0;s.happy=clamp(s.happy+25);log(`💍 Casou com ${p.n}!`);feed(`💒 Teve casamento no bairro: ${s.name} e ${p.n}.`)}else{p.rel=clamp(p.rel-20);log(`💔 ${p.n} disse que ainda não.`)}}},{t:'Ainda não'}]});return;
   case'filho':if(p.rel<70)return toast('Relação 70+');if(once(k))return;mark(k);if(Math.random()<.35){s.kids.push(mkKid());s.happy=clamp(s.happy+15);log(`👶 Nasceu ${s.kids[s.kids.length-1].n}, seu filho com ${p.n}!`)}else log('👶 Ainda não foi dessa vez.');break;
@@ -197,14 +198,14 @@ function npcAct(id,a){
  const k=`${id}_${a}`,R=d=>{n.rel=clamp(n.rel+d,id==='playboy'?-100:0)};
  switch(a){
   case'talk':if(once(k))return toast('Já conversaram esse mês');mark(k);R(4);s.happy=clamp(s.happy+1);log(`💬 Trocou uma ideia com ${n.n}.`);break;
-  case'gift':if(s.cash<P(300))return toast('Sem grana');s.cash-=P(300);R(12);log(`🎁 Deu um presente pra ${n.n}.`);break;
-  case'role':if(once(k))return;if(s.cash<P(100))return toast('Sem grana');mark(k);s.cash-=P(100);R(7);s.happy=clamp(s.happy+6);log('🍺 Saiu pro rolê com Biel.');if(Math.random()<.25)meet('num rolê com o Biel');break;
+  case'gift':if(s.cash<P(300))return toast(liso());s.cash-=P(300);R(12);log(`🎁 Deu um presente pra ${n.n}.`);break;
+  case'role':if(once(k))return;if(s.cash<P(100))return toast(liso());mark(k);s.cash-=P(100);R(7);s.happy=clamp(s.happy+6);log('🍺 Saiu pro rolê com Biel.');if(Math.random()<.25)meet('num rolê com o Biel');break;
   case'fiado':{
    if(s.galDebt>0)return toast('Paga o fiado antes');
    const lim=P(2000+n.rel*100),p=pick(PRODUCTS.slice(0,7)),base=Math.round(mid(p.id)),q=Math.min(Math.floor(lim/base),cap()-invCount());
    if(q<=0)return toast('Mochila cheia');
    addInv(p.id,q,base,.7);s.galDebt=q*base;s.galDue=s.month+3;log(`📦 Pegou ${q}x ${p.n} no fiado (${fmt(q*base)}, 3 meses, 5%/mês).`);break;}
-  case'pagagal':if(s.cash<s.galDebt)return toast('Sem grana');s.cash-=s.galDebt;s.galDebt=0;R(5);log('📦 Pagou o fiado do Galego.');break;
+  case'pagagal':if(s.cash<s.galDebt)return toast(liso());s.cash-=s.galDebt;s.galDebt=0;R(5);log('📦 Pagou o fiado do Galego.');break;
   case'lote':{
    const f=paraF();
    showEvent({title:'🧳 Lote do Paraguaio',face:n.face,text:`"Material puro, ${stars(1)}. Pra você sai a <b>${Math.round(f*100)}%</b> do preço médio da rua." Vai direto pro seu 📦 depósito.`,choices:[
@@ -215,26 +216,26 @@ function npcAct(id,a){
    showEvent({title:'🚚 Encomenda grande',face:n.face,text:`"Faço ${Math.round(f*100)}% do preço, mas chega mês que vem e o risco da estrada é teu (8% da PRF pegar)."`,choices:[
     ...[['po',300],['pedra',450],['skunk',750],['bala',600]].map(([pid,q])=>{const u=Math.round(mid(pid)*f);return{t:`${prod(pid).e} ${q}x ${prod(pid).n} · ${fmt(u*q)}`,disabled:avail()<u*q,fn:()=>{payAny(u*q);s.ship.push({pid,q,u,at:s.month+1});rel('paraguaio',8);log(`🚚 Encomendou ${q}x ${prod(pid).n} do Paraguaio. Chega mês que vem.`)}}}),{t:'Cancelar'}]});return;}
   case'pfiado':{if(s.paraDebt)return toast('Paga o fiado antes');const pid=pick(['skunk','bala','pedra']),q=180,u=Math.round(mid(pid)*paraF());addDep(pid,q,u);s.q[pid]=Math.max(qOf(pid),.95);s.paraDebt=Math.round(u*q*1.1);s.paraDue=s.month+2;log(`🧳 Pegou ${q}x ${prod(pid).n} fiado do Paraguaio (${fmt(s.paraDebt)} em 2 meses).`);break;}
-  case'ppaga':if(avail()<s.paraDebt)return toast('Sem grana');payAny(s.paraDebt);s.paraDebt=0;R(6);log('🧳 Pagou o fiado do Paraguaio.');break;
+  case'ppaga':if(avail()<s.paraDebt)return toast(liso());payAny(s.paraDebt);s.paraDebt=0;R(6);log('🧳 Pagou o fiado do Paraguaio.');break;
   case'pdist':if(s.paraDist){s.paraDist=null;log('🧳 Parou a distribuição mensal.');break}showEvent({title:'📈 Virar distribuidor',face:n.face,text:`"Todo mês eu te mando 300 unidades a ${Math.round(paraF()*80)}% do preço. Debita da tua conta."`,choices:[...['skunk','bala','pedra','po'].map(pid=>({t:`${prod(pid).e} 300x ${prod(pid).n} por mês (${fmt(Math.round(mid(pid)*paraF()*.8)*300)})`,fn:()=>{s.paraDist=pid;rel('paraguaio',5);log(`📈 Virou distribuidor do Paraguaio: 100x ${prod(pid).n} todo mês.`)}})),{t:'Cancelar'}]});return;
   case'arrego':s.arrego=!s.arrego;log(s.arrego?`👮 Fechou arrego mensal com o Sargento Lima (${fmt(P(1500))}/mês).`:'👮 Cortou o arrego.');break;
-  case'info':if(s.cash<P(500))return toast('Sem grana');s.cash-=P(500);s.tip=s.month+3;log('👮 O Sargento vai te avisar das blitz por 3 meses.');break;
+  case'info':if(s.cash<P(500))return toast(liso());s.cash-=P(500);s.tip=s.month+3;log('👮 O Sargento vai te avisar das blitz por 3 meses.');break;
   case'dtalk':if(once(k))return;mark(k);R(4);s.pol.inv=clamp(s.pol.inv+2);log('🕵️ Trocou uma ideia com o Delegado Moura. Ele anotou tudo.');break;
   case'colab':showEvent({title:'🕵️ Colaborar com a polícia?',face:n.face,text:'Você passa informação das facções e a investigação contra você esfria muito. Se descobrirem, a rua te cobra.',choices:[{t:'🐀 Colaborar',fn:()=>{s.x9=true;s.pol.inv=clamp(s.pol.inv-40);R(20);log('🐀 Virou informante do Delegado Moura.')}},{t:'Não'}]});return;
   case'suborno':{const v=P(20000);if(s.cash<v)return toast(`Precisa de ${fmt(v)}`);s.cash-=v;if(Math.random()<.35+n.rel/200){s.pol.inv=clamp(s.pol.inv-50);R(10);log('💼 O delegado "perdeu" umas provas.')}else{s.pol.inv=clamp(s.pol.inv+25);R(-20);log('😳 O delegado recusou o dinheiro e dobrou a investigação!')}break;}
-  case'consulta':if(once(k))return;if(s.cash<P(1000))return toast('Sem grana');mark(k);s.cash-=P(1000);s.heat=clamp(s.heat-10);s.pol.inv=clamp(s.pol.inv-10);R(5);log('⚖️ O Dr. Henrique limpou umas pendências.');break;
+  case'consulta':if(once(k))return;if(s.cash<P(1000))return toast(liso());mark(k);s.cash-=P(1000);s.heat=clamp(s.heat-10);s.pol.inv=clamp(s.pol.inv-10);R(5);log('⚖️ O Dr. Henrique limpou umas pendências.');break;
   case'fixo':if(s.lawyer||s.cash<P(15000))return;s.cash-=P(15000);s.lawyer=true;R(15);log('⚖️ Contratou o Dr. Henrique como advogado fixo.');break;
-  case'trat':if(once(k))return;if(s.cash<P(300))return toast('Sem grana');mark(k);s.cash-=P(300);s.health=clamp(s.health+25);R(3);log('💉 A Dalva cuidou dos seus machucados.');break;
-  case'kit':{const kc=P(600)*((typeof perk==='function'&&(perk('medico')||perk('enfermeiro')||perk('tecenf')))?.5:1);if(s.cash<kc)return toast('Sem grana');s.cash-=kc;}s.items.kit++;R(1);log('🩹 Comprou um kit médico da Dalva.');break;
-  case'tunar':{const c=carObj();if(!c)return toast('Sem carro');if(c.tun)return;if(s.cash<P(8000))return toast('Sem grana');s.cash-=P(8000);c.tun=true;R(5);log(`🔧 O Cabeça tunou seu ${car().n}.`);break;}
-  case'fundo':{const c=carObj();if(!c)return toast('Sem carro');if(c.ff)return;if(s.cash<P(5000))return toast('Sem grana');s.cash-=P(5000);c.ff=true;R(5);log(`🔧 Fundo falso no ${car().n}.`);break;}
+  case'trat':if(once(k))return;if(s.cash<P(300))return toast(liso());mark(k);s.cash-=P(300);s.health=clamp(s.health+25);R(3);log('💉 A Dalva cuidou dos seus machucados.');break;
+  case'kit':{const kc=P(600)*((typeof perk==='function'&&(perk('medico')||perk('enfermeiro')||perk('tecenf')))?.5:1);if(s.cash<kc)return toast(liso());s.cash-=kc;}s.items.kit++;R(1);log('🩹 Comprou um kit médico da Dalva.');break;
+  case'tunar':{const c=carObj();if(!c)return toast('Sem carro');if(c.tun)return;if(s.cash<P(8000))return toast(liso());s.cash-=P(8000);c.tun=true;R(5);log(`🔧 O Cabeça tunou seu ${car().n}.`);break;}
+  case'fundo':{const c=carObj();if(!c)return toast('Sem carro');if(c.ff)return;if(s.cash<P(5000))return toast(liso());s.cash-=P(5000);c.ff=true;R(5);log(`🔧 Fundo falso no ${car().n}.`);break;}
   case'lavar':{const lim=Math.min(s.cash,P(20000)-s.lavado);if(lim<100)return toast(`Limite do mês: ${fmt(P(20000))}`);qtyModal('🍺 Lavar dinheiro no bar (fica 85%)',lim,0,v=>{s.cash-=v;s.lavado+=v;s.bk.conta+=Math.round(v*.85);R(2);log(`🍺 Lavou ${fmt(v)} no bar. Caiu ${fmt(v*.85)} limpo na conta.`);save();render()},'Lavar');return;}
   case'beber':if(once(k))return;if(s.cash<P(50))return;mark(k);s.cash-=P(50);R(4);s.happy=clamp(s.happy+5);log('🍺 Tomou uma no bar do Tio Nando.');if(Math.random()<.2)meet('no bar do Tio Nando');break;
   case'culto':if(once(k))return;mark(k);R(5);s.happy=clamp(s.happy+5);s.heat=clamp(s.heat-3);log('📖 Foi no culto do Pastor Cícero.');if(Math.random()<.12)meet('na igreja');break;
   case'doar':if(s.cash<P(1000))return;s.cash-=P(1000);R(10);gainRep(2);s.heat=clamp(s.heat-5);log('📖 Doou pra igreja. A comunidade gostou.');break;
   case'vender':if(once(k))return;if(n.rel<30)return toast('Relação 30+');mark(k);{const g=pick(liveGangs()),v=P(ri(2000,4000));s.cash+=v;R(5);if(g&&Math.random()<.25){s.gangRel[g]=clamp(s.gangRel[g]-25,-100);log(`🎙️ Vendeu informação da ${GANGS[g].n} pro Marcos. Eles desconfiaram.`)}else log(`🎙️ Vendeu uma informação pro Marcos por ${fmt(v)}.`);if(g)feed(`🎙️ Reportagem expõe esquema da ${GANGS[g].n}.`)}break;
   case'abafar':if(s.cash<P(4000))return;s.cash-=P(4000);s.press=s.month+6;R(8);log('🎙️ Pagou o Marcos pra segurar matérias por 6 meses.');break;
-  case'acordo':if(s.cash<P(5000))return toast('Sem grana');s.cash-=P(5000);R(35);log('🤝 Acordo com o Playboy: cada um no seu canto.');break;
+  case'acordo':if(s.cash<P(5000))return toast(liso());s.cash-=P(5000);R(35);log('🤝 Acordo com o Playboy: cada um no seu canto.');break;
   case'provocar':R(-15);gainRep(2);log('😤 Provocou o Playboy nas redes.');break;
   case'pbatk':startCombat({title:'😈 Indo pra cima do Playboy',lethal:1,enemies:[thug(2),thug(3),thug(3),{f:n.face,n:'Thiago Playboy',hp:60,atk:[10,18],acc:.6,boss:1}],intro:'Você chegou na cobertura do Playboy em Boa Viagem.',
    onWin:()=>{s.playboyDown=true;s.clients+=5;gainRep(15);s.heat=clamp(s.heat+20);log('😈 Derrubou o Thiago Playboy! A clientela dele agora é sua.');feed('😈 Traficante conhecido como "Playboy" some de Boa Viagem.')},
@@ -261,9 +262,9 @@ function npcCard(id){
   case'biel':acts=T+b('role','🍺 Rolê',once('biel_role'))+b('corre',s.bielCrew?'✅ Na equipe':'🤝 Chamar pra equipe (70+)',s.bielCrew||n.rel<70)+G;info=n.rel>=70?'🔫 Pode entrar na sua escolta.':'';break;
   case'galego':info=`Desconto: ${Math.round(discount()*100)}%${s.galDebt?` · Fiado: ${fmt(s.galDebt)} (vence ${MESES[s.galDue%12]})`:''}`;acts=T+b('fiado','📦 Fiado',s.galDebt>0)+(s.galDebt?b('pagagal','💵 Pagar fiado',s.cash<s.galDebt,''):'')+G;break;
   case'paraguaio':info=`Preço pra você: ${Math.round(paraF()*100)}% da rua · qualidade máxima${s.paraDebt?` · fiado ${fmt(s.paraDebt)} (vence ${MESES[s.paraDue%12]})`:''}${s.paraDist?` · 📈 distribuidor de ${prod(s.paraDist).n}`:''}${s.ship.length?` · 🚚 ${s.ship.length} carga(s) a caminho`:''}`;acts=b('lote','🧳 Comprar lote',0,'')+b('pneg','🤝 Negociar preço',once('paraguaio_pneg'))+b('pgrande','🚚 Encomenda grande',n.rel<35)+(s.paraDebt?b('ppaga',`💵 Pagar fiado`,avail()<s.paraDebt,''):b('pfiado','🧳 Fiado (60+)',n.rel<60))+b('pdist',s.paraDist?'❌ Parar distribuição':'📈 Virar distribuidor (75+)',!s.paraDist&&n.rel<75)+T+G;break;
-  case'sgt':info=`${s.arrego?`Arrego ativo: ${fmt(P(1500))}/mês, esfria o calor`:'Sem acordo'}${s.tip>=s.month?' · Avisando das blitz':''}`;acts=T+b('arrego',s.arrego?'❌ Cortar arrego':'🤝 Arrego mensal')+b('info','📡 Aviso de blitz',n.rel<40)+G;break;
+  case'sgt':info=`${s.arrego?`Arrego ativo: ${fmt(P(1500))}/mês, esfria o óleo`:'Sem acordo'}${s.tip>=s.month?' · Avisando das blitz':''}`;acts=T+b('arrego',s.arrego?'❌ Cortar arrego':'🤝 Arrego mensal')+b('info','📡 Aviso de blitz',n.rel<40)+G;break;
   case'delegado':info=`🔎 Investigação contra você: ${Math.round(s.pol.inv)}%`;acts=b('dtalk','💬 Conversar (+inv)',once('delegado_dtalk'))+b('colab','🐀 Colaborar',s.x9)+b('suborno',`💼 Propor acordo ${fmt(P(20000))}`,s.cash<P(20000),'red');break;
-  case'adv':info=s.lawyer?'Seu advogado fixo: pena pela metade.':'';acts=T+b('consulta','⚖️ Consulta (-calor -inv)',once('adv_consulta'))+b('fixo',s.lawyer?'✅ Fixo':`📝 Contratar fixo ${fmt(P(15000))}`,s.lawyer||s.cash<P(15000),'')+G;break;
+  case'adv':info=s.lawyer?'Seu advogado fixo: pena pela metade.':'';acts=T+b('consulta','⚖️ Consulta (-óleo -inv)',once('adv_consulta'))+b('fixo',s.lawyer?'✅ Fixo':`📝 Contratar fixo ${fmt(P(15000))}`,s.lawyer||s.cash<P(15000),'')+G;break;
   case'dalva':acts=T+b('trat',`💉 Tratamento ${fmt(P(300))}`,once('dalva_trat'))+b('kit',`🩹 Kit ${fmt(P(600))} (tem ${s.items.kit})`,s.cash<P(600))+G;break;
   case'cabeca':info=carObj()?`${car().n}: ${carObj().tun?'tunado ✅':'sem tuning'} · ${carObj().ff?'fundo falso ✅':'sem fundo falso'}`:'Você não tem carro.';acts=T+b('tunar','🏎️ Tunar',!carObj()||carObj().tun)+b('fundo','📦 Fundo falso',!carObj()||carObj().ff)+G;break;
   case'nando':info=s.barSocio?`Você é sócio do bar: +${fmt(P(1500))}/mês limpo.`:'';acts=T+b('beber','🍺 Tomar uma',once('nando_beber'))+b('lavar','🧼 Lavar dinheiro',s.cash<100)+G;break;
@@ -442,9 +443,9 @@ function crewAct(id,a){
  if(['talk','bronca'].includes(a)&&once(k))return toast('Já fez isso esse mês');
  switch(a){
   case'talk':c.loy=clamp(c.loy+5);log(`💬 Trocou uma ideia com ${c.n}.`);break;
-  case'bonus':{const v=P(500);if(s.cash<v)return toast('Sem grana');s.cash-=v;c.loy=clamp(c.loy+12);log(`💸 Deu ${fmt(v)} de bônus pra ${c.n}.`);break}
+  case'bonus':{const v=P(500);if(s.cash<v)return toast(liso());s.cash-=v;c.loy=clamp(c.loy+12);log(`💸 Deu ${fmt(v)} de bônus pra ${c.n}.`);break}
   case'bronca':c.loy=clamp(c.loy-8);c.xp=(c.xp||0)+1;if(c.xp>=4&&c.skill<5){c.skill++;c.xp=0;log(`📣 Deu um esporro em ${c.n}. Ele melhorou (habilidade ${c.skill}).`)}else log(`📣 Deu uma bronca em ${c.n}.`);break;
-  case'treino':{const v=P(1000);if(c.skill>=5)return toast('Já tá no máximo');if(s.cash<v)return toast('Sem grana');if((c.lastT??-9)>s.month-3)return toast('Treino a cada 3 meses');s.cash-=v;c.skill++;c.lastT=s.month;c.loy=clamp(c.loy+4);log(`🎯 ${c.n} treinou e subiu pra habilidade ${c.skill}.`);break}
+  case'treino':{const v=P(1000);if(c.skill>=5)return toast('Já tá no máximo');if(s.cash<v)return toast(liso());if((c.lastT??-9)>s.month-3)return toast('Treino a cada 3 meses');s.cash-=v;c.skill++;c.lastT=s.month;c.loy=clamp(c.loy+4);log(`🎯 ${c.n} treinou e subiu pra habilidade ${c.skill}.`);break}
   case'gerente':if(c.skill<3||c.loy<65)return toast('Precisa de habilidade 3+ e lealdade 65+');c.role='gerente';c.loy=clamp(c.loy+10);gainRep(1);log(`🧠 ${c.n} virou gerente.`);break;
   case'aviao':c.role='aviao';if(c.loc==='escolta')c.loc='livre';log(`🛵 ${c.n} agora é avião.`);break;
   case'soldado':c.role='soldado';log(`💪 ${c.n} agora é soldado.`);break;
@@ -494,7 +495,7 @@ function openBoca(){
 const BLV=dados_negocios.BLV;
 const BUPS_B=dados_negocios.BUPS_B;
 const avCap=c=>Math.round((24+c.skill*12)*5*(1+((c.sales||5)-5)*.06));
-function bocaUp(bid,k){const b=s.bocas.find(x=>x.id===bid);if(!b)return;b.up=b.up||{};if(k==='lvl'){const n=BLV[(b.lvl||0)+1];if(!n)return;if(s.rep<n.rep)return toast(`Precisa de ${n.rep} de respeito`);if(avail()<P(n.c))return toast('Sem grana');payAny(P(n.c));b.lvl=(b.lvl||0)+1;gainRep(3);log(`🏗️ A boca de ${PLACES[b.i].n} virou ${n.n}.`)}else{const u=BUPS_B[k];if(b.up[k])return;if(avail()<P(u.c))return toast('Sem grana');payAny(P(u.c));b.up[k]=1;gainRep(1);log(`🏗️ ${u.n} na boca de ${PLACES[b.i].n}.`)}save();render()}
+function bocaUp(bid,k){const b=s.bocas.find(x=>x.id===bid);if(!b)return;b.up=b.up||{};if(k==='lvl'){const n=BLV[(b.lvl||0)+1];if(!n)return;if(s.rep<n.rep)return toast(`Precisa de ${n.rep} de respeito`);if(avail()<P(n.c))return toast(liso());payAny(P(n.c));b.lvl=(b.lvl||0)+1;gainRep(3);log(`🏗️ A boca de ${PLACES[b.i].n} virou ${n.n}.`)}else{const u=BUPS_B[k];if(b.up[k])return;if(avail()<P(u.c))return toast(liso());payAny(P(u.c));b.up[k]=1;gainRep(1);log(`🏗️ ${u.n} na boca de ${PLACES[b.i].n}.`)}save();render()}
 const PRICES=dados_mercado.PRICES;
 function bocaRisk(b){const ger=bocaCrew(b).some(c=>c.role==='gerente'),vv=cnt(b.stock)?Object.entries(b.stock).reduce((a,[id,q])=>a+VI(id)*q,0)/cnt(b.stock):.4;return Math.min(.45,.6*(.012*effPol(b.i)+s.heat/800+s.pol.inv/700+(opAt(b.i)?.18:0))*PRICES[b.price].heat*(ger?.8:1)*(.7+vv*.6)*(s.bups&&s.bups.olheiros?.7:1)*((b.up||{}).radio?.7:1)*(bocaCrew(b).some(c=>c.eye)?.75:1)*(1+(b.lvl||0)*.08)*(s.aff&&s.aff.t==='prot'?.65:1))}
 function bocaCapacity(b){const cr=bocaCrew(b),av=cr.filter(c=>c.role==='aviao'),ger=cr.some(c=>c.role==='gerente'),up=b.up||{};return Math.round(av.reduce((a,c)=>a+avCap(c),0)*(1+effDg(b.i)*.06)*PRICES[b.price].sales*(ger?1.3:1)*BLV[b.lvl||0].m*(up.delivery?1.25:1))}
@@ -593,7 +594,7 @@ function bocaSheet(bid){
 }
 const encPrice=id=>Math.round(mid(id)*(s.aff&&s.aff.t==='merc'?.42:.55)*(s.npcs&&s.npcs.paraguaio&&s.npcs.paraguaio.known?.92:1));
 const encUnl=id=>({maconha:0,skunk:0,lolo:0,bala:5,doce:5,haxixe:10,pedra:15,po:30})[id]||0;
-function encBuy(bid,id,q){const b=s.bocas.find(x=>x.id===bid);if(!b)return;if(s.rep<encUnl(id))return toast(`Precisa de ${encUnl(id)} de respeito`);const cu=encPrice(id),v=cu*q;if(avail()<v)return toast('Sem grana');payAny(v);
+function encBuy(bid,id,q){const b=s.bocas.find(x=>x.id===bid);if(!b)return;if(s.rep<encUnl(id))return toast(`Precisa de ${encUnl(id)} de respeito`);const cu=encPrice(id),v=cu*q;if(avail()<v)return toast(liso());payAny(v);
  const old=b.stock[id]||0;b.avgc[id]=Math.round(((b.avgc[id]||cu)*old+cu*q)/(old+q));b.stock[id]=old+q;addQ(id,q,s.aff&&s.aff.t==='merc'?.9:.8);
  s.pol.inv=clamp(s.pol.inv+q/1200);log(`🚚 Chegaram ${q}x ${prod(id).e} ${prod(id).n} direto na boca de ${PLACES[b.i].n} (${fmt(v)}).`);toast(`🚚 +${q} ${prod(id).n} na boca`);save();render()}
 function encSheet(bid){const b=s.bocas.find(x=>x.id===bid);if(!b)return'';
@@ -743,7 +744,7 @@ function workAct(a){
   case'extra':{const v=Math.round(jobPay()*.25);s.bk.conta+=v;J.perf=clamp(J.perf+5);s.happy=clamp(s.happy-4);s.health=clamp(s.health-2);log(`⏰ Hora extra: +${fmt(v)} na conta.`);break}
   case'resenha':J.col=clamp(J.col+10);s.happy=clamp(s.happy+4);J.perf=clamp(J.perf-2);log('☕ Resenha boa com a galera.');if(Math.random()<.1)meet('no trabalho');break;
   case'saco':J.boss=clamp(J.boss+10);if(J.col>60&&Math.random()<.3){J.col=clamp(J.col-10);log('🙄 Te chamaram de puxa-saco.')}else log(`🍬 Puxou o saco de ${C.boss}.`);break;
-  case'almoco':if(s.cash<P(60))return toast('Sem grana');s.cash-=P(60);J.boss=clamp(J.boss+7);J.perf=clamp(J.perf+2);log(`🍝 Almoçou com ${C.boss}.`);break;
+  case'almoco':if(s.cash<P(60))return toast(liso());s.cash-=P(60);J.boss=clamp(J.boss+7);J.perf=clamp(J.perf+2);log(`🍝 Almoçou com ${C.boss}.`);break;
   case'ajudar':J.col=clamp(J.col+8);J.perf=clamp(J.perf+3);log(`🤝 Ajudou ${pick(J.mates).n} com uma tarefa.`);break;
   case'aumento':if(Math.random()<(J.perf+J.boss)/250){J.bonus=+(J.bonus+.1).toFixed(2);log(`💸 Aumento de 10%! Agora: ${fmt(jobPay())}.`)}else{J.boss=clamp(J.boss-8);log(`😬 ${C.boss} negou o aumento.`)}break;
   case'promo':{const nl=J.lvl+1,nd=C.need&&C.need[nl];
@@ -752,7 +753,7 @@ function workAct(a){
    if(J.m-J.lastPromo<6)return toast('Precisa de 6 meses no cargo');if(J.perf<70)return toast('Precisa de desempenho 70+');
    if(Math.random()<(J.perf+J.boss)/200){J.lvl=nl;J.lastPromo=J.m;J.bonus=0;s.happy=clamp(s.happy+12);gainRep(2);log(`📈 PROMOVIDO! Agora você é ${C.lv[nl]}.`);showEvent({title:'📈 Promoção!',face:bossFace(J.k),text:`${C.boss}: "Merecido." Você agora é <b>${C.lv[nl]}</b>. Salário: ${fmt(jobPay())}/mês.`,choices:[{t:'🥳 Bora!'}]})}
    else{J.boss=clamp(J.boss-10);log('😔 Não rolou a promoção dessa vez.')}break}
-  case'treino':if(s.cash<P(600))return toast('Sem grana');s.cash-=P(600);J.perf=clamp(J.perf+8);J.boss=clamp(J.boss+3);log('📚 Fez curso interno da empresa.');break;
+  case'treino':if(s.cash<P(600))return toast(liso());s.cash-=P(600);J.perf=clamp(J.perf+8);J.boss=clamp(J.boss+3);log('📚 Fez curso interno da empresa.');break;
   case'falta':s.happy=clamp(s.happy+6);J.perf=clamp(J.perf-15);J.boss=clamp(J.boss-8);log('🤒 Pegou um atestado.');break;
   case'ferias':if(J.m-J.vac<12)return toast('Férias só a cada 12 meses');J.vac=J.m;s.happy=clamp(s.happy+20);s.health=clamp(s.health+8);s.heat=clamp(s.heat-5);s.bk.conta+=Math.round(jobPay()/3);log('🏖️ Férias + 1/3 de férias na conta.');break;
   case'quit':{const v=J.m>=12?Math.round(jobPay()*Math.min(3,J.m/12)):0;showEvent({title:'🚪 Pedir as contas?',face:bossFace(J.k),text:v?`Você recebe ${fmt(v)} de acerto.`:'Antes de 1 ano não tem acerto.',choices:[{t:'Pedir demissão',fn:()=>{s.bk.conta+=v;log(`🚪 Saiu de ${C.n}${v?` com ${fmt(v)} de acerto`:''}.`);s.job=null}},{t:'Ficar'}]});return}
@@ -826,9 +827,9 @@ function prisonAct(a){
   case'work':p.work++;s.bk.conta+=P(150);if(p.work%3===0&&p.left>1){p.left--;log('🔨 Remição: -1 mês de pena pelo trabalho.')}else log(`🔨 Trabalhou na oficina (+${fmt(P(150))} de pecúlio).`);break;
   case'study':p.study++;if(!s.edu.medio){s.edu.ejaP=(s.edu.ejaP||0)+1;if(s.edu.ejaP>=6){s.edu.medio=true;log('🎓 Concluiu o ensino médio estudando na cadeia!')}}if(p.study%3===0&&p.left>1){p.left--;log('📚 Remição: -1 mês de pena pelo estudo.')}else log('📚 Estudou na escola da cadeia.');break;
   case'gym':s.health=clamp(s.health+7);log('💪 Malhou no pátio.');break;
-  case'cards':if(s.cash<P(100))return toast('Sem grana');if(Math.random()<.48){s.cash+=P(100);p.prep+=1;log('🃏 Ganhou no baralho.')}else{s.cash-=P(100);log('🃏 Perdeu no baralho.')}break;
+  case'cards':if(s.cash<P(100))return toast(liso());if(Math.random()<.48){s.cash+=P(100);p.prep+=1;log('🃏 Ganhou no baralho.')}else{s.cash-=P(100);log('🃏 Perdeu no baralho.')}break;
   case'call':s.fam.forEach(f=>{if(!f.dead)f.rel=clamp(f.rel+4)});if(s.partner)s.partner.rel=clamp(s.partner.rel+6);s.happy=clamp(s.happy+6);log('📞 Ligou pra família do orelhão.');break;
-  case'cantina':if(s.cash<P(100))return toast('Sem grana');s.cash-=P(100);s.happy=clamp(s.happy+5);log('🛒 Comprou umas coisas na cantina.');break;
+  case'cantina':if(s.cash<P(100))return toast(liso());s.cash-=P(100);s.happy=clamp(s.happy+5);log('🛒 Comprou umas coisas na cantina.');break;
   case'pateo':startCombat({title:'👊 Briga no pátio',allies:false,enemies:[{f:mkFace('preso'+Math.random(),{g:'m',acc:['stripes'],mo:2,brow:1}),n:'Preso folgado',hp:30,atk:[4,10],acc:.55}],intro:'Um cara folgado veio tirar onda com você na frente de todo mundo.',onWin:()=>{p.prep+=12;gainRep(3);log('👊 Ganhou a briga no pátio. Agora te respeitam lá dentro.')},onLose:()=>{p.prep=Math.max(0,p.prep-5);log('🩸 Apanhou no pátio.')}});mark(k);drawEvent();return;
   case'recurso':{const v=P(5000);if(s.cash+Math.max(0,s.bk.conta)<v)return toast(`Precisa de ${fmt(v)}`);payAny(v);if(Math.random()<.35+s.npcs.adv.rel/200){const cut=Math.ceil(p.left*.3);p.left=Math.max(1,p.left-cut);rel('adv',5);log(`⚖️ O recurso deu certo! -${cut} meses de pena.`);toast('⚖️ Recurso aceito!')}else log('⚖️ O juiz negou o recurso.');break;}
   case'passar':prisonMonth();return;
@@ -1151,7 +1152,7 @@ function timeMenu(){if(combat||!s||!s.alive)return;if(s.prison)return showEvent(
 
 /* ================= ARMAS ================= */
 function takeOne(arr,v){const k=arr.indexOf(v);if(k>=0){arr.splice(k,1);return true}return false}
-function buyWeapon(i){const w=WEAP[i];if(s.rep<w.rep)return toast(`Precisa de ${w.rep} de respeito`);if(s.cash<P(w.c))return toast('Sem grana');s.cash-=P(w.c);if(!s.weapon)s.weapon=i;else s.arsenal.push(i);s.heat=clamp(s.heat+w.hv*2);gainRep(1);log(`🔫 Comprou: ${w.n}${s.weapon===i?' (na mão)':' (no inventário)'}.`);save();render()}
+function buyWeapon(i){const w=WEAP[i];if(s.rep<w.rep)return toast(`Precisa de ${w.rep} de respeito`);if(s.cash<P(w.c))return toast(liso());s.cash-=P(w.c);if(!s.weapon)s.weapon=i;else s.arsenal.push(i);s.heat=clamp(s.heat+w.hv*2);gainRep(1);log(`🔫 Comprou: ${w.n}${s.weapon===i?' (na mão)':' (no inventário)'}.`);save();render()}
 function equipWeapon(i){if(i===s.weapon)return;if(i&&!takeOne(s.arsenal,i))return;if(s.weapon)s.arsenal.push(s.weapon);s.weapon=i;log(i?`🔫 Equipou: ${WEAP[i].n}.`:'🏠 Guardou as armas. Andando desarmado.');save();render()}
 function sellWeapon(i){if(!takeOne(s.arsenal,i))return;const v=Math.round(P(WEAP[i].c)*.5);s.cash+=v;log(`💸 Vendeu ${WEAP[i].n} por ${fmt(v)}.`);save();render()}
 function giveW(mid,i){const c=memb(mid);if(!c||!takeOne(s.arsenal,i))return;if(c.w)s.arsenal.push(c.w);c.w=i;c.loy=clamp(c.loy+3);log(`🔫 Deu ${WEAP[i].n} pra ${c.n}.`);save();render()}
@@ -1160,9 +1161,9 @@ function giveV(mid,l){const c=memb(mid);if(!c||!takeOne(s.vestInv,l))return;if(c
 function takeV(mid){const c=memb(mid);if(!c||!c.v)return;s.vestInv.push(c.v);c.v=0;save();render()}
 function giveKit(mid){const c=memb(mid);if(!c||!s.items.kit)return;s.items.kit--;c.kits=(c.kits||0)+1;save();render()}
 function equipVest(l){if(l===s.vest)return;if(l&&!takeOne(s.vestInv,l))return;if(s.vest)s.vestInv.push(s.vest);s.vest=l;save();render()}
-function buyBag(i){const g=BAGS[i];if(i<=s.bag)return;if(s.rep<g.rep)return toast(`Precisa de ${g.rep} de respeito`);if(s.cash<P(g.c))return toast('Sem grana');s.cash-=P(g.c);s.bag=i;log(`${g.e} Comprou ${g.n} (cabe ${g.cap}).`);save();render()}
+function buyBag(i){const g=BAGS[i];if(i<=s.bag)return;if(s.rep<g.rep)return toast(`Precisa de ${g.rep} de respeito`);if(s.cash<P(g.c))return toast(liso());s.cash-=P(g.c);s.bag=i;log(`${g.e} Comprou ${g.n} (cabe ${g.cap}).`);save();render()}
 const BUPS=dados_armas_combate.BUPS;
-function buyBup(id){const u=BUPS.find(x=>x.id===id);if(!s.bonde||s.bups[id])return;if(s.rep<u.rep)return toast(`Precisa de ${u.rep} de respeito`);if(s.cash<P(u.c))return toast('Sem grana');s.cash-=P(u.c);s.bups[id]=true;gainRep(3);log(`👑 Bonde melhorou: ${u.n}.`);feed(`👑 ${s.bonde.n} tá crescendo.`);save();render()}
+function buyBup(id){const u=BUPS.find(x=>x.id===id);if(!s.bonde||s.bups[id])return;if(s.rep<u.rep)return toast(`Precisa de ${u.rep} de respeito`);if(s.cash<P(u.c))return toast(liso());s.cash-=P(u.c);s.bups[id]=true;gainRep(3);log(`👑 Bonde melhorou: ${u.n}.`);feed(`👑 ${s.bonde.n} tá crescendo.`);save();render()}
 function bondeLevel(){const b=s.bocas.length,t=s.terr.filter(x=>x==='EU').length,u=Object.keys(s.bups).length;return b>=5&&t>=3&&u>=4?['Comando','👑👑👑']:b>=3||t>=1||u>=2?['Tropa','👑👑']:['Bonde','👑']}
 function buyVest(i){const v=VESTS[i];if(s.cash<P(v.c)||s.rep<v.rep)return;s.cash-=P(v.c);if(s.vest<i){if(s.vest)s.vestInv.push(s.vest);s.vest=i}else s.vestInv.push(i);log(`🦺 Comprou ${v.n}.`);save();render()}
 function buyGran(){if(s.rep<35||s.cash<P(2500))return;s.cash-=P(2500);s.items.gran++;save();render()}
@@ -1233,7 +1234,7 @@ function invade(i=s.place){
  const sq=invadeSquad(i),es=escolta().length,hasX9=!!g;
  showEvent({title:`⚔️ Invasão de ${PLACES[i].n}`,face:g?bossFaceG(g):null,text:`${g?`<b>${GANGS[g].bossN}</b> e a ${GANGS[g].n} controlam o bairro`:'Bairro neutro com uns caras locais armados'}.<br>👤 Inimigos: <b>${sq.length}</b> · 🛡️ Sua escolta: <b>${es}</b> · 💪 Sua força: <b>${power()}</b><br><br>Escolha a tática:`,choices:[
   {lethal:1,t:'💥 Ataque frontal · normal, +respeito se ganhar',fn:()=>goInvade(i,sq,'frontal')},
-  {lethal:1,t:'🌙 Madrugada · inimigos erram mais, +calor',fn:()=>{sq.forEach(e=>e.acc-=.14);s.heat=clamp(s.heat+10);goInvade(i,sq,'madrugada')}},
+  {lethal:1,t:'🌙 Madrugada · inimigos erram mais, +óleo',fn:()=>{sq.forEach(e=>e.acc-=.14);s.heat=clamp(s.heat+10);goInvade(i,sq,'madrugada')}},
   {lethal:1,t:`🕵️ Olheiro antes (${fmt(P(3000))}) · -1 inimigo`,disabled:s.cash<P(3000),fn:()=>{s.cash-=P(3000);sq.pop();goInvade(i,sq,'olheiro')}},
   ...(hasX9?[{lethal:1,t:`💸 Comprar um X9 deles (${fmt(P(9000))}) · -2 inimigos`,disabled:s.cash<P(9000),fn:()=>{s.cash-=P(9000);sq.pop();sq.pop();goInvade(i,sq,'x9')}}]:[]),
   {t:'Agora não'}]});
@@ -1270,7 +1271,7 @@ const MISSIONS={
  cobranca:{t:'💰 Cobrar devedor',d:p=>`Um cara em ${p} deve pro Galego e tá se escondendo.`,en:()=>[thug(1),thug(1)],cash:()=>ri(2500,5000),after:()=>rel('galego',10),extra:'+relação Galego',rep:5},
  carga:{t:'📦 Recuperar carga roubada',req:()=>s.rep>=8,d:p=>`Roubaram uma carga e esconderam num barraco em ${p}.`,en:()=>[thug(2),thug(2),thug(2)],cash:()=>ri(1000,3000),after:()=>{const p=pick(PRODUCTS);const q=Math.min(ri(10,25),cap()-invCount());if(q>0)addInv(p.id,q,0,.8)},extra:'+mercadoria',rep:7},
  escolta:{t:'🛡️ Escoltar entrega',req:()=>s.member&&s.rep>=20,d:p=>`A facção precisa de escolta pra uma entrega em ${p}.`,en:()=>{const g=rivalOf(s.member||'CM');return[gangSol(g),gangSol(g),gangSol(g)]},lethal:1,cash:()=>ri(8000,15000),after:()=>{if(s.member)s.gangRel[s.member]=clamp(s.gangRel[s.member]+15,-100)},extra:'+relação facção',rep:10},
- x9:{t:'🐀 Caçar o X9',d:p=>`Tem um X9 em ${p} entregando as bocas da área.`,en:()=>[thug(1),thug(2)],cash:()=>2000,after:()=>{s.heat=clamp(s.heat-15);s.pol.inv=clamp(s.pol.inv-10)},extra:'-calor, -investigação',rep:8},
+ x9:{t:'🐀 Caçar o X9',d:p=>`Tem um X9 em ${p} entregando as bocas da área.`,en:()=>[thug(1),thug(2)],cash:()=>2000,after:()=>{s.heat=clamp(s.heat-15);s.pol.inv=clamp(s.pol.inv-10)},extra:'-óleo, -investigação',rep:8},
  desmanche:{t:'🔧 Proteger o desmanche',req:()=>s.rep>=15,d:p=>`Uns caras querem roubar o desmanche do Cabeça em ${p}.`,en:()=>[thug(2),thug(2),thug(3)],cash:()=>ri(5000,8000),after:()=>{unlock('cabeca');rel('cabeca',15)},extra:'+relação Cabeça',rep:8},
  playboy:{t:'😈 Derrubar aviões do Playboy',req:()=>!s.playboyDown&&s.rep>=12,d:p=>`Os aviões do Playboy tão vendendo em ${p}.`,en:()=>[thug(2),thug(2),thug(3)],cash:()=>ri(2000,4000),after:()=>{unlock('playboy');s.clients+=3;rel('playboy',-15)},extra:'+3 clientes',rep:8},
  resgate:{t:'🧢 Resgatar o Biel',req:()=>s.npcs.biel.rel>=30&&s.rep>=10,d:p=>`Uns caras de ${p} pegaram o Biel por causa de uma dívida.`,en:()=>[thug(2),thug(3)],cash:()=>0,after:()=>rel('biel',30),extra:'+30 relação Biel',rep:8},
@@ -1291,16 +1292,16 @@ const LIFE=[
  {id:'academia',t:'🏋️ Academia',d:'+saúde',c:90,fn:()=>{s.health=clamp(s.health+6);s.happy=clamp(s.happy+2);if(Math.random()<.08)meet('na academia');return'Treinou pesado o mês todo.'}},
  {id:'praia',t:'🏖️ Praia de Boa Viagem',d:'+humor',c:0,fn:()=>{s.happy=clamp(s.happy+4);if(Math.random()<.08)meet('na praia');return'Pegou um sol e tomou água de coco.'}},
  {id:'balada',t:'🍻 Balada no Recife Antigo',d:'+humor, conhecer gente',c:250,fn:()=>{s.happy=clamp(s.happy+10);s.health=clamp(s.health-1);gainRep(.5);if(Math.random()<.45)meet('na balada');return'Curtiu a noite.'}},
- {id:'igreja',t:'⛪ Igreja',d:'+humor, -calor',c:0,fn:()=>{s.happy=clamp(s.happy+3);s.heat=clamp(s.heat-2);unlock('pastor','te recebeu na igreja');return'Foi no culto.'}},
+ {id:'igreja',t:'⛪ Igreja',d:'+humor, -óleo',c:0,fn:()=>{s.happy=clamp(s.happy+3);s.heat=clamp(s.heat-2);unlock('pastor','te recebeu na igreja');return'Foi no culto.'}},
  {id:'psico',t:'🧠 Psicólogo',d:'++humor',c:400,fn:()=>{s.happy=clamp(s.happy+12);return'Desabafou com o psicólogo.'}},
  {id:'medico',t:'🩺 Médico particular',d:'+muita saúde',c:900,fn:()=>{s.health=clamp(s.health+25);return'Fez um check-up completo.'}},
  {id:'resenha',t:'🗣️ Resenha na esquina',d:'+respeito',c:50,fn:()=>{gainRep(1.5);s.happy=clamp(s.happy+3);return'Ficou de resenha com a galera da área.'}},
  {id:'treino',t:'🎯 Treinar tiro no sítio',d:'+respeito (precisa de arma)',c:500,req:()=>s.weapon>=4,fn:()=>{gainRep(3);return'Treinou tiro num sítio afastado.'}},
- {id:'ferias',t:'🌴 Férias em Porto de Galinhas',d:'+muito humor, -calor',c:5000,fn:()=>{s.happy=clamp(s.happy+30);s.heat=clamp(s.heat-20);if(Math.random()<.3)meet('em Porto de Galinhas');return'Passou uns dias de rei em Porto de Galinhas.'}}
+ {id:'ferias',t:'🌴 Férias em Porto de Galinhas',d:'+muito humor, -óleo',c:5000,fn:()=>{s.happy=clamp(s.happy+30);s.heat=clamp(s.heat-20);if(Math.random()<.3)meet('em Porto de Galinhas');return'Passou uns dias de rei em Porto de Galinhas.'}}
 ];
 function doLife(id){
  if(s.prison)return;const a=LIFE.find(x=>x.id===id),c=P(a.c);
- if(once(id))return toast('Já fez isso esse mês');if(s.cash<c)return toast('Sem grana');if(a.req&&!a.req())return toast('Precisa de arma de fogo');
+ if(once(id))return toast('Já fez isso esse mês');if(s.cash<c)return toast(liso());if(a.req&&!a.req())return toast('Precisa de arma de fogo');
  s.cash-=c;mark(id);log(`${a.t.split(' ')[0]} ${a.fn()}`);save();render();
 }
 function sumir(){s.heat=clamp(s.heat-15);s.pol.inv=clamp(s.pol.inv-12);log('🫥 Deu um tempo, ficou na moita e não apareceu em lugar nenhum.');travel(s.place)}
@@ -1391,7 +1392,7 @@ function tabRua(){
  s.cands.forEach(c=>{h+=candRow(c)});
  h+=`<div style="margin-top:8px">${A(`🔫 Armamento da tropa: ${s.tl}/3`,TL[s.tl]!=null?`Próximo: ${fmt(P(TL[s.tl]))} · soldados batem mais`:'No máximo',B('Melhorar','upTL()',TL[s.tl]==null||s.cash<P(TL[s.tl])))}</div></div>`;}
  const D=s.npcs.delegado,SG=s.npcs.sgt,AD=s.npcs.adv;
- if(R==='geral'){h+=`<div class="card"><h3>👮 POLÍCIA</h3>${bar('🔎 Investigação contra você',s.pol.inv,'linear-gradient(90deg,#b67cff,#ff4d5e)')}<small style="display:block;margin:6px 0">${s.pol.inv>=80?'🚨 Operação pode acontecer a qualquer momento!':s.pol.inv>=60?'⚠️ Tem inquérito aberto contra você.':s.pol.inv>=30?'👀 A polícia já sabe seu nome.':'😎 Ninguém tá de olho em você.'} Sobe com calor, bocas e equipe grande. Chegando em 100 vem operação com mandado.</small>
+ if(R==='geral'){h+=`<div class="card"><h3>👮 POLÍCIA</h3>${bar('🔎 Investigação contra você',s.pol.inv,'linear-gradient(90deg,#b67cff,#ff4d5e)')}<small style="display:block;margin:6px 0">${s.pol.inv>=80?'🚨 Operação pode acontecer a qualquer momento!':s.pol.inv>=60?'⚠️ Tem inquérito aberto contra você.':s.pol.inv>=30?'👀 A polícia já sabe seu nome.':'😎 Ninguém tá de olho em você.'} Sobe com óleo, bocas e equipe grande. Chegando em 100 vem operação com mandado.</small>
   <div class="btns">${B('🫥 Dar um tempo (passa 1 mês)','sumir()',0,'alt')}${AD.known?B('⚖️ Advogado','npcAct("adv","consulta")',once('adv_consulta'),'alt'):''}${SG.known?B(s.arrego?'👮 Arrego ativo':'👮 Arrego com Sargento','npcAct("sgt","arrego")',0,'alt'):''}</div>
   ${D.known?`<div style="margin-top:8px">${npcCard('delegado')}</div>`:''}</div>`;
  h+=`<div class="card"><h3>🎯 MISSÕES</h3>`;
@@ -1445,7 +1446,7 @@ function renderStart(){
  <input type="text" id="nm" maxlength="20" placeholder="Seu nome" value="${esc(selName)}">
  <p class="mu" style="font-size:14px;margin-bottom:10px">Você tem 18 anos e mora em Abreu e Lima. Sua família, seus estudos e a sorte são sorteados. Os contatos aparecem conforme você vive.</p>
  <button style="width:100%;padding:14px" onclick="newGame(document.getElementById('nm').value.trim())">🚀 Começar a vida</button></div>
- <div class="card"><h3>💡 DICAS</h3><small>• ⏳ no meio passa 1 mês ou 1 ano.<br>• Abra uma boca, mande aviões e mercadoria. Ela vende sozinha.<br>• Respeito vem de vender, entregar encomenda, missão, treta e boca rodando.<br>• 🔎 Investigação em 100 = operação com mandado.<br>• Facções, chefes e NPCs são fictícios.</small></div><p class="mu" id="versao" style="text-align:center;font-size:12px;margin:14px 0 4px">🧪 versão de teste ${__VERSAO__}</p></div>`;
+ <div class="card"><h3>💡 DICAS</h3><small>• ⏳ no meio passa 1 mês ou 1 ano.<br>• Abra uma boca, mande aviões e mercadoria. Ela gera sozinha.<br>• Respeito vem de gerar, entregar encomenda, missão, treta e boca rodando.<br>• 🔎 Investigação em 100 = operação com mandado.<br>• Facções, chefes e NPCs são fictícios.</small></div><p class="mu" id="versao" style="text-align:center;font-size:12px;margin:14px 0 4px">🧪 versão de teste ${__VERSAO__}</p></div>`;
 }
 function title(){
  return tituloDaVida(netWorth(),{bosses:s.bosses,pastorExit:!!s.pastorExit,cause:s.cause},s?s.infl:1);
@@ -1533,7 +1534,7 @@ function corre(k){
   case'frete':{const room=cap()-invCount();if(room<20)return toast('Precisa de 20+ de espaço na mochila');mark(key);const pay=P(4000+s.rep*90);
    if(Math.random()<.15+s.heat/300){log('🚓 Te pararam no meio do frete do Paraguaio...');s.heat=clamp(s.heat+10);policeEvent();return}
    s.cash+=pay;rel('paraguaio',4);s.heat=clamp(s.heat+5);gainRep(2);log(`🚚 Fez um frete pro Paraguaio. +${fmt(pay)}.`);toast(`🚚 +${fmt(pay)}`);break}
-  case'carteado':{const v=P(500);if(avail()<v)return toast('Sem grana');mark(key);if(Math.random()<.47){s.cash+=v*2;gainRep(1);log(`🃏 Limpou a mesa no carteado: +${fmt(v*2)}.`)}else{payAny(v);log('🃏 Perdeu no carteado.')}break}
+  case'carteado':{const v=P(500);if(avail()<v)return toast(liso());mark(key);if(Math.random()<.47){s.cash+=v*2;gainRep(1);log(`🃏 Limpou a mesa no carteado: +${fmt(v*2)}.`)}else{payAny(v);log('🃏 Perdeu no carteado.')}break}
   case'banca':{const g=s.terr[s.place];if(g&&g!=='EU'&&g!==s.member)return toast('Só abre banca em bairro neutro ou seu');if((s.bancas||[]).includes(s.place))return toast('Já tem banca aqui');if((s.bancas||[]).length>=3)return toast('Máximo de 3 bancas');const v=P(20000);if(avail()<v)return toast(`Precisa de ${fmt(v)}`);payAny(v);s.bancas=(s.bancas||[]).concat(s.place);gainRep(3);log(`🎰 Abriu uma banca de jogo do bicho em ${pl().n}.`);break}
  }
  save();render();
@@ -1562,7 +1563,7 @@ function raidChoices(b){const c=arregoCost(b);return[
  {t:`🎲 Arriscar (${Math.round(raidFalse(b)*100)}% de ser alarme falso)`,fn:()=>raidPick(b.id,'risk')}]}
 function raidPick(bid,m){const b=s.bocas.find(x=>x.id===bid);if(!b||b.raidAt!==s.month+1)return;
  if(b.raidMode==='pay'&&m!=='pay')return toast('Já pagou o arrego');
- if(m==='pay'){if(b.raidMode==='pay')return;const c=arregoCost(b);if(avail()<c)return toast('Sem grana');payAny(c);log(`💸 Pagou ${fmt(c)} de arrego pra PM não bater em ${PLACES[b.i].n}.`)}
+ if(m==='pay'){if(b.raidMode==='pay')return;const c=arregoCost(b);if(avail()<c)return toast(liso());payAny(c);log(`💸 Pagou ${fmt(c)} de arrego pra PM não bater em ${PLACES[b.i].n}.`)}
  if(m==='empty'){let n=0;for(const id in b.stock){addDep(id,b.stock[id],b.avgc[id]||Math.round(mid(id)*.5));n+=b.stock[id]}b.stock={};b.avgc={};log(`📦 Esvaziou a boca de ${PLACES[b.i].n}: ${n} un. foram pro depósito.`)}
  b.raidMode=m;save();render()}
 function resolveRaid(b,prison){const m=b.raidMode;b.raidAt=null;b.raidMode=null;
@@ -1584,7 +1585,7 @@ function invChoices(w){const g=w.a;return[
  {t:'👀 Esperar eles virem'}]}
 function invAct(i,a){const w=s.city.wars.find(x=>x.i===i&&x.b==='EU');if(!w)return;const g=w.a;
  if(a==='reinf'){if(avail()<P(8000)||(w.reinf||0)>=4)return;payAny(P(8000));w.reinf=(w.reinf||0)+2;log(`🛡️ Contratou 2 matadores pra segurar ${PLACES[i].n}.`)}
- if(a==='neg'){const c=negCost(g);if(avail()<c)return toast('Sem grana');payAny(c);s.city.wars=s.city.wars.filter(x=>x!==w);s.truce[g]=s.month+4;s.gangRel[g]=clamp(s.gangRel[g]+10,-100);log(`🤝 Fechou trégua com a ${GANGS[g].n}. Desistiram de ${PLACES[i].n}.`);feed(`🤝 ${gName('EU')} e ${GANGS[g].n} fazem trégua.`)}
+ if(a==='neg'){const c=negCost(g);if(avail()<c)return toast(liso());payAny(c);s.city.wars=s.city.wars.filter(x=>x!==w);s.truce[g]=s.month+4;s.gangRel[g]=clamp(s.gangRel[g]+10,-100);log(`🤝 Fechou trégua com a ${GANGS[g].n}. Desistiram de ${PLACES[i].n}.`);feed(`🤝 ${gName('EU')} e ${GANGS[g].n} fazem trégua.`)}
  if(a==='first'){const k=Math.max(1,invK(i,g)-2);invadeAnim(PLACES[i].n,GANGS[g].s);startCombat({title:`⚔️ Pegando a ${GANGS[g].s} de surpresa`,lethal:1,extra:guards(i),enemies:Array.from({length:k},()=>gangSol(g)),
   onWin:()=>{s.city.wars=s.city.wars.filter(x=>x!==w);gainRep(7);s.gangRel[g]=clamp(s.gangRel[g]-10,-100);log(`💥 Desmontou o bonde da ${GANGS[g].n} antes da invasão.`);feed(`💥 ${gName('EU')} quebra ataque da ${GANGS[g].n} antes de começar.`)},
   onLose:()=>{w.until=Math.max(w.until-1,s.month+1);log(`😵 O ataque surpresa deu errado. A ${GANGS[g].s} vem mais cedo.`)}});return}
@@ -1635,7 +1636,7 @@ function correria(g,pay,to){const r=Math.random(),f=carFuga();
  if(r<.13-f*.08){log('🚓 Blitz no meio da correria! Perdeu a carga.');s.gangRel[g]=clamp(s.gangRel[g]-5,-100);s.heat=clamp(s.heat+12);policeEvent();return}
  if(r<.3){const e=pick(liveGangs().filter(x=>x!==g))||g;startCombat({title:`💥 Emboscada da ${GANGS[e].s} na correria`,lethal:1,enemies:[gangSol(e),gangSol(e)],onWin:()=>{s.cash+=pay;gainRep(5);s.gangRel[g]=clamp(s.gangRel[g]+12,-100);log(`🚚 Entregou a carga da ${GANGS[g].s} mesmo com emboscada: +${fmt(pay)}.`)},onLose:()=>{s.gangRel[g]=clamp(s.gangRel[g]-8,-100);log('😵 Levaram a carga.')}});return}
  s.cash+=pay;gainRep(3);s.gangRel[g]=clamp(s.gangRel[g]+10,-100);s.heat=clamp(s.heat+4);log(`🚚 Entregou a carga da ${GANGS[g].s} em ${PLACES[to].n}: +${fmt(pay)}.`);save();render()}
-function payDeal(k){const d=(s.gdeals||[])[k];if(!d||avail()<d.owe)return toast('Sem grana');payAny(d.owe);s.gdeals.splice(k,1);s.gangRel[d.g]=clamp(s.gangRel[d.g]+6,-100);gainRep(2);log(`🤝 Acertou ${fmt(d.owe)} com a ${GANGS[d.g].s}. Tão confiando em tu.`);save();render()}
+function payDeal(k){const d=(s.gdeals||[])[k];if(!d||avail()<d.owe)return toast(liso());payAny(d.owe);s.gdeals.splice(k,1);s.gangRel[d.g]=clamp(s.gangRel[d.g]+6,-100);gainRep(2);log(`🤝 Acertou ${fmt(d.owe)} com a ${GANGS[d.g].s}. Tão confiando em tu.`);save();render()}
 function monthlyFac(){
  s.bocas.forEach(b=>{if(b.rent){if(b.rent.until<s.month||s.deadG[b.rent.g]){log(`🏪 Acabou o aluguel da boca de ${PLACES[b.i].n}.`);delete b.rent}else s.cash+=b.rent.v}});
  s.gdeals=(s.gdeals||[]).filter(d=>{if(d.due>s.month||s.deadG[d.g])return d.due>s.month;const G=GANGS[d.g];
@@ -1740,7 +1741,7 @@ const SPOTS={
  feira:{e:'🛍️',n:'Feira / Mercado',ok:i=>[0,1,6,11,15,9].includes(i),c:80,f:()=>{s.health=clamp(s.health+3);s.happy=clamp(s.happy+3);(s.fam||[]).forEach(f=>f.rel=clamp(f.rel+1));log(`🛍️ Fez a feira em ${pl().n} e levou pra casa.`)}},
  culto:{e:'⛪',n:'Ir na igreja',ok:i=>[11,12,13,7,8].includes(i),c:0,f:()=>{s.happy=clamp(s.happy+5);s.heat=clamp(s.heat-2);log('⛪ Foi no culto. A cabeça esfriou.')}},
  pelada:{e:'⚽',n:'Bater uma pelada',ok:i=>[2,6,7,8,12,14,16,18].includes(i),c:0,f:()=>{s.health=clamp(s.health+3);s.happy=clamp(s.happy+5);if(Math.random()<.3){s.clients++;log('⚽ Pelada boa e ainda fez contato novo.')}else log('⚽ Bateu uma pelada com os moleques.')}}};
-function spot(k){const S=SPOTS[k],i=s.place;if(!S.ok(i)||once('sp_'+k+i))return;if(avail()<P(S.c))return toast('Sem grana');payAny(P(S.c));mark('sp_'+k+i);S.f(i);save();render()}
+function spot(k){const S=SPOTS[k],i=s.place;if(!S.ok(i)||once('sp_'+k+i))return;if(avail()<P(S.c))return toast(liso());payAny(P(S.c));mark('sp_'+k+i);S.f(i);save();render()}
 function spotsHtml(i){const ks=Object.keys(SPOTS).filter(k=>SPOTS[k].ok(i));if(!ks.length)return'';return`<h3 class="sh3">📍 O QUE FAZER AQUI</h3><div class="chips">${ks.map(k=>{const S=SPOTS[k],d=once('sp_'+k+i);return`<button class="chipb ${d?'done':''}" ${d||i!==s.place?'disabled':''} onclick="spot('${k}')">${S.e} ${S.n}${S.c?` · ${fmt(P(S.c))}`:''}</button>`}).join('')}</div>${i!==s.place?'<small>Vá até lá pra fazer.</small>':''}`}
 function newPrices(){if(!s.pcache||s.pcache.m!==s.month)s.pcache={m:s.month};const c=s.pcache[s.place];if(c){s.prices={...c.p};s.mq={...c.q};s.news=c.n;return}genPrices();s.pcache[s.place]={p:{...s.prices},q:{...s.mq},n:s.news}}
 
@@ -1810,7 +1811,7 @@ function estoqueSheet(){
   h+=`<div class="row" style="margin-top:10px">${B('🏠 Guardar tudo em casa','allToCasa()',!invCount())}${B('📦 Pegar do depósito','allDepToMochila()',!depCount(),'alt')}</div><small class="hint">A mochila cai na blitz. Mochila maior: 🔫 Rua → Inventário.</small>`}
  if(invTab==='casa'){h+=capBar(cnt(s.stash),stashCap(),`🏠 ${HOUSES[s.house].n}`);
   h+=Object.keys(s.stash).length?`<div class="islots">${Object.keys(s.stash).map(id=>slot(id,s.stash[id],'casa')).join('')}</div>`:'<div class="empty">🏠 Nada escondido em casa.</div>';
-  h+=`<div class="row" style="margin-top:10px">${B('🎒 Pegar tudo','allToMochila()',!cnt(s.stash),'alt')}</div><small class="hint">A polícia pode bater na tua casa se o calor tiver alto.</small>`}
+  h+=`<div class="row" style="margin-top:10px">${B('🎒 Pegar tudo','allToMochila()',!cnt(s.stash),'alt')}</div><small class="hint">A polícia pode bater na tua casa se o óleo tiver alto.</small>`}
  if(invTab==='dep'){h+=capBar(depCount(),0,'📦 Galpão (sem limite)');
   h+=Object.keys(s.dep).length?`<div class="islots">${Object.keys(s.dep).map(id=>slot(id,s.dep[id],'dep')).join('')}</div>`:'<div class="empty">📦 Depósito vazio. Cargas do Paraguaio, dos bondes e saques chegam aqui.</div>';
   h+=`<div class="row" style="margin-top:10px">${B('🎒 Pegar o que cabe','allDepToMochila()',!depCount(),'alt')}</div>`}
@@ -1842,7 +1843,7 @@ function sellProp(k){gs();const p=PROPS.find(x=>x.k===k);if(!s.props[k])return;c
 function fichaAct(a){gs();
  if(a==='adv'){if((s.advCD||-9)>s.month-3)return toast('O advogado só consegue de novo daqui uns meses');const v=P(15000)+Math.round(s.pol.inv*P(600));if(avail()<v)return toast(`Precisa de ${fmt(v)}`);payAny(v);s.advCD=s.month;if(Math.random()<.8+s.npcs.adv.rel/500){const d=Math.min(s.pol.inv,40);s.pol.inv=clamp(s.pol.inv-d);s.wanted=-1;log(`⚖️ O advogado travou o inquérito: -${Math.round(d)} de investigação.`);toast('⚖️ Inquérito travado')}else log('⚖️ O advogado não conseguiu travar o inquérito dessa vez.')}
  if(a==='social'){if(once('social'))return;const v=P(8000);if(avail()<v)return toast(`Precisa de ${fmt(v)}`);payAny(v);mark('social');s.heat=clamp(s.heat-12);gainRep(3);s.clients+=2;log('🎁 Bancou cesta básica e festa das crianças na comunidade. A quebrada te protege: ninguém fala nada pra polícia.')}
- if(a==='sumir'){if(once('sumir2'))return;s.heat=clamp(s.heat-25);s.pol.inv=clamp(s.pol.inv-8);s.happy=clamp(s.happy-6);mark('sumir2');s.lowM=s.month+1;log('🫥 Ficou na moita esse mês: sem rolê, sem aparecer. Calor caiu bem.')}
+ if(a==='sumir'){if(once('sumir2'))return;s.heat=clamp(s.heat-25);s.pol.inv=clamp(s.pol.inv-8);s.happy=clamp(s.happy-6);mark('sumir2');s.lowM=s.month+1;log('🫥 Ficou na moita esse mês: sem rolê, sem aparecer. Óleo caiu bem.')}
  save();render()}
 // ----- cadeia: mais saídas -----
 function prisonOut(a){const p=s.prison;if(!p)return;
@@ -1894,7 +1895,7 @@ HOUSES.push(
  {n:'Cobertura em Boa Viagem',e:'🌇',buy:3200000,stash:900,hp:3,rep:25,at:3,bills:6000});
 const HUP=dados_negocios.HUP;
 const hup=()=>{s.hup=s.hup||{};if(s.hupH!==s.house){s.hup={};s.hupH=s.house}return s.hup};
-function buyHup(k){const U=HUP[k],H=hup();if(H[k])return;if(U.own&&!s.houseOwned&&HOUSES[s.house].rent)return toast('Só em casa própria');if(avail()<P(U.c))return toast('Sem grana');payAny(P(U.c));H[k]=1;log(`🏠 Instalou ${U.n} em casa.`);save();render()}
+function buyHup(k){const U=HUP[k],H=hup();if(H[k])return;if(U.own&&!s.houseOwned&&HOUSES[s.house].rent)return toast('Só em casa própria');if(avail()<P(U.c))return toast(liso());payAny(P(U.c));H[k]=1;log(`🏠 Instalou ${U.n} em casa.`);save();render()}
 function monthlyHouse(){const H=hup();if(H.seg){if(avail()>=P(HUP.seg.m)){payAny(P(HUP.seg.m));s.heat=clamp(s.heat-3)}else{H.seg=0;log('🕶️ Sem grana pro segurança.')}}if(H.lazer)s.happy=clamp(s.happy+4)}
 function houseCard(){const Hs=HOUSES[s.house],H=hup();return`<div class="card"><h3>🏠 MINHA CASA</h3><div class="nrow"><div style="font-size:46px">${Hs.e}</div><div class="nb"><b>${Hs.n}</b><small>${s.houseOwned?'🔑 Própria':Hs.rent?`📄 Alugada · ${fmt(P(Hs.rent))}/mês`:'👨‍👩‍👧 Da família'} · 📍 ${PLACES[Hs.at].n}</small><small>📦 Esconderijo ${cnt(s.stash)}/${stashCap()} · 😊 conforto ${Hs.hp} · 💡 contas ${fmt(P(Hs.bills))}</small></div></div>
  <h3 class="sh3">🔧 MELHORIAS</h3>${Object.keys(HUP).map(k=>{const U=HUP[k],lock=U.own&&!s.houseOwned;return A(`${U.n}${H[k]?' ✅':''}`,`${U.d} · ${fmt(P(U.c))}${U.m?` + ${fmt(P(U.m))}/mês`:''}${lock?' · 🔒 casa própria':''}`,H[k]?'':B('Instalar',`buyHup('${k}')`,lock||avail()<P(U.c),'alt'))}).join('')}<small>Melhoria fica na casa: se mudar, perde.</small></div>`}
@@ -1907,7 +1908,7 @@ function mkCand(){const used=[...s.crew,...(s.cands||[])].map(c=>c.n),free=NICKS
  const loy=clamp(ri(40,70)+(x.loy||0));
  return{id:'c'+s.uid++,n:`${fn} "${nick}"`,g,age:ri(17,38),role,skill,aim,str,sales,tr:tr[0],trd:tr[1],eye:x.eye?1:0,loy,shownLoy:x.loy<0&&tr[0].includes('Duas')?clamp(loy+30):loy,fee:P(800+skill*600+(aim+str+sales)*120),face:mkFace(fn+nick+Math.random(),{g,mo:pick([1,3,3,0]),acc:Math.random()<.5?[pick(['cap','chain','earring','bandana','shades'])]:[]})}}
 function rodarQuebrada(){if((s.rodM===s.month?s.rodN:0)>=3)return toast('Já rodou a quebrada 3x esse mês');if(s.rodM!==s.month){s.rodM=s.month;s.rodN=0}s.rodN++;refreshCands();log('🔄 Rodou a quebrada atrás de gente nova.');save();render()}
-function hireCand(id,role){const c=s.cands.find(x=>x.id===id);if(!c)return;if(s.crew.length>=crewMax())return toast(`Limite de ${crewMax()} na equipe. Ganhe respeito.`);if(s.cash<c.fee)return toast('Sem grana');
+function hireCand(id,role){const c=s.cands.find(x=>x.id===id);if(!c)return;if(s.crew.length>=crewMax())return toast(`Limite de ${crewMax()} na equipe. Ganhe respeito.`);if(s.cash<c.fee)return toast(liso());
  s.cash-=c.fee;s.cands=s.cands.filter(x=>x!==c);const r=role||c.role;
  s.crew.push({id:'m'+s.uid++,n:c.n,face:c.face,role:r,loc:r==='soldado'?'escolta':'livre',loy:c.loy,skill:c.skill,aim:c.aim,str:c.str,sales:c.sales,tr:c.tr,trd:c.trd,eye:c.eye,m:0,age:c.age,w:0,v:0,kits:0,hp:100,kills:0,fights:0});
  gainRep(1);log(`🤝 ${c.n} entrou na equipe como ${ROLES[r].n}.`);sheetFn=null;save();render()}
@@ -1926,7 +1927,7 @@ function arrest(mult,why){
  const sv=val(s.inv),armed=s.weapon>0,prov=Math.min(1,.25+s.pol.inv/120)*(1-blindPct()/130),fS=Math.max(0,(s.fightsT||0)-(s.fAtRel||0)),kS=Math.max(0,(s.kills||0)-(s.kAtRel||0));
  const L=[];const add=(t,m)=>{m=Math.round(m);if(m>0)L.push([t,m]);return m};
  let w=add(`📋 ${why}`,3)+add(`📦 Tráfico: ${invCount()} un. (${fmt(sv)})`,sv/(6000*s.infl))+(armed?add(`🔫 Porte ilegal: ${WEAP[s.weapon].n}`,3+WEAP[s.weapon].hv*3):0)+(carObj()&&carObj().hot?add('🚗 Carro roubado',4):0)
-  +add(`🔥 Calor nas ruas (${Math.round(s.heat)})`,s.heat/12)+add(`🔎 Inquérito aberto (${Math.round(s.pol.inv)})`,s.pol.inv/10)+(s.wanted>s.month?add('🚨 Tava foragido',6):0)
+  +add(`🔥 Óleo nas ruas (${Math.round(s.heat)})`,s.heat/12)+add(`🔎 Inquérito aberto (${Math.round(s.pol.inv)})`,s.pol.inv/10)+(s.wanted>s.month?add('🚨 Tava foragido',6):0)
   +add(`⚔️ Envolvido em ${fS} treta(s) (provaram ${Math.round(prov*100)}%)`,fS*.6*prov)+add(`💀 ${kS} vítima(s) ligada(s) a você`,kS*4*prov)+add(`🏪 ${s.bocas.length} boca(s) no teu nome`,s.bocas.length*2*prov);
  w=Math.ceil(w*mult);const mods=[];
  if(s.arrests>0){w=Math.ceil(w*1.25);mods.push('🔁 Reincidente: +25%')}
@@ -1988,8 +1989,8 @@ function labHire(k,r){const L=fab().labs[k];if(!L)return;const S=labSt(L);if(S[r
 function labFire(k,r){const L=fab().labs[k];if(!L)return;const S=labSt(L);if(S[r]>0)S[r]--;save();render()}
 const atac=(pid,g)=>Math.round(mid(pid)*(.72+(g?(s.gangRel[g]||0)/800:0))*(typeof bestPM==='function'?bestPM(pid):1)*(1+.08*((s.fab&&s.fab.marca)||0)));
 const bestPM=pid=>{const F=s.fab;if(!F)return 1;let m=1;for(const k in F.labs)if(F.labs[k].pid===pid)m=Math.max(m,labPM(k));return m};
-function buildLab(k){const F=fab(),L=LABS[k];if(F.labs[k])return;if(s.rep<L.rep)return toast(`Precisa de ${L.rep} de respeito`);if(avail()<P(L.c))return toast('Sem grana');payAny(P(L.c));F.labs[k]={lvl:1,pid:L.p[0],seg:0,on:true};gainRep(5);promoAnim({e:'🏭',n:'FÁBRICA ABERTA'});log(`🏭 Montou ${L.n}. Produz ${labCap(k)} un./mês.`);save();render()}
-function segLab(k){const L=fab().labs[k];if(!L||L.seg)return;const v=P(LABS[k].c*.25);if(avail()<v)return toast('Sem grana');payAny(v);L.seg=1;log(`🛡️ Segurança reforçada no ${LABS[k].n}.`);save();render()}
+function buildLab(k){const F=fab(),L=LABS[k];if(F.labs[k])return;if(s.rep<L.rep)return toast(`Precisa de ${L.rep} de respeito`);if(avail()<P(L.c))return toast(liso());payAny(P(L.c));F.labs[k]={lvl:1,pid:L.p[0],seg:0,on:true};gainRep(5);promoAnim({e:'🏭',n:'FÁBRICA ABERTA'});log(`🏭 Montou ${L.n}. Produz ${labCap(k)} un./mês.`);save();render()}
+function segLab(k){const L=fab().labs[k];if(!L||L.seg)return;const v=P(LABS[k].c*.25);if(avail()<v)return toast(liso());payAny(v);L.seg=1;log(`🛡️ Segurança reforçada no ${LABS[k].n}.`);save();render()}
 function setLabP(k,pid){const L=fab().labs[k];if(L){L.pid=pid;save();render()}}
 function toggleLab(k){const L=fab().labs[k];if(L){L.on=!L.on;save();render()}}
 function addFab(pid,q,cu){const F=fab(),old=F.stock[pid]||0;F.cost[pid]=Math.round(((F.cost[pid]||cu)*old+cu*q)/(old+q));F.stock[pid]=old+q}
@@ -2018,7 +2019,7 @@ function logistica(R,now){const F=fab();F.rotas=F.rotas||{};if(F.autoB!==false){
  if(lost)log(`🚨 A polícia pegou uma das entregas da logística: ${lost} un. perdidas.`);
  if(sent.length)log(`🚚 Logística entregou: ${sent.slice(0,6).join(' · ')}${sent.length>6?'…':''}`);if(R)R.log=sent.length;
  if(now){save();render()}}
-function buyFrota(){const F=fab();if(F.frota)return;if(avail()<P(250000))return toast('Sem grana');payAny(P(250000));F.frota=1;log('🚛 Montou frota própria de entrega: logística quase sem risco.');save();render()}
+function buyFrota(){const F=fab();if(F.frota)return;if(avail()<P(250000))return toast(liso());payAny(P(250000));F.frota=1;log('🚛 Montou frota própria de entrega: logística quase sem risco.');save();render()}
 function logCard(){const F=fab();F.rotas=F.rotas||{};if(!s.bocas.length)return`<div class="card"><h3>🚚 LOGÍSTICA</h3><small>Abra bocas pra montar rotas de entrega.</small></div>`;
  const pids=[...new Set([...Object.keys(F.stock),...Object.keys(F.labs).map(k=>F.labs[k].pid),...Object.keys(s.dep),...s.bocas.flatMap(b=>Object.keys(b.stock))])];
  let h=`<div class="card"><h3>🚚 LOGÍSTICA · ROTAS PRAS BOCAS</h3><small>Tu define quanto cada boca deve ter de cada produto. Todo mês a logística completa o estoque puxando da fábrica e, se faltar, do depósito, a preço de custo. ${F.frota?'🚛 Frota própria: risco 0,5%.':'Risco de apreensão 3% por entrega.'}</small>${F.frota?'':`<div style="margin:6px 0">${B(`🚛 Frota própria (${fmt(P(250000))})`,'buyFrota()',avail()<P(250000),'alt')}</div>`}`;
@@ -2058,7 +2059,7 @@ function blindParts(){const bs=s.bocas.length,ger=s.bocas.filter(b=>bocaCrew(b).
 const blindPct=()=>Math.min(90,blindParts().reduce((a,x)=>a+x[1],0));
 function blindCard(){const P0=blindParts(),b=blindPct();return`<div class="card"><h3>🛡️ BLINDAGEM · ${b}%</h3><div class="prog"><i style="width:${b/.85}%;background:linear-gradient(90deg,#4da3ff,#3ddc84)"></i></div><small style="display:block;margin:6px 0">🎩 Representante na boca: ela esquenta 65% menos o teu nome e, quando a polícia fecha o cerco, <b>ele roda antes de ti</b> (gerentes também). Quanto mais blindado, mais difícil a polícia chegar em ti: tuas bocas e fábricas esquentam menos o teu nome e, se tu rodar, provam menos coisa. Quem roda são os subordinados.</small>${P0.map(([t,v,m])=>`<div class="bp"><span>${t}</span><b style="color:${v?'var(--gr)':'var(--mu)'}">${v}/${m}</b></div>`).join('')}
  ${A(`🧍 Testa de ferro (${s.laranjas||0}/3)`,`bota bens e empresas no nome de outro · ${fmt(P(25000))} + ${fmt(P(2000))}/mês`,B('Arranjar','buyLaranja()',(s.laranjas||0)>=3||avail()<P(25000),'alt'))}</div>`}
-function buyLaranja(){if((s.laranjas||0)>=3)return;if(avail()<P(25000))return toast('Sem grana');payAny(P(25000));s.laranjas=(s.laranjas||0)+1;log('🧍 Arranjou um testa de ferro pra botar coisa no nome dele.');save();render()}
+function buyLaranja(){if((s.laranjas||0)>=3)return;if(avail()<P(25000))return toast(liso());payAny(P(25000));s.laranjas=(s.laranjas||0)+1;log('🧍 Arranjou um testa de ferro pra botar coisa no nome dele.');save();render()}
 // ---------- EMPRESAS ----------
 const EMPT=dados_negocios.EMPT;
 const MKT=dados_mercado.MKT;
@@ -2084,7 +2085,7 @@ const LUX=dados_bens_investimentos.LUX;
 function buyLux(k,how){const L=LUX.find(x=>x.k===k),v=P(L.c);if(how==='conta'){if(s.bk.conta<v)return toast('Sem saldo');s.bk.conta-=v}else{if(s.cash<v)return toast('Sem dinheiro vivo');s.cash-=v;s.heat=clamp(s.heat+v/12000)}s.lux=s.lux||{};s.lux[k]=(s.lux[k]||0)+1;gainRep(L.rep);s.happy=clamp(s.happy+L.hp*3);log(`${L.e} Comprou ${L.n}!`);feed(`${L.e} ${s.name} apareceu com ${L.n} novo.`);save();render()}
 function sellLux(k){const L=LUX.find(x=>x.k===k);if(!s.lux||!s.lux[k])return;s.lux[k]--;s.bk.conta+=Math.round(P(L.c)*.7);log(`🏷️ Vendeu ${L.n}.`);save();render()}
 const luxTot=()=>LUX.reduce((a,L)=>a+((s.lux||{})[L.k]||0)*P(L.c)*.7,0);
-function carMod(idx,m){const c=s.cars[idx];if(!c)return;const C={tun:8000,ff:5000,bl:70000}[m]*(perk('mecanico')?.5:1);if(c[m])return;if(avail()<P(C))return toast('Sem grana');payAny(P(C));c[m]=true;log(`🔧 ${m==='tun'?'Tunou':m==='ff'?'Fez fundo falso no':'Blindou o'} ${CARS[c.i].n}.`);save();render()}
+function carMod(idx,m){const c=s.cars[idx];if(!c)return;const C={tun:8000,ff:5000,bl:70000}[m]*(perk('mecanico')?.5:1);if(c[m])return;if(avail()<P(C))return toast(liso());payAny(P(C));c[m]=true;log(`🔧 ${m==='tun'?'Tunou':m==='ff'?'Fez fundo falso no':'Blindou o'} ${CARS[c.i].n}.`);save();render()}
 // ---------- RANKING ----------
 function trackTerr(){s.tsince=s.tsince||{};if(!s.tlast){s.tlast=[];PLACES.forEach((_,i)=>{s.tlast[i]=s.terr[i];s.tsince[i]=s.month-ri(18,90)})}PLACES.forEach((_,i)=>{if(s.tlast[i]!==s.terr[i]){s.tlast[i]=s.terr[i];s.tsince[i]=s.month}})}
 function rankData(){trackTerr();const own=[...liveGangs(),...(s.bonde?['EU']:[])];
@@ -2259,7 +2260,7 @@ function snapshot(){s.snap=s.snap||[];const t=(s.terr||[]).filter(x=>x==='EU'||(
  if(s.month%12===0&&s.snap.length>=12&&!s.prison&&!s._py)yearReview(true)}
 function yearStats(y){const S=(s.snap||[]).filter(x=>Math.floor((x.m-1)/12)===y);if(!S.length)return null;const a=S[0],b=S[S.length-1],best=S.reduce((m,x)=>x.i>m.i?x:m,S[0]);return{y:2026+y,a,b,best,inc:Math.round(S.reduce((t,x)=>t+x.i,0)),ar:b.ar-(a.ar||0),k:b.k-(a.k||0)}}
 function yearReview(popup){const y=Math.floor((s.month-1)/12),Y=yearStats(y);if(!Y)return'';const d=(x,z)=>z>x?`<b class="up">▲ ${fmt0(z-x)}</b>`:z<x?`<b class="dn">▼ ${fmt0(x-z)}</b>`:'<b>＝</b>',fmt0=v=>typeof v==='number'&&Math.abs(v)>=1000?fmt(v):v;
- const rows=[['💎 Patrimônio',Y.a.n,Y.b.n,1],['💵 Renda do mês',Y.a.i,Y.b.i,1],['⭐ Respeito',Y.a.r,Y.b.r],['🏪 Bocas',Y.a.b,Y.b.b],['👥 Equipe',Y.a.c,Y.b.c],['🗺️ Territórios',Y.a.t,Y.b.t],['🛡️ Blindagem %',Y.a.bl,Y.b.bl],['🚨 Calor',Y.a.h,Y.b.h]];
+ const rows=[['💎 Patrimônio',Y.a.n,Y.b.n,1],['💵 Renda do mês',Y.a.i,Y.b.i,1],['⭐ Respeito',Y.a.r,Y.b.r],['🏪 Bocas',Y.a.b,Y.b.b],['👥 Equipe',Y.a.c,Y.b.c],['🗺️ Territórios',Y.a.t,Y.b.t],['🛡️ Blindagem %',Y.a.bl,Y.b.bl],['🚨 Óleo',Y.a.h,Y.b.h]];
  const html=`<div class="yr"><div class="yrh">📅 ${Y.y} · ${Y.b.a} anos</div><table class="ytbl"><tr><th></th><th>Jan</th><th>Dez</th><th>Mudou</th></tr>${rows.map(([l,a,b,m])=>`<tr><td>${l}</td><td>${m?fmt(a):a}</td><td>${m?fmt(b):b}</td><td>${d(a,b)}</td></tr>`).join('')}</table>
  <div class="kpi"><div>💰 Ganhou no ano<b style="color:var(--gr)">${fmt(Y.inc)}</b></div><div>🏆 Melhor mês<b>${MESES[(Y.best.m-1+12)%12]} · ${fmt(Y.best.i)}</b></div><div>⛓️ Prisões / 💀 Abates<b>${Y.ar} / ${Y.k}</b></div></div></div>`;
  if(popup)showEvent({title:`📅 Retrospectiva de ${Y.y}`,face:myFace(),text:html,choices:[{t:'📊 Ver evolução completa',fn:()=>{dsub='evol';go('diario')}},{t:'🚀 Bora pro próximo ano'}]});return html}
@@ -2272,7 +2273,7 @@ const catOf=t=>{for(const k in LCAT)if(LCAT[k].test(t))return k;return'outro'};
 function tabDiario(){
  let h=`<div class="rseg rseg3">${[['diario','📖','Diário'],['evol','📊','Evolução'],['ficha','🪪','Ficha']].map(([k,e,t])=>`<button class="${dsub===k?'on':''}" onclick="dsub='${k}';render()">${e}<small>${t}</small></button>`).join('')}</div>`;
  if(dsub==='evol'){const ys=[...new Set((s.snap||[]).map(x=>Math.floor((x.m-1)/12)))].reverse();
-  h+=`<div class="card"><h3>📊 TUA EVOLUÇÃO</h3>${(s.snap||[]).length<2?'<small>Os gráficos aparecem depois de alguns meses de jogo.</small>':lineChart('n','💎 Patrimônio','#3ddc84',1)+lineChart('i','💵 Renda por mês','#ffc93c',1)+lineChart('r','⭐ Respeito','#ff9f43')+lineChart('h','🚨 Calor','#ff4d5e')+lineChart('b','🏪 Bocas','#4da3ff')+lineChart('bl','🛡️ Blindagem %','#b67cff')}</div>`;
+  h+=`<div class="card"><h3>📊 TUA EVOLUÇÃO</h3>${(s.snap||[]).length<2?'<small>Os gráficos aparecem depois de alguns meses de jogo.</small>':lineChart('n','💎 Patrimônio','#3ddc84',1)+lineChart('i','💵 Renda por mês','#ffc93c',1)+lineChart('r','⭐ Respeito','#ff9f43')+lineChart('h','🚨 Óleo','#ff4d5e')+lineChart('b','🏪 Bocas','#4da3ff')+lineChart('bl','🛡️ Blindagem %','#b67cff')}</div>`;
   h+=ys.map(y=>{const r=yearStats(y);if(!r)return'';const S0=s.month;return`<div class="card">${(()=>{const m0=s.month;s.month=Math.min(m0,(y+1)*12);const x=yearReview(false);s.month=m0;return x})()}</div>`}).join('');return h}
  if(dsub==='ficha'){const sn=(s.snap||[]),mx=sn.reduce((m,x)=>Math.max(m,x.i),0);
   return h+`<div class="card"><h3>🪪 FICHA</h3><div class="nrow">${face(myFace(),70,'ring')}<div class="nb"><b style="font-size:18px">${esc(s.name)} ${esc(s.sn)}</b><small>${s.age} anos · ${rankRua()} · ${eduLevel()}</small><small>${s.member?`🏴 ${CRANK[s.rank].n} da ${GANGS[s.member].n}`:s.bonde?`👑 Dono do ${esc(s.bonde.n)}`:'Corre sozinho'}</small></div></div>
@@ -2290,7 +2291,7 @@ const perk=k=>s.job&&s.job.k===k;
 function heatPerk(){if(perk('pm'))s.heat=clamp(s.heat-Math.max(6,s.heat*.25));else if(perk('gm'))s.heat=clamp(s.heat-Math.max(4,s.heat*.15));else if(perk('vigilante')||perk('segvip'))s.heat=clamp(s.heat-3)}
 const armedOk=()=>isCop()||(s.porte&&s.porte.ok&&WEAP[s.weapon].hv<=1)||((perk('vigilante')||perk('segvip'))&&[4,5,12].includes(s.weapon));
 // ---------- porte de arma ----------
-function porteStart(){if(s.porte&&!s.porte.ok&&s.porte.until>s.month)return;if(s.arrests)return toast('Precisa de ficha limpa');if(!s.edu.medio)return toast('Precisa de ensino médio');if(s.age<25)return toast('Só com 25 anos ou mais');const v=P(4500);if(avail()<v)return toast('Sem grana');payAny(v);s.porte={until:s.month+6,ok:false,step:0};log('🪪 Deu entrada no porte de arma na PF: curso de tiro, psicotécnico e análise. Leva uns 6 meses.');save();render()}
+function porteStart(){if(s.porte&&!s.porte.ok&&s.porte.until>s.month)return;if(s.arrests)return toast('Precisa de ficha limpa');if(!s.edu.medio)return toast('Precisa de ensino médio');if(s.age<25)return toast('Só com 25 anos ou mais');const v=P(4500);if(avail()<v)return toast(liso());payAny(v);s.porte={until:s.month+6,ok:false,step:0};log('🪪 Deu entrada no porte de arma na PF: curso de tiro, psicotécnico e análise. Leva uns 6 meses.');save();render()}
 function monthlyPorte(){const p=s.porte;if(!p||p.ok)return;if(s.arrests||s.pol.inv>40){s.porte=null;log('🪪 A PF negou teu porte: ficha suja ou investigação aberta.');return}if(s.month>=p.until){if(Math.random()<.7){p.ok=true;log('🪪 PORTE DE ARMA APROVADO! Pode andar com pistola ou revólver sem rodar na blitz.');showEvent({title:'🪪 Porte aprovado',face:myFace(),text:'A PF aprovou teu porte. Arma curta (revólver/pistola) na mão não dá mais prisão em blitz, desde que tu não esteja com droga.',choices:[{t:'😎 Fechou'}]})}else{s.porte=null;log('🪪 Reprovou no psicotécnico. Pode tentar de novo.')}}}
 // ---------- serviço policial ----------
 const COPM={patrulha:{t:'🚓 Patrulha',d:'Rondar a área. Bônus e desempenho.',f:()=>{const b=Math.round(jobPay()*.15);s.bk.conta+=b;s.job.perf=clamp(s.job.perf+8);s.heat=clamp(s.heat-4);log(`🚓 Fez patrulha: +${fmt(b)} de bônus.`)}},
@@ -2362,12 +2363,12 @@ function parDo(a,x){if(!s.partner)return;const p=relInit(s.partner,'par');const 
  const k='pd_'+a;if(['carinho','jantar','cinema','role','familia'].includes(a)&&once(k))return toast('Já fizeram isso esse mês');
  switch(a){
   case'carinho':R(4,8);s.happy=clamp(s.happy+3);log(`💋 Momento de carinho com ${p.n}.`);break;
-  case'jantar':if(avail()<P(250))return toast('Sem grana');payAny(P(250));R(8);s.happy=clamp(s.happy+6);log(`🍽️ Jantar com ${p.n}.`);break;
-  case'cinema':if(avail()<P(120))return toast('Sem grana');payAny(P(120));R(6);log(`🎬 Cinema com ${p.n}.`);break;
-  case'role':if(avail()<P(200))return toast('Sem grana');payAny(P(200));R(7,10);s.happy=clamp(s.happy+8);if(p.ciume>55&&Math.random()<.25){R(-10);remember(p,'teve ciúme no rolê');log(`😤 ${p.n} viu alguém te olhando no rolê e fechou a cara.`)}else log(`🎉 Curtiu um rolê com ${p.n}.`);break;
+  case'jantar':if(avail()<P(250))return toast(liso());payAny(P(250));R(8);s.happy=clamp(s.happy+6);log(`🍽️ Jantar com ${p.n}.`);break;
+  case'cinema':if(avail()<P(120))return toast(liso());payAny(P(120));R(6);log(`🎬 Cinema com ${p.n}.`);break;
+  case'role':if(avail()<P(200))return toast(liso());payAny(P(200));R(7,10);s.happy=clamp(s.happy+8);if(p.ciume>55&&Math.random()<.25){R(-10);remember(p,'teve ciúme no rolê');log(`😤 ${p.n} viu alguém te olhando no rolê e fechou a cara.`)}else log(`🎉 Curtiu um rolê com ${p.n}.`);break;
   case'familia':R(5);s.fam.forEach(f=>{if(!f.dead)f.rel=clamp(f.rel+2)});log(`🏡 Levou ${p.n} pra almoçar com tua família.`);break;
-  case'gift':{const G=GIFTS[x];if(avail()<P(G[1]))return toast('Sem grana');payAny(P(G[1]));const fav=P0.gift===x;R(fav?16:Math.round(4+G[1]/700));remember(p,`ganhou ${strip(G[0]).toLowerCase()} de presente${fav?' (do jeito que el'+(p.g==='f'?'a':'e')+' gosta)':''}`);log(`${G[0].split(' ')[0]} Deu ${strip(G[0]).toLowerCase()} pra ${p.n}${fav?'. Acertou em cheio!':'.'}`);sheetFn=null;break}
-  case'trip':{const T=TRIPS[x];if(once('pd_trip'))return toast('Uma viagem por mês');if(avail()<P(T[1]))return toast('Sem grana');payAny(P(T[1]));mark('pd_trip');R(x==='eur'?25:x==='noronha'?18:12,20);s.happy=clamp(s.happy+(x==='eur'?25:12));if(x==='eur')p.eur=1;remember(p,`viajou contigo pra ${strip(T[0])}`);log(`${T[0].split(' ')[0]} Viajou com ${p.n} pra ${strip(T[0])}!`);sheetFn=null;break}
+  case'gift':{const G=GIFTS[x];if(avail()<P(G[1]))return toast(liso());payAny(P(G[1]));const fav=P0.gift===x;R(fav?16:Math.round(4+G[1]/700));remember(p,`ganhou ${strip(G[0]).toLowerCase()} de presente${fav?' (do jeito que el'+(p.g==='f'?'a':'e')+' gosta)':''}`);log(`${G[0].split(' ')[0]} Deu ${strip(G[0]).toLowerCase()} pra ${p.n}${fav?'. Acertou em cheio!':'.'}`);sheetFn=null;break}
+  case'trip':{const T=TRIPS[x];if(once('pd_trip'))return toast('Uma viagem por mês');if(avail()<P(T[1]))return toast(liso());payAny(P(T[1]));mark('pd_trip');R(x==='eur'?25:x==='noronha'?18:12,20);s.happy=clamp(s.happy+(x==='eur'?25:12));if(x==='eur')p.eur=1;remember(p,`viajou contigo pra ${strip(T[0])}`);log(`${T[0].split(' ')[0]} Viajou com ${p.n} pra ${strip(T[0])}!`);sheetFn=null;break}
   case'dr':if(once(k))return;p.mood=clamp(p.mood+12);p.trust=clamp(p.trust+6);p.ciume=clamp(p.ciume-6);p.attM=s.month;log(`🗣️ Teve uma DR com ${p.n}. Ficou tudo mais claro.`);break;
   case'fac':if(p.fac)return;if(avail()<P(900*12))return toast(`Precisa de ${fmt(P(10800))}`);payAny(P(10800));p.fac=1;R(18);remember(p,'tu pagou a faculdade del'+(p.g==='f'?'a':'e'));log(`🎓 Pagou a faculdade de ${p.n}.`);break;
  }
@@ -2395,11 +2396,11 @@ function kidDo(id,a){const k0=s.kids.find(x=>x.id===id);if(!k0)return;const k=ki
   case'cuidar':R(6,6,1);s.happy=clamp(s.happy+4);log(`🍼 Cuidou de ${k.n}.`);break;
   case'brincar':R(7,9,1);s.happy=clamp(s.happy+5);log(`🧸 Brincou com ${k.n}.`);break;
   case'dever':R(4,2,2);k.nota=clamp(k.nota+6);log(`📝 Ajudou ${k.n} no dever de casa.`);break;
-  case'parque':if(avail()<P(150))return toast('Sem grana');payAny(P(150));R(8,10,1);log(`🎡 Levou ${k.n} pro parque.`);break;
+  case'parque':if(avail()<P(150))return toast(liso());payAny(P(150));R(8,10,1);log(`🎡 Levou ${k.n} pro parque.`);break;
   case'conversa':{const L=kidLine(k);showEvent({title:`💬 ${k.n}`,face:k.face,text:`<div class="speech">${L[0]}</div><small>${k.pers} · ${kStage(ag)} de ${ag} anos</small>`,choices:L[1].map(([t,fn])=>({t,fn:()=>{fn(k);save();render()}}))});mark(key);k.tv=s.month;return}
-  case'futebol':if(avail()<P(200))return toast('Sem grana');payAny(P(200));R(6,8,2);if(k.tal==='futebol')k.talv=(k.talv||0)+2;else k.talv=(k.talv||0)+.5;log(`⚽ Levou ${k.n} pro treino.`);break;
-  case'escola':{const v=P(1200);if(k.esc==='particular'){k.esc='publica';log(`🏫 ${k.n} voltou pra escola pública.`)}else{if(avail()<v)return toast('Sem grana');k.esc='particular';R(3,3,2);log(`🏫 Matriculou ${k.n} em escola particular (${fmt(v)}/mês).`)}break}
-  case'curso':{const v=P(2500);if(avail()<v)return toast('Sem grana');payAny(v);k.talv=(k.talv||0)+3;R(5,6,3);log(`🎯 Pagou curso de ${KTAL.find(t=>t[0]===k.tal)[1].slice(2)} pra ${k.n}.`);break}
+  case'futebol':if(avail()<P(200))return toast(liso());payAny(P(200));R(6,8,2);if(k.tal==='futebol')k.talv=(k.talv||0)+2;else k.talv=(k.talv||0)+.5;log(`⚽ Levou ${k.n} pro treino.`);break;
+  case'escola':{const v=P(1200);if(k.esc==='particular'){k.esc='publica';log(`🏫 ${k.n} voltou pra escola pública.`)}else{if(avail()<v)return toast(liso());k.esc='particular';R(3,3,2);log(`🏫 Matriculou ${k.n} em escola particular (${fmt(v)}/mês).`)}break}
+  case'curso':{const v=P(2500);if(avail()<v)return toast(liso());payAny(v);k.talv=(k.talv||0)+3;R(5,6,3);log(`🎯 Pagou curso de ${KTAL.find(t=>t[0]===k.tal)[1].slice(2)} pra ${k.n}.`);break}
   case'mesada':k.mesada=!k.mesada;log(k.mesada?`💵 Começou a dar mesada pra ${k.n}.`:`💵 Cortou a mesada de ${k.n}.`);break;
   case'conselho':R(5,3,4);log(`🧭 Teve uma conversa séria com ${k.n} sobre a vida.`);break;
   case'visita':R(9,9,1);log(`🚗 Visitou ${k.n} na casa da mãe.`);break;
@@ -2465,7 +2466,7 @@ function partnerEvent(p){const P0=PPERS[p.pers],E=[];
  E.push({title:`🏆 ${p.n} tem novidade`,face:p.face,text:`<div class="speech">"${pick(['Fui promovid'+ao(p)+' no trampo!','Passei na prova do curso!','Minha loja no Insta bateu recorde de venda!'])}"</div>`,choices:[{t:'🥂 Comemorar juntos',fn:()=>{payAny(P(250));p.rel=clamp(p.rel+8);p.mood=clamp(p.mood+15)}},{t:'👏 "Massa!"',fn:()=>{p.rel=clamp(p.rel+2)}}]});
  if(p.mood<45)E.push({title:`🥶 ${p.n} tá distante`,face:p.face,text:'Responde seco, chega tarde, não quer conversa.',choices:[{t:'🗣️ Chamar pra conversar',fn:()=>{p.mood=clamp(p.mood+12);p.trust=clamp(p.trust+3)}},{t:'🤷 Dar espaço',fn:()=>{p.mood=clamp(p.mood+2)}}]});
  if(p.sabe&&p.acc>=70)E.push({title:`🤝 ${p.n} quer ajudar no corre`,face:p.face,text:`<div class="speech">"Deixa eu guardar uma parte do dinheiro no meu nome. Ninguém desconfia de mim."</div>`,choices:[{t:'🙌 Aceitar',fn:()=>{p.laranja=1;p.trust=clamp(p.trust+8);log(`🤝 ${p.n} virou tua cúmplice: +blindagem.`)}},{t:'🙅 "Não quero te envolver"',fn:()=>{p.rel=clamp(p.rel+4)}}]});
- if(p.rel<40&&p.trust<35&&Math.random()<.4)E.push({title:'💔 Traição',face:p.face,text:`Tu descobriu que ${p.n} tá saindo com outra pessoa.`,choices:[{t:'💔 Terminar',fn:()=>breakUp('traição')},{t:'🙏 Dar outra chance',fn:()=>{p.trust=10;p.rel=clamp(p.rel+5);s.happy=clamp(s.happy-15)}}]});
+ if(p.rel<40&&p.trust<35&&Math.random()<.4)E.push({title:'💔 Levou gaia',face:p.face,text:`Tu descobriu que ${p.n} tá saindo com outra pessoa.`,choices:[{t:'💔 Terminar',fn:()=>breakUp('traição')},{t:'🙏 Dar outra chance',fn:()=>{p.trust=10;p.rel=clamp(p.rel+5);s.happy=clamp(s.happy-15)}}]});
  showEvent(pick(E))}
 // ---------- paqueras ----------
 const CSTY=dados_pessoas.CSTY;
@@ -2497,7 +2498,7 @@ function kidsTab(){if(!s.kids.length)return`<div class="card"><h3>👶 FILHOS</h
   else acts+=b('conversa','💬 Conversar')+(k.crime||s.bonde||s.bocas.length?(!k.crime?b('herdeiro','👑 Chamar pro corre',0,'red'):''):'');
   return`<div class="card kcard"><div class="nrow">${ag<3?'<div class="fc-av baby" style="width:64px;height:64px">👶</div>':face(k.face,64)}<div class="nb"><b style="font-size:16px">${esc(k.n)}</b><small>${kStage(ag)} · ${ag} ${ag===1?'ano':'anos'} · ${k.pers}${k.mae?` · filh${k.g==='f'?'a':'o'} de ${esc(k.mae)}`:''}</small><small>⭐ Talento: ${T[1]}${k.fut?` · 🎓 ${k.fut}`:k.crime?' · 🔫 no crime':''}${k.guard==='mae'?' · 🏠 mora com a mãe':''}</small></div></div>
   ${bars([['🤝 Relação',k.rel,'#4da3ff'],['😊 Felicidade',k.feliz,'#ffc93c'],...(ag>=6?[['📚 Escola',k.nota,'#3ddc84']]:[]),...(ag>=8?[['🧭 Caminho certo',k.cam,'#b67cff']]:[])])}
-  ${ag>=8&&ag<18?`<small>${k.cam>=60?'🧭 Tá no caminho certo.':k.cam>=35?'⚠️ Tá balançando: o exemplo de casa pesa.':'🚨 Tá se envolvendo com o crime.'} Tempo contigo, escola boa e menos calor ajudam.</small>`:''}
+  ${ag>=8&&ag<18?`<small>${k.cam>=60?'🧭 Tá no caminho certo.':k.cam>=35?'⚠️ Tá balançando: o exemplo de casa pesa.':'🚨 Tá se envolvendo com o crime.'} Tempo contigo, escola boa e menos óleo ajudam.</small>`:''}
   <div class="btns" style="margin-top:8px">${acts}</div></div>`}).join('')}
 function famTab(){let h=`<div class="card"><h3>👨‍👩‍👧 FAMÍLIA ${esc(s.sn).toUpperCase()}</h3>`;
  s.fam.forEach(f=>{if(f.dead){h+=`<div class="npc"><div class="nrow">${face(f.face,44,'dead')}<div class="nb"><b>${esc(f.n)}</b><small>${f.role} · 🕊️ faleceu</small></div></div></div>`;return}relInit(f,'fam');const r=Math.round(f.rel),par=['mae','pai','avo','tia'].includes(f.id),b=(a,t,dis,c='alt')=>B(t,`famAct('${f.id}','${a}')`,dis,c);
@@ -2563,9 +2564,9 @@ function newAmante(c){s.amante={...c,rel:Math.max(45,c.rel||50),mood:70,trust:50
 function amDo(a){const m=s.amante;if(!m)return;const k='am_'+a;if(['enc','hotel','msg'].includes(a)&&once(k))return toast('Já fez isso esse mês');
  switch(a){case'msg':m.rel=clamp(m.rel+3);m.enc+=.3;log(`📱 Trocou mensagem escondido com ${m.n}.`);break;
   case'enc':if(avail()<P(150))return;payAny(P(150));m.rel=clamp(m.rel+7);m.enc+=1;s.happy=clamp(s.happy+5);log(`🤫 Encontro escondido com ${m.n}.`);break;
-  case'hotel':if(avail()<P(600))return toast('Sem grana');payAny(P(600));m.rel=clamp(m.rel+12);m.enc+=1.5;s.happy=clamp(s.happy+8);log(`🏨 Noite num hotel com ${m.n}.`);break;
-  case'gift':if(avail()<P(1500))return toast('Sem grana');payAny(P(1500));m.rel=clamp(m.rel+10);log(`🎁 Deu presente pra ${m.n}.`);break;
-  case'trip':if(avail()<P(5000))return toast('Sem grana');payAny(P(5000));m.rel=clamp(m.rel+18);m.enc+=2.5;log(`✈️ Viajou escondido com ${m.n} ("viagem de trabalho").`);break;
+  case'hotel':if(avail()<P(600))return toast(liso());payAny(P(600));m.rel=clamp(m.rel+12);m.enc+=1.5;s.happy=clamp(s.happy+8);log(`🏨 Noite num hotel com ${m.n}.`);break;
+  case'gift':if(avail()<P(1500))return toast(liso());payAny(P(1500));m.rel=clamp(m.rel+10);log(`🎁 Deu presente pra ${m.n}.`);break;
+  case'trip':if(avail()<P(5000))return toast(liso());payAny(P(5000));m.rel=clamp(m.rel+18);m.enc+=2.5;log(`✈️ Viajou escondido com ${m.n} ("viagem de trabalho").`);break;
   case'assumir':{const old=s.partner;if(old)breakUp(`tu largou ${old.g==='f'?'ela':'ele'} pra ficar com ${m.n}`);s.partner={...m,rel:Math.max(55,m.rel),married:false,liveIn:false,m:0,stage:'namoro',_ri:0};relInit(s.partner,'par');s.amante=null;log(`💑 Assumiu ${m.n} como namorad${ao(m)}.`);feed(`💬 Todo mundo comentando: ${s.name} largou tudo por ${m.n}.`);sheetFn=null;break}
   case'fim':s.amante=null;log(`🚪 Terminou o caso com ${m.n}.`);if(m.rel>60&&Math.random()<.35)setTimeout(()=>{if(s&&s.partner)showEvent({title:`😈 ${m.n} não aceitou o fim`,face:m.face,text:`<div class="speech">"Se tu me largar, eu conto tudo pra ${s.partner?s.partner.n:'tua família'}."</div>`,choices:[{t:`💸 Pagar pra ficar calad${ao(m)} (${fmt(P(8000))})`,fn:()=>payAny(P(8000))},{t:'😤 "Conta, ninguém vai acreditar"',fn:()=>{if(Math.random()<.6)caught(m)}}]})},0);sheetFn=null;break}
  if(['enc','hotel','msg'].includes(a))mark(k);save();render()}
@@ -2587,14 +2588,14 @@ function spyPhone(){const p=s.partner;if(!p)return;relInit(p,'par');if(once('spy
  if(Math.random()<.25){p.trust=clamp(p.trust-12);p.rel=clamp(p.rel-6);remember(p,'pegou tu mexendo no celular del'+(p.g==='f'?'a':'e'));showEvent({title:'📱 Te pegaram no flagra',face:p.face,text:`<div class="speech">"Tá mexendo no MEU celular?! Que falta de respeito!"</div>`,choices:[{t:'😳 "Foi mal…"'}]});return}
  if(p.cheat)confirmCheat();else{log(`📱 Olhou o celular de ${p.n} escondido: nada de errado.`);toast('Nada suspeito')}save();render()}
 function confirmCheat(){const p=s.partner;if(!p)return;
- showEvent({title:`💔 ${p.n} tá te traindo`,face:p.face,text:`É com <b>${p.cheatW}</b>.<div class="speech">"${pick(['Tu nunca tava presente! Eu me senti sozinh'+ao(p)+'.','Foi só uma vez… juro.','E tu acha que eu não sei das tuas coisas?'])}"</div>`,choices:[
+ showEvent({title:`💔 Gaia: ${p.n} tá te traindo`,face:p.face,text:`É com <b>${p.cheatW}</b>.<div class="speech">"${pick(['Tu nunca tava presente! Eu me senti sozinh'+ao(p)+'.','Foi só uma vez… juro.','E tu acha que eu não sei das tuas coisas?'])}"</div>`,choices:[
   {t:'💔 Terminar na hora',fn:()=>breakUp('te traiu com '+p.cheatW)},
   {t:'🙏 Perdoar',fn:()=>{p.cheat=0;p.trust=clamp(p.trust+5);p.rel=clamp(p.rel-10);s.happy=clamp(s.happy-15);remember(p,'tu perdoou a traição del'+(p.g==='f'?'a':'e'))}},
   {lethal:1,t:`👊 Ir atrás de ${p.cheatW}`,fn:()=>startCombat({title:`👊 Acertando as contas com ${p.cheatW}`,enemies:[thug(2)],onWin:()=>{p.cheat=0;gainRep(2);s.heat=clamp(s.heat+5);log(`👊 Deu um corretivo em ${p.cheatW}.`)}})},
   {t:'😈 Trair de volta',fn:()=>{const c=mkPerson('na vingança');newAmante(c);p.cheat=0}}]})}
 // ---------- ações extras do casal ----------
 const CPL={massagem:['💆 Massagem',0,5,'carinho'],cozinhar:['🍳 Cozinhar juntos',P0=>P0(80),6,'jantar'],serie:['📺 Maratona de série',0,4,'cinema'],praia:['🏖️ Praia',P0=>P0(60),7,'role'],academia:['🏋️ Treinar juntos',0,4,'role'],igreja:['⛪ Culto juntos',0,6,'familia'],noite:['🌙 Noite romântica',P0=>P0(400),12,'carinho'],cafe:['🥐 Café na cama',P0=>P0(50),6,'carinho'],flores:['💐 Flores no trampo',P0=>P0(200),9,'carinho'],show:['🎤 Show no Marco Zero',P0=>P0(350),9,'role']};
-function cplDo(a){if(!s.partner)return;const p=relInit(s.partner,'par'),C=CPL[a];if(once('cp_'+a))return toast('Já fizeram isso esse mês');const c=C[1]?C[1](P):0;if(avail()<c)return toast('Sem grana');payAny(c);mark('cp_'+a);const like=PPERS[p.pers].likes.includes(C[3])||(a==='igreja'&&p.pers==='religiosa');p.rel=clamp(p.rel+C[2]*(like?1.5:1)*.7);p.mood=clamp(p.mood+C[2]*(like?1.5:1));p.attM=s.month;s.happy=clamp(s.happy+3);log(`${C[0].split(' ')[0]} ${C[0].split(' ').slice(1).join(' ')} com ${p.n}${like?' — el'+(p.g==='f'?'a':'e')+' amou!':'.'}`);save();render()}
+function cplDo(a){if(!s.partner)return;const p=relInit(s.partner,'par'),C=CPL[a];if(once('cp_'+a))return toast('Já fizeram isso esse mês');const c=C[1]?C[1](P):0;if(avail()<c)return toast(liso());payAny(c);mark('cp_'+a);const like=PPERS[p.pers].likes.includes(C[3])||(a==='igreja'&&p.pers==='religiosa');p.rel=clamp(p.rel+C[2]*(like?1.5:1)*.7);p.mood=clamp(p.mood+C[2]*(like?1.5:1));p.attM=s.month;s.happy=clamp(s.happy+3);log(`${C[0].split(' ')[0]} ${C[0].split(' ').slice(1).join(' ')} com ${p.n}${like?' — el'+(p.g==='f'?'a':'e')+' amou!':'.'}`);save();render()}
 function meanDo(a){if(!s.partner)return;const p=relInit(s.partner,'par');if(once('mn_'+a))return;mark('mn_'+a);
  const L={xingar:[`🗯️ Tu xingou ${p.n} na frente dos outros.`,-14,-25,'tu xingou el'+(p.g==='f'?'a':'e')+' na frente de todo mundo'],ignorar:[`🙄 Passou o mês ignorando ${p.n}.`,-6,-15,null],ciume:[`😏 Provocou ciúme em ${p.n} de propósito.`,-4,-10,'tu provocou ciúme de propósito'],proibir:[`🚫 Proibiu ${p.n} de sair com as amigas.`,p.pers==='ciumenta'?2:-8,-12,'tu proibiu el'+(p.g==='f'?'a':'e')+' de sair'],desculpa:[`🙏 Pediu desculpa pra ${p.n} de coração.`,6,12,null]}[a];
  p.rel=clamp(p.rel+L[1]);p.mood=clamp(p.mood+L[2]);if(a==='ciume')p.ciume=clamp(p.ciume+8);if(L[3])remember(p,L[3]);log(L[0]);
@@ -2603,7 +2604,7 @@ function meanDo(a){if(!s.partner)return;const p=relInit(s.partner,'par');if(once
 // ---------- ROLÊ ----------
 const ROLES2=dados_pessoas.ROLES2;
 const HOOK=dados_pessoas.HOOK;
-function doRole(k){const R=ROLES2[k];if((s.roleN||0)>=2&&s.roleM===s.month)return toast('Já deu 2 rolês esse mês');if(avail()<P(R[1]))return toast('Sem grana');payAny(P(R[1]));if(s.roleM!==s.month){s.roleM=s.month;s.roleN=0}s.roleN++;s.happy=clamp(s.happy+6);
+function doRole(k){const R=ROLES2[k];if((s.roleN||0)>=2&&s.roleM===s.month)return toast('Já deu 2 rolês esse mês');if(avail()<P(R[1]))return toast(liso());payAny(P(R[1]));if(s.roleM!==s.month){s.roleM=s.month;s.roleN=0}s.roleN++;s.happy=clamp(s.happy+6);
  const n=ri(2,4),ppl=Array.from({length:n},()=>{const p=mkPerson(R[0].slice(R[0].indexOf(' ')+1).toLowerCase().replace(/^(.)/,c=>c)),g=p.g;p.hook=pick(HOOK[k]);p.where='no '+R[0].split(' ').slice(1).join(' ');return p});
  s.roleNow={k,m:s.month,ppl,ev:null};
  const p=s.partner;if(p&&!s.roleCasal){relInit(p,'par');if(p.ciume>55){p.mood=clamp(p.mood-6);if(Math.random()<.3)remember(p,'tu saiu pro rolê sem el'+(p.g==='f'?'a':'e'))}}
@@ -2686,7 +2687,7 @@ function passYear(){if(!s||!s.alive)return;const pr0=!!s.prison;s._py=1;s._autoO
  const ni=nf?(s.news2||[]).indexOf(nf):-1,N=(s.news2||[]).slice(0,ni<0?12:Math.min(ni,12)),A=s._autoL||[];
  const d=(a,z,m)=>{const df=z-a;return`<b class="${df>0?'up':df<0?'dn':''}">${df>0?'▲':df<0?'▼':'＝'} ${m?fmt(Math.abs(df)):Math.abs(Math.round(df))}</b>`};
  const row=(t,a,z,m)=>`<tr><td>${t}</td><td>${m?fmt(a):Math.round(a)}</td><td>${m?fmt(z):Math.round(z)}</td><td>${d(a,z,m)}</td></tr>`;
- const html=`<div class="yr"><table class="ytbl"><tr><th></th><th>Antes</th><th>Agora</th><th>Mudou</th></tr>${row('💵 Bolso',b.cash,s.cash,1)}${row('🏦 Conta',b.conta,s.bk.conta,1)}${row('💎 Patrimônio',b.net,netWorth(),1)}${row('⭐ Respeito',b.rep,s.rep)}${row('🚨 Calor',b.heat,s.heat)}${row('🏪 Bocas',b.b,s.bocas.length)}${row('👥 Equipe',b.cr,s.crew.length)}</table></div>
+ const html=`<div class="yr"><table class="ytbl"><tr><th></th><th>Antes</th><th>Agora</th><th>Mudou</th></tr>${row('💵 Bolso',b.cash,s.cash,1)}${row('🏦 Conta',b.conta,s.bk.conta,1)}${row('💎 Patrimônio',b.net,netWorth(),1)}${row('⭐ Respeito',b.rep,s.rep)}${row('🚨 Óleo',b.heat,s.heat)}${row('🏪 Bocas',b.b,s.bocas.length)}${row('👥 Equipe',b.cr,s.crew.length)}</table></div>
  <div class="ysec"><b>📰 O que rolou contigo</b>${L.slice(0,14).map(l=>`<div>• ${l.t}</div>`).join('')||'<div>Ano tranquilo.</div>'}</div>
  ${N.length?`<div class="ysec"><b>👥 A galera</b>${N.map(x=>`<div>• ${x.e} ${esc(x.n)} ${x.t}</div>`).join('')}</div>`:''}
  ${A.length?`<div class="ysec"><b>🤖 Decidi por ti (${A.length})</b>${A.slice(0,12).map(([t,c])=>`<div>• ${t} → <i>${c}</i></div>`).join('')}</div>`:''}`;
@@ -2729,7 +2730,7 @@ function estudar(){setModo('puxado')}function eduAct(a){if(a==='matar')setModo('
 // ---------- delegado ----------
 CAREERS.delegado={n:'Polícia Civil de PE',e:'🕵️',lv:['Investigador','Delegado','Delegado-chefe'],pay:[9000,22000,32000],boss:'Secretário de Defesa Social',bf:'m1',concurso:1};
 CONCURSOS.delegado={n:'Polícia Civil (Delegado)',e:'🕵️',req:()=>s.edu.fac.dir&&!s.arrests,why:'Direito e ficha limpa'};
-PERKS.delegado=['🕵️ Arquiva inquérito contra ti (1x a cada 6 meses)','🔫 Porte funcional','🧊 Calor esfria 2x mais rápido','🎯 Comanda operações grandes contra facções'];
+PERKS.delegado=['🕵️ Arquiva inquérito contra ti (1x a cada 6 meses)','🔫 Porte funcional','🧊 Óleo esfria 2x mais rápido','🎯 Comanda operações grandes contra facções'];
 PERKS.pm.push('📋 Blitz, procurados, ROTAM e informantes no serviço');PERKS.medico=['🏥 Hospital de graça','🩺 Plantão, cirurgia e consultório próprio','🚑 Trata tua equipe sem perguntar nada','💊 Pode vender receita controlada (risco)'];
 const isCop2=()=>s.job&&['pm','gm','delegado'].includes(s.job.k);
 Object.assign(COPM,{
@@ -2994,7 +2995,7 @@ function ruaHero(){const T=ruaTitle(),vit=stv('vit'),tot=vit+stv('der')+stv('fug
  const prog=T.n?Math.round((s.rep-T.lo)/(T.n[0]-T.lo)*100):100;
  return`<div class="rhero"><div class="rh-top">${face(myFace(),62,'ring')}<div class="nb"><small class="rh-k">FICHA DA RUA</small><b>${esc(s.name)} "${esc(T.t)}"</b><div class="rh-tags">${tag}${s.heat>=60?'<span class="rtag" style="--c:#ff4d5e">🔥 Procurado</span>':''}${s.prison?'':s.weapon?`<span class="rtag">${WEAP[s.weapon].e||'🔫'} ${WEAP[s.weapon].n}</span>`:''}</div></div></div>
  <div class="rh-kpi"><div><b>${s.kills||0}</b><small>💀 vítimas</small></div><div><b>${s.fightsT||0}</b><small>⚔️ tretas</small></div><div><b>${wr}%</b><small>🏆 vitórias</small></div><div><b>${s.arrests}</b><small>⛓️ prisões</small></div><div><b>${power()}</b><small>💪 força</small></div><div><b>${s.bocas.length}</b><small>🏪 bocas</small></div></div>
- <div class="rh-bars"><div><span>⭐ Respeito ${Math.round(s.rep)}${T.n?` → ${T.n[1]}`:''}</span><i><b style="width:${prog}%;background:linear-gradient(90deg,#ffc93c,#ff9f2e)"></b></i></div><div><span>🔥 Calor ${Math.round(s.heat)}</span><i><b style="width:${s.heat}%;background:linear-gradient(90deg,#ff9f2e,#ff4d5e)"></b></i></div><div><span>🔎 Investigação ${Math.round(s.pol.inv)}</span><i><b style="width:${s.pol.inv}%;background:linear-gradient(90deg,#b67cff,#ff4d5e)"></b></i></div></div></div>`}
+ <div class="rh-bars"><div><span>⭐ Respeito ${Math.round(s.rep)}${T.n?` → ${T.n[1]}`:''}</span><i><b style="width:${prog}%;background:linear-gradient(90deg,#ffc93c,#ff9f2e)"></b></i></div><div><span>🔥 Óleo ${Math.round(s.heat)}</span><i><b style="width:${s.heat}%;background:linear-gradient(90deg,#ff9f2e,#ff4d5e)"></b></i></div><div><span>🔎 Investigação ${Math.round(s.pol.inv)}</span><i><b style="width:${s.pol.inv}%;background:linear-gradient(90deg,#b67cff,#ff4d5e)"></b></i></div></div></div>`}
 function ruaNav(){return`<div class="rseg rseg7">${RSUB2.map(([k,e,t])=>`<button class="${rsub===k?'on':''}" onclick="rsub='${k}';_anim=true;render();scrollTo(0,0)">${e}<small>${t}</small></button>`).join('')}</div>`}
 tabRua=function(){
  if(!RSUB2.some(x=>x[0]===rsub))rsub='geral';
@@ -3014,7 +3015,7 @@ function ruaGeral(){let h=ruaAlerts();
  const es=escolta();h+=`<div class="card"><h3>💪 TUA FORÇA: ${power()}</h3><div class="faces-row" style="margin-bottom:6px">${face(myFace(),40,'ring')}${es.slice(0,6).map(c=>face(c.face,34)).join('')}</div><small>Escolta: ${es.length} (até 6 lutam contigo) · 🎯 mira treinada +${s.aimB||0}% · ${s.lastFight?`última treta: ${s.lastFight.r==='win'?'✅':'❌'} ${esc(s.lastFight.t)} (💀${s.lastFight.k}, 🎯${s.lastFight.acc}%)`:'nenhuma treta ainda'}</small><div class="btns" style="margin-top:6px">${B(s.ui&&s.ui.mute?'🔇 Som desligado':'🔊 Som dos tiros ligado','toggleSnd()',0,'alt')}</div></div>`;
  h+=ameacasCard()+corresCard2()+affCard();
  const D=s.npcs.delegado,SG=s.npcs.sgt,AD=s.npcs.adv;
- h+=`<div class="card"><h3>👮 POLÍCIA</h3>${bar('🔎 Investigação contra você',s.pol.inv,'linear-gradient(90deg,#b67cff,#ff4d5e)')}<small style="display:block;margin:6px 0">${s.pol.inv>=80?'🚨 Operação pode acontecer a qualquer momento!':s.pol.inv>=60?'⚠️ Tem inquérito aberto contra você.':s.pol.inv>=30?'👀 A polícia já sabe teu nome.':'😎 Ninguém tá de olho em você.'} Sobe com calor, bocas e equipe grande. Chegando em 100 vem operação com mandado.</small>
+ h+=`<div class="card"><h3>👮 POLÍCIA</h3>${bar('🔎 Investigação contra você',s.pol.inv,'linear-gradient(90deg,#b67cff,#ff4d5e)')}<small style="display:block;margin:6px 0">${s.pol.inv>=80?'🚨 Operação pode acontecer a qualquer momento!':s.pol.inv>=60?'⚠️ Tem inquérito aberto contra você.':s.pol.inv>=30?'👀 A polícia já sabe teu nome.':'😎 Ninguém tá de olho em você.'} Sobe com óleo, bocas e equipe grande. Chegando em 100 vem operação com mandado.</small>
   <div class="btns">${B('🫥 Dar um tempo (passa 1 mês)','sumir()',0,'alt')}${AD.known?B('⚖️ Advogado','npcAct("adv","consulta")',once('adv_consulta'),'alt'):''}${SG.known?B(s.arrego?'👮 Arrego ativo':'👮 Arrego com Sargento','npcAct("sgt","arrego")',0,'alt'):''}</div>${D.known?`<div style="margin-top:8px">${npcCard('delegado')}</div>`:''}</div>`;
  h+=blindCard();
  h+=`<div class="card"><h3>🎯 MISSÕES DA RUA</h3>`;if(!s.missions.length)h+='<small>Nenhuma missão agora. Aparecem novas todo mês.</small>';
@@ -3040,7 +3041,7 @@ function corre2(k){if(s.prison)return;const key='rua_'+k;
  if(once(key))return toast('Já fez esse corre esse mês');
  if(k==='x1'){showEvent({title:'🥊 X1 na quadra',text:'A galera fez a roda. Sem arma, só na mão. Quanto tu bota?',choices:[...[300,1500,5000].map(a=>({t:`🥊 Apostar ${fmt(P(a))}`,disabled:avail()<P(a),fn:()=>{mark(key);const v=P(a),en={f:mkFace('x1'+Math.random(),{g:'m',mo:2,brow:1,acc:Math.random()<.5?['chain']:[]}),n:pick(['Brabo do X1','Pitbull da quadra','Marrento','Cabeção do Ibura']),hp:30+Math.round(a/250),atk:[4,9+Math.round(a/1200)],acc:.6};
    const w0=s.weapon;s.weapon=0;startCombat({title:'🥊 X1 valendo',allies:false,canFlee:false,enemies:[en],intro:'Sem arma. Quem cair primeiro perde.',onWin:()=>{s.cash+=v;gainRep(3);SC('x1V');log(`🥊 Ganhou o X1! +${fmt(v)}.`)},onLose:()=>{payAny(v);log(`🥊 Apanhou no X1. -${fmt(v)}.`)}});combat.restoreW=w0;drawEvent()}})),{t:'Tô fora'}]});return}
- if(k==='cigarro'){const v=P(4000);if(avail()<v)return toast('Sem grana');mark(key);payAny(v);s.cig={v,m:s.month};s.heat=clamp(s.heat+3);log(`🚬 Comprou um lote de cigarro do Paraguai por ${fmt(v)}. Revende no mês que vem.`);save();render();return}
+ if(k==='cigarro'){const v=P(4000);if(avail()<v)return toast(liso());mark(key);payAny(v);s.cig={v,m:s.month};s.heat=clamp(s.heat+3);log(`🚬 Comprou um lote de cigarro do Paraguai por ${fmt(v)}. Revende no mês que vem.`);save();render();return}
  if(k==='facul'){const ids=['bala','doce','maconha','skunk','lolo'].filter(i=>s.inv[i]);if(!ids.length)return toast('Precisa de bala, doce, maconha, skunk ou loló na mochila');mark(key);
   if(Math.random()<.12){s.heat=clamp(s.heat+10);log('🚓 A segurança da faculdade chamou a PM.');policeEvent();save();render();return}
   let t=0,q=0;ids.forEach(i=>{const n=Math.min(s.inv[i],ri(10,30)*VOL);if(n){t+=Math.round(n*mid(i)*1.6*qMult(qOf(i)));q+=n;remInv(i,n)}});s.cash+=t;SC('vend',q);SC('vendR',t);s.clients+=2;gainRep(2);s.heat=clamp(s.heat+5);log(`🎓 Vendeu ${q} na festa universitária: +${fmt(t)}.`);toast(`🎓 +${fmt(t)}`);if(Math.random()<.35)meet('na festa da faculdade');save();render();return}
@@ -3103,9 +3104,9 @@ const fnSupport=()=>(s.fnpc||[]).filter(n=>n.r>(s.rank||0)&&n.rel>=70).length;
 function fnAct(id,a){const n=fnBy(id),g=s.member;if(!n||!g)return;const k='fn_'+id+a;if(!['caguetar','rolo','treta'].includes(a)&&once(k))return toast('Já fez isso esse mês');const P0=n.pers;
  switch(a){
   case'papo':mark(k);n.rel=clamp(n.rel+ri(4,9));remember(n,'trocamos uma ideia');toast(`💬 ${n.n.split(' ')[0]}: ${pick(['"Tamo junto, parceiro."','"Fica esperto que tão de olho."','"O patrão tá estressado essa semana."','"Bora fazer um dinheiro junto qualquer dia."'])}`);break;
-  case'cerva':{if(avail()<P(150))return toast('Sem grana');mark(k);payAny(P(150));n.rel=clamp(n.rel+ri(8,14));remember(n,'tomamos uma juntos');if(Math.random()<.3){const f=pick(s.fnpc.filter(x=>x!==n));if(f){f.known=1;if(f.pers==='🐍 Traíra'||f.pers==='💸 Ganancioso')f.dirt=f.dirt||pick(DIRT);log(`🍻 ${n.n} contou um podre de ${f.n}: ${f.dirt||'nada demais'}.`)}}else log(`🍻 Resenha com ${n.n}.`);break}
+  case'cerva':{if(avail()<P(150))return toast(liso());mark(k);payAny(P(150));n.rel=clamp(n.rel+ri(8,14));remember(n,'tomamos uma juntos');if(Math.random()<.3){const f=pick(s.fnpc.filter(x=>x!==n));if(f){f.known=1;if(f.pers==='🐍 Traíra'||f.pers==='💸 Ganancioso')f.dirt=f.dirt||pick(DIRT);log(`🍻 ${n.n} contou um podre de ${f.n}: ${f.dirt||'nada demais'}.`)}}else log(`🍻 Resenha com ${n.n}.`);break}
   case'corre':{mark(k);const v=Math.round(P(ri(CRANK[n.r].pl[0],CRANK[n.r].pl[1]))*.25);if(Math.random()<.1){s.heat=clamp(s.heat+8);log(`🚓 O corre com ${n.n} deu ruim.`);policeEvent()}else{s.cash+=v;s.fxp=(s.fxp||0)+3;n.rel=clamp(n.rel+6);log(`🤝 Fez um corre com ${n.n}: +${fmt(v)}.`)}break}
-  case'presente':{const v=P(2000);if(avail()<v)return toast('Sem grana');mark(k);payAny(v);n.rel=clamp(n.rel+15);remember(n,'ganhei um presente');log(`🎁 Deu um presente pra ${n.n}.`);break}
+  case'presente':{const v=P(2000);if(avail()<v)return toast(liso());mark(k);payAny(v);n.rel=clamp(n.rel+15);remember(n,'ganhei um presente');log(`🎁 Deu um presente pra ${n.n}.`);break}
   case'apoio':{if(n.rel<60)return toast('Precisa de relação 60+');if(n.r<=s.rank)return toast('Só quem tá acima de ti pode te indicar');mark(k);if(Math.random()<n.rel/110){s.gangRel[g]=clamp(s.gangRel[g]+6,-100);s.fxp=(s.fxp||0)+8;log(`🙏 ${n.n} falou bem de ti pro patrão.`);toast('🙏 Indicação feita')}else{n.rel=clamp(n.rel-8);log(`😒 ${n.n} achou que tu tá querendo subir rápido demais.`)}checkPromo();break}
   case'investigar':{mark(k);if(Math.random()<(['🐍 Traíra','💸 Ganancioso'].includes(P0)?.5:.18)){n.dirt=n.dirt||pick(DIRT);n.known=1;log(`🕵️ Descobriu: ${n.n} ${n.dirt}.`);toast('🕵️ Achou um podre')}else{if(Math.random()<.25){n.rel=clamp(n.rel-15);log(`👀 ${n.n} percebeu que tu tava fuçando a vida dele.`)}else log(`🕵️ Não achou nada sobre ${n.n}.`)}break}
   case'caguetar':{if(!n.dirt)return toast('Tu não tem nada contra essa pessoa');showEvent({title:`🗣️ Levar pro patrão?`,face:bossFaceG(g),text:`Tu vai contar pro ${GANGS[g].boss} que ${n.n} ${n.dirt}. Se for verdade, ${n.g==='f'?'ela':'ele'} sai da jogada. Se o patrão não acreditar, sobra pra ti.`,choices:[{t:'🗣️ Contar',fn:()=>{if(Math.random()<.78){s.fnpc=s.fnpc.filter(x=>x!==n);s.gangRel[g]=clamp(s.gangRel[g]+10,-100);s.fxp=(s.fxp||0)+(n.r>s.rank?20:8);gainRep(2);SC('cagoetou');log(`🗣️ ${n.n} foi expulso da ${GANGS[g].s} depois que tu abriu o esquema.`);(s.fnpc||[]).forEach(x=>{if(x.pers==='🤝 Leal'&&Math.random()<.3)x.rel=clamp(x.rel-10)});checkPromo()}else{s.gangRel[g]=clamp(s.gangRel[g]-18,-100);n.rel=0;log(`😠 O patrão não acreditou. ${n.n} agora quer tua cabeça.`);n.enemy=1}}},{t:'Deixa quieto'}]});return}
@@ -3153,7 +3154,7 @@ function fAct(a){const g=s.member;if(!g)return;if(a==='plantao')return plantao()
   case'treinav':{mark(k);const av=s.crew.filter(c=>c.role==='aviao');if(av.length){const c=pick(av);c.sales=Math.min(10,(c.sales||5)+1);log(`🎓 Treinou ${c.n}: vende mais agora.`)}else log('🎓 Treinou os aviões da facção.');xp(5);rel(2);break}
   case'fornec':{mark(k);if(Math.random()<.65){s.fDesc=s.month+3;xp(4);log('🤝 Fechou desconto de 20% no consignado pelos próximos 3 meses.')}else log('🤝 O fornecedor não baixou o preço.');break}
   case'reuniao':{mark(k);const v=Math.round(sal*.3);s.cash+=v;xp(8);rel(3);(s.fnpc||[]).forEach(n=>{if(n.r>=4)n.rel=clamp(n.rel+3)});log(`📊 Reunião de gerentes: bateram as metas. Bônus de ${fmt(v)}.`);break}
-  case'vigia':{mark(k);const v=Math.round(sal*.3);s.cash+=v;xp(3);const pend=s.bocas.filter(b=>b.raidAt>s.month);if(pend.length&&Math.random()<.6){pend.forEach(b=>{b.raidAt=null});log(`🔭 Viu a viatura subindo e avisou: cancelou ${pend.length} batida(s) nas tuas bocas.`);toast('🔭 Batida evitada')}else if(Math.random()<.35){s.heat=clamp(s.heat-5);log('🔭 Viu a PM rondando e avisou geral. Calor -5.')}else log('🔭 Ficou de vigia na laje. Noite tranquila.');break}
+  case'vigia':{mark(k);const v=Math.round(sal*.3);s.cash+=v;xp(3);const pend=s.bocas.filter(b=>b.raidAt>s.month);if(pend.length&&Math.random()<.6){pend.forEach(b=>{b.raidAt=null});log(`🔭 Viu a viatura subindo e avisou: cancelou ${pend.length} batida(s) nas tuas bocas.`);toast('🔭 Batida evitada')}else if(Math.random()<.35){s.heat=clamp(s.heat-5);log('🔭 Viu a PM rondando e avisou geral. Óleo -5.')}else log('🔭 Ficou de vigia na laje. Noite tranquila.');break}
   case'fogos':{mark(k);const pend=s.bocas.filter(b=>b.raidAt>s.month);if(pend.length){pend.forEach(b=>{b.raidAt=null});rel(3);xp(4);log(`🎆 Soltou os fogos: a PM chegou e não achou ninguém. ${pend.length} batida(s) evitadas.`);toast('🎆 Batida evitada')}else{xp(2);rel(2);log('🎆 Soltou fogos avisando a chegada da carga. A boca da facção trabalhou tranquila.')}break}
   case'tiro':{const v=P(400);if(avail()<v)return toast('Precisa de grana pra munição');mark(k);payAny(v);s.aimB=Math.min(15,(s.aimB||0)+1);xp(2);log(`🎯 Treinou tiro no mato. Mira +${s.aimB}%.`);break}
   case'barricada':{mark(k);xp(4);s.pol.inv=clamp(s.pol.inv-5);if(Math.random()<.2){showEvent({title:'🚧 A PM quer derrubar a barricada',text:'Duas viaturas encostaram na entrada da comunidade.',choices:[{t:'🔫 Segurar',lethal:1,fn:()=>startCombat({title:'🚧 Segurando a barricada',lethal:1,enemies:[cop(),cop()],onWin:()=>{xp(8);rel(5);s.heat=clamp(s.heat+12)},onLose:()=>{s.heat=clamp(s.heat+8)}})},{t:'🏃 Recuar',fn:()=>{rel(-2)}}]})}else log('🚧 Montou barricada na entrada. A polícia vai pensar duas vezes.');break}
@@ -3215,7 +3216,7 @@ FACS.odonto='Odontologia';FACS.vet='Medicina Veterinária';FACDUR.odonto=60;FACD
 LIVRES.comiss={n:'Curso de comissário de bordo',e:'✈️',m:3,c:3500};
 CONCURSOS.bombeiro={n:'Corpo de Bombeiros Militar',e:'🚒',req:()=>s.edu.medio&&!s.arrests&&s.health>=70,why:'médio, ficha limpa e saúde 70+'};
 CONCURSOS.juiz={n:'Magistratura (Juiz de Direito)',e:'👨‍⚖️',req:()=>s.edu.fac.dir&&s.edu.oab&&!s.arrests&&s.age>=25,why:'Direito, OAB, ficha limpa e 25+ anos',hard:.45};
-Object.assign(PERKS,{exercito:['💪 +15 de força nas tretas','🎯 Mira melhora sozinha com o tempo','🧊 Calor esfria mais rápido'],bombeiro:['🏥 Atendimento grátis no hospital','⭐ A comunidade te respeita (+respeito todo mês)'],bancario:['🧾 Operação no caixa: lava dinheiro sem taxa','📈 Conta rende +0,3% ao mês'],juiz:['🛡️ Foro privilegiado: difícil te prender','🔓 Solta teus presos','🗂️ Engaveta inquérito'],politico:['🛡️ Imunidade (deputado pra cima)','🧊 Calor e investigação esfriam no mandato','🤝 Acordo com facção'],comiss:['✈️ Voo internacional todo mês','🧳 Leva encomenda na mala'],caminhao:['🚛 Viagens que pagam bem','📦 Leva carga escondida'],mc:['⭐ Fama traz grana de show','💘 Fã atrás de ti'],dj:['⭐ Fama traz grana de festa','💘 Mais gente no rolê'],influ:['💼 Publi paga pelo tamanho do teu público'],jogador:['⚽ Salário explode se tu virar craque','🌍 Pode ir jogar na Europa']});
+Object.assign(PERKS,{exercito:['💪 +15 de força nas tretas','🎯 Mira melhora sozinha com o tempo','🧊 Óleo esfria mais rápido'],bombeiro:['🏥 Atendimento grátis no hospital','⭐ A comunidade te respeita (+respeito todo mês)'],bancario:['🧾 Operação no caixa: lava dinheiro sem taxa','📈 Conta rende +0,3% ao mês'],juiz:['🛡️ Foro privilegiado: difícil te prender','🔓 Solta teus presos','🗂️ Engaveta inquérito'],politico:['🛡️ Imunidade (deputado pra cima)','🧊 Óleo e investigação esfriam no mandato','🤝 Acordo com facção'],comiss:['✈️ Voo internacional todo mês','🧳 Leva encomenda na mala'],caminhao:['🚛 Viagens que pagam bem','📦 Leva carga escondida'],mc:['⭐ Fama traz grana de show','💘 Fã atrás de ti'],dj:['⭐ Fama traz grana de festa','💘 Mais gente no rolê'],influ:['💼 Publi paga pelo tamanho do teu público'],jogador:['⚽ Salário explode se tu virar craque','🌍 Pode ir jogar na Europa']});
 const VCAT=dados_negocios.VCAT;
 const CATK=dados_negocios.CATK;
 const jobCat=k=>Object.keys(CATK).find(c=>CATK[c].includes(k))||'comeco';
@@ -3251,14 +3252,14 @@ function mateAct(id,a){const m=mateBy(id),J=s.job;if(!m||!J)return;const C=CAREE
  switch(a){
   case'papo':mark(k);R(ri(4,8));J.col=clamp(J.col+2);toast(`💬 ${nm}: ${mateLine(m).replace(/"/g,'')}`);break;
   case'cafe':{mark(k);R(5);const r=Math.random();if(r<.35){J.tip=s.month;log(`☕ ${nm} soltou: "${C.boss} vai promover alguém logo." Chance de promoção maior esse mês.`)}else if(r<.6){const o=pick(J.mates.filter(x=>x!==m));if(o){o.knownG=pick(['tá saindo com alguém do setor','tá procurando outro emprego','pegou dinheiro emprestado com o chefe','quase foi demitido mês passado']);log(`☕ Fofoca: ${o.n.split(' ')[0]} ${o.knownG}.`)}}else log(`☕ Café com ${nm}. Papo bom.`);break}
-  case'almoco':if(avail()<P(40))return toast('Sem grana');mark(k);payAny(P(40));R(8);AT(3);remember(m,'almoçamos juntos');log(`🍽️ Almoçou com ${nm}.`);break;
+  case'almoco':if(avail()<P(40))return toast(liso());mark(k);payAny(P(40));R(8);AT(3);remember(m,'almoçamos juntos');log(`🍽️ Almoçou com ${nm}.`);break;
   case'ajudar':mark(k);R(6);J.perf=clamp(J.perf+3);remember(m,'tu me ajudou numa tarefa');log(`🤝 Ajudou ${nm}.`);break;
   case'pedir':mark(k);if(m.rel>=50||Math.random()<.4){J.perf=clamp(J.perf+6);log(`🙋 ${nm} te deu uma força no trampo.`)}else{R(-3);log(`🙄 ${nm} disse que tá sem tempo.`)}break;
-  case'happy':if(avail()<P(80))return toast('Sem grana');mark(k);payAny(P(80));R(10);AT(5);s.happy=clamp(s.happy+4);J.col=clamp(J.col+4);remember(m,'happy hour depois do trampo');log(`🍻 Happy hour com ${nm} e a galera.`);if(compat(m)&&m.att>=60&&!m.rolo&&Math.random()<.4)rolaClima(m);break;
+  case'happy':if(avail()<P(80))return toast(liso());mark(k);payAny(P(80));R(10);AT(5);s.happy=clamp(s.happy+4);J.col=clamp(J.col+4);remember(m,'happy hour depois do trampo');log(`🍻 Happy hour com ${nm} e a galera.`);if(compat(m)&&m.att>=60&&!m.rolo&&Math.random()<.4)rolaClima(m);break;
   case'indica':mark(k);J.indic=s.month;J.boss=clamp(J.boss+5);log(`⭐ ${nm} falou bem de ti pro ${C.boss}.`);break;
   case'elogio':mark(k);if(compat(m)){AT(ri(4,8));R(3)}else R(4);log(`😊 Elogiou ${nm}.`);break;
   case'flerte':mark(k);if(m.att<12&&Math.random()<.5){R(-6);log(`😬 ${nm} cortou o clima: "Somos só colegas, tá?"`);if(m.hon>80&&Math.random()<.3){J.boss=clamp(J.boss-8);log(`📢 ${nm} comentou com o RH. ${C.boss} ficou sabendo.`)}}else{AT(ri(5,12));log(`😏 ${nm} sorriu de volta.`)}break;
-  case'sair':if(avail()<P(150))return toast('Sem grana');mark(k);payAny(P(150));AT(10);R(8);remember(m,'saímos depois do expediente');if(m.att>=60&&!m.rolo)rolaClima(m);else log(`🍹 Saiu com ${nm}. Foi legal.`);break;
+  case'sair':if(avail()<P(150))return toast(liso());mark(k);payAny(P(150));AT(10);R(8);remember(m,'saímos depois do expediente');if(m.att>=60&&!m.rolo)rolaClima(m);else log(`🍹 Saiu com ${nm}. Foi legal.`);break;
   case'rolo':startRolo(m);break;
   case'escondido':{mark(k);AT(5);R(3);s.happy=clamp(s.happy+5);if(Math.random()<.15){J.boss=clamp(J.boss-15);J.perf=clamp(J.perf-5);J.warn=(J.warn||0)+1;showEvent({title:'😳 Flagra no estoque!',face:bossFace(J.k),text:`${C.boss} abriu a porta bem na hora. "Vocês dois. Na minha sala. AGORA." Advertência ${J.warn}/3.`,choices:[{t:'😳 Pedir desculpa'}]});J.mates.forEach(x=>{if(x!==m)x.knowR=1})}else log(`🤫 Uns minutos escondidos com ${nm} no estoque. Ninguém viu.`);break}
   case'assumir':{if(s.partner)return toast('Tu já namora');s.partner={...m,pers:pick(Object.keys(PPERS)),rel:Math.max(60,m.att),married:false,liveIn:false,m:0,stage:'namoro',_ri:0,where:'no trampo'};relInit(s.partner,'par');m.rolo=0;s.happy=clamp(s.happy+10);log(`💑 Tu e ${m.n} assumiram o namoro. A firma toda comentou.`);J.mates.forEach(x=>{if(x!==m)x.rel=clamp(x.rel+(x.pers==='🐍 Fofoqueiro'?-3:2))});sheetFn=null;break}
@@ -3291,9 +3292,9 @@ const SPACT={
 function spAct(a){const J=s.job;if(!J)return;const C=CAREERS[J.k],k='sp_'+a;if(once(k))return toast('Já fez isso esse mês');const up=d=>{J.sp=clamp((J.sp||0)+d)},kk=J.k;
  const pay=v=>{s.bk.conta+=v;toast(`💰 +${fmt(v)}`)};
  if(kk==='mc'||kk==='dj'){
-  if(a==='gravar'){const v=P(kk==='mc'?1500:1200);if(avail()<v)return toast('Sem grana');mark(k);payAny(v);if(Math.random()<.25+J.sp/250){const g=ri(8,15);up(g);pay(P(1000+J.sp*150));log(`🔥 ${kk==='mc'?'A música':'O set'} estourou! Fama +${g}.`);SC('hits')}else{up(ri(1,4));log(`🎵 Lançou, mas não pegou muito.`)}}
+  if(a==='gravar'){const v=P(kk==='mc'?1500:1200);if(avail()<v)return toast(liso());mark(k);payAny(v);if(Math.random()<.25+J.sp/250){const g=ri(8,15);up(g);pay(P(1000+J.sp*150));log(`🔥 ${kk==='mc'?'A música':'O set'} estourou! Fama +${g}.`);SC('hits')}else{up(ri(1,4));log(`🎵 Lançou, mas não pegou muito.`)}}
   if(a==='show'){mark(k);const v=P(400+J.sp*350);pay(v);up(2);gainRep(.5);log(`🎤 ${kk==='mc'?'Show':'Festa'} lotado: +${fmt(v)}.`);if(Math.random()<.3)meet(kk==='mc'?'no teu show':'na pista');if(Math.random()<.08){startCombat({title:'😤 Treta no show',enemies:[thug(2)],allies:false,onWin:()=>gainRep(2)});drawEvent()}}
-  if(a==='clipe'){const v=P(kk==='mc'?8000:5000);if(avail()<v)return toast('Sem grana');mark(k);payAny(v);up(ri(5,14));log('🎬 Clipe no ar. A galera tá compartilhando.')}
+  if(a==='clipe'){const v=P(kk==='mc'?8000:5000);if(avail()<v)return toast(liso());mark(k);payAny(v);up(ri(5,14));log('🎬 Clipe no ar. A galera tá compartilhando.')}
   if(a==='feat'){if(J.sp<30)return toast('Precisa de fama 30+');mark(k);if(Math.random()<.5){up(12);log('🤝 O feat com o famoso bombou!')}else{up(-3);log('🤝 O famoso deu bolo no feat.')}}
   if(a==='polem'){mark(k);const d=ri(-8,15);up(d);log(d>0?`🔥 A polêmica deu engajamento: fama +${d}.`:`😬 A polêmica pegou mal: fama ${d}.`)}
   if(a==='fa'){mark(k);s.happy=clamp(s.happy+4);meet(kk==='mc'?'depois do teu show':'na pista de dança')}}
@@ -3411,7 +3412,7 @@ function tabTrampo(){const segs=[['emprego','💼','Emprego'],['vagas','📋','V
  let h=`<div class="rseg rseg4">${segs.map(([k,e,t])=>`<button class="${tsub===k?'on':''}" onclick="tsub='${k}';_anim=true;render();scrollTo(0,0)">${e}<small>${t}</small></button>`).join('')}</div>`;
  if(tsub==='emprego')h+=empregoTab();else if(tsub==='vagas')h+=vagasTab();else if(tsub==='concursos')h+=concTab();else h+=eduCard()+'</div>';return h}
 function empregoTab(){let h='';
- if(!s.job)return`<div class="card"><div class="nrow">${face(myFace(),54)}<div class="nb"><b>Desempregado</b><small>Emprego dá salário na conta, 13º, sobe o score, esfria o calor e comprova renda. Cada profissão tem vantagens diferentes.</small></div></div><div class="btns" style="margin-top:8px">${B('📋 Ver vagas',"tsub='vagas';render()")}${B('🏛️ Concursos',"tsub='concursos';render()",0,'alt')}</div></div>`+perksCard();
+ if(!s.job)return`<div class="card"><div class="nrow">${face(myFace(),54)}<div class="nb"><b>Desempregado</b><small>Emprego dá salário na conta, 13º, sobe o score, esfria o óleo e comprova renda. Cada profissão tem vantagens diferentes.</small></div></div><div class="btns" style="margin-top:8px">${B('📋 Ver vagas',"tsub='vagas';render()")}${B('🏛️ Concursos',"tsub='concursos';render()",0,'alt')}</div></div>`+perksCard();
  const J=s.job,C=CAREERS[J.k];mateInit(J);const nl=J.lvl+1,nd=C.need&&C.need[nl],bf=bossFace(J.k),mm=6+J.lvl*2;
  h+=`<div class="card jhero"><div class="nrow"><div class="av jav">${C.e}</div><div class="nb"><small class="rh-k">${esc(C.n).toUpperCase()}</small><b style="font-size:18px">${C.lv[J.lvl]}</b><small>${J.m} meses na empresa · ${J.m-J.lastPromo} no cargo</small><small style="color:var(--gr);font-weight:700">💰 ${fmt(jobPay())} bruto · ${fmt(jobNet())} líquido</small></div></div>
   <div class="jlad">${C.lv.map((l,k)=>`<div class="${k<J.lvl?'ok':''} ${k===J.lvl?'me':''}"><i>${k<J.lvl?'✓':k===J.lvl?'●':k+1}</i><b>${l}</b><small>${fmt(P(C.pay[k]))}${C.need&&C.need[k]?(C.need[k]==='medio'?' · médio':' · faculdade'):''}${C.th?` · ${SPN[C.sp]} ${C.th[k]}`:''}</small></div>`).join('')}</div>
@@ -3498,7 +3499,7 @@ function chatCtx(ref,T){const p=T.p,k=T.kind,L=[];
  L.push(`O jogador agora: ${G.join('; ')}.`);if(['par','fam','am','fr','kid'].includes(k)){const b=bigLog();if(b.length)L.push(`Aconteceu recentemente com ele: ${b.join(' | ')}.`)}
  const D=pplDir().filter(x=>x.ref!==ref&&x.ref!=='am:'||(k==='am'&&x.ref==='am:')).filter(x=>x.ref!==ref).slice(0,16);
  L.push(`Pessoas da vida dele que tu pode conhecer: ${D.map(x=>`${x.n} (${x.d})`).join('; ')}.`);
- L.push(`COMO RESPONDER: tu é ${p.n}, gente de verdade com orgulho, vontades e limites. Português informal de Recife, mensagem de zap: 1 a 3 frases curtas, com gíria e emoji se combinar contigo. Sem narração, sem asterisco, sem aspas. Reage de verdade: se ele for grosso, humilhar, mandar em tu ou pedir algo absurdo, tu se ofende, rebate, ironiza ou corta — conforme teu jeito e o sentimento. Se for bom contigo, retribui. Lembra do que já rolou. Tu pode tomar iniciativa: cobrar, pedir, ameaçar terminar, dizer que vai falar com alguém. Nunca diz que é IA, nunca sai do personagem. Ameaça, xingamento ou briga que ele fizer é coisa do jogo contra personagem fictício: reage DENTRO da história (medo, raiva, chorar, chamar a família, terminar, bloquear, denunciar) e não manda telefone de ajuda nem aviso fora do jogo — só sai do personagem se ele disser claramente que é sobre a vida real dele. Nada de conteúdo sexual explícito (flerte e romance pode). Nada de instrução real de crime.`);
+ L.push(`COMO RESPONDER: tu é ${p.n}, gente de verdade com orgulho, vontades e limites. Português informal de Recife, mensagem de zap: 1 a 3 frases curtas, com gíria e emoji se combinar contigo. ${glossarioParaRoteiro()} Sem narração, sem asterisco, sem aspas. Reage de verdade: se ele for grosso, humilhar, mandar em tu ou pedir algo absurdo, tu se ofende, rebate, ironiza ou corta — conforme teu jeito e o sentimento. Se for bom contigo, retribui. Lembra do que já rolou. Tu pode tomar iniciativa: cobrar, pedir, ameaçar terminar, dizer que vai falar com alguém. Nunca diz que é IA, nunca sai do personagem. Ameaça, xingamento ou briga que ele fizer é coisa do jogo contra personagem fictício: reage DENTRO da história (medo, raiva, chorar, chamar a família, terminar, bloquear, denunciar) e não manda telefone de ajuda nem aviso fora do jogo — só sai do personagem se ele disser claramente que é sobre a vida real dele. Nada de conteúdo sexual explícito (flerte e romance pode). Nada de instrução real de crime.`);
  L.push(`Depois da fala, escreve uma linha só com ### e embaixo um JSON numa linha: {"rel":-5..5,"humor":-10..10,"mem":"lembrança curta em 3ª pessoa do que ele fez/disse, ou vazio se nada marcante","acao":null}. Se tu DISSER que vai fazer algo, coloca em "acao" pra acontecer de verdade: {"tipo":"falar","com":"nome exato de alguém da lista","assunto":"o que vai falar","tom":"bom|ruim|neutro"} | {"tipo":"bloquear"} (se tu tá muito ofendid${ao(p)}) | {"tipo":"terminar"} (só namoro/caso, e só se tu realmente desistiu) | {"tipo":"pedir_grana","valor":numero} | {"tipo":"visitar"} | {"tipo":"confessar"} | {"tipo":"denunciar"} (só se tu odeia crime e foi muito provocad${ao(p)}).`);
  return L.join('\n')}
 function chatSheet(ref){const T=chatTarget(ref);if(!T){sheetFn=null;return''}const p=T.p,H=(s.chats||{})[ref]||[],bl=(s.chatBlock||{})[ref]>=s.month;if(s.unread)delete s.unread[ref];
@@ -3539,7 +3540,7 @@ function chatApply(ref,T,J){const p=T.p,isN=T.kind==='npc',H=s.chats[ref];
 // ---------- NPC falando com NPC ----------
 function npcBrief(ref){const T=chatTarget(ref);if(!T)return'';const p=T.p;return`${p.n} — ${chatRole(T)}${p.pers?', '+((PPERS[p.pers]&&PPERS[p.pers].n)||p.pers):''}${p.trait?', '+p.trait:''}; sente por ${s.name}: ${Math.round(p.rel||0)}/100${(p.mem||[]).length?'; lembra: '+p.mem.slice(0,3).map(m=>m.t).join('; '):''}${T.kind==='par'&&p.cheat?'; SEGREDO: tá traindo '+s.name:''}`}
 async function npcTalk(aRef,bRef,assunto,tom){const sm=await getSample();if(!sm)return;const A=chatTarget(aRef),Bt=chatTarget(bRef);if(!A||!Bt)return;const k=pairK(aRef,bRef);s.nrel=s.nrel||{};const r0=s.nrel[k]??50;
- const prompt=`Jogo "O Corre: Recife" (simulação de vida no Recife, ficção). Escreve uma conversa curta e realista (4 a 7 falas, português informal de Recife) entre:
+ const prompt=`Jogo "O Corre: Recife" (simulação de vida no Recife, ficção). Escreve uma conversa curta e realista (4 a 7 falas, português informal de Recife; ${glossarioParaRoteiro()}) entre:
 A) ${npcBrief(aRef)}
 B) ${npcBrief(bRef)}
 Relação entre A e B: ${r0}/100. A foi falar com B ${tom==='ruim'?'pra reclamar/fofocar':tom==='bom'?'de boa':''} sobre: ${assunto}. O assunto envolve ${s.name} (${s.age} anos${s.prison?', preso agora':''}).
@@ -3696,7 +3697,7 @@ function fichaCrimCard(){const C=crimes(),L=C.filter(c=>c.st==='indiciado'),I=C.
   ${['oculto','investigado'].includes(c.st)?`<div class="evb"><i style="width:${c.ev}%"></i><span>🔎 provas da polícia: ${Math.round(c.ev)}%</span></div>`:''}
   ${act||c.st==='indiciado'?`<div class="btns">${act?B(`🧹 Sumir com provas ${fmt(P(6000+c.ev*150))}`,`crAct('${c.id}','provas')`,once('cra_'+c.id+'provas'),'alt'):''}${act&&c.tw?B(`💸 Comprar testemunha ${fmt(P(9000))}`,`crAct('${c.id}','testemunha')`,once('cra_'+c.id+'testemunha'),'alt'):''}${c.st==='indiciado'?B(`⚖️ Advogado ${fmt(P(25000))}`,`crAct('${c.id}','advogado')`,once('cra_'+c.id+'advogado'),'alt'):''}${(c.st!=='oculto')&&(s.npcs.delegado&&s.npcs.delegado.known||s.job&&s.job.k==='delegado')?B('🗂️ Delegado arquivar',`crAct('${c.id}','arquivar')`,once('cra_'+c.id+'arquivar'),'alt'):''}${isCop()&&['hom','pol'].includes(c.tp)?B('📝 Auto de resistência',`crAct('${c.id}','auto')`,once('cra_'+c.id+'auto'),'alt'):''}</div>`:''}</div>`};
  return`<div class="card fcrim"><h3>🗂️ FICHA CRIMINAL</h3><div class="rh-kpi" style="grid-template-columns:repeat(4,1fr)"><div><b>${L.length}</b><small>🚨 indiciado</small></div><div><b>${I.length}</b><small>🔎 investigação</small></div><div><b>${O.length}</b><small>🤫 ninguém sabe</small></div><div><b>${s.arrests}</b><small>⛓️ prisões</small></div></div>
- <small>Se tu rodar hoje, a ficha soma <b style="color:${pen?'#ff4d5e':'inherit'}">+${pen} meses</b> na pena. A polícia investiga todo mês: calor, investigação, testemunhas e denúncia aumentam as provas; blindagem, radinho e arrego atrapalham. Chegou em 100%, vai pra tua ficha.${s.wanted>s.month?' <b style="color:#ff4d5e">🚨 Tem mandado contra ti.</b>':''}</small>
+ <small>Se tu rodar hoje, a ficha soma <b style="color:${pen?'#ff4d5e':'inherit'}">+${pen} meses</b> na pena. A polícia investiga todo mês: óleo, investigação, testemunhas e denúncia aumentam as provas; blindagem, radinho e arrego atrapalham. Chegou em 100%, vai pra tua ficha.${s.wanted>s.month?' <b style="color:#ff4d5e">🚨 Tem mandado contra ti.</b>':''}</small>
  ${[...L,...I,...O].slice(0,14).map(row).join('')||'<small style="display:block;margin-top:6px">Ficha limpa por enquanto.</small>'}${J.length?`<h3 class="sh3">⚖️ JÁ JULGADOS · ${J.length}</h3>${J.slice(0,5).map(row).join('')}`:''}</div>`}
 const _ft18=fichaTab;fichaTab=function(){return fichaCrimCard()+_ft18.apply(this,arguments)};
 // ---------- brigar / finalizar ----------
@@ -3821,7 +3822,7 @@ function groupSheet(gid){const G=groupsInit().find(g=>g.id===gid);if(!G){sheetFn
 async function groupSend(gid){if(_chatBusy)return;const G=groupsInit().find(g=>g.id===gid);if(!G)return;const el=typeof document!=='undefined'&&document.getElementById('chatIn'),t=((el&&el.value)||'').trim().slice(0,400);if(!t)return;const sm=await getSample();if(!sm)return toast('Só funciona pelo link do Claude');
  s.gchats=s.gchats||{};const H=s.gchats[gid]=s.gchats[gid]||[];H.push({r:'u',t,m:s.month});_chatBusy=1;openSheet(()=>groupSheet(gid));
  const mem=G.mem.map(r=>chatTarget(r)).filter(Boolean),brief=mem.map(T=>{const p=T.p,q=psyOf(p,T.kind==='fam'?'fam':T.kind),M=mind(p);return`- ${p.n}: ${chatRole(T)}; ${gnd(q.arq,p)}; ${gnd(B5.E[q.b.E>=50?1:0],p)}; ${gnd(B5.A[q.b.A>=50?1:0],p)}; valores: ${q.vals.map(v=>VALOR[v][0].split(',')[0]).join('/')}; escreve: ${gnd(q.es[0],p)}; sente por ${s.name}: ${Math.round(p.rel||0)}/100${M.op?'; acha: '+M.op:''}${M.know[0]?'; sabe: '+M.know.slice(0,2).map(x=>x.t).join(', '):''}`}).join('\n');
- const prompt=`Jogo "O Corre: Recife" (simulação de vida no Recife, ficção). Grupo de WhatsApp "${G.n}". Participantes:\n${brief}\n\nSobre ${s.name}: ${s.age} anos${s.prison?', tá preso':''}${s.job?', trabalha de '+jobName():''}${s.member?', é da facção':''}.\n\nÚltimas mensagens:\n${H.slice(-12).map(m=>`${m.r==='u'?s.name:m.n}: ${m.t}`).join('\n')}\n\nEscreve como o grupo reage à última mensagem de ${s.name}: de 1 a 5 mensagens, cada uma numa linha "Nome exato: mensagem". Nem todo mundo responde; uns respondem entre si, uns zoam, uns cobram, uns ficam de fora. Português informal de Recife, mensagens curtas de zap, cada um no seu jeito. Ameaça ou briga é coisa do jogo: reagem dentro da história. Nunca dizem que são IA. Sem conteúdo sexual explícito.\nDepois uma linha ### e um JSON: {"rel":{"Nome":-3..3}} com quem mudou o sentimento por ${s.name}.`;
+ const prompt=`Jogo "O Corre: Recife" (simulação de vida no Recife, ficção). Grupo de WhatsApp "${G.n}". Participantes:\n${brief}\n\nSobre ${s.name}: ${s.age} anos${s.prison?', tá preso':''}${s.job?', trabalha de '+jobName():''}${s.member?', é da facção':''}.\n\nÚltimas mensagens:\n${H.slice(-12).map(m=>`${m.r==='u'?s.name:m.n}: ${m.t}`).join('\n')}\n\nEscreve como o grupo reage à última mensagem de ${s.name}: de 1 a 5 mensagens, cada uma numa linha "Nome exato: mensagem". Nem todo mundo responde; uns respondem entre si, uns zoam, uns cobram, uns ficam de fora. Português informal de Recife, mensagens curtas de zap, cada um no seu jeito. ${glossarioParaRoteiro()} Ameaça ou briga é coisa do jogo: reagem dentro da história. Nunca dizem que são IA. Sem conteúdo sexual explícito.\nDepois uma linha ### e um JSON: {"rel":{"Nome":-3..3}} com quem mudou o sentimento por ${s.name}.`;
  let out='';try{const r=await sm(prompt,{modelTier:'quick',cache:false});out=(r&&r.text)||''}catch(e){_chatBusy=0;H.pop();toast('Não deu pra mandar agora');openSheet(()=>groupSheet(gid));return}
  _chatBusy=0;const J=parseTail(out);visTxt(out).split('\n').map(l=>l.trim()).filter(Boolean).slice(0,6).forEach(l=>{const i=l.indexOf(':');if(i>0&&i<40){const n=l.slice(0,i).replace(/\*/g,'').trim(),tx=l.slice(i+1).trim();if(tx)H.push({r:'n',n,t:tx,m:s.month})}});
  if(J.rel)for(const nm in J.rel){const x=refOfName(nm);if(x){const d=Math.max(-3,Math.min(3,Math.round(+J.rel[nm]||0)));if(d)x.p.rel=x.ref.startsWith('n:')?x.p.rel+d:clamp((x.p.rel||0)+d)}}
@@ -4008,8 +4009,8 @@ function fireStaff(id,quiet){const F=fab(),x=staffBy(id);if(!x)return;F.org[x.po
  else if(!quiet)log(`🚪 Demitiu ${x.n} (${pos}).`);save();if(!quiet)render()}
 function staffAct(id,a){const x=staffBy(id);if(!x)return;const k='fo'+id+a;
  if(a==='aum'){x.sal=Math.round(x.sal*1.25);x.loy=clamp(x.loy+15);log(`💰 Deu aumento pra ${x.n}.`)}
- if(a==='bonus'){if(once(k))return toast('Já deu bônus esse mês');const v=x.sal*3;if(avail()<v)return toast('Sem grana');payAny(v);mark(k);x.loy=clamp(x.loy+8);x.rel=clamp((x.rel||50)+5);log(`🎁 Bônus de ${fmt(v)} pra ${x.n}.`)}
- if(a==='inv'){if(x.hk)return;const v=P(30000);if(avail()<v)return toast('Sem grana');payAny(v);x.hk=1;log(`🔎 Investigou ${x.n}: honestidade ${x.hon}/100.`);if(x.hon<35)fabNews(`⚠️ ${sN(x.n)} tem ficha de quem já roubou patrão.`)}
+ if(a==='bonus'){if(once(k))return toast('Já deu bônus esse mês');const v=x.sal*3;if(avail()<v)return toast(liso());payAny(v);mark(k);x.loy=clamp(x.loy+8);x.rel=clamp((x.rel||50)+5);log(`🎁 Bônus de ${fmt(v)} pra ${x.n}.`)}
+ if(a==='inv'){if(x.hk)return;const v=P(30000);if(avail()<v)return toast(liso());payAny(v);x.hk=1;log(`🔎 Investigou ${x.n}: honestidade ${x.hon}/100.`);if(x.hon<35)fabNews(`⚠️ ${sN(x.n)} tem ficha de quem já roubou patrão.`)}
  if(a==='cobrar'){if(once(k))return;mark(k);x.loy=clamp(x.loy-6);x.sk=Math.min(10,x.sk+(Math.random()<.25?1:0));log(`🗣️ Cobrou resultado de ${x.n}.`)}
  save();openSheet(()=>staffSheet(id));render()}
 function staffSheet(id){const x=staffBy(id);if(!x)return'<div class="empty">Não trabalha mais contigo.</div>';const Po=POSTS[x.post];
@@ -4062,7 +4063,7 @@ function rvFight(r,decap){const T=fab().tier||0,n=Math.min(6,2+Math.floor(T/2));
  sheetFn=null;startCombat({title:decap?`💀 Atentado contra ${r.boss.n}`:`⚔️ Guerra contra ${r.n}`,lethal:1,enemies:en,intro:decap?`${r.boss.n} tá numa casa de praia com a segurança dele.`:`Tu foi atrás dos homens da ${r.n}.`,
   onWin:()=>{gainRep(decap?8:4);s.heat=clamp(s.heat+(decap?15:8));if(decap){const old=r.boss.n;r.down=s.month+ri(4,8);r.sc*=.35;r.agr=95;r.rel=-100;r.cartel=0;const g=Math.random()<.85?'m':'f',bn=pick(g==='m'?MN:FN);r.boss={n:`${bn} ${pick(g==='m'?APEL:APELF)}`,g,age:ri(25,50),face:mkFace('rb'+bn+Math.random(),{g,mo:2,brow:1,acc:['chain']})};log(`💀 ${old} caiu. A ${r.n} vai ficar meses desorganizada.`);fabNews(`💀 ${r.n} perdeu o chefe. ${r.boss.n} assumiu e jurou vingança.`);feed(`💀 Chefão do tráfico encontrado morto. ${r.n} em crise.`)}else{r.sc*=.8;r.agr=Math.min(100,r.agr+10);log(`⚔️ Tu bateu de frente com a ${r.n} e eles recuaram.`)}save();render()},
   onLose:()=>{r.agr=Math.min(100,r.agr+10);r.sc*=1.05}});drawEvent()}
-function rvAct(id,a){const F=fab(),r=rvBy(id);if(!r)return;const k='rv'+id+a;if(['espiar','guerra','sabotar','quimico','cartel','apagar'].includes(a)&&once(k))return toast('Já fez isso esse mês');const T=F.tier||0,cst=x=>P(x*(1+T*.8)),pay=v=>{if(avail()<v){toast('Sem grana');return false}payAny(v);return true};
+function rvAct(id,a){const F=fab(),r=rvBy(id);if(!r)return;const k='rv'+id+a;if(['espiar','guerra','sabotar','quimico','cartel','apagar'].includes(a)&&once(k))return toast('Já fez isso esse mês');const T=F.tier||0,cst=x=>P(x*(1+T*.8)),pay=v=>{if(avail()<v){toast(liso());return false}payAny(v);return true};
  if(a==='espiar'){if(!pay(cst(40000)))return;mark(k);r.intel=Math.min(100,(r.intel||0)+ri(25,45));log(`🕵️ Botou gente pra espionar a ${r.n}. Intel ${r.intel}%.`)}
  if(a==='guerra'){mark(k);r.war=s.month+3;F.myWar=s.month+3;r.rel=clamp(r.rel-25,-100);r.agr=Math.min(100,r.agr+8);log(`💸 Guerra de preço contra a ${r.n}: 3 meses vendendo mais barato pra roubar a clientela.`)}
  if(a==='sabotar'){if(!pay(cst(120000)))return;mark(k);const ok=Math.random()<.35+(r.intel||0)/250+skOf('seg')*.02;if(ok){r.sc*=.7;r.rel=clamp(r.rel-15,-100);log(`🧨 Sabotagem deu certo: a ${r.n} perdeu um lab.`);fabNews(`🧨 Tu derrubou um lab da ${r.n}.`)}else{r.rel=clamp(r.rel-30,-100);r.agr=Math.min(100,r.agr+15);s.heat=clamp(s.heat+8);log(`😬 A sabotagem na ${r.n} deu errado. Eles sabem que foi tu.`);if(Math.random()<.5){const id0=r.id;setTimeout(()=>{const x=s&&s.fab&&rvBy(id0);if(x)rivalStrike(x)},0)}}}
@@ -4126,13 +4127,13 @@ function sellFab(pid,where){const F=fab(),q=F.stock[pid]||0;if(!q)return;
  if(where==='dep'){addDep(pid,q,F.cost[pid]||0);F.stock[pid]=0;log(`📦 Mandou ${q}x ${prod(pid).n} pro depósito.`)}
  if(!F.stock[pid]){delete F.stock[pid];delete F.cost[pid]}save();render()}
 // ---------- ações de upgrade ----------
-function upLab(k){const F=fab(),L=F.labs[k];if(!L)return;const mx=ftier().max;if(L.lvl>=mx)return toast(`Como ${ftier().n}, teus labs vão até nível ${mx}. Sobe na hierarquia.`);const v=upCost(k);if(avail()<v)return toast('Sem grana');payAny(v);L.lvl++;log(`🏭 ${LABS[k].n} subiu pro nível ${L.lvl} (${fmtU(labCapX(k))} un./mês).`);save();render()}
-function upMod(k,m){const L=fab().labs[k];if(!L)return;L.mod=L.mod||{};if((L.mod[m]||0)>=10)return;const v=modCost(k,m);if(avail()<v)return toast('Sem grana');payAny(v);L.mod[m]=(L.mod[m]||0)+1;log(`${MODS[m].n.split(' ')[0]} ${LABS[k].n}: ${MODS[m].n.replace(/^\S+ /,'')} nível ${L.mod[m]}.`);save();render()}
+function upLab(k){const F=fab(),L=F.labs[k];if(!L)return;const mx=ftier().max;if(L.lvl>=mx)return toast(`Como ${ftier().n}, teus labs vão até nível ${mx}. Sobe na hierarquia.`);const v=upCost(k);if(avail()<v)return toast(liso());payAny(v);L.lvl++;log(`🏭 ${LABS[k].n} subiu pro nível ${L.lvl} (${fmtU(labCapX(k))} un./mês).`);save();render()}
+function upMod(k,m){const L=fab().labs[k];if(!L)return;L.mod=L.mod||{};if((L.mod[m]||0)>=10)return;const v=modCost(k,m);if(avail()<v)return toast(liso());payAny(v);L.mod[m]=(L.mod[m]||0)+1;log(`${MODS[m].n.split(' ')[0]} ${LABS[k].n}: ${MODS[m].n.replace(/^\S+ /,'')} nível ${L.mod[m]}.`);save();render()}
 function fabUp(k){const F=fab();
- if(k==='marca'){const lv=F.marca||0,c=P(150000*(lv+1)*Math.pow(1.6,Math.max(0,lv-3)));if(avail()<c)return toast('Sem grana');payAny(c);F.marca=lv+1;log(`🏷️ Tua marca subiu pro nível ${F.marca}: +8% no atacado.`)}
- if(k==='rede'){const lv=F.rede||0,c=redeCost(lv+1);if(avail()<c)return toast('Sem grana');payAny(c);F.rede=lv+1;log(`🛵 Rede de revenda nível ${F.rede}: vende até ${fmtU(redeCap(F.rede))} un./mês.`)}
+ if(k==='marca'){const lv=F.marca||0,c=P(150000*(lv+1)*Math.pow(1.6,Math.max(0,lv-3)));if(avail()<c)return toast(liso());payAny(c);F.marca=lv+1;log(`🏷️ Tua marca subiu pro nível ${F.marca}: +8% no atacado.`)}
+ if(k==='rede'){const lv=F.rede||0,c=redeCost(lv+1);if(avail()<c)return toast(liso());payAny(c);F.rede=lv+1;log(`🛵 Rede de revenda nível ${F.rede}: vende até ${fmtU(redeCap(F.rede))} un./mês.`)}
  save();render()}
-function fabTierUp(){const F=fab(),t=F.tier||0,N=FTIER[t+1];if(!N)return;if((F.vol||0)<N.vol)return toast('Ainda falta volume vendido');const c=P(N.c);if(avail()<c)return toast('Sem grana');payAny(c);F.tier=t+1;promoAnim({e:N.e,n:N.n});gainRep(8);log(`${N.e} Agora tu é ${N.n}! Mercado ${N.mk}x maior e labs até nível ${N.max>100?'∞':N.max}.`);feed(`${N.e} ${s.name} virou ${N.n.toLowerCase()}.`);fabNews(`${N.e} Subiu pra ${N.n}. Chegou concorrência de peso.`);
+function fabTierUp(){const F=fab(),t=F.tier||0,N=FTIER[t+1];if(!N)return;if((F.vol||0)<N.vol)return toast('Ainda falta volume vendido');const c=P(N.c);if(avail()<c)return toast(liso());payAny(c);F.tier=t+1;promoAnim({e:N.e,n:N.n});gainRep(8);log(`${N.e} Agora tu é ${N.n}! Mercado ${N.mk}x maior e labs até nível ${N.max>100?'∞':N.max}.`);feed(`${N.e} ${s.name} virou ${N.n.toLowerCase()}.`);fabNews(`${N.e} Subiu pra ${N.n}. Chegou concorrência de peso.`);
  for(let i=0;i<2;i++)F.riv.push(mkRival(F.tier));refreshCands();save();render()}
 // ---------- UI ----------
 let fsub='painel';
@@ -4256,7 +4257,7 @@ const EMPLAV=dados_negocios.EMPLAV;
 const empLavF=e=>EMPLAV[e.k]||.5;
 const empUp=e=>P(EMPT[e.k].c*.6*e.lvl*Math.pow(1.15,Math.max(0,e.lvl-5)));
 function empSet(id,f,v){const e=(s.emp||[]).find(x=>x.id===id);if(!e)return;
- if(f==='lvl'){if(e.lvl>=10)return;const c=empUp(e);if(avail()<c)return toast('Sem grana');payAny(c);e.lvl++;log(`🏗️ Expandiu ${EMPT[e.k].n} pro nível ${e.lvl}.`)}
+ if(f==='lvl'){if(e.lvl>=10)return;const c=empUp(e);if(avail()<c)return toast(liso());payAny(c);e.lvl++;log(`🏗️ Expandiu ${EMPT[e.k].n} pro nível ${e.lvl}.`)}
  else if(f==='gest'){e.gest=e.gest?0:1}else if(f==='sell'){const v=Math.round(P(EMPT[e.k].c)*(.7+.1*e.lvl));s.bk.conta+=v;bkTx('in',`🏷️ Venda ${EMPT[e.k].n}`,v);s.emp=s.emp.filter(x=>x!==e);log(`🏷️ Vendeu ${EMPT[e.k].n} por ${fmtK(v)}.`);sheetFn=null}
  else if((f==='mkt'&&MKT[v])||(f==='prc'&&PRC[v]))e[f]=v;save();render()}
 function empSheet(id){const e=(s.emp||[]).find(x=>x.id===id);if(!e)return'';const T=EMPT[e.k],L=e.last,mx=Math.max(1,...e.hist.map(Math.abs)),f=empFat(e);
@@ -4380,14 +4381,14 @@ function investTab(){gs();stk();const ivM=s.ivLast||0,tot=ivTot()+stkTot()+anjoT
  h+=`<div class="card"><h3>🚀 INVESTIDOR ANJO</h3><small>Botar grana em startup: a maioria quebra, algumas multiplicam por 10, 20, 40.</small>${(s.anjo||[]).map(a=>A(`${a.n}`,`${fmtK(a.v)} investido · resultado em ${Math.max(0,a.u-s.month)} meses`,'<small>⏳</small>')).join('')}${(s.anjoO||[]).map(o=>A(`${o.n}`,`${o.risk} · mínimo ${fmtK(o.min)}`,B('Investir',`anjoIn('${o.id}')`,s.bk.conta<o.min))).join('')}</div>`;
  h+=`<div class="card"><h3>🏘️ IMÓVEIS PRA ALUGAR</h3><small>Aluguel cai na conta todo mês e o imóvel valoriza (+${((s.propV||1)*100-100).toFixed(0)}% desde o começo). Também libera lavagem por compra e venda.</small>${PROPS.map(p=>{const n=s.props[p.k]||0,v=Math.round(P(p.c)*(s.propV||1));return A(`${p.e} ${p.n}${n?` ×${n}`:''}`,`${fmtK(v)} · aluga por ${fmt(P(p.rent))}/mês`,`<div class="row">${B('Conta',`buyProp('${p.k}','conta')`,s.bk.conta<v)}${B('Vivo',`buyProp('${p.k}','cash')`,s.cash<v,'alt')}${n?B('Vender',`sellProp('${p.k}')`,0,'alt'):''}</div>`)}).join('')}</div>`;
  return h}
-function lavTab(){const left=lavLeftAll();let h=`<div class="ghero lavh"><div class="gh-top"><span class="gh-badge">🧼 Lavagem</span><small>já lavou ${fmtK(s.lavT||0)} na vida</small></div><small>Dinheiro vivo (sujo)</small><div class="gh-big">${fmtK(s.cash)}</div><div class="gh-kpi"><div><small>Dá pra lavar esse mês</small><b>${fmtK(left)}</b></div><div><small>Investigação</small><b>${Math.round(s.pol.inv)}</b></div><div><small>Calor</small><b>${Math.round(s.heat)}</b></div></div></div>`;
+function lavTab(){const left=lavLeftAll();let h=`<div class="ghero lavh"><div class="gh-top"><span class="gh-badge">🧼 Lavagem</span><small>já lavou ${fmtK(s.lavT||0)} na vida</small></div><small>Dinheiro vivo (sujo)</small><div class="gh-big">${fmtK(s.cash)}</div><div class="gh-kpi"><div><small>Dá pra lavar esse mês</small><b>${fmtK(left)}</b></div><div><small>Investigação</small><b>${Math.round(s.pol.inv)}</b></div><div><small>Óleo</small><b>${Math.round(s.heat)}</b></div></div></div>`;
  h+=`<div class="card"><h3>🧭 CAMINHOS</h3>${LAVM.map(M=>{const ok=M.req(),cap=ok?M.cap():0,lf=ok?lavLeft2(M.k):0,used=lvU()[M.k]||0;return`<div class="lavm ${ok?'':'lock'}"><div class="nb"><b>${M.n}</b><small>${M.d}</small><small>Taxa ${pctS(M.fee())} · risco ${pctS(M.risk)}${ok&&isFinite(cap)?` · limite ${fmtK(cap)}/mês`:ok?' · sem limite':''}</small>${ok&&isFinite(cap)&&cap?`<div class="prog"><i style="width:${Math.min(100,used/cap*100)}%"></i></div>`:''}</div>${ok?B('Lavar',`lavar('${M.k}')`,s.cash<100||lf<100):`<small class="lk">🔒 ${M.rq}</small>`}</div>`}).join('')}</div>`;
  h+=`<div class="card"><h3>🔁 LAVAGEM AUTOMÁTICA ${s.autoLav?'✅':''}</h3><small>Todo mês pega uma parte do teu dinheiro vivo e passa pelos caminhos mais baratos primeiro.</small><div class="row" style="margin:8px 0">${B(s.autoLav?'Desligar':'Ligar','s.autoLav=!s.autoLav;save();render()',0,s.autoLav?'alt':'')}</div><div class="chips">${[.25,.5,.75,1].map(f=>`<button class="chipb ${(s.autoLavP||.5)===f?'on':''}" onclick="s.autoLavP=${f};save();render()">${f*100}% do vivo</button>`).join('')}<button class="chipb ${s.autoDol?'on':''}" onclick="s.autoDol=!s.autoDol;save();render()">💱 usar doleiro também</button></div></div>`;
  h+=contCard();
- h+=`<div class="card"><h3>🧹 ESFRIAR A POLÍCIA</h3><small>Calor ${Math.round(s.heat)} · Investigação ${Math.round(s.pol.inv)}${s.wanted>s.month?' · 🚨 foragido':''}</small>
+ h+=`<div class="card"><h3>🧹 ESFRIAR A POLÍCIA</h3><small>Óleo ${Math.round(s.heat)} · Investigação ${Math.round(s.pol.inv)}${s.wanted>s.month?' · 🚨 foragido':''}</small>
   ${A('⚖️ Advogado travar o inquérito',`-40 de investigação · ${fmtK(P(15000)+Math.round(s.pol.inv*P(600)))} · 1x a cada 3 meses`,B('Contratar',"fichaAct('adv')",(s.advCD||-9)>s.month-3||s.pol.inv<5))}
-  ${A('🎁 Ação social na comunidade',`-12 calor, +respeito · ${fmtK(P(8000))}`,B('Bancar',"fichaAct('social')",once('social'),'alt'))}
-  ${A('🫥 Ficar na moita esse mês','-25 calor, -8 investigação, -humor',B('Sumir',"fichaAct('sumir')",once('sumir2'),'alt'))}</div>`;
+  ${A('🎁 Ação social na comunidade',`-12 óleo, +respeito · ${fmtK(P(8000))}`,B('Bancar',"fichaAct('social')",once('social'),'alt'))}
+  ${A('🫥 Ficar na moita esse mês','-25 óleo, -8 investigação, -humor',B('Sumir',"fichaAct('sumir')",once('sumir2'),'alt'))}</div>`;
  return h}
 function contCard(){if(s.cont){const C=s.cont;return`<div class="card"><h3>🧾 ${ctW(C).teu==='tua'?'MINHA':'MEU'} ${ctW(C).cont.toUpperCase()}</h3><div class="candc" onclick="openSheet(ctSheet)">${face(C.face,44)}<div class="nb"><b>${esc(C.n)}</b><small>${C.rev||C.disc>=100?CTIPO[C.tipo].n:'perfil ❓'} · habilidade ${C.sk}/10 · ${fmtK(C.sal)}/mês</small><div class="prog" style="margin-top:4px"><i style="width:${C.disc}%"></i></div><small>Tu já sacou ${C.disc}% de quem ${ctW(C).ele} é</small></div><b>›</b></div></div>`}
  return`<div class="card"><h3>🧾 CONTRATAR CONTADOR</h3><small>Ele cuida das empresas, aumenta o quanto elas lavam, segura o COAF e resolve fiscalização. Mas tu só descobre com o tempo se ele é certinho, jeitoso ou contador do crime.</small>${ctCands().map(c=>`<div class="candc">${face(c.face,40)}<div class="nb"><b>${esc(c.n)}</b><small>${c.age} anos · habilidade ${c.sk}/10 · ${fmtK(c.sal)}/mês</small><small>📝 ${c.cv}</small></div>${B('Contratar',`ctHire('${c.id}')`)}</div>`).join('')}</div>`}
@@ -4549,7 +4550,7 @@ function header(){const td=totalDebt(),bump=lastCash!==null&&lastCash!==s.cash?(
  <div class="hbtns"><button class="alt ib" onclick="openSheet(saveSheet)">${pxIcon('save',18)}</button><button class="alt ib" onclick="go('diario')">${pxIcon('book',18)}</button><button class="alt ib" onclick="s.ui.compact=!s.ui.compact;render()">${C?'▾':'▴'}</button></div></div>
  ${C?`<div class="mini2"><span>${pxIcon('cash',14)} ${fmtH(s.cash)}</span><span>${pxIcon('heart',14)} ${Math.round(s.health)}</span><span>${pxIcon('star',14)} ${Math.round(s.rep)}</span><span>${pxIcon('flame',14)} ${Math.round(s.heat)}</span><span>${pxIcon('siren',14)} ${Math.round(s.pol.inv)}</span></div>`:`
  <div class="money2"><div class="mc ${bump}">${pxIcon('cash',22)}<div><small>Bolso</small><b style="color:#7dffb0">${fmtH(s.cash)}</b></div></div><div class="mc">${pxIcon('bank',22)}<div><small>Conta</small><b style="color:${s.bk.conta<0?'#ff8a8a':'#e9ecf3'}">${fmtH(s.bk.conta)}</b></div></div><div class="mc">${pxIcon('debt',22)}<div><small>Dívidas</small><b style="color:${td?'#ff8a8a':'#8b93a7'}">${fmtH(td)}</b></div></div></div>
- <div class="hmtr">${mt('heart',s.health,'#ff4d5e','Saúde',s.health<30)}${mt('smile',s.happy,'#3ddc84','Humor',s.happy<25)}${mt('star',s.rep,'#ffc93c','Respeito')}${mt('flame',s.heat,'#ff9f2e','Calor',s.heat>70)}${mt('siren',s.pol.inv,'#4da3ff','Polícia',s.pol.inv>70)}</div>
+ <div class="hmtr">${mt('heart',s.health,'#ff4d5e','Saúde',s.health<30)}${mt('smile',s.happy,'#3ddc84','Humor',s.happy<25)}${mt('star',s.rep,'#ffc93c','Respeito')}${mt('flame',s.heat,'#ff9f2e','Óleo',s.heat>70)}${mt('siren',s.pol.inv,'#4da3ff','Polícia',s.pol.inv>70)}</div>
  <div class="pills">${pills}</div>`}</div></div>`}
 function render(){
  if(typeof document==='undefined')return;

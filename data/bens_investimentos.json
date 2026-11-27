@@ -36,11 +36,11 @@
     {"k":"heli","cat":"🚤 Brinquedos","n":"Helicóptero","e":"🚁","c":4800000,"mt":0.008,"st":25,"ef":{"fuga":0.25,"pf":0.15},"u":"25% de escapar quando vierem te prender e -15% de chance da PF nos labs","max":1},
     {"k":"jato","cat":"🚤 Brinquedos","n":"Jatinho particular","e":"🛩️","c":22000000,"mt":0.006,"st":45,"ef":{"fuga":0.15,"exp":0.5,"expP":0.15,"happy":2},"u":"exporta direto: +15% no preço, -50% de risco e +15% de fuga","max":1},
     {"k":"cobertura","cat":"🏙️ Imóveis de luxo","n":"Cobertura em Boa Viagem","e":"🏙️","c":3500000,"mt":0.003,"st":18,"ef":{"happy":2,"parRel":1},"u":"+humor, parceira mais feliz e valoriza ~0,4%/mês","val":0.004},
-    {"k":"fazenda","cat":"🏙️ Imóveis de luxo","n":"Fazenda no Agreste","e":"🐄","c":6000000,"mt":0.004,"st":15,"ef":{"heat":3},"u":"refúgio: -3 de calor/mês e lava até R$ 1,5 mi/mês na safra","val":0.003},
-    {"k":"ilha","cat":"🏙️ Imóveis de luxo","n":"Ilha particular","e":"🏝️","c":60000000,"mt":0.003,"st":60,"ef":{"heat":6,"inv":3,"happy":3},"u":"esconderijo perfeito: -6 de calor e -3 de investigação/mês","val":0.003,"max":1},
+    {"k":"fazenda","cat":"🏙️ Imóveis de luxo","n":"Fazenda no Agreste","e":"🐄","c":6000000,"mt":0.004,"st":15,"ef":{"heat":3},"u":"refúgio: -3 de óleo/mês e lava até R$ 1,5 mi/mês na safra","val":0.003},
+    {"k":"ilha","cat":"🏙️ Imóveis de luxo","n":"Ilha particular","e":"🏝️","c":60000000,"mt":0.003,"st":60,"ef":{"heat":6,"inv":3,"happy":3},"u":"esconderijo perfeito: -6 de óleo e -3 de investigação/mês","val":0.003,"max":1},
     {"k":"arte","cat":"🖼️ Investimento de status","n":"Quadro de artista famoso","e":"🖼️","c":2000000,"st":10,"ef":{},"u":"valoriza (oscila bastante) e libera lavagem por leilão","val":0.008,"vol":0.045},
     {"k":"vinho","cat":"🖼️ Investimento de status","n":"Adega de vinhos raros","e":"🍷","c":500000,"st":5,"ef":{"happy":1},"u":"valoriza ~0,6%/mês e dá humor","val":0.006,"vol":0.01,"max":1},
-    {"k":"radio","cat":"📡 Influência","n":"Rádio comunitária","e":"📻","c":8000000,"mt":0.01,"st":20,"ef":{"heat":3,"rep":0.6},"u":"tu controla a narrativa: -3 de calor e +respeito todo mês","max":1},
+    {"k":"radio","cat":"📡 Influência","n":"Rádio comunitária","e":"📻","c":8000000,"mt":0.01,"st":20,"ef":{"heat":3,"rep":0.6},"u":"tu controla a narrativa: -3 de óleo e +respeito todo mês","max":1},
     {"k":"vereador","cat":"📡 Influência","n":"Bancar campanha de vereador","e":"🗳️","c":5000000,"st":10,"ef":{"inv":2},"u":"o vereador te deve favor: -2 de investigação/mês","max":3},
     {"k":"clube","cat":"📡 Influência","n":"Time de futebol","e":"⚽","c":80000000,"mt":0.012,"st":80,"ef":{"rep":1.5,"happy":2},"u":"+respeito todo mês e lava até R$ 12 mi/mês em transferências","max":1}
   ],
@@ -48,7 +48,7 @@
   "STATUS": [
     [0,"🚶 Zé ninguém"],
     [15,"🧢 Emergente"],
-    [40,"💸 Ostentação"],
+    [40,"💸 Estribado"],
     [90,"💼 Patrão"],
     [180,"💎 Magnata"],
     [320,"👑 Lenda viva"]

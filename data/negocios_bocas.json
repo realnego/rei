@@ -23,7 +23,7 @@
   "HUP": {
     "cofre": {"n":"🔒 Cofre escondido","d":"+50% de esconderijo, polícia acha menos","c":12000},
     "cam": {"n":"📹 Câmeras e olheiro","d":"-50% de chance de batida em casa","c":8000},
-    "seg": {"n":"🕶️ Segurança na porta","d":"-calor e ninguém te pega em casa","c":20000,"m":3500},
+    "seg": {"n":"🕶️ Segurança na porta","d":"-óleo e ninguém te pega em casa","c":20000,"m":3500},
     "lazer": {"n":"🏊 Piscina e churrasqueira","d":"+humor todo mês","c":35000,"own":1},
     "blind": {"n":"🛡️ Portão blindado","d":"operação da polícia demora mais pra entrar (+fuga)","c":30000,"own":1}
   },
@@ -91,7 +91,7 @@
   "MODS": {
     "auto": {"n":"⚙️ Automação","d":"+12% de produção"},
     "pur": {"n":"💎 Pureza","d":"+4% no preço"},
-    "emb": {"n":"📦 Embalagem e disfarce","d":"-12% de calor"},
+    "emb": {"n":"📦 Embalagem e disfarce","d":"-12% de óleo"},
     "cam": {"n":"🕳️ Camuflagem","d":"-15% de chance da PF"}
   },
   "RIVN": ["Os Irmãos Calado","Família Brandão","Conexão Suape","Cartel do Agreste","Grupo Malvinas","Os Paraibanos","Turma do Cais","Firma do Galego Véio","Clã Monteiro","Conexão Bolívia","Os Baianos","Máfia do Sertão","Consórcio Atlântico","Rede Fortaleza","Os Potiguares","Firma do Capibaribe"],

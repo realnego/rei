@@ -22,9 +22,9 @@
   },
   "MATES": ["Joana","Rafa","Dudu","Carla","Wesley","Priscila","Neto","Bia","Juninho","Tati","Jefferson","Kelly"],
   "PERKS": {
-    "pm": ["🔫 Porte funcional: anda armado sem rodar","🧊 Calor esfria 2x mais rápido","🪪 Mostra a funcional na blitz","🚔 Avisado de toda operação nas tuas bocas","🎯 Operações valem promoção e bônus"],
-    "gm": ["🔫 Porte funcional","🧊 Calor esfria 1,5x mais rápido","🪪 Mostra a funcional na blitz"],
-    "vigilante": ["🔫 Porte em serviço (calibre .38/9mm)","🧊 Calor esfria um pouco mais"],
+    "pm": ["🔫 Porte funcional: anda armado sem rodar","🧊 Óleo esfria 2x mais rápido","🪪 Mostra a funcional na blitz","🚔 Avisado de toda operação nas tuas bocas","🎯 Operações valem promoção e bônus"],
+    "gm": ["🔫 Porte funcional","🧊 Óleo esfria 1,5x mais rápido","🪪 Mostra a funcional na blitz"],
+    "vigilante": ["🔫 Porte em serviço (calibre .38/9mm)","🧊 Óleo esfria um pouco mais"],
     "segvip": ["🔫 Porte em serviço","💪 +10 de força nas tretas"],
     "advogado": ["⚖️ Se rodar, pena -40%","🛡️ Teus representantes seguram mais a bronca"],
     "medico": ["🏥 Hospital de graça e recupera mais","🩹 Kit médico pela metade do preço"],

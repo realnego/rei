@@ -1,0 +1,30 @@
+{
+  "glossario": {
+    "liso": "sem grana",
+    "estribado": "cheio de grana",
+    "boy": "rapaz, parceiro",
+    "visse": "viu? (no fim da frase)",
+    "oxe": "espanto",
+    "massa": "muito bom",
+    "galeroso": "encrenqueiro de rua",
+    "lombra": "o efeito da droga",
+    "levar gaia": "ser traído",
+    "pirangueiro": "pão-duro",
+    "aperreado": "preocupado, agoniado",
+    "se lascar": "se dar mal",
+    "gerar": "traficar, fazer a mercadoria girar",
+    "comédia": "vacilão, gente que ninguém leva a sério",
+    "bicho paia / macho paia": "cara fraco, sem graça",
+    "fuleiro": "fajuto, de quinta",
+    "aí dentro": "fechou, beleza",
+    "excama": null
+  },
+  "sem_grana": ["Tá liso, boy.", "Tô liso, visse?", "Oxe, tá liso!", "Sem grana: tá liso."],
+  "reacao_boa": ["massa, visse!", "aí dentro, boy", "oxe, que massa"],
+  "reacao_ruim": ["oxe, que comédia", "tá paia, boy", "deixa de ser fuleiro"],
+  "personalidades": {
+    "🪙 Pirangueiro": "não racha nem a coxinha",
+    "🌀 Galeroso": "vive arrumando confusão na rua",
+    "🤡 Comédia": "ninguém leva a sério"
+  }
+}
