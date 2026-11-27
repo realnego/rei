@@ -57,6 +57,27 @@ describe('aparenciaDe', () => {
   });
 });
 
+describe('roupa do jogador', () => {
+  const roupa = { topo: { tipo: 'camiseta', cor: '#b6e23a' }, calcado: { tipo: 'molinha', cor: '#1d1d22', sola: '#1d1d22' }, relogio: '#2f8a4f' };
+  it('o que está vestido manda na aparência, e o que não está fica de fora', () => {
+    const a = aparenciaDe({ ...rapaz, acc: ['cap'], roupa });
+    expect(a.topo).toEqual(roupa.topo);
+    expect(a.calcado.tipo).toBe('molinha');
+    expect(a.relogio).toBe('#2f8a4f');
+    expect(a.chapeu).toBeNull();
+    expect(a.baixo.tipo).toBe('bermuda');
+  });
+
+  it('a roupa não muda o rosto', () => {
+    const a = aparenciaDe(rapaz), b = aparenciaDe({ ...rapaz, roupa });
+    expect([b.pele, b.cabelo, b.olhos, b.boca]).toEqual([a.pele, a.cabelo, a.olhos, a.boca]);
+  });
+
+  it('na cadeia vale o uniforme listrado, não a roupa', () => {
+    expect(aparenciaDe({ ...rapaz, acc: ['stripes'], roupa }).topo.tipo).toBe('listrado');
+  });
+});
+
 describe('idadeVisual', () => {
   it('criança abaixo de 15, velho pelo rosto ou depois dos 60, adulto depois dos 35', () => {
     expect(idadeVisual({ kidA: 14 })).toBe('crianca');

@@ -115,7 +115,8 @@ export function aparenciaDe(f: RostoDoJogo): Aparencia {
     piscando: false,
     semente,
   };
-  return f.roupa && typeof f.roupa === 'object' ? vestida(a, f.roupa as Roupa, acc) : a;
+  // na cadeia vale o uniforme: a roupa do jogador fica guardada
+  return f.roupa && typeof f.roupa === 'object' && !acc.has('stripes') ? vestida(a, f.roupa as Roupa, acc) : a;
 }
 
 /** A roupa que o jogador escolheu (src/game/equipamento.ts → visualDe): manda em tudo o que veste. */

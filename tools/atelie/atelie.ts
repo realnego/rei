@@ -77,3 +77,18 @@ if (new URLSearchParams(location.search).get('roupas')) {
     fig.append(corpo, cap); area.append(fig);
   });
 }
+
+// ?icones=1: todos os ícones do catálogo e os itens da mochila
+import { iconeURL } from '../../src/arte/icones';
+import { ITENS } from '../../src/game/equipamento';
+if (new URLSearchParams(location.search).get('icones')) {
+  area.innerHTML = '';
+  area.style.background = '#cfccc4'; area.style.padding = '12px'; area.style.gap = '6px';
+  const extras = [{ forma: 'mochila', cor: '#2b4a7a' }, { forma: 'colete', cor: '#3b4a3a' }, { forma: 'kit', cor: '#fff' }, { forma: 'granada', cor: '#4f5d3a' }, { forma: 'caixa', cor: '#c9a26c' }];
+  for (const [ic, nome, marca] of [...ITENS.map(i => [i.icone, i.nome, i.marca] as const), ...extras.map(e => [e, e.forma, ''] as const)]) {
+    const f = document.createElement('figure'); f.style.width = '84px'; f.style.textAlign = 'center';
+    const im = new Image(); im.src = iconeURL(ic, marca); im.width = 72; im.height = 72;
+    const c = document.createElement('figcaption'); c.textContent = nome; c.style.fontSize = '9px'; c.style.color = '#222';
+    f.append(im, c); area.append(f);
+  }
+}

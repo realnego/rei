@@ -8,6 +8,7 @@ import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogad
 import { pessoaURL } from './arte/desenho/jogo';
 import { liso, glossarioParaRoteiro } from './game/girias';
 import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoMensal, oleoAoVestir, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA } from './game/equipamento';
+import { telaEquipamento, selecionar, abrirAba } from './ui/equipamento';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
 import dados_armas_combate from '../data/armas_combate.json';
 import dados_arte from '../data/arte_pixel.json';
@@ -1399,7 +1400,7 @@ function tabRua(){
  h+=`<div class="card"><h3>🎯 MISSÕES</h3>`;
  if(!s.missions.length)h+='<small>Nenhuma missão agora. Aparecem novas todo mês.</small>';
  s.missions.forEach(m=>{const M=MISSIONS[m.k],ok=m.i===s.place;h+=A(`${M.t}${M.lethal?' ☠️':''} · ${missDiff(M)}`,`${M.d(PLACES[m.i].n)} ${m.cash?fmt(m.cash):''} ${M.extra?'· '+M.extra:''} · +${M.rep} respeito · até ${MESES[m.until%12]}`,ok?B('Executar',`doMission(${m.id})`,0,'red'):B(`📍 Ver`,`go('mapa');openBairro(${m.i})`,0,'alt'))});
- h+=`</div>`;}if(R==='arsenal'){h+=`<div class="card"><h3>🎒 INVENTÁRIO</h3><div class="row" style="margin-bottom:8px">${B('🎒 Abrir inventário completo',"invTab='mochila';openSheet(estoqueSheet)")}${B('🔫 Armas',"invTab='armas';openSheet(estoqueSheet)",0,'alt')}</div>`;
+ h+=`</div>`;}if(R==='arsenal'){h+=`<div class="card"><h3>🎒 INVENTÁRIO</h3><div class="row" style="margin-bottom:8px">${B('🎒 Equipamento e mochila',"openSheet(eqSheet)")}${B('📦 Mercadoria',"invTab='mochila';openSheet(estoqueSheet)",0,'alt')}${B('🔫 Armas',"invTab='armas';openSheet(estoqueSheet)",0,'alt')}</div>`;
  const wc={};s.arsenal.forEach(i=>wc[i]=(wc[i]||0)+1);const vc={};s.vestInv.forEach(l=>vc[l]=(vc[l]||0)+1);
  h+=`<small>Na mão: <b>${WEAP[s.weapon].e} ${WEAP[s.weapon].n}</b> · Vestindo: <b>${VESTS[s.vest].n}</b>. Toque pra equipar. Dê itens pra equipe na ficha de cada um (aba Rua → Equipe).</small>
  <div class="inv-grid"><div class="inv-it ${!s.weapon?'on':''}" onclick="equipWeapon(0)"><span>✊</span><b>Desarmado</b>menos risco</div>${Object.keys(wc).sort((a,b)=>a-b).map(i=>`<div class="inv-it" onclick="equipWeapon(${i})"><i>×${wc[i]}</i><span>${WEAP[i].e}</span><b>${WEAP[i].n}</b>guardada</div>`).join('')}${s.weapon?`<div class="inv-it on"><span>${WEAP[s.weapon].e}</span><b>${WEAP[s.weapon].n}</b>na mão</div>`:''}</div>
@@ -4544,7 +4545,7 @@ const fmtH=v=>Math.abs(v)>=1e6?fmtK(v):fmt(v);
 function header(){const td=totalDebt(),bump=lastCash!==null&&lastCash!==s.cash?(s.cash>lastCash?'up':'down'):'';lastCash=s.cash;
  const mt=(ic,v,c,l,w)=>{const n=Math.round(clamp(v));return`<div class="mtr ${w?'warn':''}" title="${l}">${pxIcon(ic,20)}<div class="mtv"><b>${n}</b><small>${l}</small><div class="mbar" style="--c:${c}"><i style="width:${n}%"></i></div></div></div>`};
  const wp=s.weapon?`${wIcon(s.weapon,32)} ${WEAP[s.weapon].n}`:'✊ Desarmado';
- const pills=[`<span class="pill" onclick="invTab='mochila';openSheet(estoqueSheet)" style="cursor:pointer">${pxIcon('bag',14)} ${invCount()}/${cap()}</span>`,`<span class="pill">${wp}</span>`,`<span class="pill">${car()?`${car().e} ${car().n}`:'🚶 A pé'}</span>`,s.job?`<span class="pill">${pxIcon('brief',14)} ${jobName()}</span>`:'',s.crew.length?`<span class="pill">👥 ${s.crew.length}</span>`:'',s.bocas.length?`<span class="pill">🏪 ${s.bocas.length}</span>`:'',s.clients?`<span class="pill">📱 ${s.clients}</span>`:'',s.edu.cur?`<span class="pill">📚 ${s.edu.cur.n}</span>`:'',s.wanted>s.month?'<span class="pill hot">🚨 FORAGIDO</span>':'',s.prison?'<span class="pill hot">⛓️ PRESO</span>':''].filter(Boolean).join('');
+ const pills=[`<span class="pill" onclick="openSheet(eqSheet)" style="cursor:pointer">${pxIcon('bag',14)} ${invCount()}/${cap()}</span>`,`<span class="pill" onclick="openSheet(eqSheet)" style="cursor:pointer">${wp}</span>`,`<span class="pill">${car()?`${car().e} ${car().n}`:'🚶 A pé'}</span>`,s.job?`<span class="pill">${pxIcon('brief',14)} ${jobName()}</span>`:'',s.crew.length?`<span class="pill">👥 ${s.crew.length}</span>`:'',s.bocas.length?`<span class="pill">🏪 ${s.bocas.length}</span>`:'',s.clients?`<span class="pill">📱 ${s.clients}</span>`:'',s.edu.cur?`<span class="pill">📚 ${s.edu.cur.n}</span>`:'',s.wanted>s.month?'<span class="pill hot">🚨 FORAGIDO</span>':'',s.prison?'<span class="pill hot">⛓️ PRESO</span>':''].filter(Boolean).join('');
  const C=s.ui.compact;
  return`<div class="top"><div class="in hud ${C?'compact':''}">
  <div class="hdr2"><div class="pav">${face(myFace(),54,'ring')}<span class="lvl">${Math.floor(s.rep)}</span></div><div class="who2"><b>${esc(s.name)} ${esc(s.sn)}</b><span class="rank">${rankRua()}</span><small>${s.age} anos · ${dateStr()} · ${s.prison?s.prison.place:pl().n}</small></div>
@@ -5202,7 +5203,7 @@ function aplicarArte(){
 // O guarda-roupa do jogador: quem não tem (save antigo, vida nova) ganha as peças iniciais. A
 // aparência do jogador (s.face.roupa) acompanha o que está vestido.
 function roupaVisual(){if(s&&s.face&&s.roupa)s.face.roupa=visualDe(s.roupa)}
-function garantirRoupa(){if(!s||s.roupa)return;s.roupa=guardaRoupaInicial();roupaVisual()}
+function garantirRoupa(){if(!s||s.roupa)return;s.roupa=guardaRoupaInicial();roupaVisual();save()}
 {const _rg=render;render=function(){try{garantirRoupa()}catch(e){}return _rg.apply(this,arguments)}}
 // roupa de marca soma óleo todo mês (Ciclone, Senway)
 {const _mo=monthTick;monthTick=function(prison){const r=_mo.apply(this,arguments);try{if(s&&s.roupa&&!prison){const o=oleoMensal(s.roupa);if(o)s.heat=clamp(s.heat+o)}}catch(e){}return r}}
@@ -5212,6 +5213,25 @@ function vestirPeca(id){if(!s.roupa)return;const antes=s.roupa.veste;s.roupa=ves
 function tirarPeca(slot){if(!s.roupa)return;s.roupa=tirar(s.roupa,slot);roupaVisual();save();render();drawEvent()}
 function comprarPeca(id){const i=itemRoupa(id);if(!i||!s.roupa)return;if(s.roupa.tem.includes(id))return toast('Tu já tem essa');const v=P(i.preco);if(avail()<v)return toast(liso());payAny(v);s.roupa=guardar(s.roupa,id);log(`🛍️ Comprou: ${i.nome}${MARCAS_ROUPA[i.marca]&&i.marca!=='sem'?' ('+MARCAS_ROUPA[i.marca].nome+')':''}.`);vestirPeca(id);toast('🛍️ Comprou e já tá vestindo')}
 function venderPeca(id){const i=itemRoupa(id);if(!i||!s.roupa||!s.roupa.tem.includes(id))return;const v=Math.round(P(i.preco)*.35);s.cash+=v;s.roupa=desfazer(s.roupa,id);roupaVisual();log(`💸 Vendeu ${i.nome} por ${fmt(v)}.`);save();render();drawEvent()}
+// a tela de equipamento e mochila (src/ui/equipamento.ts)
+function dadosEquip(){const f=myFace(),wc={},vc={};s.arsenal.forEach(i=>wc[i]=(wc[i]||0)+1);s.vestInv.forEach(l=>vc[l]=(vc[l]||0)+1);const b=s.bag||0;
+ return{nome:`${s.name} ${s.sn||''}`.trim(),idade:s.age,ano:2026+Math.floor(s.month/12),classe:rankRua(),cidade:s.prison?s.prison.place:pl().n,
+  saude:s.health,humor:s.happy,respeito:s.rep,forca:s.str||5,estudo:eduLevel(),roupa:s.roupa,dinheiro:avail(),
+  corpoURL:pxURL(f,'b'),retratoURL:pxURL(f,'p'),
+  arma:s.weapon?{i:s.weapon,nome:WEAP[s.weapon].n,icone:wIcon(s.weapon,56)}:null,
+  armas:Object.keys(wc).map(i=>({i:+i,nome:WEAP[i].n,icone:wIcon(+i,56),n:wc[i]})),
+  colete:s.vest?{i:s.vest,nome:VESTS[s.vest].n,r:VESTS[s.vest].r}:null,
+  coletes:Object.keys(vc).map(l=>({i:+l,nome:VESTS[l].n,r:VESTS[l].r,n:vc[l]})),
+  mochila:{i:b,nome:BAGS[b].n,cap:BAGS[b].cap},
+  mochilas:BAGS.map((g,k)=>({i:k,nome:g.n,cap:g.cap,preco:P(g.c),rep:g.rep,tem:b>=k,pode:s.cash>=P(g.c)&&s.rep>=g.rep})).slice(1),
+  coletesLoja:VESTS.map((v,k)=>({i:k,nome:v.n,r:v.r,preco:P(v.c),rep:v.rep||0,pode:s.cash>=P(v.c)&&s.rep>=(v.rep||0)})).slice(1),
+  kits:s.items.kit||0,granadas:s.items.gran||0,carga:`${invCount()}/${cap()}`,preco:P,fmt}}
+function eqSheet(){garantirRoupa();return telaEquipamento(dadosEquip())}
+function eqxSel(v){selecionar(v);drawEvent()}
+function eqxAba(a,k){abrirAba(a,k);drawEvent()}
+// equipar, comprar mochila e colete com a tela aberta: ela se redesenha
+for(const nome of ['equipWeapon','equipVest','buyBag','buyVest']){const velho=window[nome];if(typeof velho==='function')window[nome]=function(){const r=velho.apply(this,arguments);if(sheetFn===eqSheet)drawEvent();return r}}
+Object.assign(window,{eqSheet,eqxSel,eqxAba,vestirPeca,tirarPeca,comprarPeca,venderPeca});
 {const _na=newAmante;newAmante=function(c){if(!c)return toast('Essa pessoa não tá mais na tua lista');return _na.apply(this,arguments)}}
 
 // ===== v23: CARTEIRA COM O CONTADOR — tu deixa o dinheiro, ele investe e te mostra o retorno =====
