@@ -33,6 +33,10 @@ Campos curtos que se repetem nas tabelas herdadas:
 | Arquivo | O que tem |
 |---|---|
 | `economia_regras.json` | inflação ao mês, juros do banco por score, consignado e habitacional, faixas do INSS, custo de vida, títulos do fim da vida (lido por `src/game/economia.ts`) |
+| `equipamentos.json` | roupas e acessórios (lido por `src/game/equipamento.ts`): `slots` (lugar no corpo e `ancora`, o ponto do corpo no quadro, de 0 a 1), `marcas` (`estilo_extra` por peça; `oleo` por peça por mês: só Ciclone e Senway), `itens` (`preco` em reais de jan/2026, `estilo`, `oleo` extra, `visual` = o que muda no boneco, `icone` = forma e cores do ícone), `inicial` (o que se ganha ao começar), `estilo_respeito_divisor` (respeito ganho × 1 + estilo ÷ isso), `estilo_role_divisor` (interesse a mais no rolê = estilo ÷ isso), `oleo_ao_vestir_marca` (óleo na hora de vestir marca da polícia) |
+| `arte_visual.json` | pesos de cabelo, roupa e calçado por sexo e idade, e as paletas de cor do desenhista de pessoas (lido por `src/arte/desenho/aparencia.ts`) |
+| `arte_personagens.json` | imagens prontas de personagens (vazio por enquanto; `tools/importar-arte.mjs` registra) |
+| `girias.json` | glossário das gírias do Recife que os NPCs do Claude recebem (`null` = ainda sem significado, fica de fora) e as frases em rodízio (lido por `src/game/girias.ts`) |
 | `cidade_mapa.json` | meses, bairros (`PLACES`: `n` nome, `dg` perigo, `pol` polícia, `pm` multiplicador de preço, `party` tem festa, `g` facção dona no início, `x`/`y` no mapa), ligações do mapa, pontos de referência, meios de transporte e viagens, desenho do mapa pixelado |
 | `mercado_produtos.json` | produtos e preços, clientes, mensagens do zap, mochilas, produto de cada facção, marketing e faixas de preço |
 | `negocios_bocas.json` | níveis e melhorias da boca, papéis e traços da equipe, laboratório e funcionários, empresas e lavagem, contador, ações de venda e contenção, rivais |
