@@ -64,8 +64,14 @@ if (new URLSearchParams(location.search).get('roupas')) {
     ['corta-vento', ['camiseta_branca', 'cortavento_azul', 'jeans_largo', 'tenis_branco', 'corrente_prata']],
     ['puffer + pochete', ['camiseta_senway', 'puffer_preta', 'moletom_faixa', 'molinha', 'bone_preto', 'pochete_senway']],
     ['regata 23', ['regata_basquete', 'short_basquete', 'cano_alto_branco', 'oculos_quadrado', 'anel_prata']],
+    ['tudo Ciclone', ['camiseta_ciclone_azul', 'calca_ciclone', 'runner_ciclone', 'bone_ciclone', 'corrente_ouro_pesada']],
+    ['SemWay verde', ['camiseta_semway_verde', 'moletom_semway_verde', 'cano_semway', 'bucket_semway', 'corrente_prata_grossa']],
+    ['Mike preto', ['camiseta_mike_preta', 'bermuda_mike', 'runner_mike', 'bone_mike_vermelho', 'corrente_ouro_fina']],
+    ['moletom SemWay', ['camiseta_branca', 'moletom_semway', 'jeans_largo', 'tenis_branco', 'corrente_ouro_grossa']],
+    ['puffer Ciclone', ['camiseta_semway_branca', 'puffer_vermelha', 'bermuda_ciclone', 'molinha', 'touca_mike']],
+    ['Mike esporte', ['regata_mike', 'short_basquete', 'cano_alto_branco', 'bone_mike_branco', 'corrente_prata_fina']],
   ];
-  const peles = [3, 4, 1, 2, 5, 3, 4, 2, 1, 3, 4, 2];
+  const peles = [3, 4, 1, 2, 5, 3, 4, 2, 1, 3, 4, 2, 4, 2, 5, 1, 3, 4];
   looks.forEach(([nome, ids, tira], k) => {
     let g = guardaRoupaInicial();
     for (const id of ids) g = vestir(guardar(g, id), id);
@@ -91,4 +97,25 @@ if (new URLSearchParams(location.search).get('icones')) {
     const c = document.createElement('figcaption'); c.textContent = nome; c.style.fontSize = '9px'; c.style.color = '#222';
     f.append(im, c); area.append(f);
   }
+}
+
+// ?chapeus=1: cada cabelo com cada chapéu (para achar cabelo vazando do chapéu)
+import { aparenciaDe } from '../../src/arte/desenho/aparencia';
+import { desenharPessoa, quadroRetrato } from '../../src/arte/desenho/pessoa';
+if (new URLSearchParams(location.search).get('chapeus')) {
+  area.innerHTML = '';
+  const estilos = ['franja', 'raspado', 'black', 'twists', 'nago', 'careca', 'lateral', 'longo', 'cacheado', 'trancas', 'coque', 'chanel'];
+  const chapeus: (null | { tipo: string; cor: string; cor2?: string })[] = [null, { tipo: 'bone', cor: '#1b1b20' }, { tipo: 'bucket', cor: '#2b4fa8' }, { tipo: 'touca_listrada', cor: '#ecebe6', cor2: '#1d1d22' }, { tipo: 'bandana', cor: '#c93a3a' }];
+  const tabela = document.createElement('div');
+  tabela.style.cssText = 'display:grid;grid-template-columns:repeat(5,72px);gap:4px';
+  for (const e of estilos) for (const c of chapeus) {
+    const f: RostoDoJogo = { g: ['longo', 'cacheado', 'trancas', 'coque', 'chanel'].includes(e) ? 'f' : 'm', sk: 3, hc: 0, mo: 0, acc: [], sh: 1, bg: 2,
+      roupa: { topo: { tipo: 'camiseta', cor: '#2b5fa8' }, baixo: { tipo: 'calca', cor: '#2b3a66' }, calcado: { tipo: 'tenis', cor: '#f0efe9', sola: '#eeeae2' }, ...(c ? { chapeu: c } : {}) } };
+    const ap = { ...aparenciaDe(f), cabelo: { estilo: e as never, cor: '#1b1a20' } };
+    const d = desenharPessoa(ap), q = quadroRetrato(ap), cv = document.createElement('canvas'); cv.width = 96; cv.height = 224; cv.getContext('2d')!.putImageData(d, 0, 0);
+    const im = document.createElement('canvas'); im.width = 48; im.height = 48; im.getContext('2d')!.drawImage(cv, q.x, q.y, q.lado, q.lado, 0, 0, 48, 48);
+    im.style.cssText = 'width:72px;height:72px;image-rendering:pixelated;background:#3a3f52';
+    tabela.append(im);
+  }
+  area.append(tabela);
 }

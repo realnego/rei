@@ -2,8 +2,20 @@
 // preto grosso, cor chapada, uma faixa de sombra e um brilho. Desenho liso, não pixelizado.
 // Coordenadas de 0 a 100, desenhadas num canvas de 128×128 (nítido em tela de celular).
 import { alfa, curva, dentro, elipse, faixa, misturar, rampa, type Forma, type Ponto } from './desenho/pincel';
+import { logoMarca } from './desenho/pessoa';
 
-export interface Icone { forma: string; cor: string; cor2?: string; padrao?: string }
+/** `logo` = cor do símbolo da marca (só nas peças de marca); `espessura` = grossura da corrente. */
+export interface Icone { forma: string; cor: string; cor2?: string; padrao?: string; logo?: string; espessura?: string }
+
+/** Onde vai o símbolo da marca em cada forma (no espaço 0–100 do ícone) e o tamanho. */
+const LUGAR_LOGO: Record<string, [number, number, number]> = {
+  camiseta: [50, 46, 0.85], camisa_time: [50, 46, 0.8], regata: [50, 52, 0.8], camisa: [36, 40, 0.6],
+  moletom: [50, 50, 0.85], jaqueta: [34, 40, 0.6], puffer: [36, 40, 0.65],
+  calca: [36, 34, 0.6], bermuda: [36, 40, 0.65],
+  tenis: [56, 66, 0.55], cano: [56, 62, 0.55], runner: [56, 66, 0.55], molinha: [56, 66, 0.55], chinelo: [44, 62, 0.5],
+  bone: [34, 40, 0.6], bucket: [50, 40, 0.6], touca: [50, 52, 0.6], bandana: [50, 40, 0.55],
+  bolsa: [50, 60, 0.6], pochete: [50, 60, 0.6], mochila: [50, 56, 0.7],
+};
 
 const TAM = 128, K = TAM / 100, CONTORNO = '#1f1a1d';
 const cache = new Map<string, string>();
@@ -30,13 +42,8 @@ function listras(x: Ctx, a: string, b: string, alt: number, vertical = false): C
 
 function logo(x: Ctx, marca: string | undefined, cor: string, cx: number, cy: number, s = 1): void {
   x.save(); x.translate(cx, cy); x.scale(s, s);
-  if (marca === 'senway') {
-    x.font = 'bold 13px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.lineWidth = 3; x.strokeStyle = CONTORNO; x.strokeText('MU', 0, 0); x.fillStyle = cor; x.fillText('MU', 0, 0);
-  } else if (marca === 'ciclone') {
-    x.lineWidth = 3; x.strokeStyle = cor; x.beginPath();
-    for (let t = 0; t < 4 * Math.PI; t += 0.2) { const r = 1 + t * 1.1; x.lineTo(Math.cos(t) * r, Math.sin(t) * r * 0.8); }
-    x.stroke();
+  if (marca === 'ciclone' || marca === 'semway' || marca === 'mike') {
+    logoMarca(x, { marca, cor }, 0, 0, 0.5);
   } else {
     x.fillStyle = cor; x.beginPath(); x.arc(0, 0, 5, 0, 7); x.fill(); x.lineWidth = 2; x.strokeStyle = CONTORNO; x.stroke();
   }
@@ -51,7 +58,7 @@ function camiseta(x: Ctx, i: Icone, marca?: string): void {
   tinta(x, f, pat ?? i.cor, i.cor);
   linha(x, [[42, 11], [50, 20], [58, 11]], 3);
   if ((i.forma === 'camisa_time' || i.padrao === 'gola') && i.cor2) { linha(x, [[42, 12], [50, 24], [58, 12]], 5, i.cor2); linha(x, [[10, 34], [18, 46]], 4, i.cor2); linha(x, [[90, 34], [82, 46]], 4, i.cor2); }
-  if (i.padrao === 'logo' && i.cor2) logo(x, marca, i.cor2, 50, 44, 1.6);
+  if (i.padrao === 'logo' && i.cor2 && !i.logo) logo(x, marca, i.cor2, 50, 44, 1.6);
   if (i.padrao === 'numero' && i.cor2) numero(x, i.cor2, 50, 54);
   dentro(x, f, () => linha(x, [[34, 60], [40, 82]], 2.4, alfa('#000000', 0.25)));
 }
@@ -167,7 +174,7 @@ function bone(x: Ctx, i: Icone): void {
   tinta(x, F([[62, 52], [96, 56], [94, 66], [60, 62]], 0.3), misturar(i.cor, '#000000', 0.2), i.cor, { sombra: 4 });
   tinta(x, F([[14, 60], [18, 32], [44, 18], [68, 26], [76, 58]], 0.35), i.cor, i.cor);
   linha(x, [[44, 19], [46, 58]], 2);
-  if (i.cor2) logo(x, undefined, i.cor2, 34, 40, 1.2);
+  if (i.cor2 && !i.logo) logo(x, undefined, i.cor2, 34, 40, 1.2);
 }
 
 function bucket(x: Ctx, i: Icone): void {
@@ -205,10 +212,10 @@ function oculos(x: Ctx, i: Icone): void {
 function corrente(x: Ctx, i: Icone): void {
   const pts: Ponto[] = [];
   for (let t = 0; t < Math.PI * 2; t += 0.32) pts.push([50 + Math.cos(t) * 34, 44 + Math.sin(t) * 30]);
-  const r = rampa(i.cor, 0.9);
+  const r = rampa(i.cor, 0.9), g = ({ fina: 0.6, media: 1, grossa: 1.45, pesada: 1.9 } as Record<string, number>)[i.espessura ?? 'media'] ?? 1;
   for (const [px, py] of pts) {
     if (i.forma === 'colar') { x.fillStyle = r.base; x.beginPath(); x.arc(px, py, 4.2, 0, 7); x.fill(); x.lineWidth = 1.6; x.strokeStyle = CONTORNO; x.stroke(); }
-    else { const e = elipse(px, py, 5, 3.4, Math.atan2(py - 44, px - 50) + Math.PI / 2); x.lineWidth = 4.4; x.strokeStyle = CONTORNO; x.stroke(e.p); x.lineWidth = 2.6; x.strokeStyle = r.base; x.stroke(e.p); }
+    else { const e = elipse(px, py, 5 * Math.sqrt(g), 3.4 * Math.sqrt(g), Math.atan2(py - 44, px - 50) + Math.PI / 2); x.lineWidth = 1.8 + 2.6 * g; x.strokeStyle = CONTORNO; x.stroke(e.p); x.lineWidth = 2.6 * g; x.strokeStyle = r.base; x.stroke(e.p); }
   }
   if (i.forma === 'corrente_cruz') { tinta(x, F([[46, 72], [54, 72], [54, 98], [46, 98]], 0.02), r.base, r.base, { sombra: 2, luz: 1 }); tinta(x, F([[38, 78], [62, 78], [62, 85], [38, 85]], 0.02), r.base, r.base, { sombra: 2, luz: 1 }); }
   if (i.forma === 'colar') { tinta(x, elipse(50, 82, 9, 9), '#d9a93a', '#d9a93a', { sombra: 3 }); }
@@ -290,6 +297,11 @@ export function iconeURL(i: Icone, marca?: string): string {
   const x = c.getContext('2d')!;
   x.setTransform(K * 0.86, 0, 0, K * 0.86, TAM * 0.07, TAM * 0.07);
   (DESENHOS[i.forma] ?? caixa)(x, i, marca);
+  const lugar = LUGAR_LOGO[i.forma];
+  if (i.logo && lugar && marca) {
+    const [lx, ly, lk] = i.padrao === 'numero' ? [60, 34, 0.45] : lugar;
+    logoMarca(x, { marca, cor: i.logo }, lx, ly, lk);
+  }
   const url = c.toDataURL();
   cache.set(chave, url);
   return url;

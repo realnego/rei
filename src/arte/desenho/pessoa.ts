@@ -24,6 +24,36 @@ export type Jaqueta = 'moletom' | 'bomber' | 'cortavento' | 'puffer' | 'college'
 /** Padrão do pano: listras finas, listras largas, gola e punho de outra cor, logo no peito, número,
  *  faixa lateral, retalhos coloridos, estampa tribal. */
 export type Padrao = 'listras' | 'listras_largas' | 'gola' | 'logo' | 'numero' | 'faixa' | 'patchwork' | 'tribal';
+/** O símbolo da marca na peça: redemoinho (Ciclone), folha (SemWay), ☑️ (Mike). */
+export type Logo = { marca: string; cor: string };
+
+/** Desenha o símbolo da marca, centrado em (cx, cy), em 4×. `k` é o tamanho (1 = no peito). */
+export function logoMarca(x: Ctx, l: Logo | undefined, cx: number, cy: number, k = 1): void {
+  if (!l) return;
+  const escuro = '#141216';
+  x.save(); x.translate(cx, cy); x.scale(k, k); x.lineCap = 'round'; x.lineJoin = 'round';
+  if (l.marca === 'ciclone') {
+    const p = new Path2D();
+    for (let a = 0; a < 2.6 * Math.PI; a += 0.12) { const r = 2 + a * 1.75; p.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    x.lineWidth = 9; x.strokeStyle = escuro; x.stroke(p);
+    x.lineWidth = 5; x.strokeStyle = l.cor; x.stroke(p);
+  } else if (l.marca === 'semway') {
+    // folha de bordo 🍁: três lobos grandes, dois pequenos e o cabinho
+    const meia: [number, number][] = [[0, -16], [4, -8], [9, -11], [8, -3], [15, -5], [12, 1], [14, 3], [6, 6], [7, 9], [1, 7]];
+    const p = new Path2D();
+    for (const [a, b] of meia) p.lineTo(a, b);
+    p.lineTo(1.5, 15); p.lineTo(-1.5, 15);
+    for (const [a, b] of [...meia].reverse()) p.lineTo(-a, b);
+    p.closePath();
+    x.lineWidth = 5; x.strokeStyle = escuro; x.stroke(p); x.fillStyle = l.cor; x.fill(p);
+  } else if (l.marca === 'mike') {
+    x.lineWidth = 6; x.strokeStyle = escuro; x.strokeRect(-11, -11, 22, 22);
+    x.lineWidth = 3.5; x.strokeStyle = l.cor; x.strokeRect(-11, -11, 22, 22);
+    const c = new Path2D(); c.moveTo(-6, 0); c.lineTo(-1, 6); c.lineTo(9, -7);
+    x.lineWidth = 7; x.strokeStyle = escuro; x.stroke(c); x.lineWidth = 4; x.strokeStyle = l.cor; x.stroke(c);
+  }
+  x.restore();
+}
 
 /** Tudo o que define a aparência de uma pessoa. */
 export interface Aparencia {
@@ -37,19 +67,21 @@ export interface Aparencia {
   cabelo: { estilo: EstiloCabelo; cor: string };
   /** 0 sem barba, 1 rala, 2 cavanhaque, 3 cheia. */
   barba: number;
-  topo: { tipo: Topo; cor: string; cor2?: string; padrao?: Padrao };
+  topo: { tipo: Topo; cor: string; cor2?: string; padrao?: Padrao; logo?: Logo };
   /** Jaqueta por cima da camisa (a camisa aparece na abertura das jaquetas abertas). */
-  jaqueta?: { tipo: Jaqueta; cor: string; cor2?: string } | null;
-  baixo: { tipo: Baixo; cor: string; cor2?: string; padrao?: Padrao };
-  calcado: { tipo: Calcado; cor: string; cor2?: string; sola: string };
-  chapeu: { tipo: Chapeu; cor: string; cor2?: string } | null;
+  jaqueta?: { tipo: Jaqueta; cor: string; cor2?: string; logo?: Logo } | null;
+  baixo: { tipo: Baixo; cor: string; cor2?: string; padrao?: Padrao; logo?: Logo };
+  calcado: { tipo: Calcado; cor: string; cor2?: string; sola: string; logo?: Logo };
+  chapeu: { tipo: Chapeu; cor: string; cor2?: string; logo?: Logo } | null;
   oculos: 'grau' | 'escuro' | null;
   brinco: boolean;
   corrente: 'ouro' | 'prata' | 'contas' | null;
+  /** Quanto mais grossa a corrente, mais chama atenção. */
+  espessura?: 'fina' | 'media' | 'grossa' | 'pesada';
   pingente?: boolean;
   relogio?: string | null;
   anel?: string | null;
-  bolsa?: { tipo: 'transversal' | 'pochete'; cor: string } | null;
+  bolsa?: { tipo: 'transversal' | 'pochete'; cor: string; logo?: Logo } | null;
   gravata: string | null;
   cicatriz: boolean;
   barriga: boolean;
@@ -139,6 +171,7 @@ function calca(x: Ctx, a: Aparencia): void {
     if (b.tipo === 'cargo') for (const p of par(a, [[90, 560], [116, 556], [118, 624], [92, 628]])) cel(x, curva(p, true, 0.1), r, { luz: 3, sombra: 6, funda: 2 });
     if (b.padrao === 'faixa' && b.cor2) for (const s of par(a, [[94, 410], [90, 560], [88, 720], [fora + 2, fim - 4]])) traco(x, s, 9, b.cor2);
     if (b.padrao === 'tribal' && b.cor2) for (const s of par(a, [[110, 640], [130, 670], [104, 710], [132, 750], [106, 790], [128, 820]])) { traco(x, s, 5, b.cor2); traco(x, s.map(([px2, py]) => [px2 + 18, py + 12] as Ponto), 3, b.cor2); }
+    if (b.logo) logoMarca(x, b.logo, ajustar(a, [[130, 470]])[0][0], 470, 1.05);
     if (punho) { x.fillStyle = r.sombra; for (const [x0, x1] of [[96, 178], [206, 288]]) x.fillRect(x0, 818, x1 - x0, 22); }
     else if (!curta) { x.fillStyle = r.sombra; x.fillRect(90, 818, 96, 8); x.fillRect(198, 818, 96, 8); }
   });
@@ -153,6 +186,7 @@ function calcados(x: Ctx, a: Aparencia, pele: Rampa): void {
       cel(x, curva([[e0 + 8, 846], [e1 - 8, 846], [e1 - 2, 872], [e0 + 2, 872]], true, 0.4), pele, { luz: 4, sombra: 8, funda: 3 });
       cel(x, curva([[e0, 868], [e1, 868], [e1, 880], [e0, 880]], true, 0.3), r, { luz: 2, sombra: 4, funda: 2 });
       traco(x, [[e0 + 14, 866], [meio, 850], [e1 - 14, 866]], 6, r.base);
+      if (c.logo) logoMarca(x, c.logo, meio, 858, 0.45);
       continue;
     }
     const alto = c.tipo === 'coturno' || c.tipo === 'cano';
@@ -177,6 +211,7 @@ function calcados(x: Ctx, a: Aparencia, pele: Rampa): void {
         for (let i = 0; i < 3; i++) traco(x, [[meio - 14, 834 + i * 6], [meio + 12, 832 + i * 6]], 3, cadarco);
       }
     });
+    if (c.logo) dentro(x, s, () => logoMarca(x, c.logo, lado ? meio + 14 : meio - 14, c.tipo === 'cano' ? 828 : 846, 0.55));
     const solaAlta = alto ? 856 : 862;
     const so = curva([[e0, solaAlta], [e1, solaAlta], [e1, 876], [e1 - 6, 886], [e0 + 6, 886], [e0, 876]], true, 0.3);
     cel(x, so, sola, { luz: 4, sombra: 8, funda: 3 });
@@ -239,6 +274,8 @@ function pecaDeCima(x: Ctx, a: Aparencia, pc: Peca, jaqueta: boolean, pele: Ramp
     const reg = curva(ajustar(a, [[160, 188], [136, 214], [128, 260], [120, 320], [116, 398], [192, 404], [268, 398], [264, 320], [256, 260], [248, 214], [224, 188], [192, 214]]), true, 0.4);
     cel(x, reg, r, { luz: 10, sombra: 22, funda: 7, baixo: 10, textura: tex });
     if (pc.padrao === 'numero' && pc.cor2) dentro(x, reg, () => numero(x, pc.cor2!, r.funda));
+    const lgR = (pc as { logo?: Logo }).logo;
+    if (lgR) dentro(x, reg, () => logoMarca(x, lgR, pc.padrao === 'numero' ? 224 : 228, pc.padrao === 'numero' ? 238 : 264, pc.padrao === 'numero' ? 0.75 : 1.3));
     if (pc.cor2 && pc.padrao === 'numero') traco(x, ajustar(a, [[160, 190], [192, 216], [224, 190]]), 6, pc.cor2);
     return;
   }
@@ -276,6 +313,9 @@ function pecaDeCima(x: Ctx, a: Aparencia, pc: Peca, jaqueta: boolean, pele: Ramp
     if (t === 'college' && pc.cor2) { for (const y of [384, 392]) traco(x, [[90, y], [300, y]], 2.5, misturar(pc.cor2, '#ffffff', 0.6)); for (let y = 230; y < 380; y += 36) { x.fillStyle = '#efeae0'; x.fill(elipse(214, y, 4, 4).p); } }
     if (pc.padrao === 'logo' && pc.cor2) logoPeito(x, pc.cor2, r.funda);
     if (pc.padrao === 'numero' && pc.cor2) numero(x, pc.cor2, r.funda);
+    const lg = (pc as { logo?: Logo }).logo;
+    if (lg && !(pc.padrao === 'numero')) logoMarca(x, lg, jaqueta ? 238 : 230, jaqueta ? 252 : 262, jaqueta ? 1.2 : 1.35);
+    if (lg && pc.padrao === 'numero') logoMarca(x, lg, 222, 236, 0.6);
   });
   // gola
   if (t === 'couro') for (const g of par(a, [[166, 186], [190, 250], [176, 256], [146, 208]])) cel(x, curva(g), r, { luz: 4, sombra: 8, funda: 3 });
@@ -341,9 +381,10 @@ function enfeitesDoCorpo(x: Ctx, a: Aparencia): void {
     if (a.corrente === 'contas') {
       for (const [px2, py] of amostrar(caminho, 9)) { x.fillStyle = '#4a2c18'; x.fill(elipse(px2, py, 5, 5).p); x.fillStyle = '#8a5a34'; x.fill(elipse(px2 - 1, py - 1, 2.5, 2.5).p); }
     } else {
-      const cor = a.corrente === 'ouro' ? '#d9a93a' : '#c9ccd4';
-      traco(x, caminho.map(([px2, py]) => [px2, py + 2] as Ponto), 5, rampa(cor).funda);
-      traco(x, caminho, 3, cor);
+      const cor = a.corrente === 'ouro' ? '#d9a93a' : '#c9ccd4', w = ({ fina: 2.5, media: 4, grossa: 7, pesada: 10 })[a.espessura ?? 'media'];
+      traco(x, caminho.map(([px2, py]) => [px2, py + 2] as Ponto), w + 2.5, rampa(cor).funda);
+      traco(x, caminho, w, cor);
+      if (w >= 7) traco(x, caminho.map(([px2, py]) => [px2 - 1.5, py - 1.5] as Ponto), 2, misturar(cor, '#ffffff', 0.6));
       if (a.pingente) { cel(x, curva([[188, 248], [196, 248], [196, 282], [188, 282]], true, 0), rampa(cor), { luz: 2, sombra: 3, funda: 1 }); cel(x, curva([[180, 258], [204, 258], [204, 266], [180, 266]], true, 0), rampa(cor), { luz: 2, sombra: 3, funda: 1 }); }
     }
   }
@@ -353,10 +394,12 @@ function enfeitesDoCorpo(x: Ctx, a: Aparencia): void {
       traco(x, ajustar(a, [[248, 200], [200, 300], [140, 400]]), 9, r.funda);
       cel(x, curva(ajustar(a, [[104, 384], [158, 380], [160, 440], [106, 444]]), true, 0.2), r, { luz: 4, sombra: 10, funda: 3 });
       traco(x, ajustar(a, [[106, 398], [158, 394]]), 4, r.funda);
+      if (a.bolsa.logo) logoMarca(x, a.bolsa.logo, ajustar(a, [[132, 420]])[0][0], 420, 0.7);
     } else {
       traco(x, ajustar(a, [[136, 214], [192, 290], [252, 360]]), 8, r.funda);
       cel(x, curva(ajustar(a, [[170, 300], [232, 300], [236, 340], [168, 340]]), true, 0.3), r, { luz: 4, sombra: 8, funda: 3 });
       traco(x, ajustar(a, [[174, 312], [228, 312]]), 3, '#d9d9d9');
+      if (a.bolsa.logo) logoMarca(x, a.bolsa.logo, ajustar(a, [[214, 326]])[0][0], 326, 0.6);
     }
   }
   if (a.relogio) {
@@ -372,6 +415,19 @@ const ROSTO: Ponto[] = [
   [192, 64], [214, 68], [228, 86], [232, 114], [229, 140], [220, 160], [206, 172], [192, 176], [178, 172],
   [164, 160], [155, 140], [152, 114], [156, 86], [170, 68],
 ];
+
+/** Com chapéu, nenhum cabelo aparece onde o chapéu está (coque, volume e mechas não furam o chapéu). */
+const BORDA_CHAPEU: Record<Chapeu, number> = { bone: 96, quepe: 96, bucket: 106, touca: 94, touca_listrada: 102, capacete: 100, bandana: 94 };
+function soPorBaixoDoChapeu(x: Ctx, a: Aparencia, desenho: () => void): void {
+  if (!a.chapeu) { desenho(); return; }
+  const fundo = BORDA_CHAPEU[a.chapeu.tipo] ?? 96, p = new Path2D();
+  // o cabelo sai por baixo da aba numa curva (o volume abre para os lados), não numa linha reta
+  p.rect(-600, -600, 1600, 2200);
+  p.moveTo(1000, -600); p.lineTo(1000, fundo + 260); p.lineTo(192 + 300, fundo + 260);
+  for (let dx = 300; dx >= -300; dx -= 6) { const d = Math.max(0, Math.abs(dx) - 50); p.lineTo(192 + dx, fundo + Math.min(260, d * d / 24)); }
+  p.lineTo(-600, fundo + 260); p.lineTo(-600, -600); p.closePath();
+  x.save(); x.clip(p, 'evenodd'); desenho(); x.restore();
+}
 
 function cabeloAtras(x: Ctx, a: Aparencia, cab: Rampa, rnd: () => number): void {
   const e = a.cabelo.estilo;
@@ -440,6 +496,13 @@ function cabeloFrente(x: Ctx, a: Aparencia, cab: Rampa, rnd: () => number): void
 
 function chapeu(x: Ctx, a: Aparencia): void {
   if (!a.chapeu) return;
+  chapeuForma(x, a);
+  const t = a.chapeu.tipo, lg = a.chapeu.logo;
+  if (lg) logoMarca(x, lg, 192, t === 'bucket' ? 70 : t === 'touca_listrada' || t === 'touca' ? 88 : 66, 1.05);
+}
+
+function chapeuForma(x: Ctx, a: Aparencia): void {
+  if (!a.chapeu) return;
   const r = rampa(a.chapeu.cor, 0.8), t = a.chapeu.tipo;
   if (t === 'bone' || t === 'quepe') {
     cel(x, curva([[146, 96], [148, 62], [170, 42], [192, 38], [214, 42], [236, 62], [238, 96]], true, 0.4), r, { luz: 8, sombra: 14, funda: 5 });
@@ -481,7 +544,7 @@ function cabeca(x: Ctx, a: Aparencia, pele: Rampa, cab: Rampa, rnd: () => number
     if (a.barba === 1) for (let i = 0; i < 90; i++) { const ang = rnd() * Math.PI, rr = 30 + rnd() * 12; x.fillStyle = alfa(cab.base, 0.35); x.fillRect(192 + Math.cos(ang) * rr * 1.1, 146 + Math.sin(ang) * rr * 0.75, 2.5, 2.5); }
     if (semCabelo) { x.fillStyle = alfa(pele.luz, 0.8); x.fill(elipse(176, 80, 12, 6, -0.4).p); }
   });
-  cabeloFrente(x, a, cab, rnd);
+  soPorBaixoDoChapeu(x, a, () => cabeloFrente(x, a, cab, rnd));
   chapeu(x, a);
 }
 
@@ -507,7 +570,7 @@ export function desenharGrande(a: Aparencia): HTMLCanvasElement {
   const T = { corpo: new DOMMatrix().scale(k, k).multiply(T0.corpo), cabeca: new DOMMatrix().scale(k, k).multiply(T0.cabeca) };
   const nu = a.jaqueta ? 'nada' : a.topo.tipo === 'regata' || a.topo.tipo === 'nenhum' ? 'inteiro' : a.topo.tipo === 'camiseta' || a.topo.tipo === 'listrado' ? 'antebraco' : 'nada';
 
-  x.setTransform(T.cabeca); cabeloAtras(x, a, cab, rnd);
+  x.setTransform(T.cabeca); soPorBaixoDoChapeu(x, a, () => cabeloAtras(x, a, cab, rnd));
   x.setTransform(T.corpo);
   if (a.baixo.tipo === 'bermuda') pernasPele(x, a, pele);
   calca(x, a);

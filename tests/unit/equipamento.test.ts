@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import E from '../../data/equipamentos.json';
 import {
   ITENS, MARCAS, SLOTS, bonusRole, desfazer, estiloTotal, guardaRoupaInicial, guardar, item, multiplicadorRespeito,
-  oleoAoVestir, oleoMensal, tirar, vestir, visualDe,
+  oleoDaPeca, oleoFixo, tirar, trocarOleo, vestir, visualDe,
 } from '../../src/game/equipamento';
 
 describe('catálogo', () => {
@@ -17,9 +17,29 @@ describe('catálogo', () => {
     }
   });
 
-  it('só Ciclone e Senway aumentam o óleo', () => {
+  it('só Ciclone e SemWay aumentam o óleo, e a Frevo não existe mais', () => {
     const comOleo = Object.entries(MARCAS).filter(([, m]) => m.oleo > 0).map(([k]) => k).sort();
-    expect(comOleo).toEqual(['ciclone', 'senway']);
+    expect(comOleo).toEqual(['ciclone', 'semway']);
+    expect(MARCAS.frevo).toBeUndefined();
+    expect(ITENS.some(i => i.marca === 'frevo')).toBe(false);
+  });
+
+  it('Ciclone é a mais cara, depois SemWay, e as duas acima de sem marca', () => {
+    const media = (m: string) => { const p = ITENS.filter(i => i.marca === m).map(i => i.preco / (ITENS.filter(j => j.slot === i.slot && j.marca === 'sem').reduce((a, j) => a + j.preco, 0) / Math.max(1, ITENS.filter(j => j.slot === i.slot && j.marca === 'sem').length) || 1)); return p.reduce((a, b) => a + b, 0) / p.length; };
+    expect(media('ciclone')).toBeGreaterThan(media('semway'));
+    expect(media('semway')).toBeGreaterThan(media('mike'));
+  });
+
+  it('toda roupa de Ciclone, SemWay e Mike mostra o símbolo da marca', () => {
+    for (const i of ITENS.filter(x => ['ciclone', 'semway', 'mike'].includes(x.marca) && ['cabeca', 'camisa', 'jaqueta', 'calca', 'tenis', 'lado'].includes(x.slot))) {
+      const parte = Object.values(i.visual)[0] as { logo?: { marca: string } };
+      expect(parte.logo?.marca, i.id).toBe(i.marca);
+      expect(i.icone.logo, i.id).toBeTruthy();
+    }
+  });
+
+  it('o catálogo dobrou: mais de 100 peças', () => {
+    expect(ITENS.length).toBeGreaterThanOrEqual(100);
   });
 });
 
@@ -63,16 +83,26 @@ describe('estilo e óleo', () => {
     expect(estiloTotal(g)).toBe(base - c.estilo + m.estilo + MARCAS[m.marca].estilo_extra);
   });
 
-  it('roupa sem marca não soma óleo; Ciclone e Senway somam por peça, e a molinha soma o extra', () => {
-    expect(oleoMensal(guardaRoupaInicial())).toBe(0);
-    expect(oleoMensal(com('camiseta_ciclone', 'moletom_faixa'))).toBe(MARCAS.ciclone.oleo + MARCAS.senway.oleo);
-    expect(oleoMensal(com('molinha'))).toBe(MARCAS.ciclone.oleo + item('molinha')!.oleo!);
-    expect(oleoMensal(com('bucket_azul', 'cano_alto_branco'))).toBe(0);
+  it('óleo fixo: sem marca não soma; Ciclone e SemWay somam por peça; a molinha soma o extra', () => {
+    expect(oleoFixo(guardaRoupaInicial())).toBe(0);
+    expect(oleoFixo(com('camiseta_ciclone', 'moletom_faixa'))).toBe(MARCAS.ciclone.oleo + MARCAS.semway.oleo);
+    expect(oleoFixo(com('molinha'))).toBe(MARCAS.ciclone.oleo + item('molinha')!.oleo!);
+    expect(oleoFixo(com('bucket_azul', 'cano_alto_branco'))).toBe(0);
   });
 
-  it('vestir marca que chama atenção sobe o óleo na hora', () => {
-    expect(oleoAoVestir('bone_ciclone')).toBe(E.oleo_ao_vestir_marca);
-    expect(oleoAoVestir('bucket_azul')).toBe(0);
+  it('quanto mais grossa a corrente, mais óleo', () => {
+    const o = (id: string) => oleoDaPeca(item(id)!);
+    expect(o('corrente_ouro_fina')).toBeLessThan(o('corrente_ouro_cruz'));
+    expect(o('corrente_ouro_cruz')).toBeLessThan(o('corrente_ouro_grossa'));
+    expect(o('corrente_ouro_grossa')).toBeLessThan(o('corrente_ouro_pesada'));
+    expect(o('corrente_prata_fina')).toBeLessThan(o('corrente_prata_grossa'));
+  });
+
+  it('trocar de roupa tira o óleo da antiga e põe o da nova, entre 0 e 100', () => {
+    expect(trocarOleo(20, 0, 5)).toBe(25);
+    expect(trocarOleo(25, 5, 0)).toBe(20);
+    expect(trocarOleo(3, 5, 0)).toBe(0);
+    expect(trocarOleo(98, 0, 9)).toBe(100);
   });
 
   it('estilo rende respeito e interesse no rolê, nunca menos que sem roupa', () => {

@@ -3,7 +3,7 @@
 // inventário em grade. Só equipa: comprar roupa é na loja (aba Grana → Bens, lojaRoupas) e arma e
 // colete no Arsenal da Rua. Gera HTML; os botões chamam funções do jogo expostas no window.
 import { iconeURL, type Icone } from '../arte/icones';
-import { ITENS, MARCAS, SLOTS, estiloTotal, item, oleoMensal, type GuardaRoupa, type Item, type Slot } from '../game/equipamento';
+import { ITENS, MARCAS, SLOTS, estiloTotal, item, oleoFixo, oleoDaPeca, type GuardaRoupa, type Item, type Slot } from '../game/equipamento';
 
 /** O que a tela precisa ler do jogo. */
 export interface Jogo {
@@ -54,9 +54,10 @@ const iconeMochila = (i: number): Icone => ({ forma: 'mochila', cor: ['#4a6a3a',
 const iconeColete: Icone = { forma: 'colete', cor: '#3b4a3a' };
 
 function tagMarca(i: Item): string {
-  const m = MARCAS[i.marca];
-  if (!m || i.marca === 'sem') return '';
-  return `<span class="eqx-marca eqx-m-${i.marca}">${esc(m.nome)}</span>${m.oleo > 0 ? '<span class="eqx-oleo">🛢️ +óleo</span>' : ''}`;
+  const m = MARCAS[i.marca], o = oleoDaPeca(i);
+  const oleo = o > 0 ? `<span class="eqx-oleo">🛢️ +${o} óleo</span>` : '';
+  if (!m || i.marca === 'sem') return oleo;
+  return `<span class="eqx-marca eqx-m-${i.marca}">${esc(m.nome)}</span>${oleo}`;
 }
 const estiloDe = (i: Item) => i.estilo + (MARCAS[i.marca]?.estilo_extra ?? 0);
 
@@ -129,13 +130,13 @@ function telaEquip(j: Jogo): string {
     const [x, y] = POS[l], [ax, ay] = ancora(l);
     return `<line x1="${x + 8}" y1="${y + 8}" x2="${ax}" y2="${ay}"/><circle cx="${ax}" cy="${ay}" r="0.9"/>`;
   }).join('');
-  const oleo = oleoMensal(j.roupa);
+  const oleo = oleoFixo(j.roupa);
   return `<div class="eqx-card">
     <div class="eqx-tag">${esc(j.nome)}</div>
     <div class="eqx-cab"><div class="eqx-ret"><img src="${j.retratoURL}" alt=""></div>
       <div class="eqx-info"><div>Classe: <b>${esc(j.classe)}</b></div><div>Cidade: <b>${esc(j.cidade)}</b></div><div>Idade: <b>${j.idade}</b></div><div>Ano: <b>${j.ano}</b></div></div></div>
     <div class="eqx-stats">${atributos(j).map(([k, v]) => `<div><span>${k}:</span><b>${v}</b></div>`).join('')}
-      <div class="eqx-oleo-linha"><span>Óleo da roupa:</span><b class="${oleo ? 'quente' : ''}">${oleo ? `+${oleo}/mês` : '0'}</b></div></div>
+      <div class="eqx-oleo-linha"><span>Óleo da roupa (enquanto veste):</span><b class="${oleo ? 'quente' : ''}">${oleo ? `+${oleo}` : '0'}</b></div></div>
   </div>
   <div class="eqx-quadro"><span class="eqx-pix p1">KEBRADA</span><span class="eqx-pix p2">REC</span>
     <svg viewBox="0 0 100 120" preserveAspectRatio="none">${linhas}</svg>
@@ -163,7 +164,7 @@ export function lojaRoupas(j: Jogo): string {
     }).join('');
   }
   return `<div class="eqx eqx-loja"><div class="eqx-card eqx-loja-topo"><div class="eqx-tag">Loja de roupas</div>
-    <small class="eqx-loja-txt">Comprou, já veste. Roupa de marca dá estilo. <b>Ciclone</b> e <b>Senway</b> são conhecidas da polícia: aumentam o óleo.</small>
+    <small class="eqx-loja-txt">Comprou, já veste. Roupa de marca dá estilo. <b>Ciclone</b> e <b>SemWay</b> são conhecidas da polícia, e corrente grossa chama atenção: somam óleo enquanto tu veste.</small>
     <div class="eqx-abas">${abas.map(([k, n]) => `<button class="${lojaSlot === k ? '' : 'alt'}" onclick="lojaAba('${k}')">${n}</button>`).join('')}</div></div>
   <div class="eqx-vitrine">${cards}</div>
   <div class="eqx-rodape"><button class="alt" onclick="openSheet(eqSheet)">🎒 Ver o que tô vestindo</button></div></div>`;
@@ -217,7 +218,7 @@ function estilo(): void {
 .eqx-bts{display:flex;gap:6px;flex-wrap:wrap}.eqx-bts button{padding:6px 10px;font-size:12px}
 .eqx-dica{text-align:center;font-size:12px;opacity:.75;color:#e9e4d6}
 .eqx-marca{font-size:10px;font-weight:bold;border:2px solid var(--tinta);border-radius:4px;padding:0 5px;background:#fff}
-.eqx-m-ciclone{background:#2b5fa8;color:#fff}.eqx-m-senway{background:#1d1d22;color:#e6c04a}.eqx-m-mangue{background:#2f8a4f;color:#fff}.eqx-m-frevo{background:#e8b52c}.eqx-m-kebrada{background:#c2401f;color:#fff}
+.eqx-m-ciclone{background:#2b5fa8;color:#fff}.eqx-m-semway{background:#2f6b4f;color:#f0c419}.eqx-m-mike{background:#1d1d22;color:#fff}.eqx-m-mangue{background:#2f8a4f;color:#fff}.eqx-m-kebrada{background:#c2401f;color:#fff}
 .eqx-oleo{font-size:10px;font-weight:bold;color:#c2401f}
 .eqx-est{font-size:10px;font-weight:bold}
 .eqx-inv{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;padding:10px;box-shadow:0 4px 0 var(--tinta)}

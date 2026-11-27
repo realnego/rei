@@ -7,7 +7,7 @@
 import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogador, REGISTRO as REGISTRO_ARTE } from './arte/personagens';
 import { pessoaURL } from './arte/desenho/jogo';
 import { liso, glossarioParaRoteiro } from './game/girias';
-import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoMensal, oleoAoVestir, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA } from './game/equipamento';
+import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA } from './game/equipamento';
 import { telaEquipamento, lojaRoupas, selecionar, abrirLoja } from './ui/equipamento';
 import { NIVEIS as NIVEIS_A, ARMAS as ARMAS_M, COLETES as COLETES_M, GRANADA as GRANADA_M, REGRAS as REGRAS_A, liberado, estoqueDoMes, armasDoNivel, nivelDaArma } from './game/arsenal';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
@@ -5212,14 +5212,16 @@ function aplicarArte(){
 // ---------- roupas e acessórios (src/game/equipamento.ts) ----------
 // O guarda-roupa do jogador: quem não tem (save antigo, vida nova) ganha as peças iniciais. A
 // aparência do jogador (s.face.roupa) acompanha o que está vestido.
-function roupaVisual(){if(s&&s.face&&s.roupa)s.face.roupa=visualDe(s.roupa)}
-function garantirRoupa(){if(!s||s.roupa)return;s.roupa=guardaRoupaInicial();roupaVisual();save()}
+function roupaVisual(){if(!s||!s.roupa)return;if(s.face)s.face.roupa=visualDe(s.roupa);
+ // óleo fixo da roupa (Ciclone, SemWay, corrente grossa, cravejado): entra quando veste, sai quando tira; na cadeia não conta
+ const novo=s.prison?0:oleoFixo(s.roupa),ap=s.oleoRoupa||0;if(novo!==ap||s.oleoRoupa==null){s.heat=trocarOleo(s.heat,ap,novo);s.oleoRoupa=novo}}
+function garantirRoupa(){if(!s)return;if(!s.roupa){s.roupa=guardaRoupaInicial();roupaVisual();save();return}const ap=s.oleoRoupa;roupaVisual();if(ap!==s.oleoRoupa)save()}
 {const _rg=render;render=function(){try{garantirRoupa()}catch(e){}return _rg.apply(this,arguments)}}
-// roupa de marca soma óleo todo mês (Ciclone, Senway)
-{const _mo=monthTick;monthTick=function(prison){const r=_mo.apply(this,arguments);try{if(s&&s.roupa&&!prison){const o=oleoMensal(s.roupa);if(o)s.heat=clamp(s.heat+o)}}catch(e){}return r}}
+// o óleo da roupa fica fixo: o mês esfria só o resto
+{const _mo=monthTick;monthTick=function(prison){const ap=s&&s.oleoRoupa||0;if(ap)s.heat=Math.max(0,s.heat-ap);const r=_mo.apply(this,arguments);if(ap&&s)s.heat=clamp(s.heat+ap);return r}}
 // estilo: quem tu conhece no rolê já chega mais interessado
 {const _dr=doRole;doRole=function(){const r=_dr.apply(this,arguments);try{const b=s.roupa?bonusRole(estiloTotal(s.roupa)):0;if(b&&s.roleNow&&s.roleNow.m===s.month)s.roleNow.ppl.forEach(p=>{if(!p._eb){p._eb=1;p.int=(p.int||0)+b}})}catch(e){}return r}}
-function vestirPeca(id){if(!s.roupa)return;const antes=s.roupa.veste;s.roupa=vestir(s.roupa,id);if(s.roupa.veste!==antes){const o=oleoAoVestir(id);if(o)s.heat=clamp(s.heat+o);roupaVisual();save();render();drawEvent()}}
+function vestirPeca(id){if(!s.roupa)return;const antes=s.roupa.veste;s.roupa=vestir(s.roupa,id);if(s.roupa.veste!==antes){roupaVisual();save();render();drawEvent()}}
 function tirarPeca(slot){if(!s.roupa)return;s.roupa=tirar(s.roupa,slot);roupaVisual();save();render();drawEvent()}
 function comprarPeca(id){const i=itemRoupa(id);if(!i||!s.roupa)return;if(s.roupa.tem.includes(id))return toast('Tu já tem essa');const v=P(i.preco);if(avail()<v)return toast(liso());payAny(v);s.roupa=guardar(s.roupa,id);log(`🛍️ Comprou: ${i.nome}${MARCAS_ROUPA[i.marca]&&i.marca!=='sem'?' ('+MARCAS_ROUPA[i.marca].nome+')':''}.`);vestirPeca(id);toast('🛍️ Comprou e já tá vestindo')}
 function venderPeca(id){const i=itemRoupa(id);if(!i||!s.roupa||!s.roupa.tem.includes(id))return;const v=Math.round(P(i.preco)*.35);s.cash+=v;s.roupa=desfazer(s.roupa,id);roupaVisual();log(`💸 Vendeu ${i.nome} por ${fmt(v)}.`);save();render();drawEvent()}

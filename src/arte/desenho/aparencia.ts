@@ -120,7 +120,7 @@ export function aparenciaDe(f: RostoDoJogo): Aparencia {
 }
 
 /** A roupa que o jogador escolheu (src/game/equipamento.ts → visualDe): manda em tudo o que veste. */
-type Roupa = Partial<Pick<Aparencia, 'topo' | 'jaqueta' | 'baixo' | 'calcado' | 'chapeu' | 'oculos' | 'corrente' | 'pingente' | 'relogio' | 'anel' | 'bolsa'>>;
+type Roupa = Partial<Pick<Aparencia, 'topo' | 'jaqueta' | 'baixo' | 'calcado' | 'chapeu' | 'oculos' | 'corrente' | 'espessura' | 'pingente' | 'relogio' | 'anel' | 'bolsa'>>;
 function vestida(a: Aparencia, r: Roupa, acc: Set<string>): Aparencia {
   return {
     ...a,
@@ -132,6 +132,7 @@ function vestida(a: Aparencia, r: Roupa, acc: Set<string>): Aparencia {
     chapeu: r.chapeu ?? null,
     oculos: r.oculos ?? (acc.has('glasses') ? 'grau' : null),
     corrente: r.corrente ?? null,
+    espessura: r.espessura,
     pingente: !!r.pingente,
     relogio: r.relogio ?? null,
     anel: r.anel ?? null,

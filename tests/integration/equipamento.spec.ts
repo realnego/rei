@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 
-const E = JSON.parse(readFileSync('data/equipamentos.json', 'utf8')) as { inicial: string[]; oleo_ao_vestir_marca: number; itens: { id: string; preco: number; visual: { chapeu?: unknown } }[] };
+const E = JSON.parse(readFileSync('data/equipamentos.json', 'utf8')) as { inicial: string[]; marcas: Record<string, { oleo: number }>; itens: { id: string; preco: number; visual: { chapeu?: unknown } }[] };
 
 const build = pathToFileURL(resolve('dist-single/index.html')).href;
 const lerSave = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('ocorre_recife_v5')!));
@@ -37,12 +37,13 @@ test('a loja fica em Grana → Bens: comprar uma peça Ciclone paga, veste e sob
   await page.locator('.gseg button', { hasText: 'Bens' }).click();
   await expect(page.locator('.eqx-loja')).toBeVisible();
   await page.locator('.eqx-abas button', { hasText: 'Cabeça' }).click();
-  await page.locator('.eqx-prod', { hasText: 'Boné Ciclone' }).locator('button').click();
+  await page.locator("button[onclick=\"comprarPeca('bone_ciclone')\"]").click();
   const depois = await lerSave(page);
   const bone = E.itens.find(i => i.id === 'bone_ciclone')!;
   expect(depois.roupa.veste.cabeca).toBe('bone_ciclone');
   expect(antes.cash - depois.cash).toBe(bone.preco);
-  expect(depois.heat - antes.heat).toBe(E.oleo_ao_vestir_marca);
+  expect(depois.heat - antes.heat).toBe(E.marcas.ciclone.oleo);
+  expect(depois.oleoRoupa).toBe(E.marcas.ciclone.oleo);
   expect(depois.face.roupa.chapeu).toEqual(bone.visual.chapeu);
   expect(errors).toEqual([]);
 });

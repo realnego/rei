@@ -13,10 +13,10 @@ export interface Item {
   marca: string;
   preco: number;
   estilo: number;
-  /** Óleo a mais por mês, além do da marca. */
+  /** Óleo a mais enquanto veste, além do da marca (corrente grossa, cravejado, molinha). */
   oleo?: number;
   visual: Record<string, unknown>;
-  icone: { forma: string; cor: string; cor2?: string; padrao?: string };
+  icone: { forma: string; cor: string; cor2?: string; padrao?: string; logo?: string; espessura?: string };
 }
 
 export interface Marca { nome: string; estilo_extra: number; oleo: number; logo?: string }
@@ -76,9 +76,22 @@ export function estiloTotal(g: GuardaRoupa): number {
   return vestidos(g).reduce((s, i) => s + i.estilo + marcaDe(i).estilo_extra, 0);
 }
 
-/** O óleo que a roupa soma por mês (marca que a polícia conhece, mais o extra da peça). */
-export function oleoMensal(g: GuardaRoupa): number {
-  return vestidos(g).reduce((s, i) => s + marcaDe(i).oleo + (i.oleo ?? 0), 0);
+/** O óleo de uma peça enquanto vestida: o da marca (Ciclone, SemWay) mais o extra da peça. */
+export function oleoDaPeca(i: Item): number {
+  return marcaDe(i).oleo + (i.oleo ?? 0);
+}
+
+/** O óleo fixo de tudo o que está vestido: soma enquanto veste, sai quando tira. */
+export function oleoFixo(g: GuardaRoupa): number {
+  return vestidos(g).reduce((s, i) => s + oleoDaPeca(i), 0);
+}
+
+/**
+ * O óleo depois de trocar de roupa: tira o que a roupa de antes somava e põe o da de agora.
+ * `aplicado` é o óleo da roupa que já está dentro de `oleo`. Fica entre 0 e 100.
+ */
+export function trocarOleo(oleo: number, aplicado: number, novo: number): number {
+  return Math.max(0, Math.min(100, oleo - aplicado + novo));
 }
 
 /** Quanto o respeito ganho rende a mais com o estilo (1 = sem bônus). */
@@ -91,11 +104,6 @@ export function bonusRole(estilo: number): number {
   return Math.floor(Math.max(0, estilo) / E.estilo_role_divisor);
 }
 
-/** Óleo na hora de vestir uma peça de marca que chama atenção. */
-export function oleoAoVestir(id: string): number {
-  const i = item(id);
-  return i && marcaDe(i).oleo > 0 ? E.oleo_ao_vestir_marca : 0;
-}
 
 /** O que a roupa vestida muda na aparência (o desenhista junta isso ao rosto). */
 export function visualDe(g: GuardaRoupa): Record<string, unknown> {
