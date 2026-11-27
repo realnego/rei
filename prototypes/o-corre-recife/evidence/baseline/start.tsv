@@ -1,0 +1,159 @@
+browser	/usr/bin/google-chrome
+time	2026-11-27 12:28:55
+render	cheap
+hookless	no window.game: the game is stepped through its own loop
+ua	HeadlessChrome/158.0.0.0
+scene	0	hookless
+state	0	hookless	{}
+saved	60	localstorage	ocorre_recife_v5
+state	124	hookless	{}
+pressure	none	the game set no number state.margin in play
+steptime	124	1.695	209.700
+frametime	none	no frame was drawn in play
+done	124	hookless	stop	2.1	408
+measured	1280x720
+text	hookless	html	419,68,425,82	16.5	11.18	inside	0
+text	hookless	html	437,21,522,42	24.0	19.75	inside	Vitor Lima
+text	hookless	html	445,49,507,63	16.5	7.19	inside	Zé Ninguém
+text	hookless	html	437,71,608,85	16.5	6.50	inside	18 anos · Jan/2026 · Camaragibe
+text	hookless	html	893,45,901,62	19.5	12.62	inside	▴
+text	hookless	html	411,104,437,116	16.5	6.50	inside	Bolso
+text	hookless	html	411,117,463,134	19.5	15.80	inside	R$ 1.500
+text	hookless	html	591,104,619,116	16.5	6.50	inside	Conta
+text	hookless	html	591,117,620,134	19.5	16.70	inside	R$ 0
+text	hookless	html	771,104,806,116	16.5	6.50	inside	Dívidas
+text	hookless	html	771,117,800,134	19.5	6.42	inside	R$ 0
+text	hookless	html	398,159,414,176	19.5	16.97	inside	85
+text	hookless	html	398,177,423,187	13.5	6.50	inside	Saúde
+text	hookless	html	506,159,521,176	19.5	16.97	inside	60
+text	hookless	html	506,177,533,187	13.5	6.50	inside	Humor
+text	hookless	html	614,159,621,176	19.5	16.97	inside	0
+text	hookless	html	614,177,648,187	13.5	6.50	inside	Respeito
+text	hookless	html	721,159,729,176	19.5	16.97	inside	0
+text	hookless	html	721,177,743,187	13.5	6.50	inside	Calor
+text	hookless	html	829,159,837,176	19.5	16.97	inside	0
+text	hookless	html	829,177,855,187	13.5	6.50	inside	Polícia
+text	hookless	html	400,219,436,235	18.0	10.17	inside	0/200
+text	hookless	html	459,219,544,235	18.0	10.17	inside	✊ Desarmado
+text	hookless	html	567,219,613,235	18.0	10.17	inside	🚶 A pé
+text	hookless	html	801,-513,862,-500	16.5	5.18	outside	(ver cidade)
+text	hookless	html	384,-466,574,-446	21.0	12.86	outside	🛍️ MERCADO · CAMARAGIBE
+text	hookless	html	390,-424,478,-412	16.5	10.29	outside	Comando Agreste
+text	hookless	html	484,-426,658,-411	19.5	6.50	outside	· ⚠️ ●●●○○ · 👮 ●●○○○
+text	hookless	html	385,-388,413,-362	31.5	16.97	outside	🌿
+text	hookless	html	422,-399,489,-382	22.5	16.97	outside	Maconha
+text	hookless	html	497,-395,533,-384	15.0	1.34	outside	🧪 25%
+text	hookless	html	422,-381,523,-367	16.5	6.50	outside	nenhum na mochila
+text	hookless	html	422,-365,509,-351	16.5	11.07	outside	🔥 demanda alta
+text	hookless	html	857,-392,896,-375	22.5	16.97	outside	R$ 22
+text	hookless	html	839,-373,896,-359	16.5	6.50	outside	★★★★☆
+text	hookless	html	486,-338,567,-320	19.5	11.18	outside	🛒 Comprar
+text	hookless	html	705,-338,778,-320	19.5	3.77	outside	💰 Vender
+text	hookless	html	865,-338,883,-320	19.5	3.77	outside	🧪
+text	hookless	html	385,-281,413,-255	31.5	16.97	outside	🥦
+text	hookless	html	422,-292,468,-275	22.5	16.97	outside	Skunk
+text	hookless	html	476,-287,512,-276	15.0	1.34	outside	🧪 35%
+text	hookless	html	422,-273,523,-259	16.5	6.50	outside	nenhum na mochila
+text	hookless	html	422,-258,509,-244	16.5	11.07	outside	🔥 demanda alta
+text	hookless	html	856,-284,896,-267	22.5	16.97	outside	R$ 69
+text	hookless	html	839,-266,896,-252	16.5	6.50	outside	★★★☆☆
+text	hookless	html	486,-230,567,-212	19.5	11.18	outside	🛒 Comprar
+text	hookless	html	705,-230,778,-212	19.5	3.77	outside	💰 Vender
+text	hookless	html	865,-230,883,-212	19.5	3.77	outside	🧪
+text	hookless	html	385,-174,413,-148	31.5	16.97	outside	🧴
+text	hookless	html	422,-184,454,-167	22.5	16.97	outside	Loló
+text	hookless	html	462,-180,499,-169	15.0	1.20	outside	🧪 40%
+text	hookless	html	422,-166,523,-152	16.5	6.50	outside	nenhum na mochila
+text	hookless	html	422,-150,509,-136	16.5	11.07	outside	🔥 demanda alta
+text	hookless	html	856,-177,896,-160	22.5	16.97	outside	R$ 32
+text	hookless	html	839,-158,896,-144	16.5	6.50	outside	★★★★☆
+text	hookless	html	486,-123,567,-105	19.5	11.18	outside	🛒 Comprar
+text	hookless	html	705,-123,778,-105	19.5	3.77	outside	💰 Vender
+text	hookless	html	865,-123,883,-105	19.5	3.77	outside	🧪
+text	hookless	html	385,-66,413,-40	31.5	16.97	outside	💊
+text	hookless	html	422,-77,455,-60	22.5	16.97	outside	Bala
+text	hookless	html	463,-72,499,-61	15.0	1.20	outside	🧪 45%
+text	hookless	html	422,-58,523,-44	16.5	6.50	outside	nenhum na mochila
+text	hookless	html	422,-43,509,-29	16.5	11.07	outside	🔥 demanda alta
+text	hookless	html	856,-69,896,-52	22.5	16.97	outside	R$ 80
+text	hookless	html	839,-51,896,-37	16.5	6.50	outside	★★★★☆
+text	hookless	html	486,-15,567,3	19.5	11.18	outside	🛒 Comprar
+text	hookless	html	705,-15,778,3	19.5	3.77	outside	💰 Vender
+text	hookless	html	865,-15,883,3	19.5	3.77	outside	🧪
+text	hookless	html	385,41,413,67	31.5	16.97	inside	🎫
+text	hookless	html	422,31,461,48	22.5	16.97	inside	Doce
+text	hookless	html	469,35,505,46	15.0	1.34	inside	🧪 30%
+text	hookless	html	422,49,523,63	16.5	6.50	inside	nenhum na mochila
+text	hookless	html	422,65,509,79	16.5	11.07	inside	🔥 demanda alta
+text	hookless	html	859,38,896,55	22.5	16.97	inside	R$ 61
+text	hookless	html	839,57,896,71	16.5	6.50	inside	★★★☆☆
+text	hookless	html	486,92,567,110	19.5	11.18	inside	🛒 Comprar
+text	hookless	html	705,92,778,110	19.5	3.77	inside	💰 Vender
+text	hookless	html	865,92,883,110	19.5	3.77	inside	🧪
+text	hookless	html	385,149,413,175	31.5	16.97	inside	🟫
+text	hookless	html	422,138,472,155	22.5	16.97	inside	Haxixe
+text	hookless	html	480,143,517,154	15.0	1.34	inside	🧪 30%
+text	hookless	html	422,157,523,171	16.5	6.50	inside	nenhum na mochila
+text	hookless	html	422,172,509,186	16.5	11.07	inside	🔥 demanda alta
+text	hookless	html	850,146,896,163	22.5	16.97	inside	R$ 102
+text	hookless	html	839,164,896,178	16.5	6.50	inside	★★★★☆
+text	hookless	html	486,199,567,217	19.5	11.18	inside	🛒 Comprar
+text	hookless	html	705,199,778,217	19.5	3.77	inside	💰 Vender
+text	hookless	html	865,199,883,217	19.5	3.77	inside	🧪
+text	hookless	html	385,256,413,282	31.5	16.97	inside	🪨
+text	hookless	html	422,246,465,263	22.5	16.97	inside	Pedra
+text	hookless	html	473,250,510,261	15.0	1.62	inside	🧪 90%
+text	hookless	html	422,264,523,278	16.5	6.50	inside	nenhum na mochila
+text	hookless	html	422,280,509,294	16.5	11.07	inside	🔥 demanda alta
+text	hookless	html	859,253,896,270	22.5	16.97	inside	R$ 41
+text	hookless	html	839,272,896,286	16.5	6.50	inside	★★★☆☆
+text	hookless	html	486,307,567,325	19.5	11.18	inside	🛒 Comprar
+text	hookless	html	705,307,778,325	19.5	3.77	inside	💰 Vender
+text	hookless	html	865,307,883,325	19.5	3.77	inside	🧪
+text	hookless	html	385,364,413,390	31.5	16.97	inside	❄️
+text	hookless	html	422,353,443,370	22.5	16.97	inside	Pó
+text	hookless	html	451,358,487,369	15.0	1.62	inside	🧪 70%
+text	hookless	html	422,372,523,386	16.5	6.50	inside	nenhum na mochila
+text	hookless	html	422,387,509,401	16.5	11.07	inside	🔥 demanda alta
+text	hookless	html	857,361,896,378	22.5	16.97	inside	R$ 57
+text	hookless	html	839,379,896,393	16.5	6.50	inside	★★★★☆
+text	hookless	html	486,414,567,432	19.5	11.18	inside	🛒 Comprar
+text	hookless	html	705,414,778,432	19.5	3.77	inside	💰 Vender
+text	hookless	html	865,414,883,432	19.5	3.77	inside	🧪
+text	hookless	html	384,458,894,491	19.5	6.50	inside	★ = qualidade. Vender muito no mesmo bairro derruba o preço.
+text	hookless	html	384,529,607,549	21.0	12.86	inside	📱 ZAP · 0 CLIENTES · 1 NOVAS
+text	hookless	html	445,591,589,610	22.5	2.79	inside	DJ do Recife Antigo
+text	hookless	html	455,623,789,639	19.5	12.71	inside	Pelo amor, me arruma 45 de Loló hoje. Pago o que for.
+text	hookless	html	445,652,519,667	19.5	1.07	inside	🧴 45x Loló
+text	hookless	html	527,655,564,666	15.0	1.20	inside	🧪 40%
+text	hookless	html	579,652,633,667	19.5	1.82	inside	R$ 3.375
+text	hookless	html	685,652,742,667	19.5	1.82	inside	R$ 2.430
+text	hookless	html	407,684,484,701	19.5	2.72	inside	🎒 Falta 45
+text	hookless	html	514,684,674,701	19.5	12.62	inside	🤝 Combinar pra depois
+text	hookless	html	704,684,720,701	19.5	12.62	inside	❌
+text	hookless	html	384,756,505,776	21.0	12.86	outside	📦 MEU ESTOQUE
+text	hookless	html	441,800,494,812	16.5	6.26	outside	🎒 Mochila
+text	hookless	html	446,813,488,831	19.5	16.33	outside	0/200
+text	hookless	html	620,800,660,812	16.5	6.26	outside	🏠 Casa
+text	hookless	html	623,813,657,831	19.5	16.33	outside	0/50
+text	hookless	html	784,800,841,812	16.5	6.26	outside	📦 Depósito
+text	hookless	html	808,813,817,831	19.5	16.33	outside	0
+text	hookless	html	577,858,703,876	19.5	11.18	outside	📦 Abrir estoque
+text	hookless	html	384,922,550,942	21.0	12.86	outside	🏪 MINHAS BOCAS · 0/1
+text	hookless	html	384,962,893,998	19.5	6.50	outside	Você ainda não tem boca. Abra uma, mande aviões e mercadoria
+text	hookless	html	384,1014,828,1029	19.5	6.50	outside	Território da Comando Agreste. Pague proteção ou feche alian
+text	hookless	html	384,1068,469,1088	21.0	12.86	outside	📰 ÚLTIMAS
+text	hookless	html	384,1111,890,1127	19.5	16.97	outside	📚 Você parou os estudos no meio do ensino médio. O supletiv
+text	hookless	html	384,1143,894,1159	19.5	16.97	outside	👶 Vitor Lima começou a vida aos 18 anos em Camaragibe, mora
+text	hookless	html	86,699,116,712	13.5	12.26	inside	Corre
+text	hookless	html	287,699,321,712	13.5	5.23	inside	Cidade
+text	hookless	html	495,699,517,712	13.5	5.23	inside	Vida
+text	hookless	html	756,699,792,712	13.5	5.23	inside	Trampo
+text	hookless	html	968,699,986,712	13.5	5.23	inside	Rua
+text	hookless	html	1164,699,1194,712	13.5	5.23	inside	Grana
+text	hookless	html	529,487,751,512	27.0	15.77	inside	👋 Bem-vindo ao Corre
+text	hookless	html	379,529,432,548	22.5	11.68	inside	Você é
+text	hookless	html	432,529,507,548	22.5	11.68	inside	Vitor Lima
+screen	124	hookless	efc62a52	drawn
+uncaught	0
+shot	/home/user/rei/prototypes/o-corre-recife/evidence/baseline/start.png	4256

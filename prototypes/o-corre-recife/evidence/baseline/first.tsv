@@ -1,0 +1,30 @@
+browser	/usr/bin/google-chrome
+time	2026-11-27 12:28:54
+render	cheap
+hookless	no window.game: the game is stepped through its own loop
+ua	HeadlessChrome/158.0.0.0
+scene	0	hookless
+state	0	hookless	{}
+state	60	hookless	{}
+pressure	none	the game set no number state.margin in play
+steptime	60	3.492	209.100
+frametime	none	no frame was drawn in play
+done	60	hookless	stop	1.0	297
+measured	1280x720
+text	hookless	html	384,42,486,57	19.5	6.50	inside	☁️ Conectando…
+text	hookless	html	539,74,741,92	19.5	12.62	inside	📋 Tenho um código de save
+text	hookless	html	572,510,708,554	46.5	12.86	inside	O CORRE
+text	hookless	html	516,564,764,583	22.5	6.50	inside	Recife · simulador de vida no crime
+text	hookless	html	384,615,556,635	21.0	12.86	inside	😎 ESCOLHA SEU ROSTO
+text	hookless	html	545,721,735,739	19.5	12.62	outside	🎲 Sortear outros rostos
+text	hookless	html	826,855,883,873	19.5	12.62	outside	🎲 Nome
+text	hookless	html	396,920,506,935	19.5	6.50	outside	📍 Tu começa em
+text	hookless	html	506,920,580,935	19.5	6.50	outside	Camaragibe
+text	hookless	html	550,952,730,970	19.5	12.62	outside	🎲 Sortear outro bairro
+text	hookless	html	384,998,859,1035	22.5	6.50	outside	Você tem 18 anos e mora em Camaragibe. Sua família, seus est
+text	hookless	html	574,1062,706,1080	19.5	11.18	outside	🚀 Começar a vida
+text	hookless	html	384,1132,451,1152	21.0	12.86	outside	💡 DICAS
+text	hookless	html	384,1171,592,1186	19.5	6.50	outside	• ⏳ no meio passa 1 mês ou 1 ano.
+screen	60	hookless	121424ae	drawn
+uncaught	0
+shot	/home/user/rei/prototypes/o-corre-recife/evidence/baseline/first.png	306592

@@ -1,0 +1,81 @@
+browser	/usr/bin/google-chrome
+time	2026-11-27 12:28:56
+render	cheap
+hookless	no window.game: the game is stepped through its own loop
+ua	HeadlessChrome/158.0.0.0
+scene	0	hookless
+state	0	hookless	{}
+saved	60	localstorage	ocorre_recife_v5
+state	724	hookless	{}
+pressure	none	the game set no number state.margin in play
+steptime	724	0.292	210.600
+frametime	none	no frame was drawn in play
+done	724	hookless	stop	12.1	1604
+measured	1280x720
+text	hookless	html	419,68,425,82	16.5	11.18	inside	0
+text	hookless	html	437,21,554,42	24.0	19.75	inside	Vitor Tavares
+text	hookless	html	445,49,507,63	16.5	7.19	inside	Zé Ninguém
+text	hookless	html	437,71,608,85	16.5	6.50	inside	18 anos · Jan/2026 · Camaragibe
+text	hookless	html	893,45,901,62	19.5	12.62	inside	▴
+text	hookless	html	411,104,437,116	16.5	6.50	inside	Bolso
+text	hookless	html	411,117,463,134	19.5	15.80	inside	R$ 1.500
+text	hookless	html	591,104,619,116	16.5	6.50	inside	Conta
+text	hookless	html	591,117,620,134	19.5	16.70	inside	R$ 0
+text	hookless	html	771,104,806,116	16.5	6.50	inside	Dívidas
+text	hookless	html	771,117,800,134	19.5	6.42	inside	R$ 0
+text	hookless	html	398,159,414,176	19.5	16.97	inside	85
+text	hookless	html	398,177,423,187	13.5	6.50	inside	Saúde
+text	hookless	html	506,159,521,176	19.5	16.97	inside	60
+text	hookless	html	506,177,533,187	13.5	6.50	inside	Humor
+text	hookless	html	614,159,621,176	19.5	16.97	inside	0
+text	hookless	html	614,177,648,187	13.5	6.50	inside	Respeito
+text	hookless	html	721,159,729,176	19.5	16.97	inside	0
+text	hookless	html	721,177,743,187	13.5	6.50	inside	Calor
+text	hookless	html	829,159,837,176	19.5	16.97	inside	0
+text	hookless	html	829,177,855,187	13.5	6.50	inside	Polícia
+text	hookless	html	400,219,436,235	18.0	10.17	inside	0/200
+text	hookless	html	459,219,544,235	18.0	10.17	inside	✊ Desarmado
+text	hookless	html	567,219,613,235	18.0	10.17	inside	🚶 A pé
+text	hookless	html	418,296,440,319	25.5	6.20	inside	💬
+text	hookless	html	420,317,437,330	15.0	6.20	inside	Zap
+text	hookless	html	523,296,546,319	25.5	13.44	inside	👥
+text	hookless	html	514,317,554,330	15.0	13.44	inside	Pessoas
+text	hookless	html	629,296,651,319	25.5	6.20	inside	📰
+text	hookless	html	615,317,665,330	15.0	6.20	inside	Novidades
+text	hookless	html	734,296,757,319	25.5	6.20	inside	🎉
+text	hookless	html	735,317,756,330	15.0	6.20	inside	Rolê
+text	hookless	html	840,296,862,319	25.5	6.20	inside	🎯
+text	hookless	html	825,317,877,330	15.0	6.20	inside	Atividades
+text	hookless	html	384,367,520,387	21.0	12.86	inside	📅 AGENDA DO MÊS
+text	hookless	html	384,408,568,424	19.5	16.97	inside	🎂 Aniversário de Igor (Irmão)
+text	hookless	html	384,435,583,451	19.5	16.97	inside	🎂 Aniversário de Arthur (Irmão)
+text	hookless	html	384,499,666,514	19.5	6.50	inside	💘 Solteiro. Vai em 🎉 Rolê pra conhecer gente.
+text	hookless	html	384,553,535,573	21.0	12.86	inside	👨‍👩‍👧 FAMÍLIA TAVARES
+text	hookless	html	444,599,494,616	22.5	16.97	inside	Igor 🎂
+text	hookless	html	444,618,518,632	16.5	6.50	inside	Irmão · 9 anos
+text	hookless	html	444,641,495,652	13.5	16.97	inside	❤️❤️🤍🤍🤍
+text	hookless	html	870,615,892,636	27.0	16.97	inside	🙂
+text	hookless	html	444,676,485,693	22.5	16.97	inside	Diego
+text	hookless	html	444,695,525,709	16.5	6.50	inside	Irmão · 28 anos
+text	hookless	html	444,717,495,728	13.5	16.97	outside	❤️❤️❤️❤️🤍
+text	hookless	html	870,692,892,713	27.0	16.97	inside	🙂
+text	hookless	html	444,752,512,769	22.5	16.97	outside	Arthur 🎂
+text	hookless	html	444,772,525,786	16.5	6.50	outside	Irmão · 20 anos
+text	hookless	html	444,794,495,805	13.5	16.97	outside	❤️❤️🤍🤍🤍
+text	hookless	html	870,769,892,790	27.0	16.97	outside	🙂
+text	hookless	html	384,854,556,874	21.0	12.86	outside	📇 CONTATOS DO CORRE
+text	hookless	html	444,901,470,918	22.5	16.97	outside	Biel
+text	hookless	html	444,920,515,934	16.5	6.50	outside	Melhor amigo
+text	hookless	html	444,942,495,953	13.5	16.97	outside	❤️❤️❤️🤍🤍
+text	hookless	html	444,977,533,994	22.5	16.97	outside	Seu Barbosa
+text	hookless	html	444,997,477,1011	16.5	6.50	outside	Agiota
+text	hookless	html	444,1019,495,1030	13.5	16.97	outside	❤️❤️🤍🤍🤍
+text	hookless	html	86,699,116,712	13.5	5.23	inside	Corre
+text	hookless	html	287,699,321,712	13.5	5.23	inside	Cidade
+text	hookless	html	495,699,517,712	13.5	12.26	inside	Vida
+text	hookless	html	756,699,792,712	13.5	5.23	inside	Trampo
+text	hookless	html	968,699,986,712	13.5	5.23	inside	Rua
+text	hookless	html	1164,699,1194,712	13.5	5.23	inside	Grana
+screen	724	hookless	5a7d0820	drawn
+uncaught	0
+shot	/home/user/rei/prototypes/o-corre-recife/evidence/baseline/play-10s.png	145986

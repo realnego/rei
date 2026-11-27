@@ -1,0 +1,2 @@
+start	click:text=Começar_a_vida
+play	click:text=Bora click:text=Cidade click:text=Vida click:text=Trampo click:text=Rua click:text=Grana click:text=Corre_1

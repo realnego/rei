@@ -1,0 +1,229 @@
+browser	/usr/bin/google-chrome
+time	2026-11-27 12:28:59
+render	cheap
+hookless	no window.game: the game is stepped through its own loop
+ua	HeadlessChrome/158.0.0.0
+scene	0	hookless
+state	0	hookless	{}
+saved	60	localstorage	ocorre_recife_v5
+state	1924	hookless	{}
+pressure	none	the game set no number state.margin in play
+steptime	1924	0.141	268.800
+frametime	none	no frame was drawn in play
+done	1924	hookless	stop	32.1	4771
+measured	1280x720
+text	hookless	html	419,68,425,82	16.5	11.18	inside	0
+text	hookless	html	437,21,554,42	24.0	19.75	inside	Vitor Tavares
+text	hookless	html	445,49,507,63	16.5	7.19	inside	Zé Ninguém
+text	hookless	html	437,71,608,85	16.5	6.50	inside	18 anos · Jan/2026 · Camaragibe
+text	hookless	html	893,45,901,62	19.5	12.62	inside	▴
+text	hookless	html	411,104,437,116	16.5	6.50	inside	Bolso
+text	hookless	html	411,117,463,134	19.5	15.80	inside	R$ 1.500
+text	hookless	html	591,104,619,116	16.5	6.50	inside	Conta
+text	hookless	html	591,117,620,134	19.5	16.70	inside	R$ 0
+text	hookless	html	771,104,806,116	16.5	6.50	inside	Dívidas
+text	hookless	html	771,117,800,134	19.5	6.42	inside	R$ 0
+text	hookless	html	398,159,414,176	19.5	16.97	inside	85
+text	hookless	html	398,177,423,187	13.5	6.50	inside	Saúde
+text	hookless	html	506,159,521,176	19.5	16.97	inside	60
+text	hookless	html	506,177,533,187	13.5	6.50	inside	Humor
+text	hookless	html	614,159,621,176	19.5	16.97	inside	0
+text	hookless	html	614,177,648,187	13.5	6.50	inside	Respeito
+text	hookless	html	721,159,729,176	19.5	16.97	inside	0
+text	hookless	html	721,177,743,187	13.5	6.50	inside	Calor
+text	hookless	html	829,159,837,176	19.5	16.97	inside	0
+text	hookless	html	829,177,855,187	13.5	6.50	inside	Polícia
+text	hookless	html	400,219,436,235	18.0	10.17	inside	0/200
+text	hookless	html	459,219,544,235	18.0	10.17	inside	✊ Desarmado
+text	hookless	html	567,219,613,235	18.0	10.17	inside	🚶 A pé
+text	hookless	html	393,287,463,303	18.0	1.33	inside	🏴 Facções
+text	hookless	html	490,287,551,303	18.0	1.16	inside	⚠️ Perigo
+text	hookless	html	578,287,641,303	18.0	1.16	inside	👮 Polícia
+text	hookless	html	668,287,724,303	18.0	1.16	inside	💲 Preço
+text	hookless	html	751,287,833,303	18.0	1.16	inside	📍 Meu corre
+text	hookless	html	741,671,833,687	12.0	7.28	inside	Recife Antigo
+text	hookless	html	662,697,727,713	12.0	7.28	inside	Boa Vista
+text	hookless	html	684,634,767,650	12.0	7.28	inside	Santo Amaro
+text	hookless	html	699,851,772,867	12.0	7.28	outside	Boa Viagem
+text	hookless	html	735,784,764,800	12.0	7.28	outside	Pina
+text	hookless	html	744,740,857,756	12.0	7.28	outside	Brasília Teimosa
+text	hookless	html	626,743,688,759	12.0	7.28	outside	Afogados
+text	hookless	html	601,842,638,858	12.0	7.28	outside	Ibura
+text	hookless	html	647,886,694,902	12.0	7.28	outside	Jordão
+text	hookless	html	544,927,606,943	12.0	7.28	outside	Jaboatão
+text	hookless	html	414,634,490,650	12.0	7.28	inside	Camaragibe
+text	hookless	html	578,624,668,640	12.0	7.28	inside	Casa Amarela
+text	hookless	html	497,586,612,602	12.0	7.28	inside	Nova Descoberta
+text	hookless	html	633,583,699,599	12.0	7.28	inside	Água Fria
+text	hookless	html	476,719,524,735	12.0	7.28	outside	Várzea
+text	hookless	html	766,559,808,575	12.0	7.28	inside	Olinda
+text	hookless	html	686,538,751,554	12.0	7.28	inside	Peixinhos
+text	hookless	html	741,473,798,489	12.0	7.28	inside	Paulista
+text	hookless	html	654,422,742,438	12.0	7.28	inside	Abreu e Lima
+text	hookless	html	719,368,779,384	12.0	7.28	inside	Igarassu
+text	hookless	html	665,729,704,745	12.0	7.28	outside	Coque
+text	hookless	html	538,678,599,694	12.0	7.28	inside	Cordeiro
+text	hookless	html	656,815,733,831	12.0	7.28	outside	Imbiribeira
+text	hookless	html	658,985,718,1001	12.0	7.28	outside	Candeias
+text	hookless	html	382,740,474,756	12.0	7.28	outside	São Lourenço
+text	hookless	html	610,508,670,524	12.0	7.28	inside	Beberibe
+text	hookless	html	449,1028,567,1048	24.0	18.04	outside	📍 Camaragibe
+text	hookless	html	455,1052,543,1064	16.5	10.29	outside	Comando Agreste
+text	hookless	html	549,1050,594,1065	19.5	6.91	outside	· Gibão
+text	hookless	html	867,1037,887,1057	24.0	18.04	outside	🏠
+text	hookless	html	394,1078,447,1092	18.0	17.04	outside	⚠️ Perigo
+text	hookless	html	555,1078,572,1091	16.5	6.53	outside	3/5
+text	hookless	html	394,1088,447,1102	18.0	17.04	outside	👮 Polícia
+text	hookless	html	555,1088,572,1101	16.5	6.53	outside	2/5
+text	hookless	html	394,1098,443,1112	18.0	17.04	outside	💲 Preço
+text	hookless	html	545,1098,572,1111	16.5	6.53	outside	baixo
+text	hookless	html	394,1108,443,1122	18.0	17.04	outside	💂 Tropa
+text	hookless	html	544,1108,572,1121	16.5	6.53	outside	100%
+text	hookless	html	405,1134,549,1151	19.5	11.18	outside	⏳ Passar o mês aqui
+text	hookless	html	405,1175,555,1192	19.5	12.62	outside	📋 Ver tudo do bairro
+text	hookless	html	384,1247,571,1267	21.0	12.86	outside	🏆 RANKING DAS FACÇÕES
+text	hookless	html	389,1298,413,1322	30.0	16.97	outside	🥇
+text	hookless	html	426,1296,548,1315	22.5	10.49	outside	Liga do Beberibe
+text	hookless	html	856,1293,896,1313	25.5	16.97	outside	1623
+text	hookless	html	883,1316,896,1327	13.5	6.50	outside	pts
+text	hookless	html	389,1353,413,1377	30.0	16.97	outside	🥈
+text	hookless	html	426,1351,535,1370	22.5	7.52	outside	Bonde da Maré
+text	hookless	html	856,1348,896,1368	25.5	16.97	outside	1596
+text	hookless	html	883,1371,896,1382	13.5	6.50	outside	pts
+text	hookless	html	389,1408,413,1432	30.0	16.97	outside	🥉
+text	hookless	html	426,1406,558,1425	22.5	9.68	outside	Comando Agreste
+text	hookless	html	856,1403,896,1423	25.5	16.97	outside	1582
+text	hookless	html	883,1426,896,1437	13.5	6.50	outside	pts
+text	hookless	html	389,1462,413,1486	30.0	16.97	outside	4º
+text	hookless	html	426,1460,539,1479	22.5	7.12	outside	Tropa do Morro
+text	hookless	html	856,1458,896,1478	25.5	16.97	outside	1383
+text	hookless	html	883,1481,896,1492	13.5	6.50	outside	pts
+text	hookless	html	389,1517,413,1541	30.0	16.97	outside	5º
+text	hookless	html	426,1515,560,1534	22.5	11.07	outside	Comando Mangue
+text	hookless	html	856,1512,896,1532	25.5	16.97	outside	1288
+text	hookless	html	883,1536,896,1547	13.5	6.50	outside	pts
+text	hookless	html	389,1572,413,1596	30.0	16.97	outside	6º
+text	hookless	html	426,1570,527,1589	22.5	6.88	outside	Família Litoral
+text	hookless	html	866,1567,896,1587	25.5	16.97	outside	905
+text	hookless	html	883,1590,896,1601	13.5	6.50	outside	pts
+text	hookless	html	384,1615,871,1651	19.5	6.50	outside	Pontos = bairros dominados, tempo segurando cada um, perigo 
+text	hookless	html	384,1690,544,1710	21.0	12.86	outside	🔥 O QUE TÁ ROLANDO
+text	hookless	html	384,1729,577,1744	19.5	6.50	outside	Cidade tranquila... por enquanto.
+text	hookless	html	384,1783,583,1803	21.0	12.86	outside	🏘️ BAIRROS POR DISTÂNCIA
+text	hookless	html	406,1829,517,1848	22.5	16.97	outside	📍 Camaragibe
+text	hookless	html	412,1852,500,1864	16.5	10.29	outside	Comando Agreste
+text	hookless	html	506,1850,586,1865	19.5	6.50	outside	· ⚠️3 👮2 🏠
+text	hookless	html	869,1839,894,1854	19.5	6.50	outside	aqui
+text	hookless	html	406,1884,457,1903	22.5	16.97	outside	Várzea
+text	hookless	html	412,1907,500,1919	16.5	10.29	outside	Comando Agreste
+text	hookless	html	506,1905,567,1920	19.5	6.50	outside	· ⚠️3 👮2
+text	hookless	html	865,1895,894,1910	19.5	6.50	outside	6 km
+text	hookless	html	406,1940,533,1959	22.5	16.97	outside	Nova Descoberta
+text	hookless	html	412,1963,501,1975	16.5	11.77	outside	Comando Mangue
+text	hookless	html	507,1961,565,1976	19.5	6.50	outside	· ⚠️5 👮1
+text	hookless	html	866,1950,894,1965	19.5	6.50	outside	7 km
+text	hookless	html	406,1995,506,2014	22.5	16.97	outside	São Lourenço
+text	hookless	html	412,2018,500,2030	16.5	10.29	outside	Comando Agreste
+text	hookless	html	506,2016,564,2031	19.5	6.50	outside	· ⚠️3 👮1
+text	hookless	html	866,2006,894,2021	19.5	6.50	outside	7 km
+text	hookless	html	406,2051,469,2070	22.5	16.97	outside	Cordeiro
+text	hookless	html	412,2074,500,2086	16.5	10.29	outside	Comando Agreste
+text	hookless	html	506,2072,567,2087	19.5	6.50	outside	· ⚠️3 👮2
+text	hookless	html	866,2061,894,2076	19.5	6.50	outside	7 km
+text	hookless	html	406,2106,508,2125	22.5	16.97	outside	Casa Amarela
+text	hookless	html	412,2129,501,2141	16.5	11.77	outside	Comando Mangue
+text	hookless	html	507,2127,568,2142	19.5	6.50	outside	· ⚠️3 👮2
+text	hookless	html	860,2117,894,2132	19.5	6.50	outside	10 km
+text	hookless	html	406,2162,475,2181	22.5	16.97	outside	Água Fria
+text	hookless	html	412,2185,494,2197	16.5	11.16	outside	Liga do Beberibe
+text	hookless	html	500,2183,560,2198	19.5	6.50	outside	· ⚠️3 👮2
+text	hookless	html	860,2172,894,2187	19.5	6.50	outside	13 km
+text	hookless	html	406,2217,472,2236	22.5	16.97	outside	Beberibe
+text	hookless	html	412,2240,494,2252	16.5	11.16	outside	Liga do Beberibe
+text	hookless	html	500,2238,558,2253	19.5	6.50	outside	· ⚠️4 👮1
+text	hookless	html	860,2228,894,2243	19.5	6.50	outside	13 km
+text	hookless	html	406,2273,477,2292	22.5	16.97	outside	Afogados
+text	hookless	html	412,2296,485,2308	16.5	8.00	outside	Bonde da Maré
+text	hookless	html	491,2294,552,2309	19.5	6.50	outside	· ⚠️3 👮3
+text	hookless	html	860,2283,894,2298	19.5	6.50	outside	14 km
+text	hookless	html	406,2328,454,2347	22.5	16.97	outside	Coque
+text	hookless	html	412,2351,494,2363	16.5	11.16	outside	Liga do Beberibe
+text	hookless	html	500,2349,558,2364	19.5	6.50	outside	· ⚠️5 👮1
+text	hookless	html	860,2339,894,2354	19.5	6.50	outside	14 km
+text	hookless	html	406,2384,475,2403	22.5	16.97	outside	Boa Vista
+text	hookless	html	412,2407,445,2419	16.5	5.74	outside	Neutro
+text	hookless	html	451,2405,532,2420	19.5	6.50	outside	· ⚠️2 👮4 🎯
+text	hookless	html	860,2394,894,2409	19.5	6.50	outside	15 km
+text	hookless	html	406,2439,444,2458	22.5	16.97	outside	Ibura
+text	hookless	html	412,2462,487,2474	16.5	7.57	outside	Tropa do Morro
+text	hookless	html	493,2460,554,2475	19.5	6.50	outside	· ⚠️4 👮2
+text	hookless	html	860,2450,894,2465	19.5	6.50	outside	16 km
+text	hookless	html	406,2495,501,2514	22.5	16.97	outside	Santo Amaro
+text	hookless	html	412,2518,501,2530	16.5	11.77	outside	Comando Mangue
+text	hookless	html	507,2516,568,2531	19.5	6.50	outside	· ⚠️4 👮2
+text	hookless	html	860,2505,894,2520	19.5	6.50	outside	16 km
+text	hookless	html	406,2550,478,2569	22.5	16.97	outside	Peixinhos
+text	hookless	html	412,2573,494,2585	16.5	11.16	outside	Liga do Beberibe
+text	hookless	html	500,2571,558,2586	19.5	6.50	outside	· ⚠️5 👮1
+text	hookless	html	861,2561,894,2576	19.5	6.50	outside	17 km
+text	hookless	html	406,2606,485,2625	22.5	16.97	outside	Imbiribeira
+text	hookless	html	412,2629,485,2641	16.5	8.00	outside	Bonde da Maré
+text	hookless	html	491,2627,552,2642	19.5	6.50	outside	· ⚠️3 👮3
+text	hookless	html	860,2616,894,2631	19.5	6.50	outside	18 km
+text	hookless	html	406,2661,504,2680	22.5	16.97	outside	Recife Antigo
+text	hookless	html	412,2684,445,2696	16.5	5.74	outside	Neutro
+text	hookless	html	451,2682,512,2697	19.5	6.50	outside	· ⚠️2 👮4
+text	hookless	html	860,2672,894,2687	19.5	6.50	outside	19 km
+text	hookless	html	406,2717,474,2736	22.5	16.97	outside	Jaboatão
+text	hookless	html	412,2740,487,2752	16.5	7.57	outside	Tropa do Morro
+text	hookless	html	493,2738,554,2753	19.5	6.50	outside	· ⚠️4 👮2
+text	hookless	html	860,2727,894,2742	19.5	6.50	outside	19 km
+text	hookless	html	406,2772,502,2791	22.5	16.97	outside	Abreu e Lima
+text	hookless	html	412,2795,445,2807	16.5	5.74	outside	Neutro
+text	hookless	html	451,2793,512,2808	19.5	6.50	outside	· ⚠️2 👮2
+text	hookless	html	860,2783,894,2798	19.5	6.50	outside	19 km
+text	hookless	html	406,2828,438,2847	22.5	16.97	outside	Pina
+text	hookless	html	412,2851,485,2863	16.5	8.00	outside	Bonde da Maré
+text	hookless	html	491,2849,552,2864	19.5	6.50	outside	· ⚠️3 👮3
+text	hookless	html	860,2838,894,2853	19.5	6.50	outside	19 km
+text	hookless	html	406,2883,457,2902	22.5	16.97	outside	Jordão
+text	hookless	html	412,2906,487,2918	16.5	7.57	outside	Tropa do Morro
+text	hookless	html	493,2904,554,2919	19.5	6.50	outside	· ⚠️4 👮2
+text	hookless	html	857,2894,894,2909	19.5	6.50	outside	20 km
+text	hookless	html	406,2939,453,2958	22.5	16.97	outside	Olinda
+text	hookless	html	412,2962,479,2974	16.5	7.32	outside	Família Litoral
+text	hookless	html	485,2960,546,2975	19.5	6.50	outside	· ⚠️3 👮3
+text	hookless	html	857,2949,894,2964	19.5	6.50	outside	20 km
+text	hookless	html	406,2994,464,3013	22.5	16.97	outside	Paulista
+text	hookless	html	412,3017,479,3029	16.5	7.32	outside	Família Litoral
+text	hookless	html	485,3015,546,3030	19.5	6.50	outside	· ⚠️3 👮2
+text	hookless	html	860,3005,894,3020	19.5	6.50	outside	21 km
+text	hookless	html	406,3050,494,3069	22.5	16.97	outside	Boa Viagem
+text	hookless	html	412,3073,445,3085	16.5	5.74	outside	Neutro
+text	hookless	html	451,3071,512,3086	19.5	6.50	outside	· ⚠️2 👮4
+text	hookless	html	860,3060,894,3075	19.5	6.50	outside	21 km
+text	hookless	html	406,3105,525,3124	22.5	16.97	outside	Brasília Teimosa
+text	hookless	html	412,3128,485,3140	16.5	8.00	outside	Bonde da Maré
+text	hookless	html	491,3126,552,3141	19.5	6.50	outside	· ⚠️3 👮2
+text	hookless	html	860,3116,894,3131	19.5	6.50	outside	21 km
+text	hookless	html	406,3161,469,3180	22.5	16.97	outside	Igarassu
+text	hookless	html	412,3184,445,3196	16.5	5.74	outside	Neutro
+text	hookless	html	451,3182,510,3197	19.5	6.50	outside	· ⚠️2 👮1
+text	hookless	html	857,3171,894,3186	19.5	6.50	outside	23 km
+text	hookless	html	406,3216,475,3235	22.5	16.97	outside	Candeias
+text	hookless	html	412,3239,445,3251	16.5	5.74	outside	Neutro
+text	hookless	html	451,3237,512,3252	19.5	6.50	outside	· ⚠️2 👮3
+text	hookless	html	857,3227,894,3242	19.5	6.50	outside	25 km
+text	hookless	html	384,3299,553,3319	21.0	12.86	outside	📻 RÁDIO DA QUEBRADA
+text	hookless	html	384,3344,443,3358	16.5	6.50	outside	Jan/2026 ·
+text	hookless	html	443,3342,838,3358	19.5	16.97	outside	📻 Rádio da Quebrada no ar! Fique ligado no que rola na cida
+text	hookless	html	86,699,116,712	13.5	5.23	inside	Corre
+text	hookless	html	110,672,114,685	13.5	8.61	inside	1
+text	hookless	html	287,699,321,712	13.5	12.26	inside	Cidade
+text	hookless	html	495,699,517,712	13.5	5.23	inside	Vida
+text	hookless	html	756,699,792,712	13.5	5.23	inside	Trampo
+text	hookless	html	968,699,986,712	13.5	5.23	inside	Rua
+text	hookless	html	1164,699,1194,712	13.5	5.23	inside	Grana
+screen	1924	hookless	9c6f974b	drawn
+uncaught	0
+shot	/home/user/rei/prototypes/o-corre-recife/evidence/baseline/play-30s.png	169032
