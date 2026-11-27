@@ -43,3 +43,14 @@ Começa com 18 anos em Abreu e Lima, devendo pro agiota. Tem:
 Depois de importar, o objetivo é transformar o jogo num projeto Web de verdade
 (Vite + TypeScript, valores em arquivos de dados, testes) e fazer as mudanças
 grandes uma de cada vez.
+
+## Como testar as melhorias
+
+- **Página de teste:** https://claude.ai/artifact/AF4pKFrWFRxzxpsF83SEgY ("O Corre: Recife (teste)").
+  É atualizada a cada melhoria, sempre no mesmo link. A página oficial
+  (https://claude.ai/artifact/4vPsLQAWBmz7Z78RVuzMXq) só muda quando uma versão for aprovada.
+- **Qual versão é:** no rodapé da tela inicial, "🧪 versão de teste <commit> · <data>".
+- **Save:** a página de teste tem o próprio save na nuvem, separado do oficial. Pra levar uma vida
+  de uma pra outra, use o código de save do jogo (exportar/importar).
+- **Gerar a página:** `npm run pagina` (build + `dist-single/o-corre-teste.html`), depois publicar
+  esse arquivo no mesmo link, com as permissões db, user, sample e downloads.
