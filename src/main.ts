@@ -4,6 +4,7 @@
 // overrode are gone (the last one always won), three implicit globals in the first tabRua are
 // declared, its 173 data tables live in data/*.json, and the bridge at the end keeps the inline
 // onclick handlers working.
+import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogador, REGISTRO as REGISTRO_ARTE } from './arte/personagens';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
 import dados_armas_combate from '../data/armas_combate.json';
 import dados_arte from '../data/arte_pixel.json';
@@ -94,7 +95,7 @@ function mkFace(seed,o={}){
  const r=srand(seed),R=n=>Math.floor(r()*n),pk=a=>a[R(a.length)];
  const g=o.g||(r()<.5?'m':'f');
  return{g,sk:o.sk??R(6),hc:o.hc??(o.old?5+R(2):R(5)),hs:o.hs??(g==='m'?pk([0,1,2,6,7,8,1,0,9]):pk([3,3,4,5,2,8,3])),ey:o.ey??R(2),mo:o.mo??R(4),
-  bd:o.bd??(g==='m'&&!o.young&&r()<.4?1+R(3):0),brow:o.brow??0,old:!!o.old,acc:o.acc||(r()<.22?[pk(['glasses','earring','cap','chain'])]:[]),sh:o.sh??R(SHIRT.length),bg:o.bg??R(BGC.length)};
+  bd:o.bd??(g==='m'&&!o.young&&r()<.4?1+R(3):0),brow:o.brow??0,old:!!o.old,acc:o.acc||(r()<.22?[pk(['glasses','earring','cap','chain'])]:[]),sh:o.sh??R(SHIRT.length),bg:o.bg??R(BGC.length),...(o.art?{art:o.art}:{})};
 }
 let _fid=0;
 const myFace=()=>s.prison?{...s.face,acc:[...(s.face.acc||[]).filter(a=>a!=='cap'),'stripes'],num:s.prison.num}:s.face;
@@ -1434,7 +1435,7 @@ function tabCadeia(){
  return h;
 }
 /* ================= INÍCIO / FIM ================= */
-function genFaceOpts(){faceOpts=Array.from({length:8},(_,k)=>mkFace('opt'+Math.random(),{g:k<5?'m':'f',young:true,bd:k<5&&Math.random()<.3?1:0}));selFace=faceOpts[0]}
+function genFaceOpts(){faceOpts=Array.from({length:8},(_,k)=>mkFace('opt'+Math.random(),{g:k<5?'m':'f',young:true,bd:k<5&&Math.random()<.3?1:0}));rostosDeJogador().slice(0,8).forEach((id,k)=>{const e=REGISTRO_ARTE[id];faceOpts[k]=mkFace('opt'+id,{g:e.sexo||'m',young:true,sk:e.pele,art:id})});selFace=faceOpts[0]}
 function renderStart(){
  if(!faceOpts)genFaceOpts();
  $('#app').innerHTML=`<div class="wrap anim">${cloudStartCard()}<div class="hero"><div style="display:flex;justify-content:center">${face(selFace,96,'ring')}</div><h1 style="margin-top:12px">O CORRE</h1><p>Recife · simulador de vida no crime</p></div>
@@ -1461,7 +1462,7 @@ function renderEnd(){
 function go(t){tab=t;_anim=true;render();if(typeof scrollTo!=='undefined')scrollTo(0,0)}
 if(typeof document!=='undefined'){
  document.addEventListener('click',e=>{if(e.target&&e.target.id==='ov'&&sheetFn&&!queue.length&&!combat)closeSheet()});
- setTimeout(()=>{load();render();drawEvent()},0);
+ setTimeout(()=>{load();render();drawEvent();carregarArte().then(()=>{if(!Object.keys(REGISTRO_ARTE).length)return;if(!s)faceOpts=null;render()})},0);
 }
 
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -4705,7 +4706,7 @@ const HAIRS=[
 // ---------- personagem ----------
 function pkW(a,r){let t=a.reduce((s,x)=>s+(x.w||1),0)*r;for(const x of a){t-=(x.w||1);if(t<=0)return x}return a[a.length-1]}
 function pxPerson2(f,head){
- const fs0=Object.assign({},f);delete fs0.kidA;delete fs0.ageV;
+ const fs0=Object.assign({},f);delete fs0.kidA;delete fs0.ageV;delete fs0.art;
  const r=srand('v22'+JSON.stringify(fs0)),R=n=>Math.floor(r()*n),pk=a=>a[R(a.length)],ch=p=>r()<p;
  const fem=f.g==='f',old=!!f.old,kid=f.kidA!=null&&f.kidA<15?f.kidA:null,acc=f.acc||[],has=a=>acc.includes(a);
  if(has('robot'))return pxRobot3(head);
@@ -5006,16 +5007,17 @@ function pxRobot3(head){const G=C3();G.mode('body');const M2='#9aa7bd',D='#6b789
 const PXCOLC=dados_cidade.PXCOLC;
 function pxCanvas(cols,W,H,x0=0,y0=0,w=W,h=H){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),id=x.createImageData(w,h),d=id.data;for(let yy=0;yy<h;yy++){const sy=yy+y0;if(sy<0||sy>=H)continue;for(let xx=0;xx<w;xx++){const sx=xx+x0;if(sx<0||sx>=W)continue;const v=cols[sy*W+sx];if(!v)continue;let q=PXCOLC[v];if(!q)q=PXCOLC[v]=hx2rgb(v);const o=(yy*w+xx)*4;d[o]=q[0];d[o+1]=q[1];d[o+2]=q[2];d[o+3]=255}}x.putImageData(id,0,0);return c}
 function pxData(f,head){const js=JSON.stringify(f);if(PXC['g3'+js])return PXC['g3'+js];if(head){return PXC['h3'+js]||(PXC['h3'+js]=pxPerson2(f,true))}return PXC['g3'+js]=pxPerson2(f,false)}
-function pxURL(f,mode){const js=JSON.stringify(f),key='v3'+mode+js;if(PXC[key])return PXC[key];const port=mode==='p'||mode==='pb',D=pxData(f,port),bk=mode==='bb'||mode==='pb',cols=bk?(D.blink||D.col):D.col;let url;
+function pxURL(f,mode){if(temArte(f.art)){if(mode!=='p'&&mode!=='pb')return corpoURL(f.art,RW,RH);const bg=BGC[f.bg]||BGC[0];return retratoURL(f.art,x=>{const g=x.createLinearGradient(0,0,0,96);g.addColorStop(0,shade(bg,-35));g.addColorStop(1,shade(bg,-90));x.fillStyle=g;x.fillRect(0,0,96,96);x.fillStyle=shade(bg,-18);for(let i=0;i<96;i+=7)x.fillRect(i,(i*7)%23,2,2)},bg)}
+ const js=JSON.stringify(f),key='v3'+mode+js;if(PXC[key])return PXC[key];const port=mode==='p'||mode==='pb',D=pxData(f,port),bk=mode==='bb'||mode==='pb',cols=bk?(D.blink||D.col):D.col;let url;
  if(!port)url=pxCanvas(cols,RW,RH).toDataURL();
  else{const c=document.createElement('canvas');c.width=96;c.height=96;const x=c.getContext('2d'),bg=BGC[f.bg]||BGC[0];const g=x.createLinearGradient(0,0,0,96);g.addColorStop(0,shade(bg,-35));g.addColorStop(1,shade(bg,-90));x.fillStyle=g;x.fillRect(0,0,96,96);x.fillStyle=shade(bg,-18);for(let i=0;i<96;i+=7)x.fillRect(i,(i*7)%23,2,2);x.drawImage(pxCanvas(cols,RW,RH,48,Math.max(0,(D.dy+2)*S2),96,96),0,0);url=c.toDataURL()}
  return PXC[key]=url}
 function pxLife(f){const r=srand('life'+JSON.stringify(f));return{bd:(3.2+r()*3.4).toFixed(2),bo:(-r()*6).toFixed(2),rd:(2.6+r()*1.6).toFixed(2),ro:(-r()*3).toFixed(2)}}
 function face(x,sz=44,cls=''){let f=typeof x==='string'?mkFace(x):x;try{if(typeof s!=='undefined'&&s&&x===s.face&&s.age>=40)f=Object.assign({},x,{ageV:Math.floor(s.age/4)*4})}catch(e){}if(typeof document==='undefined')return`<div class="fc-av ${cls}"></div>`;
  const L=pxLife(f),still=/\bdead\b/.test(cls);
- if(sz>=64&&!/\bmini\b/.test(cls)){const k=sz>=70?.75:.5,W=RW*k,H=RH*k,D=pxData(f,false);
+ if(sz>=64&&!/\bmini\b/.test(cls)){const k=sz>=70?.75:.5,W=RW*k,H=RH*k,D=temArte(f.art)?{}:pxData(f,false);
   return`<div class="fc-body ${cls}" style="width:${W+8}px;height:${H}px"><span class="pxw${still?'':' br'}" style="width:${W}px;height:${H}px;animation-duration:${L.rd}s;animation-delay:${L.ro}s"><img class="pxi" src="${pxURL(f,'b')}" width="${W}" height="${H}">${D.blink&&!still?`<img class="pxi pxbk" src="${pxURL(f,'bb')}" width="${W}" height="${H}" style="animation-duration:${L.bd}s;animation-delay:${L.bo}s">`:''}</span></div>`}
- const S=Math.round(sz),D=pxData(f,true),bl=S>=40&&D.blink&&!still;return`<div class="fc-av px ${cls}" style="width:${S}px;height:${S}px"><img class="pxi" src="${pxURL(f,'p')}" width="${S}" height="${S}">${bl?`<img class="pxi pxbk" src="${pxURL(f,'pb')}" width="${S}" height="${S}" style="animation-duration:${L.bd}s;animation-delay:${L.bo}s">`:''}</div>`}
+ const S=Math.round(sz),D=temArte(f.art)?{}:pxData(f,true),bl=S>=40&&D.blink&&!still;return`<div class="fc-av px ${cls}" style="width:${S}px;height:${S}px"><img class="pxi" src="${pxURL(f,'p')}" width="${S}" height="${S}">${bl?`<img class="pxi pxbk" src="${pxURL(f,'pb')}" width="${S}" height="${S}" style="animation-duration:${L.bd}s;animation-delay:${L.bo}s">`:''}</div>`}
 function bodyPx(f,k){if(typeof document==='undefined')return'';return`<img class="pxi" src="${pxURL(f,'b')}" width="${RW*k/4}" height="${RH*k/4}">`}
 // filhos crescem na aparência
 const _ki21=typeof kidInit==='function'?kidInit:null;if(_ki21)kidInit=function(k){const r=_ki21.apply(this,arguments);try{if(k&&k.face){const a=kidAge(k);k.face.kidA=a<15?a:undefined}}catch(e){}return r};
@@ -5178,6 +5180,16 @@ function syncAges(){if(typeof s==='undefined'||!s||s.month==null)return;const al
 {const _pa=prisonAct;prisonAct=function(){const r=_pa.apply(this,arguments);try{syncAges();relDedupe()}catch(e){}return r}}
 {const _py=passYear;passYear=function(){const r=_py.apply(this,arguments);try{syncAges()}catch(e){}return r}}
 {const _rd=render;render=function(){try{syncAges()}catch(e){}return _rd.apply(this,arguments)}}
+// ---------- arte de personagens em imagem ----------
+// Quem tem imagem (data/arte_personagens.json) passa a usar ela: os contatos fixos e os chefes pelo id,
+// a família pelo banco (sexo, idade, pele). Uma vez escolhida, a imagem fica gravada no save.
+function aplicarArte(){
+ for(const g in GANGS){const id='chefe_'+g;if(GANGS[g].bf&&REGISTRO_ARTE[id]?.tipo==='fixo'&&temArte(id))GANGS[g].bf.art=id}
+ if(!s)return;
+ for(const k in s.npcs||{}){const n=s.npcs[k];if(n&&n.face&&!n.face.art&&REGISTRO_ARTE[k]?.tipo==='fixo'&&temArte(k))n.face.art=k}
+ (s.fam||[]).forEach(m=>{if(!m||!m.face||m.face.art||m.dead||!(m.age>=18))return;const a=arteDoBanco({sexo:m.g==='f'?'f':'m',idade:m.age>=58?'velho':m.age>=30?'adulto':'jovem',pele:m.face.sk,semente:String(m.id)+(m.n||'')});if(a)m.face.art=a});
+}
+{const _ra=render;render=function(){try{aplicarArte()}catch(e){}return _ra.apply(this,arguments)}}
 {const _na=newAmante;newAmante=function(c){if(!c)return toast('Essa pessoa não tá mais na tua lista');return _na.apply(this,arguments)}}
 
 // ===== v23: CARTEIRA COM O CONTADOR — tu deixa o dinheiro, ele investe e te mostra o retorno =====
