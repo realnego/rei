@@ -33,13 +33,16 @@
     "pulsos": 700,
     "joelhos": 898,
     "tornozelos": 1216,
-    "pes": 1322
+    "pes": 1322,
+    "cos": 581,
+    "roupa_baixo_fim": 729
    },
    "medidas": {
     "cabeca": 160,
     "pescoco": 87,
     "tronco": 188,
-    "quadril": 200
+    "quadril": 200,
+    "cos": 200
    }
   },
   "fem_adulto": {
@@ -66,14 +69,24 @@
     "pulsos": 690,
     "joelhos": 852,
     "tornozelos": 1152,
-    "pes": 1253
+    "pes": 1253,
+    "cos": 541,
+    "roupa_baixo_fim": 612
    },
    "medidas": {
     "cabeca": 158,
     "pescoco": 65,
     "tronco": 142,
-    "quadril": 239
+    "quadril": 239,
+    "cos": 217
    }
   }
+ },
+ "tela": {
+  "largura": 1024,
+  "altura": 1536,
+  "chao_y": 1440,
+  "centro_x": 512,
+  "nota": "Peças novas (kit de referência técnica) vêm na tela inteira, já no lugar: pecas.json com \"tela\": true. Cada corpo fica com os pés em chao_y e o centro em centro_x."
  }
 }

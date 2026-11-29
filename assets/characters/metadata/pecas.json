@@ -28,7 +28,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4,
+    "corpo": 0.6435
+   }
   },
   {
    "id": "bib-01-02",
@@ -57,7 +61,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4298,
+    "corpo": 0.6579
+   }
   },
   {
    "id": "bib-01-03",
@@ -86,7 +94,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4174,
+    "corpo": 0.6261
+   }
   },
   {
    "id": "bib-01-04",
@@ -115,7 +127,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4087,
+    "corpo": 0.6261
+   }
   },
   {
    "id": "bib-01-05",
@@ -144,7 +160,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4444,
+    "corpo": 0.9907
+   }
   },
   {
    "id": "bib-01-06",
@@ -173,7 +193,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4182,
+    "corpo": 0.6273
+   }
   },
   {
    "id": "bib-01-07",
@@ -202,7 +226,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4107,
+    "corpo": 0.6339
+   }
   },
   {
    "id": "bib-01-08",
@@ -231,7 +259,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4343,
+    "corpo": 0.6667
+   }
   },
   {
    "id": "bib-01-09",
@@ -260,7 +292,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.42,
+    "corpo": 0.66
+   }
   },
   {
    "id": "bib-01-10",
@@ -289,7 +325,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4343,
+    "corpo": 0.6869
+   }
   },
   {
    "id": "bib-01-11",
@@ -318,7 +358,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.433,
+    "corpo": 0.6907
+   }
   },
   {
    "id": "bib-01-12",
@@ -347,7 +391,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4175,
+    "corpo": 0.6311
+   }
   },
   {
    "id": "bib-01-13",
@@ -375,7 +423,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7027,
+    "corpo": 0.9324
+   }
   },
   {
    "id": "bib-01-14",
@@ -403,7 +455,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.726,
+    "corpo": 0.9452
+   }
   },
   {
    "id": "bib-02-01",
@@ -432,7 +488,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4793,
+    "corpo": 0.9752
+   }
   },
   {
    "id": "bib-02-02",
@@ -461,7 +521,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4783,
+    "corpo": 0.9565
+   }
   },
   {
    "id": "bib-02-03",
@@ -490,7 +554,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4364,
+    "corpo": 0.9818
+   }
   },
   {
    "id": "bib-02-04",
@@ -519,7 +587,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4554,
+    "corpo": 0.9643
+   }
   },
   {
    "id": "bib-02-05",
@@ -548,7 +620,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4815,
+    "corpo": 0.9444
+   }
   },
   {
    "id": "bib-02-06",
@@ -577,7 +653,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.425,
+    "corpo": 0.9833
+   }
   },
   {
    "id": "bib-02-07",
@@ -606,7 +686,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4273,
+    "corpo": 1.0
+   }
   },
   {
    "id": "bib-02-08",
@@ -635,7 +719,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3491,
+    "corpo": 0.9906
+   }
   },
   {
    "id": "bib-02-09",
@@ -664,7 +752,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4206,
+    "corpo": 0.9907
+   }
   },
   {
    "id": "bib-02-10",
@@ -693,7 +785,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3269,
+    "corpo": 0.9712
+   }
   },
   {
    "id": "bib-02-11",
@@ -722,7 +818,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3431,
+    "corpo": 1.0
+   }
   },
   {
    "id": "bib-02-12",
@@ -751,7 +851,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3514,
+    "corpo": 0.991
+   }
   },
   {
    "id": "bib-02-13",
@@ -780,7 +884,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3645,
+    "corpo": 0.9533
+   }
   },
   {
    "id": "bib-02-14",
@@ -809,7 +917,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3091,
+    "corpo": 0.9727
+   }
   },
   {
    "id": "bib-03-01",
@@ -837,7 +949,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6061,
+    "corpo": 0.9394
+   }
   },
   {
    "id": "bib-03-02",
@@ -865,7 +981,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.5941,
+    "corpo": 0.9703
+   }
   },
   {
    "id": "bib-03-03",
@@ -893,7 +1013,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6289,
+    "corpo": 0.9691
+   }
   },
   {
    "id": "bib-03-04",
@@ -921,7 +1045,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6703,
+    "corpo": 0.956
+   }
   },
   {
    "id": "bib-03-05",
@@ -949,7 +1077,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6739,
+    "corpo": 0.9457
+   }
   },
   {
    "id": "bib-03-06",
@@ -977,7 +1109,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6915,
+    "corpo": 0.9574
+   }
   },
   {
    "id": "bib-03-07",
@@ -1005,7 +1141,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6667,
+    "corpo": 0.9892
+   }
   },
   {
    "id": "bib-03-08",
@@ -1033,7 +1173,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6526,
+    "corpo": 0.9684
+   }
   },
   {
    "id": "bib-03-09",
@@ -1061,7 +1205,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6452,
+    "corpo": 0.957
+   }
   },
   {
    "id": "bib-03-10",
@@ -1089,7 +1237,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6413,
+    "corpo": 0.4565
+   }
   },
   {
    "id": "bib-03-11",
@@ -1117,7 +1269,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6404,
+    "corpo": 0.4831
+   }
   },
   {
    "id": "bib-03-12",
@@ -1145,7 +1301,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6471,
+    "corpo": 0.4706
+   }
   },
   {
    "id": "bib-03-13",
@@ -1173,7 +1333,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6292,
+    "corpo": 0.9775
+   }
   },
   {
    "id": "bib-03-14",
@@ -1201,7 +1365,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6842,
+    "corpo": 0.9474
+   }
   },
   {
    "id": "bib-03-15",
@@ -1229,7 +1397,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6632,
+    "corpo": 0.4632
+   }
   },
   {
    "id": "bib-03-16",
@@ -1257,7 +1429,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.63,
+    "corpo": 0.45
+   }
   },
   {
    "id": "bib-04-01",
@@ -1285,7 +1461,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6733,
+    "corpo": 0.9802
+   }
   },
   {
    "id": "bib-04-02",
@@ -1313,7 +1493,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6796,
+    "corpo": 0.9806
+   }
   },
   {
    "id": "bib-04-03",
@@ -1341,7 +1525,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6729,
+    "corpo": 0.972
+   }
   },
   {
    "id": "bib-04-04",
@@ -1369,7 +1557,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6792,
+    "corpo": 0.9717
+   }
   },
   {
    "id": "bib-04-05",
@@ -1397,7 +1589,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6822,
+    "corpo": 0.972
+   }
   },
   {
    "id": "bib-04-06",
@@ -1425,7 +1621,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6765,
+    "corpo": 0.9706
+   }
   },
   {
    "id": "bib-04-07",
@@ -1453,7 +1653,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6837,
+    "corpo": 0.9796
+   }
   },
   {
    "id": "bib-04-08",
@@ -1481,7 +1685,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6907,
+    "corpo": 0.9691
+   }
   },
   {
    "id": "bib-04-09",
@@ -1509,7 +1717,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6989,
+    "corpo": 0.9785
+   }
   },
   {
    "id": "bib-04-10",
@@ -1537,7 +1749,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7033,
+    "corpo": 0.978
+   }
   },
   {
    "id": "bib-04-11",
@@ -1565,7 +1781,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7079,
+    "corpo": 0.9775
+   }
   },
   {
    "id": "bib-04-12",
@@ -1593,7 +1813,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7011,
+    "corpo": 0.977
+   }
   },
   {
    "id": "bib-04-13",
@@ -1621,7 +1845,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6932,
+    "corpo": 0.9659
+   }
   },
   {
    "id": "bib-04-14",
@@ -1649,7 +1877,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7,
+    "corpo": 0.9667
+   }
   },
   {
    "id": "bib-04-15",
@@ -1677,7 +1909,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.67,
+    "corpo": 0.97
+   }
   },
   {
    "id": "bib-05-01",
@@ -1706,7 +1942,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1149,
+    "corpo": 0.9885
+   }
   },
   {
    "id": "bib-05-02",
@@ -1735,7 +1975,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1136,
+    "corpo": 0.9773
+   }
   },
   {
    "id": "bib-05-03",
@@ -1764,7 +2008,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1034,
+    "corpo": 0.9885
+   }
   },
   {
    "id": "bib-05-04",
@@ -1793,7 +2041,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1136,
+    "corpo": 0.9773
+   }
   },
   {
    "id": "bib-05-05",
@@ -1822,7 +2074,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1348,
+    "corpo": 0.9888
+   }
   },
   {
    "id": "bib-05-06",
@@ -1851,7 +2107,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1319,
+    "corpo": 0.989
+   }
   },
   {
    "id": "bib-05-07",
@@ -1880,7 +2140,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1236,
+    "corpo": 0.9775
+   }
   },
   {
    "id": "bib-05-08",
@@ -1909,7 +2173,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1099,
+    "corpo": 0.989
+   }
   },
   {
    "id": "bib-05-09",
@@ -1938,7 +2206,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.129,
+    "corpo": 0.9892
+   }
   },
   {
    "id": "bib-05-10",
@@ -1967,7 +2239,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1011,
+    "corpo": 1.0
+   }
   },
   {
    "id": "bib-05-11",
@@ -1996,7 +2272,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1099,
+    "corpo": 0.989
+   }
   },
   {
    "id": "bib-05-12",
@@ -2025,7 +2305,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1111,
+    "corpo": 0.9889
+   }
   },
   {
    "id": "bib-05-13",
@@ -2054,7 +2338,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1395,
+    "corpo": 0.9884
+   }
   },
   {
    "id": "bib-05-14",
@@ -2083,7 +2371,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1209,
+    "corpo": 0.978
+   }
   },
   {
    "id": "bib-05-15",
@@ -2112,7 +2404,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1053,
+    "corpo": 1.0
+   }
   },
   {
    "id": "bib-05-16",
@@ -2141,7 +2437,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1461,
+    "corpo": 1.0
+   }
   },
   {
    "id": "bib-06-01",
@@ -2170,7 +2470,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1134,
+    "corpo": 0.9897
+   }
   },
   {
    "id": "bib-06-02",
@@ -2199,7 +2503,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1212,
+    "corpo": 0.9798
+   }
   },
   {
    "id": "bib-06-03",
@@ -2228,7 +2536,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.11,
+    "corpo": 0.99
+   }
   },
   {
    "id": "bib-06-04",
@@ -2257,7 +2569,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1176,
+    "corpo": 0.9902
+   }
   },
   {
    "id": "bib-06-05",
@@ -2286,7 +2602,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente."
+   "nota": "Desenhado de perfil: os dois pés apontam pro mesmo lado. Precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1176,
+    "corpo": 1.0
+   }
   },
   {
    "id": "bib-06-06",
@@ -2315,7 +2635,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de lado/de cima: precisa de versão de frente."
+   "nota": "Desenhado de lado/de cima: precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1296,
+    "corpo": 0.9537
+   }
   },
   {
    "id": "bib-06-07",
@@ -2344,7 +2668,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de lado/de cima: precisa de versão de frente."
+   "nota": "Desenhado de lado/de cima: precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1402,
+    "corpo": 0.9065
+   }
   },
   {
    "id": "bib-06-08",
@@ -2373,7 +2701,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de lado/de cima: precisa de versão de frente."
+   "nota": "Desenhado de lado/de cima: precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1182,
+    "corpo": 0.9455
+   }
   },
   {
    "id": "bib-06-09",
@@ -2402,7 +2734,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de lado/de cima: precisa de versão de frente."
+   "nota": "Desenhado de lado/de cima: precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1176,
+    "corpo": 0.9328
+   }
   },
   {
    "id": "bib-06-10",
@@ -2431,7 +2767,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de lado/de cima: precisa de versão de frente."
+   "nota": "Desenhado de lado/de cima: precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1731,
+    "corpo": 0.8942
+   }
   },
   {
    "id": "bib-06-11",
@@ -2460,7 +2800,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de lado/de cima: precisa de versão de frente."
+   "nota": "Desenhado de lado/de cima: precisa de versão de frente.",
+   "geom": {
+    "topo": 0.1413,
+    "corpo": 0.7826
+   }
   },
   {
    "id": "bib-06-12",
@@ -2489,7 +2833,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Desenhado de lado/de cima: precisa de versão de frente."
+   "nota": "Desenhado de lado/de cima: precisa de versão de frente.",
+   "geom": {
+    "topo": 0.2222,
+    "corpo": 0.7879
+   }
   },
   {
    "id": "bib-07-01",
@@ -2517,7 +2865,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.1071,
+    "corpo": 0.9524
+   }
   },
   {
    "id": "bib-07-02",
@@ -2545,7 +2897,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.0976,
+    "corpo": 0.9512
+   }
   },
   {
    "id": "bib-07-03",
@@ -2573,7 +2929,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3133,
+    "corpo": 0.9277
+   }
   },
   {
    "id": "bib-07-04",
@@ -2601,7 +2961,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2838,
+    "corpo": 0.9324
+   }
   },
   {
    "id": "bib-07-05",
@@ -2629,7 +2993,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.24,
+    "corpo": 0.9467
+   }
   },
   {
    "id": "bib-07-06",
@@ -2657,7 +3025,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2237,
+    "corpo": 0.9211
+   }
   },
   {
    "id": "bib-07-07",
@@ -2685,7 +3057,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2817,
+    "corpo": 0.9577
+   }
   },
   {
    "id": "bib-07-08",
@@ -2713,7 +3089,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3108,
+    "corpo": 0.9324
+   }
   },
   {
    "id": "bib-07-09",
@@ -2741,7 +3121,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3976,
+    "corpo": 1.0
+   }
   },
   {
    "id": "bib-07-10",
@@ -2769,7 +3153,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3953,
+    "corpo": 0.9767
+   }
   },
   {
    "id": "bib-07-11",
@@ -2797,7 +3185,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3016,
+    "corpo": 0.9841
+   }
   },
   {
    "id": "bib-07-12",
@@ -2825,7 +3217,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2769,
+    "corpo": 0.9846
+   }
   },
   {
    "id": "bib-07-13",
@@ -2853,7 +3249,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3382,
+    "corpo": 0.9706
+   }
   },
   {
    "id": "bib-07-14",
@@ -2881,7 +3281,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ajuste"
+   "status": "ajuste",
+   "geom": {
+    "topo": 0.5185,
+    "corpo": 0.7593
+   }
   },
   {
    "id": "bib-07-15",
@@ -2909,7 +3313,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ajuste"
+   "status": "ajuste",
+   "geom": {
+    "topo": 0.4219,
+    "corpo": 0.2656
+   }
   },
   {
    "id": "bib-07-16",
@@ -2937,7 +3345,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ajuste"
+   "status": "ajuste",
+   "geom": {
+    "topo": 0.4308,
+    "corpo": 0.2462
+   }
   },
   {
    "id": "bib-07-17",
@@ -2965,7 +3377,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ajuste"
+   "status": "ajuste",
+   "geom": {
+    "topo": 0.3485,
+    "corpo": 0.2424
+   }
   },
   {
    "id": "bib-07-18",
@@ -2993,7 +3409,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ajuste"
+   "status": "ajuste",
+   "geom": {
+    "topo": 0.3737,
+    "corpo": 0.2727
+   }
   },
   {
    "id": "bib-07-19",
@@ -3021,7 +3441,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ajuste"
+   "status": "ajuste",
+   "geom": {
+    "topo": 0.3878,
+    "corpo": 0.2653
+   }
   },
   {
    "id": "bib-08-01",
@@ -3049,7 +3473,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3511,
+    "corpo": 0.3191
+   }
   },
   {
    "id": "bib-08-02",
@@ -3077,7 +3505,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2979,
+    "corpo": 0.4468
+   }
   },
   {
    "id": "bib-08-03",
@@ -3105,7 +3537,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3511,
+    "corpo": 0.2766
+   }
   },
   {
    "id": "bib-08-04",
@@ -3133,7 +3569,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3258,
+    "corpo": 0.3258
+   }
   },
   {
    "id": "bib-08-05",
@@ -3161,7 +3601,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3735,
+    "corpo": 0.2892
+   }
   },
   {
    "id": "bib-08-06",
@@ -3189,7 +3633,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4359,
+    "corpo": 0.1026
+   }
   },
   {
    "id": "bib-08-07",
@@ -3217,7 +3665,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4078,
+    "corpo": 0.3398
+   }
   },
   {
    "id": "bib-08-08",
@@ -3245,7 +3697,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3061,
+    "corpo": 0.3469
+   }
   },
   {
    "id": "bib-08-09",
@@ -3273,7 +3729,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4545,
+    "corpo": 0.3182
+   }
   },
   {
    "id": "bib-08-10",
@@ -3301,7 +3761,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4343,
+    "corpo": 0.2929
+   }
   },
   {
    "id": "bib-08-11",
@@ -3329,7 +3793,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4,
+    "corpo": 0.0857
+   }
   },
   {
    "id": "bib-08-12",
@@ -3357,7 +3825,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4,
+    "corpo": 0.27
+   }
   },
   {
    "id": "bib-08-13",
@@ -3385,7 +3857,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3882,
+    "corpo": 0.3412
+   }
   },
   {
    "id": "bib-08-14",
@@ -3413,7 +3889,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3678,
+    "corpo": 0.3908
+   }
   },
   {
    "id": "bib-08-15",
@@ -3441,7 +3921,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4778,
+    "corpo": 0.0889
+   }
   },
   {
    "id": "bib-09-01",
@@ -3469,7 +3953,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2338,
+    "corpo": 0.4026
+   }
   },
   {
    "id": "bib-09-02",
@@ -3497,7 +3985,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.1948,
+    "corpo": 0.4156
+   }
   },
   {
    "id": "bib-09-03",
@@ -3525,7 +4017,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.1918,
+    "corpo": 0.4247
+   }
   },
   {
    "id": "bib-09-04",
@@ -3553,7 +4049,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.8451,
+    "corpo": 0.4085
+   }
   },
   {
    "id": "bib-09-05",
@@ -3581,7 +4081,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7887,
+    "corpo": 0.3803
+   }
   },
   {
    "id": "bib-09-06",
@@ -3609,7 +4113,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9091,
+    "corpo": 0.3766
+   }
   },
   {
    "id": "bib-09-07",
@@ -3638,7 +4146,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito)."
+   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito).",
+   "geom": {
+    "topo": 0.2821,
+    "corpo": 0.9744
+   }
   },
   {
    "id": "bib-09-08",
@@ -3667,7 +4179,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito)."
+   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito).",
+   "geom": {
+    "topo": 0.4,
+    "corpo": 0.9333
+   }
   },
   {
    "id": "bib-09-09",
@@ -3696,7 +4212,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito)."
+   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito).",
+   "geom": {
+    "topo": 0.4,
+    "corpo": 0.9467
+   }
   },
   {
    "id": "bib-09-10",
@@ -3725,7 +4245,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito)."
+   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito).",
+   "geom": {
+    "topo": 0.4487,
+    "corpo": 0.9615
+   }
   },
   {
    "id": "bib-09-11",
@@ -3754,7 +4278,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito)."
+   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito).",
+   "geom": {
+    "topo": 0.4615,
+    "corpo": 0.9231
+   }
   },
   {
    "id": "bib-09-12",
@@ -3783,7 +4311,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito)."
+   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito).",
+   "geom": {
+    "topo": 0.3699,
+    "corpo": 0.9863
+   }
   },
   {
    "id": "bib-09-13",
@@ -3812,7 +4344,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito)."
+   "nota": "Ícone de frente: precisa de versão transversal no corpo (alça cruzando o peito).",
+   "geom": {
+    "topo": 0.1549,
+    "corpo": 1.0
+   }
   },
   {
    "id": "bib-09-14",
@@ -3841,7 +4377,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças."
+   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças.",
+   "geom": {
+    "topo": 0.5111,
+    "corpo": 0.9556
+   }
   },
   {
    "id": "bib-09-15",
@@ -3870,7 +4410,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças."
+   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças.",
+   "geom": {
+    "topo": 0.2414,
+    "corpo": 0.977
+   }
   },
   {
    "id": "bib-09-16",
@@ -3899,7 +4443,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças."
+   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças.",
+   "geom": {
+    "topo": 0.3793,
+    "corpo": 0.9885
+   }
   },
   {
    "id": "bib-09-17",
@@ -3928,7 +4476,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças."
+   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças.",
+   "geom": {
+    "topo": 0.2436,
+    "corpo": 0.9615
+   }
   },
   {
    "id": "bib-09-18",
@@ -3957,7 +4509,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças."
+   "nota": "Vista de frente cobre o corpo: precisa de versão de costas/alças.",
+   "geom": {
+    "topo": 0.2468,
+    "corpo": 0.974
+   }
   },
   {
    "id": "bib-10-01",
@@ -3985,7 +4541,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9434,
+    "corpo": 0.1887
+   }
   },
   {
    "id": "bib-10-03",
@@ -4013,7 +4573,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9643,
+    "corpo": 0.1964
+   }
   },
   {
    "id": "bib-10-05",
@@ -4041,7 +4605,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9545,
+    "corpo": 0.303
+   }
   },
   {
    "id": "bib-10-07",
@@ -4069,7 +4637,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9672,
+    "corpo": 0.2459
+   }
   },
   {
    "id": "bib-10-09",
@@ -4097,7 +4669,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9459,
+    "corpo": 0.5405
+   }
   },
   {
    "id": "bib-10-10",
@@ -4125,7 +4701,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9706,
+    "corpo": 0.5588
+   }
   },
   {
    "id": "bib-10-11",
@@ -4153,7 +4733,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9487,
+    "corpo": 0.4359
+   }
   },
   {
    "id": "bib-10-12",
@@ -4181,7 +4765,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9818,
+    "corpo": 0.1818
+   }
   },
   {
    "id": "bib-10-14",
@@ -4210,7 +4798,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Ícone de frente: no pulso fica pequeno; posição a conferir no Laboratório."
+   "nota": "Ícone de frente: no pulso fica pequeno; posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.4872,
+    "corpo": 0.7692
+   }
   },
   {
    "id": "bib-10-15",
@@ -4239,7 +4831,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Ícone de frente: no pulso fica pequeno; posição a conferir no Laboratório."
+   "nota": "Ícone de frente: no pulso fica pequeno; posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.5,
+    "corpo": 0.7895
+   }
   },
   {
    "id": "bib-10-16",
@@ -4268,7 +4864,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Ícone de frente: no pulso fica pequeno; posição a conferir no Laboratório."
+   "nota": "Ícone de frente: no pulso fica pequeno; posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.5128,
+    "corpo": 0.7949
+   }
   },
   {
    "id": "bib-10-17",
@@ -4297,7 +4897,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Ícone de frente: no pulso fica pequeno; posição a conferir no Laboratório."
+   "nota": "Ícone de frente: no pulso fica pequeno; posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.5135,
+    "corpo": 0.7838
+   }
   },
   {
    "id": "bib-10-18",
@@ -4326,7 +4930,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Pequeno demais pra aparecer no corpo: fica só como item."
+   "nota": "Pequeno demais pra aparecer no corpo: fica só como item.",
+   "geom": {
+    "topo": 0.3871,
+    "corpo": 0.8065
+   }
   },
   {
    "id": "bib-10-19",
@@ -4355,7 +4963,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Pequeno demais pra aparecer no corpo: fica só como item."
+   "nota": "Pequeno demais pra aparecer no corpo: fica só como item.",
+   "geom": {
+    "topo": 0.2903,
+    "corpo": 0.7742
+   }
   },
   {
    "id": "bib-10-20",
@@ -4384,7 +4996,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Pequeno demais pra aparecer no corpo: fica só como item."
+   "nota": "Pequeno demais pra aparecer no corpo: fica só como item.",
+   "geom": {
+    "topo": 0.2903,
+    "corpo": 0.871
+   }
   },
   {
    "id": "bib-10-21",
@@ -4413,7 +5029,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Pequeno demais pra aparecer no corpo: fica só como item."
+   "nota": "Pequeno demais pra aparecer no corpo: fica só como item.",
+   "geom": {
+    "topo": 0.3871,
+    "corpo": 0.7742
+   }
   },
   {
    "id": "bib-10-22",
@@ -4442,7 +5062,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.0,
+    "corpo": 0.3871
+   }
   },
   {
    "id": "bib-10-23",
@@ -4471,7 +5095,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.1,
+    "corpo": 0.4333
+   }
   },
   {
    "id": "bib-10-24",
@@ -4500,7 +5128,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.56,
+    "corpo": 0.48
+   }
   },
   {
    "id": "bib-10-25",
@@ -4529,7 +5161,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.1429,
+    "corpo": 0.3571
+   }
   },
   {
    "id": "bib-10-26",
@@ -4558,7 +5194,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.2727,
+    "corpo": 0.5455
+   }
   },
   {
    "id": "bib-10-27",
@@ -4587,7 +5227,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.2667,
+    "corpo": 0.2667
+   }
   },
   {
    "id": "bib-10-28",
@@ -4616,7 +5260,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.1875,
+    "corpo": 0.3125
+   }
   },
   {
    "id": "bib-10-29",
@@ -4645,7 +5293,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.5455,
+    "corpo": 0.5455
+   }
   },
   {
    "id": "bib-10-30",
@@ -4674,7 +5326,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.5455,
+    "corpo": 0.4545
+   }
   },
   {
    "id": "bib-10-31",
@@ -4703,7 +5359,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.0,
+    "corpo": 0.9091
+   }
   },
   {
    "id": "bib-10-32",
@@ -4732,7 +5392,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.0,
+    "corpo": 0.5385
+   }
   },
   {
    "id": "bib-10-33",
@@ -4761,7 +5425,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.1111,
+    "corpo": 0.2222
+   }
   },
   {
    "id": "bib-10-34",
@@ -4790,7 +5458,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Posição a conferir no Laboratório."
+   "nota": "Posição a conferir no Laboratório.",
+   "geom": {
+    "topo": 0.1818,
+    "corpo": 0.6364
+   }
   },
   {
    "id": "bib-10-35",
@@ -4819,7 +5491,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone solto: precisa de versão nas mãos do gabarito."
+   "nota": "Ícone solto: precisa de versão nas mãos do gabarito.",
+   "geom": {
+    "topo": 0.3617,
+    "corpo": 0.617
+   }
   },
   {
    "id": "bib-10-36",
@@ -4848,7 +5524,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone solto: precisa de versão nas mãos do gabarito."
+   "nota": "Ícone solto: precisa de versão nas mãos do gabarito.",
+   "geom": {
+    "topo": 0.3617,
+    "corpo": 0.5957
+   }
   },
   {
    "id": "bib-10-37",
@@ -4877,7 +5557,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone solto: precisa de versão nas mãos do gabarito."
+   "nota": "Ícone solto: precisa de versão nas mãos do gabarito.",
+   "geom": {
+    "topo": 0.8125,
+    "corpo": 0.75
+   }
   },
   {
    "id": "bib-10-38",
@@ -4906,7 +5590,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone solto: precisa de versão nas mãos do gabarito."
+   "nota": "Ícone solto: precisa de versão nas mãos do gabarito.",
+   "geom": {
+    "topo": 0.0,
+    "corpo": 0.8438
+   }
   },
   {
    "id": "bib-10-39",
@@ -4935,7 +5623,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone solto: precisa de versão nas mãos do gabarito."
+   "nota": "Ícone solto: precisa de versão nas mãos do gabarito.",
+   "geom": {
+    "topo": 0.1786,
+    "corpo": 0.7143
+   }
   },
   {
    "id": "bib-10-40",
@@ -4964,7 +5656,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone solto: precisa de versão vestida na perna."
+   "nota": "Ícone solto: precisa de versão vestida na perna.",
+   "geom": {
+    "topo": 0.0,
+    "corpo": 0.7368
+   }
   },
   {
    "id": "bib-10-41",
@@ -4993,7 +5689,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone solto: precisa de versão vestida na perna."
+   "nota": "Ícone solto: precisa de versão vestida na perna.",
+   "geom": {
+    "topo": 0.6216,
+    "corpo": 0.7297
+   }
   },
   {
    "id": "bib-10-42",
@@ -5022,7 +5722,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone solto: precisa de versão vestida na perna."
+   "nota": "Ícone solto: precisa de versão vestida na perna.",
+   "geom": {
+    "topo": 0.5946,
+    "corpo": 0.7297
+   }
   },
   {
    "id": "bib-10-43",
@@ -5051,7 +5755,11 @@
     "meia_idade"
    ],
    "status": "incompativel",
-   "nota": "Ícone solto: precisa de versão vestida na perna."
+   "nota": "Ícone solto: precisa de versão vestida na perna.",
+   "geom": {
+    "topo": 0.6216,
+    "corpo": 0.7297
+   }
   },
   {
    "id": "grd-01-01",
@@ -5080,7 +5788,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4419,
+    "corpo": 0.6434
+   }
   },
   {
    "id": "grd-01-02",
@@ -5109,7 +5821,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4286,
+    "corpo": 0.6508
+   }
   },
   {
    "id": "grd-01-03",
@@ -5138,7 +5854,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4646,
+    "corpo": 0.6457
+   }
   },
   {
    "id": "grd-01-04",
@@ -5167,7 +5887,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4365,
+    "corpo": 0.6508
+   }
   },
   {
    "id": "grd-01-05",
@@ -5196,7 +5920,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4603,
+    "corpo": 0.6667
+   }
   },
   {
    "id": "grd-01-06",
@@ -5225,7 +5953,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4524,
+    "corpo": 0.6429
+   }
   },
   {
    "id": "grd-01-07",
@@ -5254,7 +5986,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4488,
+    "corpo": 0.6535
+   }
   },
   {
    "id": "grd-01-08",
@@ -5283,7 +6019,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4603,
+    "corpo": 0.6508
+   }
   },
   {
    "id": "grd-01-09",
@@ -5312,7 +6052,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4409,
+    "corpo": 0.6614
+   }
   },
   {
    "id": "grd-01-10",
@@ -5341,7 +6085,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.432,
+    "corpo": 0.656
+   }
   },
   {
    "id": "grd-01-11",
@@ -5370,7 +6118,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4351,
+    "corpo": 0.6412
+   }
   },
   {
    "id": "grd-01-12",
@@ -5399,7 +6151,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4409,
+    "corpo": 0.6457
+   }
   },
   {
    "id": "grd-02-01",
@@ -5428,7 +6184,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4567,
+    "corpo": 0.6535
+   }
   },
   {
    "id": "grd-02-02",
@@ -5457,7 +6217,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.472,
+    "corpo": 0.656
+   }
   },
   {
    "id": "grd-02-03",
@@ -5486,7 +6250,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.496,
+    "corpo": 0.656
+   }
   },
   {
    "id": "grd-02-04",
@@ -5515,7 +6283,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.5079,
+    "corpo": 0.6667
+   }
   },
   {
    "id": "grd-02-05",
@@ -5544,7 +6316,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.488,
+    "corpo": 0.656
+   }
   },
   {
    "id": "grd-02-06",
@@ -5573,7 +6349,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4959,
+    "corpo": 0.6667
+   }
   },
   {
    "id": "grd-02-07",
@@ -5602,7 +6382,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4715,
+    "corpo": 0.6667
+   }
   },
   {
    "id": "grd-02-08",
@@ -5631,7 +6415,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4762,
+    "corpo": 0.6667
+   }
   },
   {
    "id": "grd-02-09",
@@ -5660,7 +6448,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.464,
+    "corpo": 0.664
+   }
   },
   {
    "id": "grd-02-10",
@@ -5689,7 +6481,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.464,
+    "corpo": 0.672
+   }
   },
   {
    "id": "grd-02-11",
@@ -5718,7 +6514,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4603,
+    "corpo": 0.6667
+   }
   },
   {
    "id": "grd-02-12",
@@ -5747,7 +6547,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4567,
+    "corpo": 0.6535
+   }
   },
   {
    "id": "grd-03-01",
@@ -5775,7 +6579,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7475,
+    "corpo": 0.9596
+   }
   },
   {
    "id": "grd-03-02",
@@ -5803,7 +6611,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7708,
+    "corpo": 0.9688
+   }
   },
   {
    "id": "grd-03-03",
@@ -5831,7 +6643,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7732,
+    "corpo": 0.9588
+   }
   },
   {
    "id": "grd-03-04",
@@ -5859,7 +6675,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7449,
+    "corpo": 0.9694
+   }
   },
   {
    "id": "grd-03-05",
@@ -5887,7 +6707,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7677,
+    "corpo": 0.9697
+   }
   },
   {
    "id": "grd-03-06",
@@ -5915,7 +6739,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7576,
+    "corpo": 0.9596
+   }
   },
   {
    "id": "grd-03-07",
@@ -5943,7 +6771,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7327,
+    "corpo": 0.9604
+   }
   },
   {
    "id": "grd-03-08",
@@ -5971,7 +6803,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7525,
+    "corpo": 0.9802
+   }
   },
   {
    "id": "grd-03-09",
@@ -5999,7 +6835,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7551,
+    "corpo": 0.9694
+   }
   },
   {
    "id": "grd-03-10",
@@ -6027,7 +6867,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7474,
+    "corpo": 0.9684
+   }
   },
   {
    "id": "grd-03-11",
@@ -6055,7 +6899,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7551,
+    "corpo": 0.949
+   }
   },
   {
    "id": "grd-03-12",
@@ -6083,7 +6931,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7604,
+    "corpo": 0.9583
+   }
   },
   {
    "id": "grd-04-01",
@@ -6112,7 +6964,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4435,
+    "corpo": 1.0
+   }
   },
   {
    "id": "grd-04-02",
@@ -6141,7 +6997,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.408,
+    "corpo": 0.992
+   }
   },
   {
    "id": "grd-04-03",
@@ -6170,7 +7030,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4634,
+    "corpo": 0.9837
+   }
   },
   {
    "id": "grd-04-04",
@@ -6199,7 +7063,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.448,
+    "corpo": 0.992
+   }
   },
   {
    "id": "grd-04-05",
@@ -6228,7 +7096,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.479,
+    "corpo": 0.9916
+   }
   },
   {
    "id": "grd-04-06",
@@ -6257,7 +7129,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4553,
+    "corpo": 0.9919
+   }
   },
   {
    "id": "grd-04-07",
@@ -6286,7 +7162,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4508,
+    "corpo": 0.9672
+   }
   },
   {
    "id": "grd-04-08",
@@ -6315,7 +7195,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4407,
+    "corpo": 1.0
+   }
   },
   {
    "id": "grd-04-09",
@@ -6344,7 +7228,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4188,
+    "corpo": 0.9915
+   }
   },
   {
    "id": "grd-04-10",
@@ -6373,7 +7261,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4407,
+    "corpo": 0.9831
+   }
   },
   {
    "id": "grd-04-11",
@@ -6402,7 +7294,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4417,
+    "corpo": 0.9917
+   }
   },
   {
    "id": "grd-04-12",
@@ -6431,7 +7327,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4444,
+    "corpo": 0.9915
+   }
   },
   {
    "id": "grd-05-01",
@@ -6460,7 +7360,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3577,
+    "corpo": 0.9919
+   }
   },
   {
    "id": "grd-05-02",
@@ -6489,7 +7393,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3577,
+    "corpo": 0.9919
+   }
   },
   {
    "id": "grd-05-03",
@@ -6518,7 +7426,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3525,
+    "corpo": 0.9836
+   }
   },
   {
    "id": "grd-05-04",
@@ -6547,7 +7459,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3415,
+    "corpo": 1.0
+   }
   },
   {
    "id": "grd-05-05",
@@ -6576,7 +7492,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3636,
+    "corpo": 0.9835
+   }
   },
   {
    "id": "grd-05-06",
@@ -6605,7 +7525,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3388,
+    "corpo": 1.0
+   }
   },
   {
    "id": "grd-05-07",
@@ -6634,7 +7558,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.2966,
+    "corpo": 0.9831
+   }
   },
   {
    "id": "grd-05-08",
@@ -6663,7 +7591,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.2931,
+    "corpo": 0.9828
+   }
   },
   {
    "id": "grd-05-09",
@@ -6692,7 +7624,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.2931,
+    "corpo": 0.9914
+   }
   },
   {
    "id": "grd-05-10",
@@ -6721,7 +7657,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3051,
+    "corpo": 0.9831
+   }
   },
   {
    "id": "grd-05-11",
@@ -6750,7 +7690,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3009,
+    "corpo": 0.9912
+   }
   },
   {
    "id": "grd-05-12",
@@ -6779,7 +7723,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.2845,
+    "corpo": 0.9828
+   }
   },
   {
    "id": "grd-06-01",
@@ -6808,7 +7756,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3333,
+    "corpo": 0.9841
+   }
   },
   {
    "id": "grd-06-02",
@@ -6837,7 +7789,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3415,
+    "corpo": 1.0
+   }
   },
   {
    "id": "grd-06-03",
@@ -6866,7 +7822,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3333,
+    "corpo": 0.9917
+   }
   },
   {
    "id": "grd-06-04",
@@ -6895,7 +7855,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3388,
+    "corpo": 1.0
+   }
   },
   {
    "id": "grd-06-05",
@@ -6924,7 +7888,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3387,
+    "corpo": 0.9919
+   }
   },
   {
    "id": "grd-06-06",
@@ -6953,7 +7921,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3471,
+    "corpo": 0.9917
+   }
   },
   {
    "id": "grd-06-07",
@@ -6982,7 +7954,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3333,
+    "corpo": 0.9917
+   }
   },
   {
    "id": "grd-06-08",
@@ -7011,7 +7987,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3333,
+    "corpo": 0.9915
+   }
   },
   {
    "id": "grd-06-09",
@@ -7040,7 +8020,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3361,
+    "corpo": 0.9916
+   }
   },
   {
    "id": "grd-06-10",
@@ -7069,7 +8053,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3833,
+    "corpo": 0.9833
+   }
   },
   {
    "id": "grd-06-11",
@@ -7098,7 +8086,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4016,
+    "corpo": 0.9836
+   }
   },
   {
    "id": "grd-06-12",
@@ -7127,7 +8119,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.359,
+    "corpo": 0.9915
+   }
   },
   {
    "id": "grd-07-01",
@@ -7156,7 +8152,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4113,
+    "corpo": 0.6452
+   }
   },
   {
    "id": "grd-07-02",
@@ -7185,7 +8185,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4167,
+    "corpo": 0.65
+   }
   },
   {
    "id": "grd-07-03",
@@ -7214,7 +8218,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4215,
+    "corpo": 0.6612
+   }
   },
   {
    "id": "grd-07-04",
@@ -7243,7 +8251,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.418,
+    "corpo": 0.6475
+   }
   },
   {
    "id": "grd-07-05",
@@ -7272,7 +8284,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4098,
+    "corpo": 0.6557
+   }
   },
   {
    "id": "grd-07-06",
@@ -7301,7 +8317,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4098,
+    "corpo": 0.6311
+   }
   },
   {
    "id": "grd-07-07",
@@ -7330,7 +8350,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4202,
+    "corpo": 0.6471
+   }
   },
   {
    "id": "grd-07-08",
@@ -7359,7 +8383,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4167,
+    "corpo": 0.6583
+   }
   },
   {
    "id": "grd-07-09",
@@ -7388,7 +8416,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4333,
+    "corpo": 0.65
+   }
   },
   {
    "id": "grd-07-10",
@@ -7417,7 +8449,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4286,
+    "corpo": 0.6555
+   }
   },
   {
    "id": "grd-07-11",
@@ -7446,7 +8482,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.431,
+    "corpo": 0.681
+   }
   },
   {
    "id": "grd-07-12",
@@ -7475,7 +8515,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4444,
+    "corpo": 0.6667
+   }
   },
   {
    "id": "grd-08-01",
@@ -7504,7 +8548,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.3937,
+    "corpo": 0.6378
+   }
   },
   {
    "id": "grd-08-02",
@@ -7533,7 +8581,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4065,
+    "corpo": 0.6667
+   }
   },
   {
    "id": "grd-08-03",
@@ -7562,7 +8614,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.3917,
+    "corpo": 0.675
+   }
   },
   {
    "id": "grd-08-04",
@@ -7591,7 +8647,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.3967,
+    "corpo": 0.6529
+   }
   },
   {
    "id": "grd-08-05",
@@ -7620,7 +8680,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4215,
+    "corpo": 0.6612
+   }
   },
   {
    "id": "grd-08-06",
@@ -7649,7 +8713,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.3802,
+    "corpo": 0.6612
+   }
   },
   {
    "id": "grd-08-07",
@@ -7678,7 +8746,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.3871,
+    "corpo": 0.6452
+   }
   },
   {
    "id": "grd-08-08",
@@ -7707,7 +8779,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.395,
+    "corpo": 0.6555
+   }
   },
   {
    "id": "grd-08-09",
@@ -7736,7 +8812,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.3852,
+    "corpo": 0.6475
+   }
   },
   {
    "id": "grd-08-10",
@@ -7765,7 +8845,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4643,
+    "corpo": 0.6607
+   }
   },
   {
    "id": "grd-08-11",
@@ -7794,7 +8878,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4375,
+    "corpo": 0.6875
+   }
   },
   {
    "id": "grd-08-12",
@@ -7823,7 +8911,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida: fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.3982,
+    "corpo": 0.6637
+   }
   },
   {
    "id": "gdr-01-01",
@@ -7852,7 +8944,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4472,
+    "corpo": 0.6025
+   }
   },
   {
    "id": "gdr-01-02",
@@ -7881,7 +8977,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4667,
+    "corpo": 0.6333
+   }
   },
   {
    "id": "gdr-01-03",
@@ -7910,7 +9010,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4575,
+    "corpo": 0.6275
+   }
   },
   {
    "id": "gdr-01-04",
@@ -7939,7 +9043,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4545,
+    "corpo": 0.6364
+   }
   },
   {
    "id": "gdr-01-05",
@@ -7968,7 +9076,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4702,
+    "corpo": 0.6159
+   }
   },
   {
    "id": "gdr-01-06",
@@ -7997,7 +9109,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4774,
+    "corpo": 0.6452
+   }
   },
   {
    "id": "gdr-01-07",
@@ -8026,7 +9142,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.5315,
+    "corpo": 0.6294
+   }
   },
   {
    "id": "gdr-01-08",
@@ -8055,7 +9175,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4307,
+    "corpo": 0.6277
+   }
   },
   {
    "id": "gdr-01-09",
@@ -8084,7 +9208,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4892,
+    "corpo": 0.6115
+   }
   },
   {
    "id": "gdr-01-10",
@@ -8113,7 +9241,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4672,
+    "corpo": 0.635
+   }
   },
   {
    "id": "gdr-02-01",
@@ -8141,7 +9273,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6435,
+    "corpo": 0.9652
+   }
   },
   {
    "id": "gdr-02-02",
@@ -8169,7 +9305,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6637,
+    "corpo": 0.9646
+   }
   },
   {
    "id": "gdr-02-03",
@@ -8197,7 +9337,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6696,
+    "corpo": 0.9732
+   }
   },
   {
    "id": "gdr-02-04",
@@ -8225,7 +9369,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6818,
+    "corpo": 0.9818
+   }
   },
   {
    "id": "gdr-02-05",
@@ -8253,7 +9401,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6636,
+    "corpo": 0.9455
+   }
   },
   {
    "id": "gdr-02-06",
@@ -8281,7 +9433,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6759,
+    "corpo": 0.963
+   }
   },
   {
    "id": "gdr-02-07",
@@ -8309,7 +9465,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7129,
+    "corpo": 0.9802
+   }
   },
   {
    "id": "gdr-02-08",
@@ -8337,7 +9497,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7196,
+    "corpo": 0.972
+   }
   },
   {
    "id": "gdr-02-09",
@@ -8365,7 +9529,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7075,
+    "corpo": 0.9623
+   }
   },
   {
    "id": "gdr-02-10",
@@ -8393,7 +9561,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7087,
+    "corpo": 0.9709
+   }
   },
   {
    "id": "gdr-03-01",
@@ -8422,7 +9594,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4416,
+    "corpo": 0.6688
+   }
   },
   {
    "id": "gdr-03-02",
@@ -8451,7 +9627,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4422,
+    "corpo": 0.6463
+   }
   },
   {
    "id": "gdr-03-03",
@@ -8480,7 +9660,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4521,
+    "corpo": 0.6438
+   }
   },
   {
    "id": "gdr-03-04",
@@ -8509,7 +9693,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4545,
+    "corpo": 0.6503
+   }
   },
   {
    "id": "gdr-03-05",
@@ -8538,7 +9726,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4681,
+    "corpo": 0.6525
+   }
   },
   {
    "id": "gdr-03-06",
@@ -8567,7 +9759,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4459,
+    "corpo": 0.6622
+   }
   },
   {
    "id": "gdr-03-07",
@@ -8596,7 +9792,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.5034,
+    "corpo": 0.6327
+   }
   },
   {
    "id": "gdr-03-08",
@@ -8625,7 +9825,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4795,
+    "corpo": 0.6301
+   }
   },
   {
    "id": "gdr-03-09",
@@ -8654,7 +9858,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4932,
+    "corpo": 0.6149
+   }
   },
   {
    "id": "gdr-03-10",
@@ -8683,7 +9891,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4792,
+    "corpo": 0.625
+   }
   },
   {
    "id": "gdr-04-01",
@@ -8712,7 +9924,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4516,
+    "corpo": 0.9871
+   }
   },
   {
    "id": "gdr-04-02",
@@ -8741,7 +9957,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4865,
+    "corpo": 0.9865
+   }
   },
   {
    "id": "gdr-04-03",
@@ -8770,7 +9990,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.469,
+    "corpo": 0.9862
+   }
   },
   {
    "id": "gdr-04-04",
@@ -8799,7 +10023,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4759,
+    "corpo": 0.9862
+   }
   },
   {
    "id": "gdr-04-05",
@@ -8828,7 +10056,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.493,
+    "corpo": 0.9789
+   }
   },
   {
    "id": "gdr-04-06",
@@ -8857,7 +10089,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3169,
+    "corpo": 0.9859
+   }
   },
   {
    "id": "gdr-04-07",
@@ -8886,7 +10122,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3356,
+    "corpo": 0.9799
+   }
   },
   {
    "id": "gdr-04-08",
@@ -8915,7 +10155,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3767,
+    "corpo": 0.9863
+   }
   },
   {
    "id": "gdr-04-09",
@@ -8944,7 +10188,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3469,
+    "corpo": 0.9864
+   }
   },
   {
    "id": "gdr-04-10",
@@ -8973,7 +10221,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.2987,
+    "corpo": 0.987
+   }
   },
   {
    "id": "gdr-05-01",
@@ -9001,7 +10253,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7119,
+    "corpo": 0.9831
+   }
   },
   {
    "id": "gdr-05-02",
@@ -9029,7 +10285,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6957,
+    "corpo": 0.9739
+   }
   },
   {
    "id": "gdr-05-03",
@@ -9057,7 +10317,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7193,
+    "corpo": 0.9737
+   }
   },
   {
    "id": "gdr-05-04",
@@ -9085,7 +10349,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7414,
+    "corpo": 0.9914
+   }
   },
   {
    "id": "gdr-05-05",
@@ -9113,7 +10381,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7436,
+    "corpo": 0.9829
+   }
   },
   {
    "id": "gdr-05-06",
@@ -9141,7 +10413,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7373,
+    "corpo": 0.9915
+   }
   },
   {
    "id": "gdr-05-07",
@@ -9169,7 +10445,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7083,
+    "corpo": 0.9667
+   }
   },
   {
    "id": "gdr-05-08",
@@ -9197,7 +10477,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7391,
+    "corpo": 0.9826
+   }
   },
   {
    "id": "gdr-05-09",
@@ -9225,7 +10509,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7069,
+    "corpo": 0.9741
+   }
   },
   {
    "id": "gdr-05-10",
@@ -9253,7 +10541,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7232,
+    "corpo": 0.9821
+   }
   },
   {
    "id": "gdr-05-11",
@@ -9281,7 +10573,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6964,
+    "corpo": 0.9643
+   }
   },
   {
    "id": "gdr-05-12",
@@ -9309,7 +10605,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7091,
+    "corpo": 0.9636
+   }
   },
   {
    "id": "gdr-06-01",
@@ -9337,7 +10637,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6383,
+    "corpo": 0.4574
+   }
   },
   {
    "id": "gdr-06-02",
@@ -9365,7 +10669,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6556,
+    "corpo": 0.4667
+   }
   },
   {
    "id": "gdr-06-03",
@@ -9393,7 +10701,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6452,
+    "corpo": 0.4301
+   }
   },
   {
    "id": "gdr-06-04",
@@ -9421,7 +10733,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6452,
+    "corpo": 0.4516
+   }
   },
   {
    "id": "gdr-06-05",
@@ -9449,7 +10765,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7273,
+    "corpo": 0.4659
+   }
   },
   {
    "id": "gdr-06-06",
@@ -9477,7 +10797,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7079,
+    "corpo": 0.4831
+   }
   },
   {
    "id": "gdr-06-07",
@@ -9505,7 +10829,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6848,
+    "corpo": 0.4674
+   }
   },
   {
    "id": "gdr-06-08",
@@ -9533,7 +10861,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6989,
+    "corpo": 0.4516
+   }
   },
   {
    "id": "gdr-06-09",
@@ -9561,7 +10893,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7416,
+    "corpo": 0.4719
+   }
   },
   {
    "id": "gdr-06-10",
@@ -9589,7 +10925,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6515,
+    "corpo": 0.9697
+   }
   },
   {
    "id": "gdr-06-11",
@@ -9617,7 +10957,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6765,
+    "corpo": 0.4706
+   }
   },
   {
    "id": "gdr-06-12",
@@ -9645,7 +10989,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6618,
+    "corpo": 0.4706
+   }
   },
   {
    "id": "gdr-06-13",
@@ -9673,7 +11021,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6667,
+    "corpo": 0.4697
+   }
   },
   {
    "id": "gdr-06-14",
@@ -9701,7 +11053,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7077,
+    "corpo": 0.9692
+   }
   },
   {
    "id": "gdr-06-15",
@@ -9729,7 +11085,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7231,
+    "corpo": 0.4769
+   }
   },
   {
    "id": "gdr-06-16",
@@ -9757,7 +11117,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7143,
+    "corpo": 0.9524
+   }
   },
   {
    "id": "gdr-06-17",
@@ -9785,7 +11149,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6866,
+    "corpo": 0.4627
+   }
   },
   {
    "id": "gdr-07-01",
@@ -9813,7 +11181,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2299,
+    "corpo": 0.9885
+   }
   },
   {
    "id": "gdr-07-02",
@@ -9841,7 +11213,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2184,
+    "corpo": 0.9885
+   }
   },
   {
    "id": "gdr-07-03",
@@ -9869,7 +11245,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3409,
+    "corpo": 0.9886
+   }
   },
   {
    "id": "gdr-07-04",
@@ -9897,7 +11277,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3837,
+    "corpo": 1.0
+   }
   },
   {
    "id": "gdr-07-05",
@@ -9925,7 +11309,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3412,
+    "corpo": 0.9882
+   }
   },
   {
    "id": "gdr-07-06",
@@ -9953,7 +11341,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2619,
+    "corpo": 0.9762
+   }
   },
   {
    "id": "gdr-07-07",
@@ -9981,7 +11373,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2716,
+    "corpo": 0.9877
+   }
   },
   {
    "id": "gdr-07-08",
@@ -10009,7 +11405,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3086,
+    "corpo": 0.9877
+   }
   },
   {
    "id": "gdr-07-09",
@@ -10037,7 +11437,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4286,
+    "corpo": 1.0
+   }
   },
   {
    "id": "gdr-07-10",
@@ -10065,7 +11469,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4286,
+    "corpo": 0.9911
+   }
   },
   {
    "id": "gdr-07-11",
@@ -10093,7 +11501,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4,
+    "corpo": 0.9565
+   }
   },
   {
    "id": "gdr-07-12",
@@ -10121,7 +11533,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 1.0,
+    "corpo": 0.2333
+   }
   },
   {
    "id": "gdr-07-13",
@@ -10149,7 +11565,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9672,
+    "corpo": 0.2459
+   }
   },
   {
    "id": "gdr-07-14",
@@ -10177,7 +11597,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 1.0,
+    "corpo": 0.2449
+   }
   },
   {
    "id": "gdr-07-15",
@@ -10205,7 +11629,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9804,
+    "corpo": 0.2157
+   }
   },
   {
    "id": "gdr-07-16",
@@ -10233,7 +11661,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9608,
+    "corpo": 0.4118
+   }
   },
   {
    "id": "spr-01-01",
@@ -10262,7 +11694,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4431,
+    "corpo": 0.6287
+   }
   },
   {
    "id": "spr-01-02",
@@ -10291,7 +11727,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4487,
+    "corpo": 0.6218
+   }
   },
   {
    "id": "spr-01-03",
@@ -10320,7 +11760,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4277,
+    "corpo": 0.6226
+   }
   },
   {
    "id": "spr-01-04",
@@ -10349,7 +11793,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4214,
+    "corpo": 0.6164
+   }
   },
   {
    "id": "spr-01-05",
@@ -10378,7 +11826,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4304,
+    "corpo": 0.6013
+   }
   },
   {
    "id": "spr-01-06",
@@ -10407,7 +11859,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4392,
+    "corpo": 0.6419
+   }
   },
   {
    "id": "spr-01-07",
@@ -10436,7 +11892,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.443,
+    "corpo": 0.6309
+   }
   },
   {
    "id": "spr-01-08",
@@ -10465,7 +11925,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4552,
+    "corpo": 0.6414
+   }
   },
   {
    "id": "spr-01-09",
@@ -10494,7 +11958,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4552,
+    "corpo": 0.6414
+   }
   },
   {
    "id": "spr-01-10",
@@ -10523,7 +11991,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4422,
+    "corpo": 0.6259
+   }
   },
   {
    "id": "spr-02-01",
@@ -10551,7 +12023,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7184,
+    "corpo": 0.9515
+   }
   },
   {
    "id": "spr-02-02",
@@ -10579,7 +12055,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.703,
+    "corpo": 0.9406
+   }
   },
   {
    "id": "spr-02-03",
@@ -10607,7 +12087,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.71,
+    "corpo": 0.96
+   }
   },
   {
    "id": "spr-02-04",
@@ -10635,7 +12119,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7129,
+    "corpo": 0.9604
+   }
   },
   {
    "id": "spr-02-05",
@@ -10663,7 +12151,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7059,
+    "corpo": 0.951
+   }
   },
   {
    "id": "spr-02-06",
@@ -10692,7 +12184,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4437,
+    "corpo": 0.6225
+   }
   },
   {
    "id": "spr-02-07",
@@ -10721,7 +12217,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4539,
+    "corpo": 0.625
+   }
   },
   {
    "id": "spr-02-08",
@@ -10750,7 +12250,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4522,
+    "corpo": 0.6306
+   }
   },
   {
    "id": "spr-02-09",
@@ -10779,7 +12283,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4323,
+    "corpo": 0.6323
+   }
   },
   {
    "id": "spr-02-10",
@@ -10808,7 +12316,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4459,
+    "corpo": 0.6284
+   }
   },
   {
    "id": "spr-02-11",
@@ -10837,7 +12349,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4314,
+    "corpo": 0.6209
+   }
   },
   {
    "id": "spr-03-01",
@@ -10865,7 +12381,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7353,
+    "corpo": 0.9608
+   }
   },
   {
    "id": "spr-03-02",
@@ -10893,7 +12413,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7059,
+    "corpo": 0.951
+   }
   },
   {
    "id": "spr-03-03",
@@ -10921,7 +12445,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7475,
+    "corpo": 0.9596
+   }
   },
   {
    "id": "spr-03-04",
@@ -10949,7 +12477,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7273,
+    "corpo": 0.9495
+   }
   },
   {
    "id": "spr-03-05",
@@ -10977,7 +12509,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.73,
+    "corpo": 0.95
+   }
   },
   {
    "id": "spr-03-06",
@@ -11006,7 +12542,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.5167,
+    "corpo": 0.7167
+   }
   },
   {
    "id": "spr-03-07",
@@ -11035,7 +12575,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.5086,
+    "corpo": 0.6983
+   }
   },
   {
    "id": "spr-03-08",
@@ -11064,7 +12608,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.5,
+    "corpo": 0.7105
+   }
   },
   {
    "id": "spr-03-09",
@@ -11093,7 +12641,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.4957,
+    "corpo": 0.7043
+   }
   },
   {
    "id": "spr-03-10",
@@ -11122,7 +12674,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.487,
+    "corpo": 0.713
+   }
   },
   {
    "id": "spr-03-11",
@@ -11151,7 +12707,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.5,
+    "corpo": 0.7069
+   }
   },
   {
    "id": "spr-03-12",
@@ -11180,7 +12740,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.5083,
+    "corpo": 0.7
+   }
   },
   {
    "id": "spr-03-13",
@@ -11209,7 +12773,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone."
+   "nota": "Desenhada estendida (foto de loja): fica curta e com as mangas abertas; serve bem de ícone.",
+   "geom": {
+    "topo": 0.479,
+    "corpo": 0.6975
+   }
   },
   {
    "id": "spr-04-01",
@@ -11237,7 +12805,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7031,
+    "corpo": 0.9688
+   }
   },
   {
    "id": "spr-04-02",
@@ -11265,7 +12837,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7008,
+    "corpo": 0.4724
+   }
   },
   {
    "id": "spr-04-03",
@@ -11293,7 +12869,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7165,
+    "corpo": 0.4803
+   }
   },
   {
    "id": "spr-04-04",
@@ -11321,7 +12901,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7031,
+    "corpo": 0.4688
+   }
   },
   {
    "id": "spr-04-05",
@@ -11349,7 +12933,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7244,
+    "corpo": 0.9685
+   }
   },
   {
    "id": "spr-04-06",
@@ -11377,7 +12965,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7188,
+    "corpo": 0.9609
+   }
   },
   {
    "id": "spr-04-07",
@@ -11405,7 +12997,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7273,
+    "corpo": 0.9669
+   }
   },
   {
    "id": "spr-04-08",
@@ -11433,7 +13029,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7241,
+    "corpo": 0.9741
+   }
   },
   {
    "id": "spr-04-09",
@@ -11461,7 +13061,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7373,
+    "corpo": 0.9661
+   }
   },
   {
    "id": "spr-04-10",
@@ -11489,7 +13093,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7203,
+    "corpo": 0.9661
+   }
   },
   {
    "id": "spr-04-11",
@@ -11517,7 +13125,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7094,
+    "corpo": 0.9658
+   }
   },
   {
    "id": "spr-04-12",
@@ -11545,7 +13157,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.7368,
+    "corpo": 0.9737
+   }
   },
   {
    "id": "spr-05-01",
@@ -11573,7 +13189,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6452,
+    "corpo": 0.4301
+   }
   },
   {
    "id": "spr-05-02",
@@ -11601,7 +13221,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6786,
+    "corpo": 0.4643
+   }
   },
   {
    "id": "spr-05-03",
@@ -11629,7 +13253,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6988,
+    "corpo": 0.4819
+   }
   },
   {
    "id": "spr-05-04",
@@ -11657,7 +13285,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6854,
+    "corpo": 0.9775
+   }
   },
   {
    "id": "spr-05-05",
@@ -11685,7 +13317,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6786,
+    "corpo": 0.4762
+   }
   },
   {
    "id": "spr-05-06",
@@ -11713,7 +13349,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.6818,
+    "corpo": 0.4659
+   }
   },
   {
    "id": "spr-05-07",
@@ -11742,7 +13382,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4918,
+    "corpo": 1.0
+   }
   },
   {
    "id": "spr-05-08",
@@ -11771,7 +13415,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4915,
+    "corpo": 1.0
+   }
   },
   {
    "id": "spr-05-09",
@@ -11800,7 +13448,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4958,
+    "corpo": 1.0
+   }
   },
   {
    "id": "spr-05-10",
@@ -11829,7 +13481,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.5086,
+    "corpo": 1.0
+   }
   },
   {
    "id": "spr-05-11",
@@ -11858,7 +13514,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4876,
+    "corpo": 1.0
+   }
   },
   {
    "id": "spr-05-12",
@@ -11887,7 +13547,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.4878,
+    "corpo": 1.0
+   }
   },
   {
    "id": "spr-05-13",
@@ -11916,7 +13580,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3478,
+    "corpo": 1.0
+   }
   },
   {
    "id": "spr-05-14",
@@ -11945,7 +13613,11 @@
     "meia_idade"
    ],
    "status": "ajuste",
-   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga."
+   "nota": "Mangas estendidas: o braço do corpo aparece do lado da manga.",
+   "geom": {
+    "topo": 0.3741,
+    "corpo": 0.9928
+   }
   },
   {
    "id": "spr-06-01",
@@ -11973,7 +13645,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.1868,
+    "corpo": 0.989
+   }
   },
   {
    "id": "spr-06-02",
@@ -12001,7 +13677,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.1839,
+    "corpo": 0.9885
+   }
   },
   {
    "id": "spr-06-03",
@@ -12029,7 +13709,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2386,
+    "corpo": 0.9773
+   }
   },
   {
    "id": "spr-06-04",
@@ -12057,7 +13741,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2065,
+    "corpo": 1.0
+   }
   },
   {
    "id": "spr-06-05",
@@ -12085,7 +13773,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2273,
+    "corpo": 0.9886
+   }
   },
   {
    "id": "spr-06-06",
@@ -12113,7 +13805,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.1444,
+    "corpo": 0.9778
+   }
   },
   {
    "id": "spr-06-07",
@@ -12141,7 +13837,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2527,
+    "corpo": 0.989
+   }
   },
   {
    "id": "spr-06-08",
@@ -12169,7 +13869,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2,
+    "corpo": 0.9778
+   }
   },
   {
    "id": "spr-06-09",
@@ -12197,7 +13901,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.2418,
+    "corpo": 0.989
+   }
   },
   {
    "id": "spr-06-10",
@@ -12225,7 +13933,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4123,
+    "corpo": 0.9912
+   }
   },
   {
    "id": "spr-06-11",
@@ -12253,7 +13965,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.434,
+    "corpo": 1.0
+   }
   },
   {
    "id": "spr-06-12",
@@ -12281,7 +13997,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.4091,
+    "corpo": 0.9818
+   }
   },
   {
    "id": "spr-06-13",
@@ -12309,7 +14029,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.375,
+    "corpo": 0.9886
+   }
   },
   {
    "id": "spr-06-14",
@@ -12337,7 +14061,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.382,
+    "corpo": 0.9775
+   }
   },
   {
    "id": "spr-06-15",
@@ -12365,7 +14093,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.3778,
+    "corpo": 0.9889
+   }
   },
   {
    "id": "spr-07-01",
@@ -12393,7 +14125,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.957,
+    "corpo": 0.6237
+   }
   },
   {
    "id": "spr-07-02",
@@ -12421,7 +14157,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9744,
+    "corpo": 0.6282
+   }
   },
   {
    "id": "spr-07-03",
@@ -12449,7 +14189,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9859,
+    "corpo": 0.1268
+   }
   },
   {
    "id": "spr-07-04",
@@ -12477,7 +14221,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.987,
+    "corpo": 0.1169
+   }
   },
   {
    "id": "spr-07-05",
@@ -12505,7 +14253,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9494,
+    "corpo": 0.1772
+   }
   },
   {
    "id": "spr-07-06",
@@ -12533,7 +14285,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.0805,
+    "corpo": 0.1494
+   }
   },
   {
    "id": "spr-07-07",
@@ -12561,7 +14317,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9688,
+    "corpo": 0.3594
+   }
   },
   {
    "id": "spr-07-08",
@@ -12589,7 +14349,11 @@
     "adulto",
     "meia_idade"
    ],
-   "status": "ok"
+   "status": "ok",
+   "geom": {
+    "topo": 0.9655,
+    "corpo": 0.3966
+   }
   }
  ]
 }

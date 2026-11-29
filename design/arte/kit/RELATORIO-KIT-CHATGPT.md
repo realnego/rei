@@ -89,3 +89,20 @@ brilho, sombra no chão, linha, ponto, número ou texto), **mesmo tamanho de tel
 - `bib-10-38` e `bib-10-40` (luva, meia): um traço fino na borda de cima.
 - Corpos provisórios: traços fracos das linhas-guia (masculino: cabeça, pescoço, braço; feminino:
   joelhos e tornozelos visíveis).
+
+## 7. Correção do encaixe (29/11/2026, depois do kit de referência)
+
+O encaixe passou a medir **a própria peça** (`geom` em `pecas.json`: a largura do alto, cós ou gola,
+e a do corpo da roupa abaixo das mangas), em vez da caixa inteira, e ganhou duas garantias na
+regra de cada categoria (`encaixe.json`): `cobrir` (a peça desce pelo menos até uma âncora) e
+`min_*` (largura mínima de uma parte). Os corpos não foram alterados.
+
+- Calça: começa no cós da roupa de baixo e vai até o tornozelo; o cós da calça cobre o da cueca.
+- Bermuda: escala pelo cós e desce até cobrir a roupa de baixo (a faixa branca não aparece mais).
+- Camiseta, regata, camisa de time: escalam pelo corpo da roupa (sem contar a manga) e descem até o cós.
+- Moletom e jaqueta: continuam com o ombro do corpo aparecendo do lado da manga dobrada; não dá pra
+  esconder sem cortar o braço, então seguem na lista de refazer.
+- Peças novas na tela padrão (1024×1536, `"tela": true` em `pecas.json`) entram 1:1, sem regra.
+
+Kit de referência técnica pra encomendar peças novas: `design/arte/kit/kit-referencia-o-corre.zip`
+(gerado por `tools/kit-personagens/posicoes.cjs` + `kit-referencia.py`).

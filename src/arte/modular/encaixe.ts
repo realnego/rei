@@ -4,8 +4,8 @@ import CORPOS_J from '../../../assets/characters/metadata/corpos.json';
 import ENCAIXE_J from '../../../assets/characters/metadata/encaixe.json';
 import PECAS_J from '../../../assets/characters/metadata/pecas.json';
 
-export type Ancora = 'topo' | 'olhos' | 'nariz' | 'boca' | 'queixo' | 'pescoco' | 'ombros' | 'peito' | 'cintura' | 'quadril' | 'virilha' | 'pulsos' | 'joelhos' | 'tornozelos' | 'pes';
-export type Medida = 'cabeca' | 'pescoco' | 'tronco' | 'quadril';
+export type Ancora = 'topo' | 'olhos' | 'nariz' | 'boca' | 'queixo' | 'pescoco' | 'ombros' | 'peito' | 'cintura' | 'cos' | 'quadril' | 'virilha' | 'roupa_baixo_fim' | 'pulsos' | 'joelhos' | 'tornozelos' | 'pes';
+export type Medida = 'cabeca' | 'pescoco' | 'tronco' | 'quadril' | 'cos';
 
 /** Um corpo base: a imagem, os pontos de ancoragem (y em pixels da imagem; centro_x) e as medidas. */
 export interface Corpo {
@@ -23,6 +23,14 @@ export interface Regra {
   dx?: number; dy?: number;
   /** Uma peça por lado (tênis): a segunda espelhada em dx. */
   par?: boolean;
+  /** Que parte da peça mede contra a medida do corpo: a largura toda, a de cima (cós, gola) ou a do corpo (abaixo das mangas). */
+  ref?: 'total' | 'topo' | 'corpo';
+  /** A peça tem que descer pelo menos até essa âncora (+ margem em fração da altura do corpo); cresce até o limite pra isso. */
+  cobrir?: Ancora; margem?: number;
+  /** Largura mínima: a parte `min_ref` da peça não fica mais estreita que `min_fator` × a medida `min_medida`. */
+  min_medida?: Medida; min_fator?: number; min_ref?: 'total' | 'topo' | 'corpo';
+  /** O quanto a peça pode crescer além da regra pra cobrir ou alcançar o mínimo. */
+  limite?: number;
 }
 /** Ajuste fino de uma peça num corpo, em pixels da imagem do corpo; escala multiplica o tamanho. */
 export interface Ajuste { dx?: number; dy?: number; escala?: number; /** Sobe (+) ou desce (−) a peça na ordem das camadas. */ ordem?: number }
@@ -30,12 +38,18 @@ export interface Peca {
   id: string; categoria: string; arquivo: string; largura: number; altura: number;
   corpos: string[]; idades: string[]; status: 'ok' | 'ajuste' | 'incompativel'; nota?: string;
   origem: { folha: string; linha: number; coluna: number; caixa: number[] };
+  /** A peça vem na tela padrão inteira (1024×1536, kit de referência técnica), já no lugar certo do corpo. */
+  tela?: boolean;
+  /** Larguras medidas na própria peça, em fração da largura dela: o alto (cós, gola) e o corpo (abaixo das mangas). */
+  geom?: { topo: number; corpo: number };
   ajuste?: Record<string, Ajuste>;
 }
 /** Retângulo onde a peça é desenhada, em pixels da imagem do corpo; espelho = desenhar invertida. */
 export interface Lugar { x: number; y: number; w: number; h: number; espelho?: boolean }
 
 export const CORPOS = CORPOS_J.corpos as unknown as Record<string, Corpo>;
+/** A tela padrão das peças novas: cada corpo fica com os pés em chao_y e o centro em centro_x. */
+export const TELA = CORPOS_J.tela as { largura: number; altura: number; chao_y: number; centro_x: number };
 export const TONS = CORPOS_J.tons_de_pele as string[];
 export const REGRAS = ENCAIXE_J.regras as unknown as Record<string, Regra>;
 export const CAMADAS = ENCAIXE_J.camadas as string[];
@@ -60,22 +74,39 @@ export function ordemDe(categoria: string): number {
  * Devolve um lugar, ou dois para peças em par (o segundo espelhado). Nunca deforma: a peça só
  * muda de tamanho mantendo a proporção.
  */
-export function lugarDaPeca(c: Corpo, p: Pick<Peca, 'largura' | 'altura' | 'categoria'>, regra: Regra | undefined, ajuste: Ajuste = {}): Lugar[] {
+export function lugarDaPeca(c: Corpo, p: Pick<Peca, 'largura' | 'altura' | 'categoria' | 'geom' | 'tela'>, regra: Regra | undefined, ajuste: Ajuste = {}): Lugar[] {
+  if (p.tela) {
+    // peça desenhada na tela inteira, no lugar: só alinha a tela ao corpo (1:1, sem escala da regra)
+    const k = ajuste.escala ?? 1, w = TELA.largura * k, h = TELA.altura * k;
+    const x = c.ancoras.centro_x - TELA.centro_x * k + (ajuste.dx ?? 0), y = c.altura - TELA.chao_y * k + (ajuste.dy ?? 0);
+    return [{ x, y, w, h }];
+  }
   if (!regra) return [];
   const A = c.ancoras, k = ajuste.escala ?? 1;
-  let w: number, h: number, yAncora: number, dxPx: number;
+  const parte = (ref?: 'total' | 'topo' | 'corpo') => p.largura * (ref && ref !== 'total' ? (p.geom?.[ref] || 1) : 1);
+  let s: number, yAncora: number, dxPx: number;   // s = escala da peça (px do corpo por px da peça)
   if (regra.modo === 'altura') {
-    const alvo = (A[regra.ate!] - A[regra.de!]) + (regra.extra ?? 0) * c.altura;
-    h = alvo * k; w = h * p.largura / p.altura;
+    s = ((A[regra.ate!] - A[regra.de!]) + (regra.extra ?? 0) * c.altura) / p.altura;
     yAncora = A[regra.de!];
     dxPx = (regra.dx ?? 0) * c.largura;
   } else {
-    w = c.medidas[regra.medida!] * (regra.fator ?? 1) * k; h = w * p.altura / p.largura;
+    s = c.medidas[regra.medida!] * (regra.fator ?? 1) / parte(regra.ref);
     yAncora = A[regra.ancora!];
     dxPx = (regra.dx ?? 0) * c.medidas[regra.medida!];
   }
+  const s0 = s, teto = s0 * (regra.limite ?? 1);
+  // largura mínima (ex.: o cós da calça cobre o cós da roupa de baixo)
+  if (regra.min_medida) s = Math.max(s, c.medidas[regra.min_medida] * (regra.min_fator ?? 1) / parte(regra.min_ref));
   const al = regra.alinhar ?? 'topo';
-  const y = yAncora + (regra.dy ?? 0) * c.altura + (ajuste.dy ?? 0) - (al === 'centro' ? h / 2 : al === 'fundo' ? h : 0);
+  const y0 = yAncora + (regra.dy ?? 0) * c.altura;
+  // comprimento mínimo (ex.: a camiseta desce até o cós), só pra peça presa pelo alto
+  if (regra.cobrir && al === 'topo') {
+    const alvo = A[regra.cobrir] + (regra.margem ?? 0) * c.altura;
+    if (y0 + p.altura * s < alvo) s = (alvo - y0) / p.altura;
+  }
+  s = Math.min(s, Math.max(teto, s0)) * k;
+  const w = p.largura * s, h = p.altura * s;
+  const y = y0 + (ajuste.dy ?? 0) - (al === 'centro' ? h / 2 : al === 'fundo' ? h : 0);
   const cx = A.centro_x + (ajuste.dx ?? 0);
   if (regra.par) {
     return [

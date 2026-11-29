@@ -120,5 +120,19 @@ $('exportar').onclick = () => {
 };
 for (const s of Object.keys(st.pecas)) if (st.pecas[s] && slotDe(peca(st.pecas[s])?.categoria ?? '') !== s) delete st.pecas[s];
 ($('fundo') as HTMLSelectElement).value = st.fundo; ($('zoom') as HTMLInputElement).value = String(st.zoom);
-montarPainel(); desenhar();
-(window as unknown as { pronto: boolean }).pronto = true;
+// ?grade=categoria&corpo=...: veste cada peça da categoria no corpo, lado a lado (conferência em massa)
+const Q = new URLSearchParams(location.search);
+if (Q.get('grade')) {
+  const cat = Q.get('grade')!, corpo = Q.get('corpo') || st.corpo, base = (Q.get('com') || '').split(',').filter(Boolean);
+  document.body.innerHTML = `<div id="grade" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#1d2129"></div>`;
+  const lista = PECAS.filter(p => p.categoria === cat && p.corpos.includes(corpo));
+  Promise.all(lista.map(async p => {
+    const cv = await desenharVisual({ corpo, tom: Q.get('tom') || undefined, pecas: [...base, p.id] }, MARGEM);
+    const f = document.createElement('figure'); f.style.cssText = 'margin:0;color:#ddd;font:11px monospace;text-align:center';
+    cv.style.width = (cv.width * +(Q.get('zoom') || 0.28)) + 'px'; f.append(cv, Object.assign(document.createElement('figcaption'), { textContent: p.id + ' ' + p.status }));
+    return f;
+  })).then(fs => { $('grade').append(...fs); (window as unknown as { pronto: boolean }).pronto = true; });
+} else {
+  montarPainel(); desenhar();
+  (window as unknown as { pronto: boolean }).pronto = true;
+}
