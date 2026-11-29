@@ -1,0 +1,328 @@
+{
+  "reputacao": {
+    "niveis": [
+      { "min": 0, "nome": "Estranho", "desconto": 0 },
+      { "min": 15, "nome": "Conhecido", "desconto": 0 },
+      { "min": 35, "nome": "Chegado", "desconto": 0.1 },
+      { "min": 60, "nome": "Considerado", "desconto": 0.15, "convite_festa": true, "indicacao_emprego": true },
+      { "min": 85, "nome": "Cria do bairro", "desconto": 0.2, "convite_festa": true, "indicacao_emprego": true, "apresenta_gente": true }
+    ],
+    "historia_niveis": [0, 2, 3],
+    "conversa_rep": 2,
+    "ajuda_rep": 4,
+    "atividades_por_mes": 3,
+    "meses_longe_para_esquecer": 6,
+    "esquece_por_mes": 1,
+    "piso_esquecer": 15,
+    "chance_evento_mes": 0.4,
+    "chance_convite_festa": 0.08,
+    "chance_apresenta_gente": 0.06,
+    "chance_indicacao": 0.15,
+    "peso_mes_forte": 4,
+    "meses_entre_repetir_evento": 6
+  },
+  "tipos": {
+    "comer": { "emoji": "🍽️", "feliz": 4, "saude": 1, "rep": 1 },
+    "show": { "emoji": "🎶", "feliz": 9, "rep": 1 },
+    "jogo": { "emoji": "🏟️", "rep": 2, "chance_vitoria": 0.5, "feliz_vitoria": 12, "feliz_derrota": -4 },
+    "pescar": { "emoji": "🎣", "feliz": 5, "rep": 2, "chance_peixe": 0.6, "ganho_peixe": [20, 80] },
+    "bola": { "emoji": "⚽", "feliz": 6, "saude": 3, "rep": 2, "chance_lesao": 0.08, "saude_lesao": -10 },
+    "ajudar": { "emoji": "🤝", "feliz": 3, "rep": 6 }
+  },
+  "atividades_gerais": [
+    { "id": "geral_comer", "tipo": "comer", "nome": "Comer um espetinho na esquina", "preco": 15, "texto": "Espetinho de queijo coalho com farofa. Simples e massa." },
+    { "id": "geral_bola", "tipo": "bola", "nome": "Pelada na quadra", "preco": 0, "texto": "Racha de fim de tarde com a galera do bairro." },
+    { "id": "geral_ajudar", "tipo": "ajudar", "nome": "Ajudar num mutirão da comunidade", "preco": 0, "texto": "Tu pegou na enxada junto com os vizinhos. Geral viu." }
+  ],
+  "bairros": {
+    "Olinda": {
+      "atividades": [
+        { "id": "olinda_tapioca", "tipo": "comer", "nome": "Tapioca no Alto da Sé", "preco": 15, "texto": "Tapioca de queijo com coco olhando o Recife lá de cima." },
+        { "id": "olinda_bloco", "tipo": "show", "nome": "Sair num bloco nas ladeiras", "preco": 20, "texto": "Sombrinha na mão, ladeira abaixo atrás da orquestra." },
+        { "id": "olinda_bonecos", "tipo": "ajudar", "nome": "Ajudar a guardar os bonecos gigantes", "preco": 0, "texto": "Boneco de três metros não se guarda sozinho, visse." }
+      ]
+    },
+    "Boa Viagem": {
+      "atividades": [
+        { "id": "bv_caldinho", "tipo": "comer", "nome": "Caldinho e água de coco na barraca do Toinho", "preco": 25, "texto": "Caldinho de feijão, coco gelado e o pé na areia." },
+        { "id": "bv_pelada", "tipo": "bola", "nome": "Pelada na areia", "preco": 0, "texto": "Futebol na areia fofa: cansa o dobro, diverte o triplo." }
+      ]
+    },
+    "Recife Antigo": {
+      "atividades": [
+        { "id": "ra_show", "tipo": "show", "nome": "Show de graça no Marco Zero", "preco": 0, "texto": "Palco montado no Marco Zero e o povo todo cantando junto." },
+        { "id": "ra_tapioca", "tipo": "comer", "nome": "Lanche na Rua do Bom Jesus", "preco": 18, "texto": "Bolo de rolo e cafezinho na rua mais bonita do Recife." },
+        { "id": "ra_mutirao", "tipo": "ajudar", "nome": "Mutirão de limpeza no cais", "preco": 0, "texto": "Tirou lixo do rio junto com a turma do maracatu." }
+      ]
+    },
+    "Casa Amarela": {
+      "atividades": [
+        { "id": "ca_pastel", "tipo": "comer", "nome": "Pastel e caldo de cana na feira", "preco": 15, "texto": "Pastel de carne do tamanho da mão e caldo de cana geladinho." },
+        { "id": "ca_feira", "tipo": "ajudar", "nome": "Ajudar a montar as barracas da feira", "preco": 0, "texto": "Quatro da manhã montando barraca. Os feirantes não esquecem." },
+        { "id": "ca_pelada", "tipo": "bola", "nome": "Pelada no Sítio Trindade", "preco": 0, "texto": "Racha no campo do Sítio Trindade, debaixo das árvores." }
+      ]
+    },
+    "Afogados": {
+      "atividades": [
+        { "id": "af_jogo", "tipo": "jogo", "nome": "Ver o jogo do Leão na Ilha do Retiro", "preco": 60, "texto": "Ilha do Retiro lotada, bandeira rubro-negra pra todo lado.", "vitoria": "O Leão ganhou e tu saiu rouco de tanto gritar!", "derrota": "Perdeu em casa. A volta pra casa foi calada." },
+        { "id": "af_espetinho", "tipo": "comer", "nome": "Espetinho na porta da Ilha", "preco": 15, "texto": "Espetinho de carne e a resenha do jogo na calçada." }
+      ]
+    },
+    "Água Fria": {
+      "atividades": [
+        { "id": "agf_jogo", "tipo": "jogo", "nome": "Ver o jogo da Cobra Coral no Arruda", "preco": 40, "texto": "O Arruda pulsando, tricolor de ponta a ponta.", "vitoria": "O Santinha ganhou! Arruda tremendo.", "derrota": "Perdeu, mas a torcida cantou até o fim." },
+        { "id": "agf_cachorro", "tipo": "comer", "nome": "Cachorro-quente da Cida", "preco": 12, "texto": "Cachorro-quente com batata palha e vinagrete. Patrimônio do Arruda." }
+      ]
+    },
+    "Pina": {
+      "atividades": [
+        { "id": "pina_pescar", "tipo": "pescar", "nome": "Pescar com Seu Amaro", "preco": 10, "texto": "Linha na água, maré subindo, Seu Amaro contando história." },
+        { "id": "pina_caranguejo", "tipo": "comer", "nome": "Caranguejo na beira do rio", "preco": 40, "texto": "Caranguejo na beira da bacia do Pina, de martelinho na mão." }
+      ]
+    },
+    "Brasília Teimosa": {
+      "atividades": [
+        { "id": "bt_peixe", "tipo": "comer", "nome": "Peixe frito da Dona Neném", "preco": 30, "texto": "Peixe frito com macaxeira, olhando o mar da Brasília." },
+        { "id": "bt_jangada", "tipo": "ajudar", "nome": "Ajudar no reparo das jangadas", "preco": 0, "texto": "Lixar, pintar e calafetar jangada com os pescadores." },
+        { "id": "bt_pelada", "tipo": "bola", "nome": "Pelada no campinho", "preco": 0, "texto": "Campinho de areia, trave de bambu e muita resenha." }
+      ]
+    },
+    "Nova Descoberta": {
+      "atividades": [
+        { "id": "nd_lanche", "tipo": "comer", "nome": "Lanche no mercadinho do Vavá", "preco": 10, "texto": "Pão com mortadela e refri do mercadinho do Vavá." },
+        { "id": "nd_escadaria", "tipo": "ajudar", "nome": "Mutirão pra subir material na escadaria", "preco": 0, "texto": "Saco de cimento nas costas, escadaria acima, pra reforma da creche." },
+        { "id": "nd_pelada", "tipo": "bola", "nome": "Pelada no campo de terra", "preco": 0, "texto": "Campo de terra batida no alto do morro. Quem cai, levanta." }
+      ]
+    }
+  },
+  "moradores": {
+    "vava": {
+      "nome": "Seu Vavá", "papel": "Dono do mercadinho", "bairro": "Nova Descoberta", "emoji": "🛒",
+      "rosto": { "g": "m", "old": true, "sk": 3, "bd": 2, "mo": 0 },
+      "jeito": "Desconfiado com quem chega, mão aberta com quem é de casa. Anota tudo num caderno.",
+      "saudacao": ["Vai levar alguma coisa ou só olhando?", "E aí, rapaz. Chegou mercadoria nova.", "Opa! Teu nome já tá no meu caderno, visse.", "Meu freguês preferido! Senta aí, toma um café.", "Esse aqui é da casa. Pega o que quiser."],
+      "historia": ["Trabalhei vinte anos numa fábrica de tecido. Quando fechou, peguei a indenização e abri isso aqui.", "Meu filho queria que eu fosse morar em São Paulo com ele. Deixar o morro? Nunca. Aqui todo mundo me conhece.", "Já vendi fiado pra meio bairro. Uns pagaram, outros não. Mas ninguém aqui passou fome, e isso eu não esqueço."],
+      "papo": ["O preço do feijão tá um absurdo, boy.", "Essa chuva vai derrubar barreira de novo, tu vai ver.", "Tô pensando em botar uma geladeira de açaí. Dá certo?"],
+      "servico": { "t": "🛒 Fazer as compras do mês aqui", "preco": 80, "feliz": 3, "saude": 3, "rep": 1, "texto": "Vavá separou tudo e ainda botou um pacote de bolacha de brinde." },
+      "ajuda": { "t": "📦 Ajudar a descarregar o caminhão", "feliz": 2, "saude": -1, "texto": "Descarregou trinta fardos de refri. Vavá apertou tua mão de verdade." }
+    },
+    "socorro": {
+      "nome": "Dona Socorro", "papel": "Vizinha fofoqueira", "bairro": "Casa Amarela", "emoji": "👀",
+      "rosto": { "g": "f", "old": true, "sk": 2, "mo": 2 },
+      "jeito": "Sabe da vida de todo mundo antes da própria pessoa. Nunca erra uma fofoca, só exagera.",
+      "saudacao": ["Hum. Tu é filho de quem mesmo?", "Ah, tu é aquele que passa aqui de vez em quando.", "Senta aqui na calçada, meu filho, que eu tenho novidade.", "Meu bichinho! Tava esperando tu pra contar uma coisa.", "Tu é praticamente da família. Agora escuta essa..."],
+      "historia": ["Moro nessa calçada há quarenta anos. Vi esse bairro crescer casa por casa.", "Meu marido foi embora com uma moça da feira em 1998. Eu soube antes dele sair de casa.", "Fofoca não, meu filho: é informação. Já salvei casamento, já evitei briga e já achei cachorro perdido só sabendo das coisas."],
+      "papo": ["A filha da Dalvinha tá de namorado novo. De moto!", "Tu viu que o padeiro aumentou o pão de novo?", "Aquele rapaz da esquina? Hum. Não vou dizer nada. Mas tu sabe."],
+      "servico": { "t": "🗞️ Perguntar das novidades", "especial": "fofoca" },
+      "ajuda": { "t": "🛍️ Carregar as sacolas da feira pra ela", "feliz": 2, "texto": "Ela te deu um pedaço de bolo de macaxeira e uma fofoca de brinde." }
+    },
+    "amaro": {
+      "nome": "Seu Amaro", "papel": "Pescador do Pina", "bairro": "Pina", "emoji": "🎣",
+      "rosto": { "g": "m", "old": true, "sk": 4, "mo": 1, "acc": ["cap"] },
+      "jeito": "Calado, paciente, fala mais com a maré do que com gente. Quando ri, é de verdade.",
+      "saudacao": ["Hm.", "A maré tá subindo. Chega mais.", "Ô menino. Trouxe isca?", "Senta aí que hoje o peixe tá bom.", "Esse aqui sabe pescar. Eu que ensinei."],
+      "historia": ["Pesco aqui desde os nove anos. Meu pai pescava, meu avô pescava.", "Minha jangada se chama Estrela do Pina. Já me salvou de duas tempestades.", "Antes os prédios de Boa Viagem eram tudo mangue. O mar lembra. Eu também."],
+      "papo": ["Peixe não gosta de pressa.", "Maré de lua cheia é a melhor.", "Esse rio já deu muito peixe. Hoje dá pouco, mas dá."],
+      "servico": { "t": "🐟 Comprar peixe fresco dele", "preco": 35, "feliz": 2, "saude": 4, "rep": 1, "texto": "Uma cioba fresquinha, pescada de manhã." },
+      "ajuda": { "t": "🪢 Ajudar a remendar a rede", "feliz": 2, "texto": "Remendaram a rede em silêncio. No fim ele disse: 'Tu tem mão boa.'" }
+    },
+    "toinho": {
+      "nome": "Toinho da Barraca", "papel": "Barraqueiro da praia", "bairro": "Boa Viagem", "emoji": "🥥",
+      "rosto": { "g": "m", "sk": 3, "mo": 3, "acc": ["cap"] },
+      "jeito": "Bota apelido em todo mundo, conhece todo turista e sabe a previsão do mar de cabeça.",
+      "saudacao": ["Cadeira e guarda-sol, patrão?", "Opa, chegou o freguês! Coco gelado?", "Ô meu parceiro! Separei tua cadeira na sombra.", "Esse aqui é VIP da barraca, visse!", "Senta, que hoje é por conta da casa."],
+      "historia": ["Herdei essa barraca do meu tio. Trinta anos nesse mesmo pedaço de areia.", "Já vi tubarão de perto, lá depois dos arrecifes. Desde então, só entro no raso.", "Meu sonho é abrir um restaurante de frente pro mar. Tô juntando, devagarinho."],
+      "papo": ["Hoje o mar tá de ressaca, nem pensa em passar dos arrecifes.", "Os gringos pagam o coco em dólar, acredita?", "Caldinho de feijão é remédio, boy."],
+      "servico": { "t": "🍤 Pedir uma porção de camarão", "preco": 45, "feliz": 5, "rep": 1, "texto": "Camarão no alho e óleo com limão. Toinho ainda contou três histórias." },
+      "ajuda": { "t": "⛱️ Ajudar a montar os guarda-sóis", "feliz": 2, "saude": 1, "texto": "Vinte guarda-sóis montados antes das oito. Ganhou um coco." }
+    },
+    "bia": {
+      "nome": "Mestra Bia", "papel": "Mestra de maracatu", "bairro": "Recife Antigo", "emoji": "🥁",
+      "rosto": { "g": "f", "sk": 5, "mo": 3, "acc": ["earring"] },
+      "jeito": "Firme e generosa. Puxa a loa com voz de trovão e trata a nação como família.",
+      "saudacao": ["Tá procurando o quê por aqui?", "Gostou do baque? Volta no ensaio.", "Chegou na hora: hoje tem ensaio.", "Pega uma alfaia, que tu já sabe o toque.", "Esse aqui é da nação. Respeito."],
+      "historia": ["Minha avó foi rainha de maracatu. Eu cresci debaixo das alfaias.", "O baque virado é a batida do coração do Recife. Quem escuta não esquece.", "Ensino menino do morro a tocar. Enquanto tão aqui, tão longe de confusão."],
+      "papo": ["Ensaio é quarta e sexta, chega cedo.", "Alfaia boa é de macaíba, lembra disso.", "O Carnaval tá chegando e ainda falta costurar as fantasias."],
+      "servico": { "t": "🥁 Ensaiar com a nação", "preco": 0, "feliz": 7, "saude": 1, "rep": 2, "texto": "Duas horas de baque virado. Teus braços doem e teu peito tá leve." },
+      "ajuda": { "t": "🧵 Ajudar a costurar as fantasias", "feliz": 3, "texto": "Lantejoula até de madrugada. A fantasia do rei ficou linda." }
+    },
+    "biu": {
+      "nome": "Mestre Biu Passista", "papel": "Passista de frevo", "bairro": "Olinda", "emoji": "☂️",
+      "rosto": { "g": "m", "old": true, "sk": 4, "mo": 3 },
+      "jeito": "Setenta anos e ainda faz tesoura no ar. Brincalhão, mas leva o frevo a sério.",
+      "saudacao": ["Sabe dançar ou só pula?", "Ô, vem cá aprender um passo!", "Meu aluno! Cadê a sombrinha?", "Esse aqui já faz a tesoura melhor que eu.", "Quando eu parar, quem vai puxar o frevo é tu."],
+      "historia": ["Comecei a dançar frevo aos sete anos, atrás do bloco, descalço na ladeira.", "Já dancei no Galo, já dancei em Paris. Mas ladeira de Olinda não tem igual.", "Frevo é resistência, meu filho. É o povo dançando pra não chorar."],
+      "papo": ["Ladeira da Misericórdia é pra quem tem fôlego.", "O segredo do passo é o joelho solto.", "Sombrinha de frevo não é enfeite, é equilíbrio."],
+      "servico": { "t": "☂️ Ter uma aula de passo", "preco": 20, "feliz": 6, "saude": 3, "rep": 2, "texto": "Uma hora de aula. Tu fez a tesoura e quase caiu. Biu riu muito." },
+      "ajuda": { "t": "🎭 Ajudar a carregar os estandartes", "feliz": 3, "saude": -1, "texto": "Estandarte pesado ladeira acima. Biu te pagou um caldo de cana." }
+    },
+    "lia": {
+      "nome": "Lia da Macaxeira", "papel": "Feirante", "bairro": "Casa Amarela", "emoji": "🧺",
+      "rosto": { "g": "f", "sk": 3, "mo": 1 },
+      "jeito": "Voz que atravessa a feira inteira. Pechincha com todo mundo e sempre dá um chorinho.",
+      "saudacao": ["Olha a macaxeira! Quer quanto?", "Freguesa! Quer dizer, freguês. Chega mais.", "Meu freguês! Separei a melhor macaxeira pra tu.", "Leva, leva, depois tu paga.", "Esse aqui é da família da feira."],
+      "historia": ["Acordo três da manhã desde os quinze anos. A feira é minha vida.", "Criei três filhos vendendo macaxeira. Um deles tá na faculdade de Direito.", "A feira de Casa Amarela é mais velha que eu. Quando acabar, acaba um pedaço do Recife."],
+      "papo": ["Macaxeira boa é a que racha no cozimento.", "O fiscal da prefeitura passou hoje, que agonia.", "Esse ano o milho de São João vai sair caro."],
+      "servico": { "t": "🧺 Comprar a feira da semana", "preco": 50, "feliz": 2, "saude": 4, "rep": 1, "texto": "Macaxeira, inhame, banana e um chorinho de coentro." },
+      "ajuda": { "t": "📦 Ajudar a descarregar a macaxeira", "feliz": 2, "saude": -1, "texto": "Três sacos de macaxeira. Lia te deu um quilo de graça." }
+    },
+    "negoleao": {
+      "nome": "Nego Leão", "papel": "Torcedor do Leão", "bairro": "Afogados", "emoji": "🦁",
+      "rosto": { "g": "m", "sk": 4, "mo": 3, "acc": ["chain"] },
+      "jeito": "Não perde um jogo na Ilha há quinze anos. Fala alto, abraça forte e chora em pênalti.",
+      "saudacao": ["Tu é de que time?", "E aí, vai pra Ilha domingo?", "Meu parceiro de arquibancada!", "Esse aqui é leão de verdade, rapaz!", "Já separei teu lugar do lado do meu."],
+      "historia": ["Meu pai me levou na Ilha com cinco anos. Nunca mais saí.", "Tenho o escudo tatuado no peito. Minha mulher quis matar eu.", "Já chorei de alegria e de tristeza naquela arquibancada. É minha igreja."],
+      "papo": ["Esse técnico não sabe escalar não, boy.", "Domingo é clássico, se prepara.", "A Ilha cheia é a coisa mais bonita do mundo."],
+      "servico": { "t": "🎟️ Arrumar ingresso com ele", "preco": 50, "feliz": 8, "rep": 2, "texto": "Arquibancada com a torcida dele. Tu cantou o jogo todo." },
+      "ajuda": { "t": "🚩 Ajudar a pintar a faixa da torcida", "feliz": 3, "texto": "Faixa rubro-negra de dez metros. Ficou massa." }
+    },
+    "cida": {
+      "nome": "Cida Coral", "papel": "Vendedora no Arruda", "bairro": "Água Fria", "emoji": "🐍",
+      "rosto": { "g": "f", "sk": 3, "mo": 3 },
+      "jeito": "Tricolor doente, vende cachorro-quente na porta do Arruda e xinga juiz com classe.",
+      "saudacao": ["Vai querer cachorro-quente?", "Chegou cedo pro jogo, foi?", "Meu cliente fiel! Completo?", "Esse é tricolor de coração, eu sei.", "Tu é da família do Arruda, meu filho."],
+      "historia": ["Vendo cachorro-quente aqui desde que o Santa caiu pra Série D. Fiquei. Torcedor de verdade fica.", "Já vendi oitocentos cachorros-quentes num clássico. Recorde!", "O Arruda é minha segunda casa. A primeira é do lado."],
+      "papo": ["O Santinha vai subir esse ano, tu vai ver.", "O preço da salsicha subiu, que agonia.", "Juiz ladrão sempre apita contra a gente."],
+      "servico": { "t": "🌭 Pedir um completo", "preco": 12, "feliz": 3, "saude": -1, "rep": 1, "texto": "Completo com tudo, batata palha caindo pelos lados." },
+      "ajuda": { "t": "🌭 Ajudar na barraca em dia de jogo", "feliz": 2, "texto": "Duzentos cachorros-quentes vendidos. Cida te deu uma parte do lucro.", "grana": 40 }
+    },
+    "nenem": {
+      "nome": "Dona Neném do Peixe", "papel": "Dona do bar de peixe", "bairro": "Brasília Teimosa", "emoji": "🐟",
+      "rosto": { "g": "f", "old": true, "sk": 4, "mo": 1 },
+      "jeito": "Cozinha pra bairro inteiro e trata cliente como neto. Quem reclama do tempero não volta.",
+      "saudacao": ["Vai comer ou vai só olhar o mar?", "Senta, meu filho, o peixe já vai sair.", "Meu neto postiço! Separei o melhor pedaço.", "Esse aqui come de graça quando quiser.", "Tu é de casa. Pode até entrar na cozinha."],
+      "historia": ["A Brasília foi construída na teimosia, em cima da maré. Meu pai ajudou a aterrar.", "Abri o bar com uma panela e um fogareiro. Hoje tenho dez mesas.", "O mar me dá o peixe e me levou meu marido. Mesmo assim eu amo ele."],
+      "papo": ["Peixe bom é o que chegou de manhã.", "Querem tirar a gente daqui pra fazer prédio. Não saio.", "Macaxeira frita tem que ser crocante por fora."],
+      "servico": { "t": "🐟 Pedir o peixe do dia", "preco": 30, "feliz": 4, "saude": 2, "rep": 1, "texto": "Peixe frito, arroz, feijão e macaxeira. Comida de vó." },
+      "ajuda": { "t": "🧽 Ajudar a fechar o bar", "feliz": 2, "texto": "Lavou panela até meia-noite. Levou marmita pra casa." }
+    }
+  },
+  "eventos": [
+    { "id": "olinda_frevo", "bairro": "Olinda", "titulo": "🎺 Frevo nas ladeiras", "texto": "Uma orquestra de frevo desceu a ladeira e geral foi atrás, sombrinha pra cima.", "peso": 3, "meses_fortes": [0, 1],
+      "escolhas": [
+        { "t": "☂️ Cair no passo", "feliz": 8, "saude": 2, "rep": 3, "resultado": "Tu desceu a ladeira dançando. Mestre Biu gritou: 'Esse tem futuro!'", "risco": { "chance": 0.15, "saude": -6, "texto": "Torceu o pé na pedra da ladeira. Doeu, mas valeu." } },
+        { "t": "👀 Olhar da calçada", "feliz": 3, "rep": 1, "resultado": "Ficou na calçada batendo palma. Também vale." }
+      ] },
+    { "id": "olinda_bonecos", "bairro": "Olinda", "titulo": "🎭 Os bonecos gigantes passaram", "texto": "Os bonecos gigantes tão descendo a Rua do Amparo e um dos carregadores passou mal.", "peso": 2, "meses_fortes": [0, 1],
+      "escolhas": [
+        { "t": "💪 Assumir o boneco", "feliz": 6, "saude": -2, "rep": 5, "resultado": "Tu carregou o boneco três ladeiras. Saiu até em vídeo do bairro." },
+        { "t": "🥤 Levar água pro carregador", "feliz": 3, "rep": 3, "resultado": "O carregador melhorou. Te deram um abraço suado." },
+        { "t": "Seguir caminho" }
+      ] },
+    { "id": "bv_tubarao", "bairro": "Boa Viagem", "titulo": "🦈 Placa de tubarão", "texto": "O mar tá lindo depois dos arrecifes, mas a placa vermelha avisa: risco de tubarão. Toinho balança a cabeça lá da barraca.", "peso": 3,
+      "escolhas": [
+        { "t": "🏊 Ficar no raso dos arrecifes", "feliz": 5, "resultado": "Água morna, peixinho no pé. Sem besteira." },
+        { "t": "🌊 Nadar além dos arrecifes", "feliz": 8, "resultado": "Tu nadou longe e voltou. Toinho: 'Tu é doido, foi?'", "risco": { "chance": 0.12, "saude": -35, "feliz": -15, "texto": "Uma sombra passou rápido e te pegou na perna. O SAMU te levou da areia. Escapou, mas vai ficar a marca." } },
+        { "t": "🥥 Ficar na areia com água de coco", "feliz": 3, "grana": -8, "resultado": "Coco gelado e sombra. A melhor decisão do dia." }
+      ] },
+    { "id": "bv_futevolei", "bairro": "Boa Viagem", "titulo": "🏐 Futevôlei na areia", "texto": "A galera do futevôlei tá faltando um pra fechar a dupla.", "peso": 2,
+      "escolhas": [
+        { "t": "🏐 Entrar no jogo", "feliz": 6, "saude": 2, "rep": 3, "resultado": "Tu pegou de peito, de cabeça e de canela. Ganharam por pouco." },
+        { "t": "Só assistir", "feliz": 2 }
+      ] },
+    { "id": "ra_maracatu", "bairro": "Recife Antigo", "titulo": "🥁 Maracatu no Marco Zero", "texto": "O baque virado tomou conta do Marco Zero. Mestra Bia chamou o povo pra roda.", "peso": 3, "meses_fortes": [0, 1],
+      "escolhas": [
+        { "t": "🥁 Entrar na roda", "feliz": 9, "rep": 4, "resultado": "O chão tremia com as alfaias. Tu saiu arrepiado." },
+        { "t": "📱 Gravar e postar", "feliz": 4, "rep": 1, "resultado": "O vídeo bombou no status." },
+        { "t": "Seguir caminho" }
+      ] },
+    { "id": "ra_moeda", "bairro": "Recife Antigo", "titulo": "🍻 Noite na Rua da Moeda", "texto": "A Rua da Moeda tá cheia, som de banda ao vivo e mesa na calçada.", "peso": 2,
+      "escolhas": [
+        { "t": "🍻 Ficar até tarde", "feliz": 6, "grana": -40, "conhecer": 0.5, "resultado": "Noite boa, resenha comprida." },
+        { "t": "🏠 Ir embora cedo", "feliz": 1 }
+      ] },
+    { "id": "ca_feira", "bairro": "Casa Amarela", "titulo": "🧺 Dia de feira em Casa Amarela", "texto": "A feira tá cheia e Lia grita lá de trás: 'É dez reais o quilo, freguês!'", "peso": 3,
+      "escolhas": [
+        { "t": "🗣️ Pechinchar a feira do mês", "feliz": 3, "saude": 3, "grana": -40, "rep": 2, "resultado": "Tu pechinchou tanto que a Lia riu e deu um chorinho." },
+        { "t": "📦 Ajudar a Lia a descarregar", "feliz": 2, "saude": -1, "rep": 4, "resultado": "Ela te deu macaxeira pra semana toda." },
+        { "t": "Só passar" }
+      ] },
+    { "id": "ca_forro", "bairro": "Casa Amarela", "titulo": "🪗 Forró no Sítio Trindade", "texto": "O São João do Sítio Trindade começou: fogueira, milho assado e sanfona.", "peso": 1, "meses_fortes": [5], "meses": [5, 6],
+      "escolhas": [
+        { "t": "💃 Dançar até o fim", "feliz": 8, "rep": 2, "conhecer": 0.5, "resultado": "Arrasta-pé até a fogueira apagar." },
+        { "t": "🌽 Só comer milho", "feliz": 3, "grana": -10 }
+      ] },
+    { "id": "af_jogo", "bairro": "Afogados", "titulo": "🦁 Dia de jogo na Ilha do Retiro", "texto": "O Leão joga hoje e a Ilha do Retiro tá lotada. Nego Leão já tá na porta.", "peso": 3,
+      "escolhas": [
+        { "t": "🏟️ Ir pro jogo", "grana": -60, "rep": 3, "jogo": true, "resultado": "" },
+        { "t": "📺 Assistir no bar", "feliz": 4, "grana": -20, "resultado": "Bar cheio, cerveja gelada e muita reclamação do juiz." },
+        { "t": "Passar longe da confusão" }
+      ] },
+    { "id": "agf_jogo", "bairro": "Água Fria", "titulo": "🐍 Dia de jogo no Arruda", "texto": "A Cobra Coral joga hoje e o Arruda tá pulsando. Cida tá com a barraca lotada.", "peso": 3,
+      "escolhas": [
+        { "t": "🏟️ Ir pro jogo", "grana": -40, "rep": 3, "jogo": true, "resultado": "" },
+        { "t": "🌭 Ajudar a Cida na barraca", "feliz": 2, "grana": 40, "rep": 4, "resultado": "Vendeu cachorro-quente até o apito final." },
+        { "t": "Ficar em casa" }
+      ] },
+    { "id": "pina_pescaria", "bairro": "Pina", "titulo": "🎣 Maré boa no Pina", "texto": "Seu Amaro te chamou com a mão: 'Hoje a maré tá pra peixe.'", "peso": 3,
+      "escolhas": [
+        { "t": "🎣 Ir pescar com ele", "feliz": 5, "rep": 3, "peixe": true, "resultado": "" },
+        { "t": "Hoje não, Seu Amaro" }
+      ] },
+    { "id": "pina_mare", "bairro": "Pina", "titulo": "🌊 A maré invadiu a rua", "texto": "Maré alta com chuva: a água entrou nas casas da rua de baixo.", "peso": 1,
+      "escolhas": [
+        { "t": "🪣 Ajudar a tirar a água das casas", "feliz": 2, "saude": -2, "rep": 6, "resultado": "Balde, rodo e vizinho. O bairro viu quem apareceu." },
+        { "t": "Ficar seco em casa", "rep": -1 }
+      ] },
+    { "id": "bt_jangada", "bairro": "Brasília Teimosa", "titulo": "⛵ Jangada voltando do mar", "texto": "Uma jangada tá chegando cheia de peixe e falta mão pra puxar pra areia.", "peso": 2,
+      "escolhas": [
+        { "t": "💪 Ajudar a puxar", "feliz": 3, "saude": -1, "rep": 4, "grana": 25, "resultado": "Ganhou um peixe e a moral dos pescadores." },
+        { "t": "Só olhar" }
+      ] },
+    { "id": "nd_escadaria", "bairro": "Nova Descoberta", "titulo": "🪜 Mutirão na escadaria", "texto": "O pessoal tá reformando a escadaria da Rua do Alto e precisa de braço.", "peso": 2,
+      "escolhas": [
+        { "t": "🧱 Pegar no pesado", "feliz": 3, "saude": -2, "rep": 6, "resultado": "Cimento, areia e risada. Seu Vavá mandou refri pra todo mundo." },
+        { "t": "🥤 Levar refri pra galera", "grana": -20, "rep": 3, "feliz": 2, "resultado": "Chegou com isopor e virou herói do mutirão." },
+        { "t": "Deixar pra outro dia" }
+      ] }
+  ],
+  "zeca": {
+    "bairro": "Nova Descoberta",
+    "nome": "Zeca",
+    "rosto": { "g": "m", "sk": 3, "mo": 3, "hs": 6 },
+    "chance_mes": 0.08,
+    "jeito": "Inventor de esquema que nunca dá certo, coração do tamanho do morro. Todo mundo ama, ninguém empresta dinheiro.",
+    "missoes": [
+      { "id": "zeca_geladeira", "titulo": "🧊 Zeca e a geladeira", "texto": "Zeca comprou uma geladeira usada lá embaixo e quer levar escadaria acima. Sem carrinho. 'É rapidinho, boy!'",
+        "escolhas": [
+          { "t": "💪 Carregar com ele", "feliz": 7, "saude": -4, "rep": 5, "resultado": "Na metade da escadaria a porta abriu e um pote de feijão congelado desceu rolando o morro. Zeca: 'Era o feijão do São João!'" },
+          { "t": "🛒 Arrumar um carrinho emprestado", "feliz": 5, "rep": 3, "resultado": "Seu Vavá emprestou o carrinho. Zeca chamou tu de 'engenheiro' o resto do mês." },
+          { "t": "🏃 Fingir que tá com pressa", "rep": -1, "resultado": "Zeca: 'Tranquilo, boy. Eu chamo o Vavá, ele é forte que só.'" }
+        ] },
+      { "id": "zeca_et", "titulo": "🛸 Zeca viu um disco voador", "texto": "Zeca jura que viu um disco voador em cima da caixa d'água e quer fazer vigília pra filmar. Trouxe até lanterna.",
+        "escolhas": [
+          { "t": "🔦 Fazer a vigília com ele", "feliz": 8, "saude": -2, "rep": 3, "resultado": "Era o drone do filho da Dona Cleide. Mas o café com bolacha de madrugada valeu cada minuto." },
+          { "t": "😴 Mandar ele dormir", "feliz": 1, "resultado": "Ele foi sozinho. No outro dia contou que 'quase' filmou." }
+        ] },
+      { "id": "zeca_faixa", "titulo": "💍 Zeca vai pedir em casamento", "texto": "Zeca vai pedir a namorada em casamento na frente do paredão e precisa de alguém pra segurar a faixa.",
+        "escolhas": [
+          { "t": "🎉 Segurar a faixa", "feliz": 8, "rep": 5, "resultado": "A faixa dizia 'CASA COMIGO ROSINEIDE'. O nome dela é Rosilene. Ela disse sim mesmo assim." },
+          { "t": "🔍 Revisar a faixa antes", "feliz": 6, "rep": 6, "resultado": "Tu pegou o erro: era Rosilene, não Rosineide. Zeca te chamou de padrinho na hora." }
+        ] },
+      { "id": "zeca_picole", "titulo": "🍦 O picolé de cuscuz", "texto": "Zeca inventou picolé de cuscuz com leite de coco e quer um sócio pra vender no jogo do Santa.",
+        "escolhas": [
+          { "t": "🤝 Entrar de sócio (R$ 30)", "grana": -30, "rep": 2, "aposta": { "chance": 0.5, "grana": 80, "feliz": 6, "texto": "Vendeu tudo! A torcida chamou de 'picolé raiz'. Zeca já quer abrir franquia.", "senao": "Derreteu tudo no ônibus. Zeca: 'Vira mungunzá, ninguém perde nada.'" } },
+          { "t": "😋 Só provar", "feliz": 2, "saude": -1, "resultado": "Tem gosto de... cuscuz gelado. Estranhamente bom." }
+        ] }
+    ]
+  },
+  "convites": {
+    "festa": { "titulo": "🎉 Convite pra festa em {bairro}", "texto": "{morador} te chamou: 'Vai ter festa aqui no bairro, só pra quem é de casa. Tu vem?'",
+      "ir": { "t": "🎉 Bora", "feliz": 8, "rep": 2, "grana": -30, "conhecer": 0.6, "resultado": "Festa de rua com som alto e comida de panela. Tu foi tratado como gente da casa." },
+      "nao": { "t": "Hoje não dá" } },
+    "indicacao": { "titulo": "💼 Indicação de emprego", "texto": "{morador}: 'Tô sabendo de uma vaga em {vaga}. Falei de tu pro dono. Quer?'" },
+    "apresenta": { "titulo": "👋 Gente nova", "texto": "{morador} te apresentou {pessoa}: 'Esse aqui é gente boa, pode confiar.'" }
+  },
+  "indicacoes": {
+    "Boa Viagem": ["garcom", "porteiro"],
+    "Recife Antigo": ["dev", "admin"],
+    "Casa Amarela": ["caixa", "cozinha"],
+    "Nova Descoberta": ["caixa", "obra"],
+    "Pina": ["cozinha", "garcom"],
+    "Brasília Teimosa": ["cozinha"],
+    "Olinda": ["vendedor", "garcom"],
+    "Afogados": ["vigilante", "logistica"],
+    "Água Fria": ["moto", "barbeiro"],
+    "geral": ["caixa", "entregador", "obra"]
+  }
+}

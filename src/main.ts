@@ -9,6 +9,8 @@ import { pessoaURL } from './arte/desenho/jogo';
 import { liso, escama, glossarioParaRoteiro } from './game/girias';
 import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, naEscama, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA } from './game/equipamento';
 import { telaEquipamento, lojaRoupas, selecionar, abrirLoja } from './ui/equipamento';
+import { REGRAS as REGRAS_B, MORADORES, ZECA, CONVITES, INDICACOES, completar as completarB, repDe, nivelDe as nivelB, ganharRep as ganharRepB, comDesconto, atividadesDe, moradoresDe, atividadesRestantes, contarAtividade, conversaRende, ajudaDisponivel, saudacao as saudacaoB, historiaLiberada, esquecer as esquecerB, marcarVisita, eventoDoMes, zecaAparece, resolverEscolha, resolverAtividade } from './game/bairros';
+import { telaBairro, telaConversa } from './ui/bairro';
 import { NIVEIS as NIVEIS_A, ARMAS as ARMAS_M, COLETES as COLETES_M, GRANADA as GRANADA_M, REGRAS as REGRAS_A, liberado, estoqueDoMes, armasDoNivel, nivelDaArma } from './game/arsenal';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
 import dados_armas_combate from '../data/armas_combate.json';
@@ -5275,6 +5277,81 @@ function irLoja(slot){if(slot)abrirLoja(slot);closeSheet();gsub='bens';go('grana
 function lojaAba(slot){abrirLoja(slot);render()}
 {const _tb=tabBens;tabBens=function(){const h=_tb.apply(this,arguments),i=h.indexOf('<div class="card">');garantirRoupa();const L=lojaRoupas(dadosEquip());return i<0?h+L:h.slice(0,i)+L+h.slice(i)}}
 Object.assign(window,{comprarArma,comprarColete,comprarGranada,irLoja,lojaAba});
+// ---------- vida nos bairros (src/game/bairros.ts, data/bairros_vida.json) ----------
+// Cada bairro tem reputação própria, moradores fixos com conversa por escolhas (sem IA), atividades e
+// eventos do lugar. Conviver bem abre portas: desconto, convite pra festa, indicação de emprego e gente nova.
+function bVida(){if(!s)return null;s.bairros=completarB(s.bairros);return s.bairros}
+const nomeB=i=>PLACES[i].n;
+const rostoMorador=id=>mkFace('morador:'+id,id==='zeca'?ZECA.rosto:MORADORES[id].rosto);
+let bvRes=null,bvConv=null;
+function efeitoB(ef,b){if(!ef)return;if(ef.feliz)s.happy=clamp(s.happy+ef.feliz);if(ef.saude)s.health=clamp(s.health+ef.saude);
+ if(ef.grana>0)s.cash+=P(ef.grana);else if(ef.grana<0)payAny(P(-ef.grana));if(ef.rep)s.bairros=ganharRepB(bVida(),b,ef.rep)}
+const custoB=c=>c&&c.grana<0?P(-c.grana):0;
+function escolhaB(c,b){let r;
+ if(c.jogo||c.peixe){const a=atividadesDe(b).find(x=>x.tipo===(c.jogo?'jogo':'pescar'));r=a?resolverAtividade(a,Math.random):{efeito:{},texto:''};r.efeito={...r.efeito,rep:(c.rep??0),grana:(r.efeito.grana||0)+(c.grana||0),feliz:(r.efeito.feliz||0)+(c.feliz||0)}}
+ else r=resolverEscolha(c,Math.random);
+ efeitoB(r.efeito,b);if(r.texto){log(`📍 ${b}: ${r.texto}`);showEvent({title:'📍 '+b,text:r.texto,choices:[{t:'👍 Massa'}]})}
+ if(c.conhecer&&Math.random()<c.conhecer)meet('em '+b);save();render()}
+function eventoBairroUI(ev,b,rosto){showEvent({title:ev.titulo,face:rosto,text:ev.texto,choices:ev.escolhas.map(c=>({t:c.t+(custoB(c)?` (${fmt(custoB(c))})`:'')+(c.grana>0?` (+${fmt(P(c.grana))})`:''),disabled:custoB(c)>0&&avail()<custoB(c),fn:()=>escolhaB(c,b)}))})}
+function bairroMes(){const b=nomeB(s.place);let e=marcarVisita(esquecerB(bVida(),s.month),b,s.month);s.bairros=e;
+ const z=zecaAparece(e,b,Math.random);
+ if(z){s.bairros={...s.bairros,zeca:[...s.bairros.zeca,z.id]};eventoBairroUI({...z,texto:z.texto},b,rostoMorador('zeca'))}
+ else{const ev=eventoDoMes(e,b,s.month,Math.random);if(ev){s.bairros={...s.bairros,ev:{...s.bairros.ev,[ev.id]:s.month}};const m=moradoresDe(b)[0];eventoBairroUI(ev,b,m?rostoMorador(m[0]):undefined)}}
+ portasDoMes()}
+// convite pra festa, indicação de emprego e gente nova: no máximo uma por mês, do bairro onde tu é mais de casa
+function portasDoMes(){const e=bVida(),bs=Object.keys(e.rep).sort((x,y)=>e.rep[y]-e.rep[x]);
+ const quem=b=>{const m=moradoresDe(b)[0];return m?[m[0],m[1].nome]:[null,'Um vizinho']};
+ for(const b of bs){const n=nivelB(repDe(e,b));
+  if(n.indicacao_emprego&&!e.indicou.includes(b)&&!s.prison&&Math.random()<REGRAS_B.chance_indicacao){const vs=(INDICACOES[b]||INDICACOES.geral).filter(k=>CAREERS[k]&&canApply(k)[0]&&!(s.job&&s.job.k===k));if(vs.length){const k=pick(vs),[id,nm]=quem(b),C=CAREERS[k];s.bairros={...e,indicou:[...e.indicou,b]};
+   showEvent({title:CONVITES.indicacao.titulo,face:id?rostoMorador(id):undefined,text:CONVITES.indicacao.texto.replace('{morador}',nm).replace('{vaga}',`${C.n} (${C.lv[0]}, ${fmt(P(C.pay[0]))}/mês)`),choices:[{t:'💼 Aceitar a vaga',fn:()=>{startJob(k);log(`💼 Entrou em ${C.n} por indicação de ${nm}.`)}},{t:'🙏 Agradecer e recusar'}]});return}}
+  if(n.convite_festa&&Math.random()<REGRAS_B.chance_convite_festa){const [id,nm]=quem(b),F=CONVITES.festa,cu=custoB(F.ir);
+   showEvent({title:F.titulo.replace('{bairro}',b),face:id?rostoMorador(id):undefined,text:F.texto.replace('{morador}',nm),choices:[{t:F.ir.t+(cu?` (${fmt(cu)})`:''),disabled:avail()<cu,fn:()=>escolhaB(F.ir,b)},{t:F.nao.t}]});return}
+  if(n.apresenta_gente&&Math.random()<REGRAS_B.chance_apresenta_gente){const [id,nm]=quem(b),p=mkPerson('em '+b);
+   showEvent({title:CONVITES.apresenta.titulo,face:p.face,text:CONVITES.apresenta.texto.replace('{morador}',nm).replace('{pessoa}',`<b>${esc(p.n)}</b>`),choices:[
+    {t:'🤝 Fazer amizade',fn:()=>{s.friends=s.friends||[];if(s.friends.length>=8)return toast('Muitos amigos já');s.friends.push({id:'fr'+s.uid++,n:p.n,g:p.g,rel:45,age:p.age,face:p.face,pers:p.pers,job:p.job,where:'em '+b,life:{city:'Recife',st:'solteiro',job:p.job,kids:0}});log(`🤝 ${nm} te apresentou ${p.n}.`)}},
+    {t:'📱 Pegar o zap',fn:()=>{s.crushes=s.crushes||[];if(s.crushes.length>=5)return toast('Muitas paqueras já');s.crushes.push({id:'cr'+s.uid++,n:p.n,g:p.g,rel:35,where:'em '+b,age:p.age,face:p.face,pers:p.pers})}},
+    {t:'Só cumprimentar'}]});return}}}
+{const _mb=monthTick;monthTick=function(prison){const r=_mb.apply(this,arguments);try{if(!prison&&s&&s.alive&&!s.prison)bairroMes()}catch(e){console.error(e)}return r}}
+// a tela do bairro (só onde tu tá)
+function portasTexto(n){const L=[];if(n.desconto)L.push(`💲 ${Math.round(n.desconto*100)}% de desconto aqui`);if(n.convite_festa)L.push('🎉 Te chamam pras festas');if(n.indicacao_emprego)L.push('💼 Podem te indicar pra vaga');if(n.apresenta_gente)L.push('👋 Te apresentam gente nova');if(n.indice>=1)L.push('💬 Os moradores se abrem mais');return L}
+function bairroVidaSheet(){const b=nomeB(s.place),e=bVida(),rep=repDe(e,b),n=nivelB(rep),rest=atividadesRestantes(e,s.month);
+ return telaBairro({bairro:b,rep,nivel:n,portas:portasTexto(n),restantes:rest,porMes:REGRAS_B.atividades_por_mes,resultado:bvRes,
+  moradores:moradoresDe(b).map(([id,m])=>({id,nome:m.nome,papel:m.papel,emoji:m.emoji,rosto:face(rostoMorador(id),44)})),
+  atividades:atividadesDe(b).map(a=>{const v=P(comDesconto(a.preco,rep));return{id:a.id,emoji:TIPOS_B(a.tipo),nome:a.nome,texto:a.texto,preco:v?fmt(v):'Grátis',pode:rest>0&&avail()>=v}})})}
+const TIPOS_B=t=>({comer:'🍽️',show:'🎶',jogo:'🏟️',pescar:'🎣',bola:'⚽',ajudar:'🤝'})[t]||'📍';
+function bairroAtiv(id){const b=nomeB(s.place),e=bVida(),a=atividadesDe(b).find(x=>x.id===id);if(!a)return;
+ if(atividadesRestantes(e,s.month)<=0)return toast('Já fez muita coisa esse mês. Passa o tempo.');
+ const v=P(comDesconto(a.preco,repDe(e,b)));if(avail()<v)return toast(liso());if(v)payAny(v);
+ s.bairros=contarAtividade(e,s.month);const r=resolverAtividade(a,Math.random);efeitoB(r.efeito,b);bvRes=r.texto;log(`📍 ${a.nome} (${b}).`);save();render();openSheet(bairroVidaSheet)}
+// conversa com morador: escolhas prontas, a resposta depende do nível de convivência
+function bairroFalar(id){if(!MORADORES[id])return;bvConv={id,resp:null};openSheet(conversaSheet)}
+function conversaSheet(){if(!bvConv)return bairroVidaSheet();const id=bvConv.id,m=MORADORES[id],e=bVida(),rep=repDe(e,m.bairro),n=nivelB(rep),lib=historiaLiberada(m,rep),ouviu=e.hist[id]||0,sv=m.servico,cu=sv.preco?P(comDesconto(sv.preco,rep)):0;
+ const ops=[{t:'💬 Puxar conversa',on:`bairroAssunto('${id}','papo')`,pode:true},
+  {t:'📖 Perguntar da vida',on:`bairroAssunto('${id}','vida')`,pode:true,dica:ouviu>=m.historia.length?'Já te contou tudo':ouviu>=lib?'Só conta pra quem é mais de casa':undefined},
+  {t:sv.t+(cu?` (${fmt(cu)})`:''),on:`bairroAssunto('${id}','servico')`,pode:!cu||avail()>=cu},
+  {t:m.ajuda.t,on:`bairroAssunto('${id}','ajuda')`,pode:ajudaDisponivel(e,id,s.month),dica:ajudaDisponivel(e,id,s.month)?undefined:'Já ajudou esse mês'},
+  {t:'⬅️ Voltar pro bairro',on:'bvConv=null;bvRes=null;openSheet(bairroVidaSheet)',pode:true}];
+ return telaConversa({id,nome:m.nome,papel:`${m.papel} · ${m.bairro} · tu é ${n.nome}`,jeito:m.jeito,rosto:face(rostoMorador(id),62),fala:saudacaoB(m,rep),resposta:bvConv.resp,opcoes:ops})}
+function fofocaB(){const p=s.partner,C=s.city;
+ if(p&&p.cheat&&Math.random()<.5)return`Olha... não é da minha conta, mas vi ${p.n} de conversa com ${p.cheatW} lá na praça. Bem pertinho, visse.`;
+ if(C&&C.ops&&C.ops.length)return`Disseram que a polícia tá fazendo operação em ${PLACES[C.ops[0].i].n}. Fica esperto.`;
+ if(C&&C.wars&&C.wars.length)return`Tão dizendo que ${PLACES[C.wars[0].i].n} tá em guerra. Não vai pra lá não, meu filho.`;
+ return pick(MORADORES.socorro.papo)}
+function bairroAssunto(id,k){const m=MORADORES[id];if(!m||!bvConv)return;let e=bVida();const b=m.bairro,rep=repDe(e,b);let resp='';
+ if(k==='papo'){resp=m.papo[(s.month+(e.hist[id]||0))%m.papo.length];if(conversaRende(e,id,s.month)){e={...ganharRepB(e,b,REGRAS_B.conversa_rep),conv:{...e.conv,[id]:s.month}};resp+=` (+${REGRAS_B.conversa_rep} no bairro)`}}
+ if(k==='vida'){const lib=historiaLiberada(m,rep),n=e.hist[id]||0;if(n>=m.historia.length)resp='Já te contei tudo da minha vida, visse.';else if(n>=lib)resp='Isso aí eu só conto pra quem é mais de casa.';else{resp=m.historia[n];e={...e,hist:{...e.hist,[id]:n+1}}}}
+ if(k==='servico'){const sv=m.servico;if(sv.especial==='fofoca')resp=fofocaB();else{const cu=sv.preco?P(comDesconto(sv.preco,rep)):0;if(cu&&avail()<cu){toast(liso());return}if(cu)payAny(cu);
+   const chave=id+':s',rende=e.conv[chave]!==s.month;s.bairros=e;efeitoB({feliz:sv.feliz,saude:sv.saude,rep:rende?sv.rep:0},b);e=bVida();if(rende)e={...e,conv:{...e.conv,[chave]:s.month}};resp=sv.texto||''}}
+ if(k==='ajuda'){if(!ajudaDisponivel(e,id,s.month))return;s.bairros=e;efeitoB({feliz:m.ajuda.feliz,saude:m.ajuda.saude,grana:m.ajuda.grana,rep:REGRAS_B.ajuda_rep},b);e={...bVida(),ajuda:{...bVida().ajuda,[id]:s.month}};resp=m.ajuda.texto+` (+${REGRAS_B.ajuda_rep} no bairro)`}
+ s.bairros=e;bvConv={id,resp};save();render();openSheet(conversaSheet)}
+// no painel do bairro no mapa: a reputação, e o botão pra viver o bairro onde tu tá
+{const _mp=mapPanel;mapPanel=function(){const h=_mp.apply(this,arguments);try{const i=mSel??s.place,b=nomeB(i),rep=repDe(bVida(),b),n=nivelB(rep),here=i===s.place;
+ const linha=`<div class="mbar"><span>🏘️ ${n.nome}</span><i><b style="width:${Math.max(2,rep)}%;background:#ffb347"></b></i><em>${Math.round(rep)}</em></div>`+(here?`<div class="btns">${B('🏘️ Viver o bairro',"bvRes=null;openSheet(bairroVidaSheet)")}</div>`:'');
+ const k=h.indexOf('<div class="btns">');return k<0?h:h.slice(0,k)+linha+h.slice(k)}catch(e){return h}}}
+Object.assign(window,{bairroVidaSheet,bairroAtiv,bairroFalar,bairroAssunto,conversaSheet});
+Object.defineProperty(window,'bvRes',{configurable:true,get:()=>bvRes,set:v=>{bvRes=v}});
+Object.defineProperty(window,'bvConv',{configurable:true,get:()=>bvConv,set:v=>{bvConv=v}});
+
 {const _na=newAmante;newAmante=function(c){if(!c)return toast('Essa pessoa não tá mais na tua lista');return _na.apply(this,arguments)}}
 
 // ===== v23: CARTEIRA COM O CONTADOR — tu deixa o dinheiro, ele investe e te mostra o retorno =====

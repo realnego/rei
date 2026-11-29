@@ -67,6 +67,7 @@ Não tem pressão no primeiro minuto: o perigo chega quando o jogador entra no c
 - investigação, ficha e prisão · in the slice
 - economia com inflação · in the slice
 - passar o tempo · in the slice
+- vida nos bairros: reputação por bairro (Estranho → Cria do bairro), moradores fixos com conversa por escolhas (sem IA), atividades, eventos de cada lugar (frevo em Olinda, tubarão em Boa Viagem, maracatu no Recife Antigo, feira em Casa Amarela, jogos na Ilha e no Arruda) e o Zeca em Nova Descoberta · `data/bairros_vida.json`, `src/game/bairros.ts`
 
 ## Keep
 -
