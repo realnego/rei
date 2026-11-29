@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "nota": "Como cada categoria se encaixa. modo largura: a parte ref da peça (total, topo = cós/gola, corpo = abaixo das mangas) fica com fator × a medida do corpo; modo altura: a peça vai da âncora de até ate (+ extra × altura do corpo). cobrir: a peça desce pelo menos até essa âncora (+ margem); min_*: largura mínima de uma parte da peça; limite: quanto a peça pode crescer além da regra. dx em fração da medida (largura) ou da largura do corpo (altura); dy em fração da altura do corpo. Ajuste fino por peça: campo ajuste em pecas.json.",
+ "nota": "Como cada categoria se encaixa. modo largura: a parte ref da peça (total, topo = cós/gola, corpo = abaixo das mangas) fica com fator × a medida do corpo; modo altura: a peça vai da âncora de até ate (+ extra × altura do corpo). cobrir: a peça desce pelo menos até essa âncora (+ margem); min_*: largura mínima de uma parte da peça; limite: quanto a peça pode crescer além da regra. dx em fração da medida (largura) ou da largura do corpo (altura); dy em fração da altura do corpo. Ajuste fino por peça: campo ajuste em pecas.json. esconde: slots que somem quando a peça está vestida (moletom fechado esconde a camiseta).",
  "camadas": [
   "mochila",
   "cabelo_tras",
@@ -8,6 +8,7 @@
   "meia",
   "tenis",
   "chinelo",
+  "tenis_frente",
   "calca",
   "bermuda",
   "regata",
@@ -65,7 +66,8 @@
   ],
   "pes": [
    "tenis",
-   "chinelo"
+   "chinelo",
+   "tenis_frente"
   ],
   "pulso": [
    "relogio"
@@ -114,14 +116,17 @@
   "moletom": {
    "modo": "largura",
    "medida": "tronco",
-   "fator": 1.85,
+   "fator": 1.98,
    "ref": "total",
    "ancora": "pescoco",
    "alinhar": "topo",
    "dy": -0.012,
    "cobrir": "cos",
    "margem": 0.03,
-   "limite": 1.3
+   "limite": 1.3,
+   "esconde": [
+    "torso"
+   ]
   },
   "jaqueta": {
    "modo": "largura",
@@ -145,7 +150,7 @@
    "min_medida": "cos",
    "min_fator": 1.05,
    "min_ref": "topo",
-   "limite": 1.5
+   "limite": 1.04
   },
   "bermuda": {
    "modo": "largura",
@@ -264,6 +269,15 @@
    "alinhar": "fundo",
    "par": true,
    "dx": 0.48
+  },
+  "tenis_frente": {
+   "modo": "largura",
+   "medida": "quadril",
+   "fator": 1.5,
+   "ref": "total",
+   "ancora": "pes",
+   "alinhar": "fundo",
+   "dy": 0.002
   }
  }
 }

@@ -107,6 +107,12 @@ describe('montar', () => {
     expect(l.filter(x => slotDe(x.categoria) === 'pernas').map(x => x.id)).toEqual([c2.id]);
   });
 
+  it('moletom fechado esconde a camiseta de baixo; jaqueta não', () => {
+    const cam = primeira('camiseta'), mol = primeira('moletom'), jaq = primeira('jaqueta');
+    expect(montar('masc_adulto', [cam.id, mol.id]).map(x => x.id)).not.toContain(cam.id);
+    expect(montar('masc_adulto', [cam.id, jaq.id]).map(x => x.id)).toContain(cam.id);
+  });
+
   it('peça que não existe é ignorada', () => {
     expect(montar('masc_adulto', ['nao-existe']).length).toBe(1);
     expect(peca('nao-existe')).toBeUndefined();

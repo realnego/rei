@@ -31,6 +31,8 @@ export interface Regra {
   min_medida?: Medida; min_fator?: number; min_ref?: 'total' | 'topo' | 'corpo';
   /** O quanto a peça pode crescer além da regra pra cobrir ou alcançar o mínimo. */
   limite?: number;
+  /** Slots que somem quando esta peça está vestida (moletom fechado esconde a camiseta). */
+  esconde?: string[];
 }
 /** Ajuste fino de uma peça num corpo, em pixels da imagem do corpo; escala multiplica o tamanho. */
 export interface Ajuste { dx?: number; dy?: number; escala?: number; /** Sobe (+) ou desce (−) a peça na ordem das camadas. */ ordem?: number }
@@ -131,6 +133,7 @@ export function montar(corpoId: string, ids: string[], ajustes: Record<string, A
   if (!c) return [];
   const porSlot = new Map<string, Peca>();
   for (const id of ids) { const p = peca(id); if (p) porSlot.set(slotDe(p.categoria) ?? p.id, p); }
+  for (const p of [...porSlot.values()]) for (const s of REGRAS[p.categoria]?.esconde ?? []) porSlot.delete(s);
   const lista = [{ arquivo: c.arquivo, lugar: { x: 0, y: 0, w: c.largura, h: c.altura }, id: corpoId, categoria: 'corpo', ordem: ordemDe('corpo') }];
   for (const p of porSlot.values()) {
     const aj = { ...(p.ajuste?.[corpoId] ?? {}), ...(ajustes[p.id] ?? {}) };

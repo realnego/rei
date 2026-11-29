@@ -14354,6 +14354,178 @@
     "topo": 0.9655,
     "corpo": 0.3966
    }
+  },
+  {
+   "id": "gpt-01-01",
+   "categoria": "camiseta",
+   "arquivo": "clothing/tops/gpt-01-01.png",
+   "largura": 379,
+   "altura": 410,
+   "origem": {
+    "folha": "lote1-chatgpt-6-pecas.webp",
+    "linha": 1,
+    "coluna": 1,
+    "caixa": []
+   },
+   "corpos": [
+    "masc_adulto",
+    "fem_adulto"
+   ],
+   "idades": [
+    "adulto_jovem",
+    "adulto",
+    "meia_idade"
+   ],
+   "status": "ok",
+   "geom": {
+    "topo": 0.4591,
+    "corpo": 0.5752
+   }
+  },
+  {
+   "id": "gpt-01-02",
+   "categoria": "moletom",
+   "arquivo": "clothing/outerwear/gpt-01-02.png",
+   "largura": 374,
+   "altura": 462,
+   "origem": {
+    "folha": "lote1-chatgpt-6-pecas.webp",
+    "linha": 1,
+    "coluna": 2,
+    "caixa": []
+   },
+   "corpos": [
+    "masc_adulto",
+    "fem_adulto"
+   ],
+   "idades": [
+    "adulto_jovem",
+    "adulto",
+    "meia_idade"
+   ],
+   "status": "ok",
+   "geom": {
+    "topo": 0.5107,
+    "corpo": 0.9893
+   }
+  },
+  {
+   "id": "gpt-01-03",
+   "categoria": "calca",
+   "arquivo": "clothing/bottoms/gpt-01-03.png",
+   "largura": 264,
+   "altura": 564,
+   "origem": {
+    "folha": "lote1-chatgpt-6-pecas.webp",
+    "linha": 1,
+    "coluna": 3,
+    "caixa": []
+   },
+   "corpos": [
+    "masc_adulto",
+    "fem_adulto"
+   ],
+   "idades": [
+    "adulto_jovem",
+    "adulto",
+    "meia_idade"
+   ],
+   "status": "ok",
+   "geom": {
+    "topo": 0.6591,
+    "corpo": 0.4735
+   }
+  },
+  {
+   "id": "gpt-01-04",
+   "categoria": "bermuda",
+   "arquivo": "clothing/bottoms/gpt-01-04.png",
+   "largura": 310,
+   "altura": 324,
+   "origem": {
+    "folha": "lote1-chatgpt-6-pecas.webp",
+    "linha": 2,
+    "coluna": 1,
+    "caixa": []
+   },
+   "corpos": [
+    "masc_adulto",
+    "fem_adulto"
+   ],
+   "idades": [
+    "adulto_jovem",
+    "adulto",
+    "meia_idade"
+   ],
+   "status": "ok",
+   "geom": {
+    "topo": 0.6677,
+    "corpo": 0.4677
+   }
+  },
+  {
+   "id": "gpt-01-05",
+   "categoria": "tenis_frente",
+   "arquivo": "clothing/shoes/gpt-01-05.png",
+   "largura": 330,
+   "altura": 179,
+   "origem": {
+    "folha": "lote1-chatgpt-6-pecas.webp",
+    "linha": 2,
+    "coluna": 2,
+    "caixa": []
+   },
+   "corpos": [
+    "masc_adulto",
+    "fem_adulto"
+   ],
+   "idades": [
+    "adulto_jovem",
+    "adulto",
+    "meia_idade"
+   ],
+   "status": "ok",
+   "geom": {
+    "topo": 0.6818,
+    "corpo": 0.4485
+   }
+  },
+  {
+   "id": "gpt-01-06",
+   "categoria": "bone",
+   "arquivo": "accessories/head/gpt-01-06.png",
+   "largura": 239,
+   "altura": 199,
+   "origem": {
+    "folha": "lote1-chatgpt-6-pecas.webp",
+    "linha": 2,
+    "coluna": 3,
+    "caixa": []
+   },
+   "corpos": [
+    "masc_adulto",
+    "fem_adulto"
+   ],
+   "idades": [
+    "adulto_jovem",
+    "adulto",
+    "meia_idade"
+   ],
+   "status": "ok",
+   "geom": {
+    "topo": 0.2008,
+    "corpo": 1.0
+   },
+   "ajuste": {
+    "masc_adulto": {
+     "escala": 0.86,
+     "dy": -14
+    },
+    "fem_adulto": {
+     "escala": 0.86,
+     "dy": -14
+    }
+   }
   }
  ]
 }
