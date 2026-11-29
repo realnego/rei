@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Laboratório de Personagens</title>
+<style>
+  /* Bancada de montagem: painel de peças à esquerda, o boneco no meio, a camada escolhida à direita. */
+  :root{ --fundo:#16171c; --painel:#202229; --linha:#33363f; --tinta:#e9e6df; --suave:#9a9ca6; --acento:#f3c623; --ok:#5fc48a; --aj:#f0a040; --x:#e05a5a;
+         --mono: ui-monospace, "SF Mono", Menlo, monospace; --corpo: system-ui, -apple-system, "Segoe UI", sans-serif; color-scheme: dark }
+  *{box-sizing:border-box} body{margin:0;background:var(--fundo);color:var(--tinta);font:14px/1.4 var(--corpo)}
+  .lab{display:grid;grid-template-columns:300px 1fr 300px;gap:12px;padding:12px max(12px,env(safe-area-inset-left,0px));min-height:100vh}
+  @media (max-width:900px){.lab{grid-template-columns:1fr}.palco{order:-1}}
+  .caixa{background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  h1{font-size:16px;margin:0;letter-spacing:.3px} h2{font-size:12px;margin:6px 0 0;text-transform:uppercase;letter-spacing:.8px;color:var(--suave)}
+  label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--suave)}
+  select,input[type=number]{background:#15161b;color:var(--tinta);border:1px solid var(--linha);border-radius:6px;padding:6px;font:13px var(--corpo);width:100%}
+  button{background:#2c2f38;color:var(--tinta);border:1px solid var(--linha);border-radius:6px;padding:6px 10px;font:600 13px var(--corpo);cursor:pointer}
+  button:hover{border-color:var(--acento)} button.prim{background:var(--acento);color:#1a1400;border-color:var(--acento)}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acento);outline-offset:1px}
+  .linha{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tons button{width:26px;height:26px;border-radius:50%;padding:0}.tons button[aria-pressed=true]{outline:2px solid var(--acento);outline-offset:2px}
+  .slot{display:flex;flex-direction:column;gap:4px}
+  .mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;max-height:150px;overflow:auto;padding:2px}
+  .mini button{padding:2px;background:#15161b;height:46px;display:flex;align-items:center;justify-content:center;position:relative}
+  .mini img{max-width:40px;max-height:40px} .mini button[aria-pressed=true]{border-color:var(--acento);background:#2a2614}
+  .mini i{position:absolute;right:2px;top:2px;width:7px;height:7px;border-radius:50%}
+  .st-ok{background:var(--ok)}.st-ajuste{background:var(--aj)}.st-incompativel{background:var(--x)}
+  .palco{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .tela{flex:1;border-radius:10px;border:1px solid var(--linha);overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:16px;min-height:60vh}
+  .tela canvas{image-rendering:auto}
+  .f-escuro{background:#1d2129}.f-claro{background:#e8e6e0}.f-rua{background:linear-gradient(#3b4a5e,#2a2f3a)}.f-verde{background:#00c060}
+  .f-xadrez{background:repeating-conic-gradient(#3a3a3a 0 25%,#2a2a2a 0 50%) 0 0/20px 20px}
+  .camadas{display:flex;flex-direction:column;gap:4px;max-height:40vh;overflow:auto}
+  .cam{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;padding:4px 6px;border:1px solid var(--linha);border-radius:6px;cursor:pointer;font-size:12px}
+  .cam[aria-selected=true]{border-color:var(--acento);background:#2a2614}.cam b{font-family:var(--mono);font-weight:600}
+  .ajuste{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .nota{font-size:12px;color:var(--suave);background:#15161b;border-radius:6px;padding:6px 8px}
+  textarea{width:100%;min-height:120px;background:#15161b;color:var(--tinta);border:1px solid var(--linha);border-radius:6px;font:11px var(--mono);padding:6px}
+  .estado{font-size:12px;color:var(--suave);min-height:1.2em}
+</style>
+</head>
+<body>
+<main class="lab">
+  <section class="caixa" aria-label="Peças">
+    <h1>Laboratório de Personagens</h1>
+    <label>Corpo<select id="corpo"></select></label>
+    <div><h2>Tom de pele</h2><div class="linha tons" id="tons"></div></div>
+    <div class="linha"><button class="prim" id="sortear">🎲 Sortear</button><label class="linha" style="flex-direction:row;gap:4px"><input type="checkbox" id="soOk" checked> só peças que encaixam</label></div>
+    <div id="slots"></div>
+  </section>
+  <section class="palco" aria-label="Personagem">
+    <div class="linha">
+      <label style="flex-direction:row;align-items:center;gap:6px">Fundo <select id="fundo"><option value="escuro">escuro</option><option value="claro">claro</option><option value="xadrez">xadrez (transparência)</option><option value="rua">rua</option><option value="verde">verde</option></select></label>
+      <label style="flex-direction:row;align-items:center;gap:6px">Zoom <input type="range" id="zoom" min="0.2" max="1.6" step="0.05" value="0.6"></label>
+      <label style="flex-direction:row;align-items:center;gap:4px"><input type="checkbox" id="ancoras"> âncoras</label>
+      <label style="flex-direction:row;align-items:center;gap:4px"><input type="checkbox" id="caixas"> caixas</label>
+    </div>
+    <div class="tela f-escuro" id="tela"><canvas id="cv"></canvas></div>
+    <div class="estado" id="estado" role="status"></div>
+  </section>
+  <section class="caixa" aria-label="Camadas">
+    <h2>Camadas</h2>
+    <div class="camadas" id="camadas"></div>
+    <h2>Camada escolhida</h2>
+    <div id="sel" class="nota">Toca numa camada pra ajustar.</div>
+    <div class="ajuste">
+      <label>x (px)<input type="number" id="dx" step="1"></label>
+      <label>y (px)<input type="number" id="dy" step="1"></label>
+      <label>escala<input type="number" id="esc" step="0.01" min="0.3" max="3"></label>
+    </div>
+    <div class="linha"><button id="subir">⬆ Subir camada</button><button id="descer">⬇ Descer</button><button id="zerar">Zerar ajuste</button></div>
+    <h2>Salvar e exportar</h2>
+    <div class="linha"><button id="salvar">💾 Salvar aqui</button><button id="exportar" class="prim">📋 Exportar metadados</button></div>
+    <textarea id="saida" readonly aria-label="Metadados exportados"></textarea>
+  </section>
+</main>
+<script type="module" src="./laboratorio.ts"></script>
+</body>
+</html>

@@ -16,7 +16,11 @@ function versao(): string {
   return `${commit}${sujo} · ${quando}`;
 }
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode }) => mode === 'laboratorio' ? {
+  // npm run laboratorio -> dist-lab/: o Laboratório de Personagens (ferramenta, fora do jogo)
+  root: 'tools/laboratorio', base: './', publicDir: false,
+  build: { outDir: '../../dist-lab', emptyOutDir: true, assetsInlineLimit: 0 },
+} : ({
   // Relative paths, so the build works from any folder, itch.io included.
   base: './',
   // Assets are imported in the code (new URL('../assets/x.png', import.meta.url)),

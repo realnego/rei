@@ -1,0 +1,79 @@
+{
+ "versao": 1,
+ "tons_de_pele": [
+  "#f5d6b8",
+  "#e6b48a",
+  "#c98d5f",
+  "#a46c45",
+  "#7a4a2c",
+  "#553220"
+ ],
+ "corpos": {
+  "masc_adulto": {
+   "arquivo": "bodies/masc_adulto.png",
+   "largura": 357,
+   "altura": 1322,
+   "faixa": "adulto",
+   "sexo": "m",
+   "provisorio": true,
+   "nota": "Limpo do gabarito (marcações removidas por código); ainda tem traços fracos. Substituir por um corpo sem marcação.",
+   "ancoras": {
+    "centro_x": 168,
+    "topo": 0,
+    "olhos": 108,
+    "nariz": 150,
+    "boca": 170,
+    "queixo": 200,
+    "pescoco": 215,
+    "ombros": 255,
+    "peito": 330,
+    "cintura": 520,
+    "quadril": 594,
+    "virilha": 715,
+    "pulsos": 700,
+    "joelhos": 898,
+    "tornozelos": 1216,
+    "pes": 1322
+   },
+   "medidas": {
+    "cabeca": 160,
+    "pescoco": 87,
+    "tronco": 188,
+    "quadril": 200
+   }
+  },
+  "fem_adulto": {
+   "arquivo": "bodies/fem_adulto.png",
+   "largura": 373,
+   "altura": 1253,
+   "faixa": "adulto",
+   "sexo": "f",
+   "provisorio": true,
+   "nota": "Limpo do gabarito (marcações removidas por código); ainda tem traços fracos. Substituir por um corpo sem marcação.",
+   "ancoras": {
+    "centro_x": 186,
+    "topo": 0,
+    "olhos": 102,
+    "nariz": 140,
+    "boca": 162,
+    "queixo": 190,
+    "pescoco": 210,
+    "ombros": 245,
+    "peito": 330,
+    "cintura": 501,
+    "quadril": 580,
+    "virilha": 640,
+    "pulsos": 690,
+    "joelhos": 852,
+    "tornozelos": 1152,
+    "pes": 1253
+   },
+   "medidas": {
+    "cabeca": 158,
+    "pescoco": 65,
+    "tronco": 142,
+    "quadril": 239
+   }
+  }
+ }
+}
