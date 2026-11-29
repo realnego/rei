@@ -1117,7 +1117,8 @@
       "g": "m",
       "sk": 3,
       "mo": 3,
-      "hs": 6
+      "hs": 6,
+      "art": "zeca"
     },
     "chance_mes": 0.08,
     "jeito": "Conhecido no morro inteiro e famoso na internet. Trabalhou pesado a vida toda, já carregou muito saco de cimento escadaria acima, e tem o sorriso mais largo de Nova Descoberta. Onde ele chega, vira resenha.",
@@ -1150,15 +1151,15 @@
       },
       {
         "id": "zeca_grande",
-        "titulo": "🍺 Uma grande pro Zeca",
-        "texto": "Zeca te chama da calçada: 'Ô, vai ali no Vavá e traz uma grande bem gelada, que hoje tem jogo!'",
+        "titulo": "🍺 Um cacau de 50 e uma grande",
+        "texto": "Zeca te chama da calçada: 'Ô, vai ali no Vavá e traz um cacau de 50 e uma grande bem gelada, que hoje tem jogo!'",
         "escolhas": [
           {
-            "t": "🍺 Buscar a grande",
-            "grana": -12,
+            "t": "🍫 Buscar o cacau e a grande",
+            "grana": -14,
             "feliz": 5,
             "rep": 3,
-            "resultado": "Tu voltou com a grande suando de gelada. Zeca serviu tu primeiro, depois ele, e a resenha foi até o apito final."
+            "resultado": "Tu voltou com o cacau no bolso e a grande suando de gelada. Zeca dividiu o cacau no meio, serviu tu primeiro, e a resenha foi até o apito final."
           },
           {
             "t": "🙈 Dizer que tá liso",
@@ -1169,7 +1170,7 @@
       {
         "id": "zeca_geladeira",
         "titulo": "🧊 Zeca e a geladeira",
-        "texto": "Zeca comprou uma geladeira usada lá embaixo e quer levar escadaria acima. Sem carrinho. 'É rapidinho, boy!'",
+        "texto": "Zeca comprou uma geladeira usada lá embaixo e precisa de ajuda pra carregar ela escadaria acima. Sem carrinho. 'É rapidinho, boy!'",
         "escolhas": [
           {
             "t": "💪 Carregar com ele",
@@ -1212,45 +1213,20 @@
       },
       {
         "id": "zeca_faixa",
-        "titulo": "💍 Zeca vai pedir em casamento",
-        "texto": "Zeca vai pedir a namorada em casamento na frente do paredão e precisa de alguém pra segurar a faixa.",
+        "titulo": "💍 Zeca vai pedir a Sony Lacinho em casamento",
+        "texto": "Zeca vai pedir a Sony Lacinho em casamento na frente do paredão e precisa de alguém pra segurar a faixa.",
         "escolhas": [
           {
             "t": "🎉 Segurar a faixa",
             "feliz": 8,
             "rep": 5,
-            "resultado": "A faixa dizia 'CASA COMIGO ROSINEIDE'. O nome dela é Rosilene. Ela disse sim mesmo assim."
+            "resultado": "A faixa dizia 'CASA COMIGO SONI LASSINHO'. Sony Lacinho leu, riu até chorar e disse sim mesmo assim."
           },
           {
             "t": "🔍 Revisar a faixa antes",
             "feliz": 6,
             "rep": 6,
-            "resultado": "Tu pegou o erro: era Rosilene, não Rosineide. Zeca te chamou de padrinho na hora."
-          }
-        ]
-      },
-      {
-        "id": "zeca_picole",
-        "titulo": "🍦 O picolé de cuscuz",
-        "texto": "Zeca inventou picolé de cuscuz com leite de coco e quer um sócio pra vender no jogo do Santa.",
-        "escolhas": [
-          {
-            "t": "🤝 Entrar de sócio (R$ 30)",
-            "grana": -30,
-            "rep": 2,
-            "aposta": {
-              "chance": 0.5,
-              "grana": 80,
-              "feliz": 6,
-              "texto": "Vendeu tudo! A torcida chamou de 'picolé raiz'. Zeca já quer abrir franquia.",
-              "senao": "Derreteu tudo no ônibus. Zeca: 'Vira mungunzá, ninguém perde nada.'"
-            }
-          },
-          {
-            "t": "😋 Só provar",
-            "feliz": 2,
-            "saude": -1,
-            "resultado": "Tem gosto de... cuscuz gelado. Estranhamente bom."
+            "resultado": "Tu pegou o erro a tempo: é Sony Lacinho, com C. Zeca te chamou de padrinho na hora."
           }
         ]
       }

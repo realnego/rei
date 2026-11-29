@@ -118,6 +118,14 @@ describe('eventos', () => {
     expect(ids(2).has('ca_forro')).toBe(false);
   });
 
+  it('as missões do Zeca: cimento, o cacau de 50 com a grande, a geladeira e a Sony Lacinho; sem picolé', () => {
+    const ids = ZECA.missoes.map(m => m.id);
+    expect(ids).toEqual(expect.arrayContaining(['zeca_cimento', 'zeca_grande', 'zeca_geladeira', 'zeca_faixa']));
+    expect(ids).not.toContain('zeca_picole');
+    expect(ZECA.missoes.find(m => m.id === 'zeca_grande')!.texto).toContain('cacau de 50');
+    expect(ZECA.missoes.find(m => m.id === 'zeca_faixa')!.texto).toContain('Sony Lacinho');
+  });
+
   it('o Zeca só aparece em Nova Descoberta, raramente, e não repete missão', () => {
     expect(zecaAparece(estadoNovo(), 'Pina', sorte(0))).toBeNull();
     expect(zecaAparece(estadoNovo(), ZECA.bairro, sorte(ZECA.chance_mes))).toBeNull();
@@ -136,8 +144,8 @@ describe('eventos', () => {
     expect(mordida.texto).not.toBe(seguro.texto);
   });
 
-  it('a aposta do picolé do Zeca paga ou derrete', () => {
-    const c = ZECA.missoes.find(m => m.id === 'zeca_picole')!.escolhas[0];
+  it('uma escolha com aposta paga ou perde', () => {
+    const c = { t: 'Entrar de sócio', grana: -30, aposta: { chance: 0.5, grana: 80, texto: 'deu certo', senao: 'deu errado' } };
     expect(resolverEscolha(c, sorte(0)).efeito.grana).toBe(-30 + 80);
     expect(resolverEscolha(c, sorte(0.99)).efeito.grana).toBe(-30);
   });

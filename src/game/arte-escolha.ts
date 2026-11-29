@@ -16,6 +16,8 @@ export interface ArteEntrada {
   pele?: number;
   /** Aparece como opção de rosto na criação de personagem. */
   jogador?: boolean;
+  /** Um retrato desenhado à parte (quadrado), usado no lugar do recorte da cabeça do corpo. */
+  retrato?: string;
 }
 
 export type Registro = Record<string, ArteEntrada>;

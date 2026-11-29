@@ -1,4 +1,5 @@
 {
   "personagens": {
+    "zeca": {"arquivo":"zeca.png","tipo":"fixo","largura":64,"altura":210,"cabeca":[22,0,25,32],"retrato":"zeca-retrato.png"}
   }
 }

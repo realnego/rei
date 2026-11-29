@@ -6,3 +6,13 @@
 - path: index.html
   sha256: c95ff8792a7712906e620db1ff7d7ede096dc988b204d7dc21e0b97594175019
   origin: unknown
+- path: assets/personagens/zeca.png
+  sha256: ec47dd28c1257eba42f570a05ab8d6e00ffaa3057edd164cb5e89118713bc8b6
+  origin: ai
+  tool: "IA de imagem do dono (folha de personagem)"
+  source: "zeca-frente.png"
+- path: assets/personagens/zeca-retrato.png
+  sha256: c693f584d4a34da70cd64c5f6c7e2b63f55109c160726d2e362839f1d968a4c7
+  origin: ai
+  tool: "IA de imagem do dono (folha de personagem, expressão RINDO)"
+  source: "folha de personagem do Zeca, recorte do retrato"

@@ -16,12 +16,17 @@ const cache = new Map<string, string>();
 
 /** Carrega todas as imagens registradas. Resolve quando todas terminaram, mesmo as que falharam. */
 export function carregarArte(): Promise<void> {
-  const ids = Object.keys(REGISTRO).filter(id => urlDe(REGISTRO[id].arquivo));
-  return Promise.all(ids.map(id => new Promise<void>(ok => {
+  const pedidos: [string, string][] = [];
+  for (const id of Object.keys(REGISTRO)) {
+    if (urlDe(REGISTRO[id].arquivo)) pedidos.push([id, REGISTRO[id].arquivo]);
+    const r = REGISTRO[id].retrato;
+    if (r && urlDe(r)) pedidos.push([id + ':retrato', r]);
+  }
+  return Promise.all(pedidos.map(([chave, arquivo]) => new Promise<void>(ok => {
     const img = new Image();
-    img.onload = () => { imagens.set(id, img); ok(); };
+    img.onload = () => { imagens.set(chave, img); ok(); };
     img.onerror = () => ok();
-    img.src = urlDe(REGISTRO[id].arquivo)!;
+    img.src = urlDe(arquivo)!;
   }))).then(() => undefined);
 }
 
@@ -56,13 +61,20 @@ export function retratoURL(id: string, fundo: (x: CanvasRenderingContext2D) => v
   const chave = `r${id}:${chaveFundo}`;
   const pronto = cache.get(chave);
   if (pronto) return pronto;
-  const img = imagens.get(id)!, q = quadroDoRetrato(REGISTRO[id]);
   const c = document.createElement('canvas');
   c.width = 96; c.height = 96;
   const x = c.getContext('2d')!;
   fundo(x);
-  x.imageSmoothingEnabled = false;
-  x.drawImage(img, q.x, q.y, q.lado, q.lado, 0, 0, 96, 96);
+  const proprio = imagens.get(id + ':retrato');
+  if (proprio) {
+    // retrato desenhado à parte: ocupa o quadro todo, reduzido com suavização (é maior que 96)
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(proprio, 0, 0, 96, 96);
+  } else {
+    const img = imagens.get(id)!, q = quadroDoRetrato(REGISTRO[id]);
+    x.imageSmoothingEnabled = false;
+    x.drawImage(img, q.x, q.y, q.lado, q.lado, 0, 0, 96, 96);
+  }
   const url = c.toDataURL();
   cache.set(chave, url);
   return url;
