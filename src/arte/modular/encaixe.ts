@@ -5,7 +5,7 @@ import ENCAIXE_J from '../../../assets/characters/metadata/encaixe.json';
 import PECAS_J from '../../../assets/characters/metadata/pecas.json';
 
 export type Ancora = 'topo' | 'olhos' | 'nariz' | 'boca' | 'queixo' | 'pescoco' | 'ombros' | 'peito' | 'cintura' | 'cos' | 'quadril' | 'virilha' | 'roupa_baixo_fim' | 'pulsos' | 'joelhos' | 'tornozelos' | 'pes';
-export type Medida = 'cabeca' | 'pescoco' | 'tronco' | 'quadril' | 'cos';
+export type Medida = 'cabeca' | 'pescoco' | 'tronco' | 'quadril' | 'cos' | 'pes';
 
 /** Um corpo base: a imagem, os pontos de ancoragem (y em pixels da imagem; centro_x) e as medidas. */
 export interface Corpo {
@@ -31,6 +31,8 @@ export interface Regra {
   min_medida?: Medida; min_fator?: number; min_ref?: 'total' | 'topo' | 'corpo';
   /** O quanto a peça pode crescer além da regra pra cobrir ou alcançar o mínimo. */
   limite?: number;
+  /** A peça nunca desce além dessa âncora (+ margem_max em fração da altura do corpo), nem pra alcançar a largura mínima. */
+  nao_passar?: Ancora; margem_max?: number;
   /** Slots que somem quando esta peça está vestida (moletom fechado esconde a camiseta). */
   esconde?: string[];
 }
@@ -106,7 +108,9 @@ export function lugarDaPeca(c: Corpo, p: Pick<Peca, 'largura' | 'altura' | 'cate
     const alvo = A[regra.cobrir] + (regra.margem ?? 0) * c.altura;
     if (y0 + p.altura * s < alvo) s = (alvo - y0) / p.altura;
   }
-  s = Math.min(s, Math.max(teto, s0)) * k;
+  s = Math.min(s, Math.max(teto, s0));
+  if (regra.nao_passar && al === 'topo') s = Math.min(s, (A[regra.nao_passar] + (regra.margem_max ?? 0) * c.altura - y0) / p.altura);
+  s *= k;
   const w = p.largura * s, h = p.altura * s;
   const y = y0 + (ajuste.dy ?? 0) - (al === 'centro' ? h / 2 : al === 'fundo' ? h : 0);
   const cx = A.centro_x + (ajuste.dx ?? 0);

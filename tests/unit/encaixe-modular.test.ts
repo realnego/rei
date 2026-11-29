@@ -41,7 +41,7 @@ describe('lugarDaPeca', () => {
       expect(l.y).toBeCloseTo(M.ancoras.cos + (r.dy ?? 0) * M.altura, 5);
       expect(l.y + l.h).toBeGreaterThanOrEqual(M.ancoras.tornozelos - 1);
       const s = l.w / p.largura, s0 = (M.ancoras.tornozelos - M.ancoras.cos + (r.extra ?? 0) * M.altura) / p.altura;
-      if (s < s0 * (r.limite ?? 1) - 1e-6) expect(p.geom!.topo * l.w, p.id).toBeGreaterThanOrEqual(M.medidas.cos * (r.min_fator ?? 1) - 0.5);
+      if (s < s0 * (r.limite ?? 1) - 1e-6 && l.y + l.h < M.ancoras.tornozelos + r.margem_max! * M.altura - 0.5) expect(p.geom!.topo * l.w, p.id).toBeGreaterThanOrEqual(M.medidas.cos * (r.min_fator ?? 1) - 0.5);
     }
   });
 
@@ -53,6 +53,18 @@ describe('lugarDaPeca', () => {
       if (s < s0 * r.limite! - 1e-6) expect(l.y + l.h, p.id).toBeGreaterThanOrEqual(M.ancoras.cos + r.margem! * M.altura - 0.5);
       expect(l.x + l.w / 2).toBeCloseTo(M.ancoras.centro_x, 5);
     }
+  });
+
+  it('a calça nunca passa do tornozelo (não engole o tênis), em nenhum corpo', () => {
+    for (const c of Object.values(CORPOS)) for (const p of PECAS.filter(x => x.categoria === 'calca')) {
+      const r = REGRAS.calca, [l] = lugarDaPeca(c, p, r);
+      expect(l.y + l.h, p.id).toBeLessThanOrEqual(c.ancoras.tornozelos + r.margem_max! * c.altura + 1e-6);
+    }
+  });
+
+  it('o tênis de frente tem a largura dos pés do corpo, não do quadril', () => {
+    const p = PECAS.find(x => x.categoria === 'tenis_frente')!;
+    for (const c of Object.values(CORPOS)) expect(lugarDaPeca(c, p, REGRAS.tenis_frente)[0].w).toBeCloseTo(c.medidas.pes * REGRAS.tenis_frente.fator!, 5);
   });
 
   it('a bermuda cobre a cueca: desce pelo menos até o fim da roupa de baixo (ou bate no limite)', () => {

@@ -42,7 +42,8 @@
     "pescoco": 87,
     "tronco": 188,
     "quadril": 200,
-    "cos": 200
+    "cos": 200,
+    "pes": 289
    }
   },
   "fem_adulto": {
@@ -78,7 +79,8 @@
     "pescoco": 65,
     "tronco": 142,
     "quadril": 239,
-    "cos": 217
+    "cos": 217,
+    "pes": 222
    }
   }
  },

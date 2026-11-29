@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "nota": "Como cada categoria se encaixa. modo largura: a parte ref da peça (total, topo = cós/gola, corpo = abaixo das mangas) fica com fator × a medida do corpo; modo altura: a peça vai da âncora de até ate (+ extra × altura do corpo). cobrir: a peça desce pelo menos até essa âncora (+ margem); min_*: largura mínima de uma parte da peça; limite: quanto a peça pode crescer além da regra. dx em fração da medida (largura) ou da largura do corpo (altura); dy em fração da altura do corpo. Ajuste fino por peça: campo ajuste em pecas.json. esconde: slots que somem quando a peça está vestida (moletom fechado esconde a camiseta).",
+ "nota": "Como cada categoria se encaixa. modo largura: a parte ref da peça (total, topo = cós/gola, corpo = abaixo das mangas) fica com fator × a medida do corpo; modo altura: a peça vai da âncora de até ate (+ extra × altura do corpo). cobrir: a peça desce pelo menos até essa âncora (+ margem); min_*: largura mínima de uma parte da peça; limite: quanto a peça pode crescer além da regra. dx em fração da medida (largura) ou da largura do corpo (altura); dy em fração da altura do corpo. Ajuste fino por peça: campo ajuste em pecas.json. esconde: slots que somem quando a peça está vestida (moletom fechado esconde a camiseta). nao_passar: a peça nunca desce além dessa âncora (+ margem_max), mesmo que a largura mínima peça mais (a barra da calça não engole o tênis).",
  "camadas": [
   "mochila",
   "cabelo_tras",
@@ -150,7 +150,9 @@
    "min_medida": "cos",
    "min_fator": 1.05,
    "min_ref": "topo",
-   "limite": 1.04
+   "limite": 1.04,
+   "nao_passar": "tornozelos",
+   "margem_max": 0.035
   },
   "bermuda": {
    "modo": "largura",
@@ -272,8 +274,8 @@
   },
   "tenis_frente": {
    "modo": "largura",
-   "medida": "quadril",
-   "fator": 1.5,
+   "medida": "pes",
+   "fator": 1.08,
    "ref": "total",
    "ancora": "pes",
    "alinhar": "fundo",
