@@ -1,0 +1,100 @@
+{
+  "LEIA": "Convivência na cadeia (src/game/presos.ts): os outros presos, a cela, as rixas e os agentes penitenciários. Os presos são das mesmas facções da rua. 'rel' é a relação contigo (-100 a 100); abaixo de 'rixa_abaixo' vira rixa. 'pena' dos presos vem do código penal (data/codigo_penal.json). Dinheiro em reais antes da inflação. Tudo inventado; nenhum preso ou agente é pessoa real.",
+  "cela": { "vagas": 6, "lotacao": [10, 18], "colegas": 5, "pavilhao": 4, "rixa_abaixo": -40, "amigo_acima": 40 },
+  "nomes": ["José", "Severino", "Antônio", "Edilson", "Josimar", "Cícero", "Reginaldo", "Wellington", "Jeferson", "Ailton", "Genivaldo", "Marcos", "Luciano", "Jailson", "Rivaldo", "Erivaldo", "Givanildo", "Adeilton", "Tiago", "Ruan", "Kauã", "Wesley", "Maycon", "Daniel", "Rodrigo", "Fábio", "Gilson", "Damião", "Francisco", "Luan"],
+  "sobrenomes": ["da Silva", "dos Santos", "Ferreira", "de Lima", "Barbosa", "Cavalcanti", "do Nascimento", "Gomes", "Araújo", "Pereira", "Alves", "de Souza", "Bezerra", "Tavares"],
+  "apelidos": ["Galeguinho", "Nego Bala", "Biu", "Cabeça", "Pirulito", "Paraíba", "Ceguinho", "Mãozinha", "Boca de Lata", "Neguinho do Pina", "Tripa", "Caveirinha", "Sapão", "Dedé", "Peixe", "Tatu", "Vovô", "Bolacha", "Pezão", "Testinha", "Cria", "Marreta", "Coruja", "Sabiá", "Dinho", "Formiga", "Galo Cego", "Zóio", "Bigode", "Toinho"],
+  "crimes": [
+    { "tp": "trafico", "peso": 30 }, { "tp": "roubo", "peso": 18 }, { "tp": "hom", "peso": 9 }, { "tp": "hom_q", "peso": 6 },
+    { "tp": "assoc", "peso": 5 }, { "tp": "orcrim", "peso": 4 }, { "tp": "recep", "peso": 5 }, { "tp": "porte", "peso": 6 },
+    { "tp": "furto", "peso": 7 }, { "tp": "estelionato", "peso": 4 }, { "tp": "extorsao", "peso": 3 }, { "tp": "latrocinio", "peso": 3 }, { "tp": "vdom", "peso": 3 }
+  ],
+  "historias": {
+    "trafico": ["Rodou numa blitz na BR-101 com a mochila cheia.", "A boca dele em {bairro} levou uma batida às 5 da manhã.", "Um X9 da rua entregou onde ele guardava a carga."],
+    "roubo": ["Assaltou um ônibus na Caxangá e foi pego dois quarteirões depois.", "Roubou carga de cigarro no Cabo e a polícia achou pelo rastreador.", "Levou o celular de uma moça em {bairro} e a câmera da padaria filmou tudo."],
+    "hom": ["Matou um cara numa briga de bar em {bairro}. Diz que foi legítima defesa.", "Acertou um rival da facção numa festa."],
+    "hom_q": ["Pegou um cara desprevenido em {bairro}. Não fala muito disso.", "Foi cobrar uma dívida e voltou com um corpo nas costas."],
+    "assoc": ["Era olheiro da boca e caiu junto com o dono.", "Fazia o caixa de uma boca em {bairro}."],
+    "orcrim": ["Era gerente de uma facção e caiu numa operação grande da Civil.", "Mandava áudio pra rua até de dentro da outra cadeia."],
+    "recep": ["Comprou uma moto 'barata demais' e era roubada.", "Tinha um desmanche em {bairro}."],
+    "porte": ["Tava com um oitão na cintura numa blitz.", "A PM achou a pistola debaixo do banco do carro."],
+    "furto": ["Levava fio de cobre dos postes em {bairro}.", "Furtava bicicleta na beira-mar de Boa Viagem."],
+    "estelionato": ["Dava golpe do falso empréstimo pelo zap.", "Vendia carro que não existia pela internet."],
+    "extorsao": ["Cobrava taxa dos comerciantes de {bairro} na base da arma.", "Era da milícia que cobrava o gás em {bairro}."],
+    "latrocinio": ["Um assalto em {bairro} deu errado e a vítima morreu.", "Não fala do crime. Os outros contam baixinho."],
+    "vdom": ["Bateu na companheira. Ninguém na cela gosta dele.", "Descumpriu a medida protetiva três vezes."]
+  },
+  "tracos": {
+    "tranquilo": { "n": "Tranquilo", "d": "Fica na dele, não quer problema.", "rel0": 5, "briga": 0.1 },
+    "brabo":     { "n": "Brabo", "d": "Cara de poucos amigos. Qualquer coisa é motivo.", "rel0": -10, "briga": 0.45 },
+    "crente":    { "n": "Crente", "d": "Vive com a Bíblia debaixo do braço.", "rel0": 8, "briga": 0.03 },
+    "malandro":  { "n": "Malandro", "d": "Fala bonito e sempre quer levar vantagem.", "rel0": 0, "briga": 0.15, "golpe": 0.35 },
+    "veterano":  { "n": "Veterano", "d": "Já puxou muita cadeia. Conhece o sistema todo.", "rel0": 0, "briga": 0.15, "dica": true },
+    "novato":    { "n": "Novato", "d": "Primeira vez preso. Tá assustado.", "rel0": 6, "briga": 0.08 },
+    "doido":     { "n": "Doido", "d": "Imprevisível. Um dia te abraça, no outro quer te furar.", "rel0": -5, "briga": 0.35 },
+    "x9":        { "n": "Língua solta", "d": "Os outros dizem que ele conversa demais com os agentes.", "rel0": 0, "briga": 0.1, "x9": true }
+  },
+  "acoes": [
+    { "id": "conversar", "e": "🗣️", "n": "Trocar ideia", "rel": 6, "revela": true },
+    { "id": "jumbo", "e": "🍲", "n": "Dividir o jumbo", "custo": 60, "rel": 12, "humor": 2 },
+    { "id": "domino", "e": "🎲", "n": "Dominó valendo R$ 50", "aposta": 50, "rel": 3 },
+    { "id": "carta", "e": "✉️", "n": "Ajudar com a carta / o processo", "rel": 14, "comport": 1, "precisa_estudo": true },
+    { "id": "favor", "e": "🙏", "n": "Pedir uma força", "min_rel": 30 },
+    { "id": "recrutar", "e": "🏴", "n": "Chamar pra tua facção", "min_rel": 40, "precisa_side": true },
+    { "id": "provocar", "e": "😤", "n": "Tirar onda com ele", "rel": -18, "prep": 3 },
+    { "id": "briga", "e": "👊", "n": "Sair na mão", "luta": true, "rel": -30 },
+    { "id": "dedurar", "e": "🐀", "n": "Dedurar pro agente", "rel": -60, "comport": 12, "prep": -15 }
+  ],
+  "favores": [
+    { "id": "protecao", "msg": "{a} disse que, se alguém mexer contigo, vai ter que passar por ele.", "fx": { "prep": 4 }, "protege": 3 },
+    { "id": "dica", "msg": "{a} te ensinou como funciona o conselho de classificação: comportamento limpo e trabalho. Tua remição andou.", "fx": { "dias": 5, "comport": 3 } },
+    { "id": "comida", "msg": "{a} arrumou comida de casa da família dele pra ti.", "fx": { "saude": 5, "humor": 6 } },
+    { "id": "grana", "msg": "{a} te emprestou R$ 300 pra cantina. Paga quando puder.", "fx": { "grana": 300, "divida": 330 } }
+  ],
+  "guardas": {
+    "nomes": ["Agente Moura", "Agente Carvalho", "Agente Ednaldo", "Agente Pedrosa", "Agente Valdir", "Agente Cláudia", "Agente Rosângela", "Agente Brito", "Agente Fernando", "Agente Sueli"],
+    "quantos": 3,
+    "tracos": {
+      "correto":    { "n": "Correto", "d": "Segue o regulamento. Não aceita nada.", "aceita": 0.04, "denuncia": 0.6, "preco": 1 },
+      "corrupto":   { "n": "Molha a mão", "d": "Tudo tem preço com ele.", "aceita": 0.92, "denuncia": 0.02, "preco": 1 },
+      "ganancioso": { "n": "Ganancioso", "d": "Aceita, mas cobra caro e sempre pede mais.", "aceita": 0.8, "denuncia": 0.05, "preco": 1.7 },
+      "carrasco":   { "n": "Carrasco", "d": "Gosta de esculachar. Às vezes aceita, às vezes te ferra.", "aceita": 0.45, "denuncia": 0.25, "preco": 1.2 },
+      "tranquilo":  { "n": "Tranquilo", "d": "Faz vista grossa pro que não é grave.", "aceita": 0.6, "denuncia": 0.1, "preco": 0.9 }
+    },
+    "pedidos": [
+      { "id": "comida", "n": "Comida de fora esse mês", "preco": 400, "fx": { "saude": 6, "humor": 8 } },
+      { "id": "visita", "n": "Visita fora do dia", "preco": 800, "fx": { "fam": 6, "humor": 10 } },
+      { "id": "celular", "n": "Fazer entrar um celular", "preco": 2500, "fx": { "cel": true } },
+      { "id": "recado", "n": "Levar recado pra rua", "preco": 1000, "fx": { "facc": 5 } },
+      { "id": "aviso", "n": "Avisar antes da próxima revista", "preco": 1200, "fx": { "aviso": 3 } },
+      { "id": "cela", "n": "Trocar de cela", "preco": 1500, "fx": { "troca_cela": true } },
+      { "id": "falta", "n": "Sumir com a última falta do prontuário", "preco": 6000, "fx": { "apaga_falta": true } },
+      { "id": "isolar", "n": "Mandar teu rival pro castigo", "preco": 3000, "fx": { "isola_rival": true } }
+    ],
+    "conversa_rel": 6,
+    "esculacho": 0.25
+  },
+  "eventos_cela": [
+    { "id": "ronco", "t": "😴 {a} ronca a noite inteira", "txt": "Catorze homens numa cela de seis, e {a} ronca igual a um trator. Ninguém dorme.",
+      "op": [ { "t": "😑 Aguentar", "fx": { "humor": -4 } }, { "t": "🦶 Cutucar ele", "rel_a": -6, "briga_a": true, "fx": { "humor": 2 } } ] },
+    { "id": "jega", "t": "🛏️ Briga pela jega", "txt": "{a} quer o teu lugar na jega (a cama de cimento). Diz que chegou antes.",
+      "op": [ { "t": "🤝 Dividir um turno cada", "rel_a": 8, "fx": { "humor": -2 } }, { "t": "😤 Daqui eu não saio", "rel_a": -15, "briga_a": true, "fx": { "prep": 3 } }, { "t": "🙇 Deixar ele ficar", "rel_a": 5, "fx": { "prep": -3, "saude": -3 } } ] },
+    { "id": "guardar", "t": "🎒 {a} pede um favor", "txt": "{a} pede pra tu guardar um negócio no teu colchão até amanhã. Não diz o que é.",
+      "op": [ { "t": "🤐 Guardar", "rel_a": 15, "teste": { "base": 0.8 }, "ok": { "msg": "Ninguém achou. {a} ficou te devendo uma." }, "falha": { "falta": "grave", "msg": "Revista surpresa. Acharam no teu colchão. Falta grave." } }, { "t": "🙅 Recusar", "rel_a": -8, "fx": { "msg": "{a} ficou de cara feia." } } ] },
+    { "id": "carta_mae", "t": "✉️ {a} não sabe ler", "txt": "{a} recebeu carta da mãe e não sabe ler. Pediu pra tu ler pra ele, baixinho.",
+      "op": [ { "t": "📖 Ler a carta", "rel_a": 20, "fx": { "humor": 5, "comport": 1, "msg": "Ele chorou escondido. Agora é teu chapa." } }, { "t": "🤷 Pedir pra outro", "rel_a": -3, "fx": {} } ] },
+    { "id": "briga_cela", "t": "👊 {a} e {b} saíram na mão", "txt": "Do nada, {a} e {b} começaram a se socar no meio da cela. Os outros fizeram roda.",
+      "op": [ { "t": "🛑 Separar", "rel_a": 4, "rel_b": 4, "fx": { "prep": 3, "saude": -4, "comport": 2 } }, { "t": "📣 Ficar do lado de {a}", "rel_a": 12, "rel_b": -20, "fx": { "prep": 2 } }, { "t": "🙈 Ficar na tua", "fx": {} } ] },
+    { "id": "febre", "t": "🤒 {a} tá ardendo em febre", "txt": "{a} tá tremendo no canto da cela. Os agentes não vieram ver.",
+      "op": [ { "t": "📢 Bater na grade até o agente vir", "rel_a": 15, "fx": { "comport": -2, "prep": 2, "msg": "O agente levou {a} pra enfermaria reclamando. Os caras viram tua atitude." } }, { "t": "🥣 Dar tua comida pra ele", "rel_a": 12, "fx": { "saude": -3, "humor": 3 } }, { "t": "🤐 Deixar quieto", "fx": { "humor": -3 } } ] },
+    { "id": "aniver", "t": "🎂 Aniversário de {a}", "txt": "Hoje é aniversário de {a}. A cela juntou biscoito e refrigerante.",
+      "op": [ { "t": "🎁 Dar teu chocolate pra ele", "rel_a": 12, "fx": { "humor": 4 } }, { "t": "👏 Cantar parabéns junto", "rel_a": 5, "fx": { "humor": 3 } } ] },
+    { "id": "golpe", "t": "🎭 Negócio da China", "txt": "{a} oferece um tênis 'novinho' por R$ 300. Diz que a família traz na visita.",
+      "op": [ { "t": "💵 Fechar (R$ 300)", "custo": 300, "teste": { "base": 0.45 }, "ok": { "humor": 6, "msg": "O tênis chegou mesmo! Novo de caixa." }, "falha": { "humor": -6, "msg": "Nunca chegou tênis nenhum. {a} jura que foi a família." } }, { "t": "🙅 Tô fora", "fx": {} } ] }
+  ],
+  "rixa": {
+    "LEIA": "Quem tem rixa contigo pode armar pra cima. 'chance' por mês, menor se tu tem proteção ou muito respeito.",
+    "chance": 0.35, "protecao_reduz": 0.25, "prep_reduz": 0.003,
+    "t": "🔪 {r} armou pra cima de ti", "txt": "No banho de sol, {r} e mais dois cercaram tu perto do banheiro. A rixa chegou."
+  }
+}

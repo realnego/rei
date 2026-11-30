@@ -1,0 +1,51 @@
+{
+  "LEIA": "O jornal policial do mês (src/game/jornal.ts), no estilo dos programas policiais de Pernambuco. Programa e apresentador são inventados. 'categorias' casam pelo texto da notícia (regex, na ordem); 'crimes' viram manchetes pelos crimes do mês (o tipo é o do código penal); {n} = quantidade, {bairro} = onde foi, {nome} = o jogador. 'max_materias' limita a edição.",
+  "programa": "Plantão da Quebrada",
+  "apresentador": "Arlindo Trovão",
+  "canal": "TV Capibaribe",
+  "max_materias": 7,
+  "aberturas": [
+    "Boa tarde, Pernambuco! Senta que hoje tem bronca!",
+    "Tá começando o Plantão da Quebrada! Segura o coração, minha gente!",
+    "Arlindo Trovão na área, e o mês foi pesado, viu?",
+    "Ô Recife! Bota o feijão pra esquentar que lá vem notícia quente!"
+  ],
+  "fechamentos": [
+    "É isso, minha gente. Fica em casa, fecha a janela e reza pelo teu bairro!",
+    "Plantão da Quebrada encerra, mas a bronca continua. Até o mês que vem!",
+    "Quem não deve não teme. E quem deve... a gente mostra aqui!",
+    "Arlindo Trovão se despede. Cuida dos teus, que a rua tá braba!"
+  ],
+  "sem_noticia": "Mês tranquilo? No Recife? Desconfia, minha gente, desconfia!",
+  "categorias": [
+    { "id": "policia", "selo": "🚨 URGENTE", "re": "pres[oa]|operação|batida|mandado|condenad|sentença|algema|prende|ROTAM|PM |polícia", "comentarios": ["A polícia tá trabalhando, minha gente! Aplausos pra eles!", "Rodou! Rodou bonito! Quem procura acha!", "Algemado e na viatura. Isso aqui não é novela não!"] },
+    { "id": "guerra", "selo": "⚔️ GUERRA DO TRÁFICO", "re": "toma |tomou|invad|guerra|quarteirão|facção|bonde|território|domin", "comentarios": ["Guerra de facção no meio do povo trabalhador! Até quando?", "O morador fica no meio do fogo cruzado. Isso é um absurdo!", "Disputa por território, minha gente. Quem paga é a comunidade!"] },
+    { "id": "violencia", "selo": "💀 SANGUE NO ASFALTO", "re": "mort|matou|execu|tiro|baleado|cadáver|assassin|homicíd", "comentarios": ["Mais uma mãe chorando no Recife. Que tristeza, meu Deus!", "Não dá mais, minha gente! A violência tomou conta!", "A perícia tá no local. A família pede justiça!"] },
+    { "id": "cadeia", "selo": "⛓️ SISTEMA PRISIONAL", "re": "fuga|fugiu|rebelião|presídio|cadeia|detento|penitenci", "comentarios": ["Presídio superlotado é bomba-relógio, eu sempre disse!", "Fugiu! E agora? Tá solto por aí, minha gente!"] },
+    { "id": "economia", "selo": "💸 BOLSO DO POVO", "re": "preço|despencou|subiu|chegou muito|faltando|inflação|caro", "comentarios": ["O mercado da droga também sente o bolso, pasmem!", "Até isso tem oferta e procura, minha gente."] },
+    { "id": "cidade", "selo": "🏘️ CIDADE", "re": ".", "comentarios": ["É o Recife, meu povo. Cada dia uma!", "Fica de olho que a gente volta nesse assunto."] }
+  ],
+  "crimes": {
+    "hom":      { "cat": "violencia", "manchetes": ["{n} morto(s) a tiros em {bairro}; polícia não tem suspeito", "Execução em {bairro}: corpo encontrado de manhã cedo"] },
+    "hom_q":    { "cat": "violencia", "manchetes": ["Emboscada em {bairro} deixa {n} morto(s)", "Pegaram desprevenido: chacina em {bairro}"] },
+    "pol":      { "cat": "violencia", "manchetes": ["Policial morto em {bairro}! Corporação está de luto", "Ataque a policiais em {bairro}: {n} PM(s) morto(s)"] },
+    "lesao":    { "cat": "violencia", "manchetes": ["Briga termina com {n} ferido(s) em {bairro}", "Confusão em {bairro} manda gente pro hospital"] },
+    "roubo":    { "cat": "policia", "manchetes": ["Carga roubada em {bairro}! Bandidos armados levaram tudo", "Assalto a mão armada em {bairro}"] },
+    "extorsao": { "cat": "policia", "manchetes": ["Comerciantes de {bairro} denunciam cobrança armada", "Cobrança na base do revólver em {bairro}"] },
+    "vdom":     { "cat": "policia", "manchetes": ["Violência contra mulher em {bairro}: vizinhos chamaram a polícia"] },
+    "carcere":  { "cat": "policia", "manchetes": ["Homens são encontrados amarrados em {bairro}"] },
+    "racha":    { "cat": "cidade", "manchetes": ["Racha na Agamenon de novo! Motoristas arriscam a vida de todo mundo"] },
+    "contrab":  { "cat": "economia", "manchetes": ["Cigarro do Paraguai toma conta das bancas de {bairro}"] },
+    "jogo":     { "cat": "cidade", "manchetes": ["Caça-níquel e jogo do bicho correndo solto em {bairro}"] },
+    "corrup":   { "cat": "policia", "manchetes": ["Denúncia: propina pra polícia fazer vista grossa em {bairro}"] },
+    "corrup_p": { "cat": "policia", "manchetes": ["Escândalo! Funcionário público acusado de receber propina"] },
+    "caixa2":   { "cat": "cidade", "manchetes": ["Caixa 2 na campanha: Ministério Público investiga"] },
+    "dano":     { "cat": "cadeia", "manchetes": ["Presídio destruído depois de rebelião"] }
+  },
+  "sobre_o_jogador": {
+    "LEIA": "Quando o jogador aparece no noticiário (indiciado, preso, condenado, foragido), o apresentador fala o nome.",
+    "foragido": "Atenção, Recife! {nome} está foragido! Viu? Liga 181, o disque-denúncia, sem se identificar!",
+    "preso": "{nome} tá atrás das grades! A justiça chegou, minha gente!",
+    "investigado": "Fontes da polícia dizem que o cerco tá fechando em cima de {nome}. Fica esperto!"
+  }
+}

@@ -9,7 +9,7 @@ import DADOS from '../../data/codigo_penal.json';
 export interface TipoPenal {
   n: string; e: string; artigo: string; min_anos: number; max_anos: number;
   violento: boolean; hediondo: boolean; morte: boolean; vara: string;
-  por_vitima?: boolean; base: number; aumento_arma?: number; privilegio?: number; agrava_comando?: boolean;
+  por_vitima?: boolean; base: number; aumento?: number; aumento_t?: string; aumento_arma?: number; privilegio?: number; agrava_comando?: boolean;
 }
 export const CRIMES = DADOS.crimes as Record<string, TipoPenal>;
 export const VARAS = DADOS.varas as Record<string, string>;
@@ -75,6 +75,7 @@ export function dosar(tipo: string, c: Circunstancias = {}): Dosagem {
   // 3ª fase — causas de aumento e de diminuição
   let def = prov;
   if (c.arma && T.aumento_arma) { const d = Math.round(def * T.aumento_arma); def += d; passos.push({ fase: 3, t: `+ ${fracao(T.aumento_arma)} emprego de arma de fogo`, meses: d }); }
+  if (T.aumento) { const d = Math.round(def * T.aumento); def += d; passos.push({ fase: 3, t: `+ ${fracao(T.aumento)} ${T.aumento_t || 'causa de aumento'}`, meses: d }); }
   if (c.privilegiado && T.privilegio) { const d = Math.round(def * T.privilegio); def -= d; passos.push({ fase: 3, t: `− ${fracao(T.privilegio)} tráfico privilegiado (art. 33, §4º)`, meses: -d }); }
   def = Math.max(1, def);
   const vezes = T.por_vitima ? Math.max(1, c.vezes ?? 1) : 1;
@@ -172,3 +173,4 @@ export function processoValido(num: string): boolean {
   const m = num.match(/^(\d{7})-(\d{2})\.(\d{4})\.(\d)\.(\d{2})\.(\d{4})$/); if (!m) return false;
   return BigInt(`${m[1]}${m[3]}${m[4]}${m[5]}${m[6]}${m[2]}`) % 97n === 1n;
 }
+export const GATILHOS = DADOS.gatilhos as { acoes: { fn: string; acao?: string; crime: string; ev?: number; tw?: number; so_arma_de_fogo?: boolean; nota?: string }[]; mensais: { se: string; crime: string; inc: number; nota: string }[]; eventos: { titulo: string; opcao: string; crime: string; ev?: number; nota?: string }[]; combates: { titulo: string; crime: string; ev?: number; nota?: string }[] };
