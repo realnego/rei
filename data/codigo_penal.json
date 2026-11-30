@@ -409,6 +409,30 @@
       "morte": true,
       "vara": "criminal",
       "base": 2
+    },
+    "suborno_test": {
+      "n": "Suborno de testemunha",
+      "e": "🤐",
+      "artigo": "Art. 343 do Código Penal (dar dinheiro pra testemunha mentir ou calar)",
+      "min_anos": 3,
+      "max_anos": 4,
+      "violento": false,
+      "hediondo": false,
+      "morte": false,
+      "vara": "criminal",
+      "base": 0.6
+    },
+    "coacao": {
+      "n": "Coação no curso do processo",
+      "e": "😠",
+      "artigo": "Art. 344 do Código Penal (ameaçar testemunha)",
+      "min_anos": 1,
+      "max_anos": 4,
+      "violento": true,
+      "hediondo": false,
+      "morte": false,
+      "vara": "criminal",
+      "base": 0.8
     }
   },
   "dosimetria": {

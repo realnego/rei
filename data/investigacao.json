@@ -1,0 +1,66 @@
+{
+  "LEIA": "Como a polícia corre atrás dos teus crimes (bloco 'v26' em src/main.ts). 'velocidade' multiplica as provas que a polícia junta por mês nos crimes com vítima. 'chance_evento' = chance por mês de um evento de investigação quando tem crime sendo investigado. 'chance_mandado' = chance por mês da polícia vir cumprir o mandado. Dinheiro em reais antes da inflação. 'ev' mexe nas provas (0-100); 'tw' nas testemunhas; 'crime' registra outro crime (código penal).",
+  "velocidade": 1.6,
+  "chance_evento": 0.45,
+  "chance_mandado": 0.3,
+  "logo_depois": {
+    "LEIA": "A tela que aparece logo depois de uma treta com morte.",
+    "sumir_arma": {
+      "ev": -20
+    },
+    "pagar_quem_viu": {
+      "custo": 3000,
+      "ev": -10,
+      "tw": -99,
+      "crime": "suborno_test",
+      "crime_ev": 6
+    }
+  },
+  "intimacao": {
+    "advogado": {
+      "custo": 8000,
+      "ev": -15
+    },
+    "negar": {
+      "chance": 0.5,
+      "ok_ev": -5,
+      "falha_ev": 15
+    },
+    "faltar": {
+      "ev": 20,
+      "inv": 10
+    }
+  },
+  "testemunha": {
+    "comprar": {
+      "custo": 6000,
+      "ev": -12,
+      "crime": "suborno_test",
+      "crime_ev": 10
+    },
+    "ameacar": {
+      "ev": -8,
+      "crime": "coacao",
+      "crime_ev": 20,
+      "vira": 0.3,
+      "vira_ev": 25
+    },
+    "deixar": {
+      "ev": 15
+    }
+  },
+  "pericia": {
+    "sumir": {
+      "ev": -15
+    },
+    "arriscar": {
+      "chance": 0.4,
+      "ev": 30
+    }
+  },
+  "busca": {
+    "minimo_ev": 70,
+    "sumir_oleo": 15,
+    "sumir_ev": 5
+  }
+}
