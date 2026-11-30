@@ -1,0 +1,22 @@
+{
+  "LEIA": "Guerra por território (src/game/guerra.ts). Cada bairro é dividido em quarteirões. Quem tem mais quarteirões manda no bairro. 'def' = quantos soldados guardam o quarteirão; 'fort' = fortificação (índice em 'fortificacao'). Dinheiro em reais antes da inflação. 'inimigos' multiplica a defesa; 'acc' soma na mira do inimigo; 'oleo' é o calor que a ação gera; 'rep' é o respeito se der certo.",
+  "quarteiroes_por_perigo": [3, 3, 4, 4, 5, 6],
+  "nomes": ["Beco da Feira", "Rua do Campinho", "Escadaria", "Praça da Igreja", "Beira do Canal", "Conjunto", "Ladeira", "Rua da Linha do Trem", "Vila dos Pescadores", "Rua do Mercadinho", "Palafitas", "Rua da Escola", "Morro do Reservatório", "Rua do Bar do Galego", "Final de Linha", "Rua da Quadra", "Travessa da Bica", "Rua do Posto"],
+  "defesa": { "base": 2, "por_perigo": 0.5, "por_poder": 0.02, "max": 8, "recupera_mes": 1, "neutro": 1 },
+  "fortificacao": [
+    { "n": "Sem fortificação", "e": "", "custo": 0, "acc": 0, "extra": 0, "aviso": 0 },
+    { "n": "Barricada", "e": "🧱", "custo": 3000, "acc": 0.06, "extra": 0, "aviso": 0, "d": "o inimigo erra mais na tua rua" },
+    { "n": "Olheiros", "e": "👀", "custo": 6000, "acc": 0.06, "extra": 0, "aviso": 0.5, "d": "metade dos ataques tu fica sabendo antes" },
+    { "n": "Laje com atirador", "e": "🎯", "custo": 12000, "acc": 0.06, "extra": 1, "aviso": 0.5, "d": "um atirador a mais defendendo" }
+  ],
+  "renda": { "base": 1500, "por_perigo": 400, "LEIA": "o que cada quarteirão teu rende por mês (comércio, taxa, movimento)" },
+  "abordagens": [
+    { "id": "moral", "n": "Na moral", "e": "🤝", "d": "Chega no frente deles pra desenrolar: paga e leva o quarteirão sem dar um tiro.", "luta": false, "custo_base": 4000, "custo_por_def": 1500, "chance_base": 0.3, "chance_rep": 0.004, "chance_rel": 0.004, "oleo": 2, "rep": 3 },
+    { "id": "frente", "n": "Invasão de frente", "e": "💥", "d": "Chega com tudo, no peito, de dia. Mais inimigo, mais barulho, mais respeito.", "luta": true, "inimigos": 1.0, "acc": 0, "oleo": 20, "rep": 8, "saque": 1.0 },
+    { "id": "emboscada", "n": "Emboscada na troca de turno", "e": "🎯", "d": "Um olheiro marca a hora que a contenção troca. Pega metade deles desprevenida. Se descobrirem, vem reforço.", "luta": true, "custo_base": 2500, "inimigos": 0.6, "acc": -0.12, "detectar": 0.2, "detectado_inimigos": 1.3, "oleo": 12, "rep": 5, "saque": 0.7 },
+    { "id": "madrugada", "n": "Madrugada", "e": "🌙", "d": "4 da manhã, todo mundo dormindo. Eles erram mais, mas tiro de madrugada chama a polícia.", "luta": true, "inimigos": 0.85, "acc": -0.15, "policia": 0.25, "oleo": 15, "rep": 6, "saque": 0.8 },
+    { "id": "carro", "n": "Bonde de carro", "e": "🚗", "d": "Passa de carro metendo bala na contenção e some. Não toma o quarteirão, mas derruba a defesa deles.", "luta": false, "precisa_carro": true, "dano_def": 2, "risco_baixa": 0.15, "oleo": 10, "rep": 3 }
+  ],
+  "contra_ataque": { "chance_base": 0.08, "por_quarteirao": 0.02, "max": 0.45, "LEIA": "chance, por mês, de uma facção rival atacar um quarteirão teu" },
+  "bonde": { "vagas_base": 4, "vagas_qg": 2, "max": 8, "ferido_hp": 35, "LEIA": "quantos do bonde dá pra levar numa ação; o QG do bonde dá mais vagas; ferido com menos de 35 de vida não vai" }
+}

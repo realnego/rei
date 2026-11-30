@@ -1,0 +1,161 @@
+{
+  "LEIA": "Perfis de som de cada arma. O motor (src/audio/tiros.ts) monta cada tiro em camadas: estalo (o pico do disparo), estalo_supersonico (a bala de fuzil quebrando a barreira do som), corpo (a explosão de gás na boca do cano: ruído filtrado que escurece rápido), grave (o soco no peito), mecanica (ferrolho, slide, bomba, cão do revólver), capsula (a cápsula batendo no chão) e cauda (o eco da rua). Valores de volume vão de 0 a 1; tempos em segundos; frequências em Hz. 'cadencia' é o intervalo entre tiros numa rajada.",
+  "armas": [
+    { "padrao": "silenciador", "perfil": "pistola_silenciada" },
+    { "padrao": "Sniper", "perfil": "sniper_308" },
+    { "padrao": "Fuzil \\.50", "perfil": "fuzil_50" },
+    { "padrao": "AK-47", "perfil": "ak47" },
+    { "padrao": "Fuzil 7\\.62", "perfil": "fuzil_762" },
+    { "padrao": "Fuzil AR", "perfil": "fuzil_556" },
+    { "padrao": "Uzi", "perfil": "uzi" },
+    { "padrao": "Submetralhadora", "perfil": "submetralhadora" },
+    { "padrao": "Glock", "perfil": "glock_rajada" },
+    { "padrao": "semiautomática", "perfil": "escopeta_semi" },
+    { "padrao": "cano serrado", "perfil": "escopeta_serrada" },
+    { "padrao": "Escopeta", "perfil": "escopeta_12" },
+    { "padrao": "\\.357", "perfil": "revolver_357" },
+    { "padrao": "Revólver", "perfil": "revolver_38" },
+    { "padrao": "\\.380", "perfil": "pistola_380" },
+    { "padrao": "\\.40", "perfil": "pistola_40" },
+    { "padrao": "Pistola", "perfil": "pistola_9" },
+    { "padrao": "Taco", "perfil": "taco" },
+    { "padrao": "Facão", "perfil": "facao" },
+    { "padrao": "Faca", "perfil": "faca" },
+    { "padrao": "Soco inglês", "perfil": "soco_ingles" },
+    { "padrao": "", "perfil": "mao" }
+  ],
+  "perfis": {
+    "revolver_38": {
+      "n": "Revólver .38", "tipo": "fogo", "acao": "revolver", "capsula": null, "cadencia": 0.42,
+      "estalo": { "vol": 0.75, "hp": 1700, "dur": 0.006 },
+      "corpo": { "vol": 0.95, "f0": 4200, "f1": 170, "dur": 0.24 },
+      "grave": { "vol": 0.85, "f": 92, "dur": 0.17 },
+      "distorcao": 0.55, "cauda": 0.55, "variacao": 0.06
+    },
+    "revolver_357": {
+      "n": "Revólver .357 Magnum", "tipo": "fogo", "acao": "revolver", "capsula": null, "cadencia": 0.5,
+      "estalo": { "vol": 1.0, "hp": 1500, "dur": 0.008 },
+      "corpo": { "vol": 1.0, "f0": 5200, "f1": 140, "dur": 0.34 },
+      "grave": { "vol": 1.0, "f": 74, "dur": 0.24 },
+      "distorcao": 0.8, "cauda": 0.75, "variacao": 0.05
+    },
+    "pistola_380": {
+      "n": "Pistola .380", "tipo": "fogo", "acao": "slide", "capsula": "metal", "cadencia": 0.2,
+      "estalo": { "vol": 0.7, "hp": 2400, "dur": 0.004 },
+      "corpo": { "vol": 0.8, "f0": 6200, "f1": 260, "dur": 0.13 },
+      "grave": { "vol": 0.6, "f": 140, "dur": 0.1 },
+      "distorcao": 0.45, "cauda": 0.45, "variacao": 0.07
+    },
+    "pistola_9": {
+      "n": "Pistola 9mm", "tipo": "fogo", "acao": "slide", "capsula": "metal", "cadencia": 0.18,
+      "estalo": { "vol": 0.85, "hp": 2100, "dur": 0.005 },
+      "corpo": { "vol": 0.9, "f0": 5600, "f1": 210, "dur": 0.16 },
+      "grave": { "vol": 0.75, "f": 118, "dur": 0.12 },
+      "distorcao": 0.55, "cauda": 0.55, "variacao": 0.06
+    },
+    "pistola_40": {
+      "n": "Pistola .40", "tipo": "fogo", "acao": "slide", "capsula": "metal", "cadencia": 0.2,
+      "estalo": { "vol": 0.9, "hp": 1900, "dur": 0.006 },
+      "corpo": { "vol": 0.95, "f0": 5000, "f1": 180, "dur": 0.2 },
+      "grave": { "vol": 0.85, "f": 102, "dur": 0.14 },
+      "distorcao": 0.65, "cauda": 0.6, "variacao": 0.05
+    },
+    "glock_rajada": {
+      "n": "Glock com kit rajada", "tipo": "fogo", "acao": "slide", "capsula": "metal", "cadencia": 0.055,
+      "estalo": { "vol": 0.8, "hp": 2100, "dur": 0.005 },
+      "corpo": { "vol": 0.85, "f0": 5600, "f1": 220, "dur": 0.13 },
+      "grave": { "vol": 0.7, "f": 120, "dur": 0.09 },
+      "distorcao": 0.6, "cauda": 0.5, "variacao": 0.05
+    },
+    "pistola_silenciada": {
+      "n": "Pistola com silenciador", "tipo": "fogo", "acao": "slide", "capsula": "metal", "cadencia": 0.22,
+      "estalo": { "vol": 0.18, "hp": 2600, "dur": 0.003 },
+      "corpo": { "vol": 0.4, "f0": 1700, "f1": 320, "dur": 0.075 },
+      "grave": { "vol": 0.25, "f": 170, "dur": 0.05 },
+      "distorcao": 0.1, "cauda": 0.08, "variacao": 0.08, "mecanica_vol": 1.6
+    },
+    "escopeta_12": {
+      "n": "Escopeta 12", "tipo": "fogo", "acao": "bomba", "capsula": "plastico", "cadencia": 0.7,
+      "estalo": { "vol": 0.6, "hp": 1200, "dur": 0.008 },
+      "corpo": { "vol": 1.0, "f0": 3200, "f1": 90, "dur": 0.48 },
+      "grave": { "vol": 1.0, "f": 62, "dur": 0.3 },
+      "distorcao": 0.85, "cauda": 0.85, "variacao": 0.05
+    },
+    "escopeta_serrada": {
+      "n": "Escopeta cano serrado", "tipo": "fogo", "acao": "basculante", "capsula": null, "cadencia": 0.35,
+      "estalo": { "vol": 0.8, "hp": 1100, "dur": 0.01 },
+      "corpo": { "vol": 1.0, "f0": 3800, "f1": 80, "dur": 0.55 },
+      "grave": { "vol": 1.0, "f": 56, "dur": 0.34 },
+      "distorcao": 0.95, "cauda": 0.9, "variacao": 0.06
+    },
+    "escopeta_semi": {
+      "n": "Escopeta semiautomática", "tipo": "fogo", "acao": "slide", "capsula": "plastico", "cadencia": 0.26,
+      "estalo": { "vol": 0.6, "hp": 1200, "dur": 0.008 },
+      "corpo": { "vol": 1.0, "f0": 3300, "f1": 95, "dur": 0.44 },
+      "grave": { "vol": 0.95, "f": 64, "dur": 0.28 },
+      "distorcao": 0.85, "cauda": 0.8, "variacao": 0.05
+    },
+    "submetralhadora": {
+      "n": "Submetralhadora", "tipo": "fogo", "acao": "ferrolho_aberto", "capsula": "metal", "cadencia": 0.075,
+      "estalo": { "vol": 0.7, "hp": 2300, "dur": 0.004 },
+      "corpo": { "vol": 0.8, "f0": 5400, "f1": 260, "dur": 0.11 },
+      "grave": { "vol": 0.6, "f": 135, "dur": 0.08 },
+      "distorcao": 0.55, "cauda": 0.5, "variacao": 0.05
+    },
+    "uzi": {
+      "n": "Uzi", "tipo": "fogo", "acao": "ferrolho_aberto", "capsula": "metal", "cadencia": 0.1,
+      "estalo": { "vol": 0.65, "hp": 2000, "dur": 0.005 },
+      "corpo": { "vol": 0.85, "f0": 4400, "f1": 240, "dur": 0.12 },
+      "grave": { "vol": 0.65, "f": 125, "dur": 0.09 },
+      "distorcao": 0.6, "cauda": 0.5, "variacao": 0.05
+    },
+    "fuzil_556": {
+      "n": "Fuzil AR (5.56)", "tipo": "fogo", "acao": "fuzil", "capsula": "metal", "cadencia": 0.08, "supersonico": 0.9,
+      "estalo": { "vol": 0.95, "hp": 3200, "dur": 0.004 },
+      "corpo": { "vol": 0.9, "f0": 7600, "f1": 260, "dur": 0.19 },
+      "grave": { "vol": 0.75, "f": 92, "dur": 0.12 },
+      "distorcao": 0.7, "cauda": 0.8, "variacao": 0.04
+    },
+    "ak47": {
+      "n": "AK-47 (7.62×39)", "tipo": "fogo", "acao": "fuzil", "capsula": "metal", "cadencia": 0.1, "supersonico": 0.8,
+      "estalo": { "vol": 1.0, "hp": 2400, "dur": 0.006 },
+      "corpo": { "vol": 1.0, "f0": 6000, "f1": 170, "dur": 0.26 },
+      "grave": { "vol": 0.9, "f": 76, "dur": 0.16 },
+      "distorcao": 0.9, "cauda": 0.85, "variacao": 0.05
+    },
+    "fuzil_762": {
+      "n": "Fuzil 7.62", "tipo": "fogo", "acao": "fuzil", "capsula": "metal", "cadencia": 0.24, "supersonico": 1.0,
+      "estalo": { "vol": 1.0, "hp": 2600, "dur": 0.006 },
+      "corpo": { "vol": 1.0, "f0": 6600, "f1": 150, "dur": 0.32 },
+      "grave": { "vol": 0.95, "f": 66, "dur": 0.2 },
+      "distorcao": 0.85, "cauda": 0.9, "variacao": 0.04
+    },
+    "sniper_308": {
+      "n": "Sniper .308", "tipo": "fogo", "acao": "ferrolho", "capsula": "metal", "cadencia": 1.2, "supersonico": 1.0,
+      "estalo": { "vol": 1.0, "hp": 2800, "dur": 0.006 },
+      "corpo": { "vol": 1.0, "f0": 6800, "f1": 140, "dur": 0.36 },
+      "grave": { "vol": 1.0, "f": 60, "dur": 0.22 },
+      "distorcao": 0.85, "cauda": 1.0, "variacao": 0.03
+    },
+    "fuzil_50": {
+      "n": "Fuzil .50", "tipo": "fogo", "acao": "ferrolho", "capsula": "metal", "cadencia": 1.4, "supersonico": 1.0,
+      "estalo": { "vol": 1.0, "hp": 1600, "dur": 0.012 },
+      "corpo": { "vol": 1.0, "f0": 4200, "f1": 70, "dur": 0.65 },
+      "grave": { "vol": 1.0, "f": 40, "dur": 0.45 },
+      "distorcao": 1.0, "cauda": 1.0, "variacao": 0.03
+    },
+    "mao": { "n": "Soco", "tipo": "corpo", "vento": { "vol": 0.25, "f": 900, "dur": 0.12 }, "impacto": { "vol": 0.9, "f": 110, "dur": 0.09, "brilho": 600 } },
+    "soco_ingles": { "n": "Soco inglês", "tipo": "corpo", "vento": { "vol": 0.25, "f": 1000, "dur": 0.12 }, "impacto": { "vol": 0.95, "f": 120, "dur": 0.1, "brilho": 2600 }, "metal": 0.35 },
+    "faca": { "n": "Faca", "tipo": "corpo", "vento": { "vol": 0.4, "f": 3400, "dur": 0.16 }, "impacto": { "vol": 0.45, "f": 220, "dur": 0.06, "brilho": 3200 } },
+    "facao": { "n": "Facão", "tipo": "corpo", "vento": { "vol": 0.5, "f": 2200, "dur": 0.22 }, "impacto": { "vol": 0.8, "f": 150, "dur": 0.1, "brilho": 2400 } },
+    "taco": { "n": "Taco de beisebol", "tipo": "corpo", "vento": { "vol": 0.55, "f": 700, "dur": 0.25 }, "impacto": { "vol": 1.0, "f": 95, "dur": 0.14, "brilho": 1400 }, "madeira": 0.6 }
+  },
+  "distancia": {
+    "LEIA": "0 = o tiro é teu, 1 = tiroteio do outro lado da rua. Tiro longe perde agudo e volume, e fica com mais eco.",
+    "corte_perto": 18000, "corte_longe": 1800, "vol_longe": 0.28, "cauda_longe": 1.6
+  },
+  "rua": {
+    "LEIA": "O eco: reflexos curtos das paredes do beco, dois ecos de prédio e a cauda que some no ar.",
+    "duracao": 2.4, "reflexos": [0.011, 0.018, 0.026, 0.039, 0.055, 0.081], "ecos": [[0.16, 0.38], [0.29, 0.22], [0.47, 0.1]], "decaimento": 0.5
+  }
+}

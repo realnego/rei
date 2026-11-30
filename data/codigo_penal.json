@@ -1,0 +1,68 @@
+{
+  "LEIA": "Código penal do jogo, baseado na lei brasileira (Código Penal, Lei de Drogas 11.343/06, Estatuto do Desarmamento 10.826/03, Lei 12.850/13, Lei 9.613/98, LEP 7.210/84 com o Pacote Anticrime 13.964/19). Penas em anos (min_anos/max_anos), como na lei; o jogo trabalha em meses. 'violento' = violência ou grave ameaça; 'hediondo' = hediondo ou equiparado; 'morte' = resultado morte (muda a progressão). 'vara' escolhe onde o processo corre.",
+  "crimes": {
+    "hom":       { "n": "Homicídio simples", "e": "💀", "artigo": "Art. 121, caput, do Código Penal", "min_anos": 6, "max_anos": 20, "violento": true, "hediondo": false, "morte": true, "vara": "juri", "por_vitima": true, "base": 2.2 },
+    "hom_q":     { "n": "Homicídio qualificado", "e": "💀", "artigo": "Art. 121, §2º, IV, do Código Penal (recurso que dificultou a defesa da vítima)", "min_anos": 12, "max_anos": 30, "violento": true, "hediondo": true, "morte": true, "vara": "juri", "por_vitima": true, "base": 2.4 },
+    "pol":       { "n": "Homicídio de policial", "e": "👮", "artigo": "Art. 121, §2º, VII, do Código Penal (contra agente de segurança pública)", "min_anos": 12, "max_anos": 30, "violento": true, "hediondo": true, "morte": true, "vara": "juri", "por_vitima": true, "base": 4 },
+    "mand":      { "n": "Mandante de homicídio", "e": "🎯", "artigo": "Art. 121, §2º, I, do Código Penal (mediante paga ou promessa de recompensa)", "min_anos": 12, "max_anos": 30, "violento": true, "hediondo": true, "morte": true, "vara": "juri", "por_vitima": true, "base": 1.6 },
+    "lesao":     { "n": "Lesão corporal", "e": "🤕", "artigo": "Art. 129, caput, do Código Penal", "min_anos": 0.25, "max_anos": 1, "violento": true, "hediondo": false, "morte": false, "vara": "jecrim", "por_vitima": true, "base": 1.5 },
+    "vdom":      { "n": "Violência doméstica", "e": "🚨", "artigo": "Art. 129, §13, do Código Penal (Lei Maria da Penha)", "min_anos": 2, "max_anos": 5, "violento": true, "hediondo": false, "morte": false, "vara": "mulher", "base": 3 },
+    "roubo":     { "n": "Roubo de carga", "e": "📦", "artigo": "Art. 157, §2º, VI, e §2º-A, I, do Código Penal (roubo de carga com arma de fogo)", "min_anos": 4, "max_anos": 10, "violento": true, "hediondo": false, "morte": false, "vara": "criminal", "base": 1.5, "aumento_arma": 0.667 },
+    "extorsao":  { "n": "Extorsão", "e": "💰", "artigo": "Art. 158, §1º, do Código Penal (cobrança com arma, em grupo)", "min_anos": 4, "max_anos": 10, "violento": true, "hediondo": false, "morte": false, "vara": "criminal", "base": 1, "aumento_arma": 0.333 },
+    "trafico":   { "n": "Tráfico de drogas", "e": "💊", "artigo": "Art. 33, caput, da Lei 11.343/06", "min_anos": 5, "max_anos": 15, "violento": false, "hediondo": true, "morte": false, "vara": "criminal", "base": 0, "privilegio": 0.667 },
+    "fab":       { "n": "Produção de drogas", "e": "🏭", "artigo": "Art. 33, §1º, I, da Lei 11.343/06", "min_anos": 5, "max_anos": 15, "violento": false, "hediondo": true, "morte": false, "vara": "criminal", "base": 0 },
+    "assoc":     { "n": "Associação para o tráfico", "e": "🏪", "artigo": "Art. 35 da Lei 11.343/06", "min_anos": 3, "max_anos": 10, "violento": false, "hediondo": false, "morte": false, "vara": "criminal", "base": 0 },
+    "orcrim":    { "n": "Organização criminosa armada", "e": "🏴", "artigo": "Art. 2º, §2º, da Lei 12.850/13", "min_anos": 3, "max_anos": 8, "violento": false, "hediondo": false, "morte": false, "vara": "orcrim", "base": 0, "aumento_arma": 0.5, "agrava_comando": true },
+    "lav":       { "n": "Lavagem de dinheiro", "e": "🧼", "artigo": "Art. 1º da Lei 9.613/98", "min_anos": 3, "max_anos": 10, "violento": false, "hediondo": false, "morte": false, "vara": "criminal", "base": 0 },
+    "porte":     { "n": "Porte ilegal de arma de uso permitido", "e": "🔫", "artigo": "Art. 14 da Lei 10.826/03", "min_anos": 2, "max_anos": 4, "violento": false, "hediondo": false, "morte": false, "vara": "criminal", "base": 0 },
+    "porte_r":   { "n": "Porte ilegal de arma de uso restrito", "e": "🎯", "artigo": "Art. 16 da Lei 10.826/03", "min_anos": 3, "max_anos": 6, "violento": false, "hediondo": false, "morte": false, "vara": "criminal", "base": 0 },
+    "recep":     { "n": "Receptação", "e": "🚗", "artigo": "Art. 180, caput, do Código Penal (carro roubado)", "min_anos": 1, "max_anos": 4, "violento": false, "hediondo": false, "morte": false, "vara": "criminal", "base": 0 },
+    "corrup":    { "n": "Corrupção ativa", "e": "🤫", "artigo": "Art. 333 do Código Penal", "min_anos": 2, "max_anos": 12, "violento": false, "hediondo": false, "morte": false, "vara": "criminal", "base": 0.8 },
+    "resist":    { "n": "Resistência", "e": "✋", "artigo": "Art. 329 do Código Penal", "min_anos": 0.167, "max_anos": 2, "violento": true, "hediondo": false, "morte": false, "vara": "jecrim", "base": 0 },
+    "evasao":    { "n": "Evasão mediante violência", "e": "🕳️", "artigo": "Art. 352 do Código Penal", "min_anos": 0.25, "max_anos": 1, "violento": true, "hediondo": false, "morte": false, "vara": "execucao", "base": 0 }
+  },
+  "dosimetria": {
+    "LEIA": "Cálculo em três fases (art. 68 do Código Penal). 1ª: a pena-base sobe 1/8 do intervalo (máx − mín) por circunstância judicial ruim do art. 59. 2ª: agravantes e atenuantes mexem 1/6 cada, sem sair do mínimo nem do máximo da lei (Súmula 231 do STJ). 3ª: causas de aumento e diminuição em frações, que podem passar dos limites.",
+    "fracao_judicial": 0.125,
+    "agravante": 0.1667,
+    "atenuante": 0.1667,
+    "limite_cumprimento_meses": 480
+  },
+  "regime": {
+    "LEIA": "Art. 33, §2º, do Código Penal: mais de 8 anos começa no fechado; de 4 a 8 no semiaberto; até 4 no aberto. Reincidente começa um regime acima (Súmula 269 do STJ: até 4 anos, reincidente pode ir pro semiaberto).",
+    "fechado_acima_meses": 96,
+    "semiaberto_acima_meses": 48
+  },
+  "progressao": {
+    "LEIA": "Art. 112 da LEP (Pacote Anticrime): a fração da pena que precisa cumprir pra subir de regime, com bom comportamento. A pior das condenações manda.",
+    "primario_sem_violencia": 0.16,
+    "reincidente_sem_violencia": 0.2,
+    "primario_com_violencia": 0.25,
+    "reincidente_com_violencia": 0.3,
+    "primario_hediondo": 0.4,
+    "primario_hediondo_morte": 0.5,
+    "comando_orcrim_hediondo": 0.5,
+    "reincidente_hediondo": 0.6,
+    "reincidente_hediondo_morte": 0.7
+  },
+  "livramento": {
+    "LEIA": "Art. 83 do Código Penal: livramento condicional depois de 1/3 (primário com bons antecedentes), 1/2 (reincidente) ou 2/3 (hediondo, se não for reincidente específico). Hediondo com morte não tem livramento (Pacote Anticrime). Só pra pena de 2 anos ou mais.",
+    "primario": 0.3333, "reincidente": 0.5, "hediondo": 0.6667, "minimo_meses": 24
+  },
+  "substituicao": {
+    "LEIA": "Art. 44 do Código Penal: pena de até 4 anos, sem violência nem grave ameaça, réu não reincidente → troca a prisão por penas restritivas de direitos (prestação de serviços à comunidade e prestação pecuniária).",
+    "ate_meses": 48
+  },
+  "varas": {
+    "juri": "Vara do Tribunal do Júri da Capital",
+    "jecrim": "Juizado Especial Criminal do Recife",
+    "mulher": "Vara de Violência Doméstica e Familiar contra a Mulher da Capital",
+    "criminal": "Vara Criminal da Capital",
+    "orcrim": "Vara Colegiada de Crimes de Organização Criminosa",
+    "execucao": "Vara de Execuções Penais do Recife"
+  },
+  "processo": {
+    "LEIA": "Número no padrão do CNJ (NNNNNNN-DD.AAAA.J.TR.OOOO): J 8 = Justiça Estadual, TR 17 = Pernambuco. Os números são inventados; os dígitos verificadores seguem a regra do CNJ (módulo 97).",
+    "j": 8, "tr": 17, "orgao": 1, "ano_inicial": 2026
+  }
+}

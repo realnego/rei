@@ -12,6 +12,10 @@ import { telaEquipamento, lojaRoupas, selecionar, abrirLoja } from './ui/equipam
 import { REGRAS as REGRAS_B, MORADORES, ZECA, CONVITES, INDICACOES, completar as completarB, repDe, nivelDe as nivelB, ganharRep as ganharRepB, comDesconto, atividadesDe, moradoresDe, atividadesRestantes, contarAtividade, conversaRende, ajudaDisponivel, saudacao as saudacaoB, historiaLiberada, esquecer as esquecerB, marcarVisita, eventoDoMes, zecaAparece, resolverEscolha, resolverAtividade } from './game/bairros';
 import { telaBairro, telaConversa } from './ui/bairro';
 import { NIVEIS as NIVEIS_A, ARMAS as ARMAS_M, COLETES as COLETES_M, GRANADA as GRANADA_M, REGRAS as REGRAS_A, liberado, estoqueDoMes, armasDoNivel, nivelDaArma } from './game/arsenal';
+import { criarMotorDeSom } from './audio/tiros';
+import { ABORDAGENS as ABORD_G, FORTS as FORTS_G, criarQuarteiroes, donoDoBairro as donoDoBairroG, defesaInicial as defesaInicialG, inimigosDoAtaque as inimigosDoAtaqueG, custoDaAbordagem as custoDaAbordagemG, chanceNaMoral as chanceNaMoralG, vagasDoBonde as vagasDoBondeG, podeIr as podeIrG, tomar as tomarG, rendaDoMes as rendaDoMesG, recuperar as recuperarG, sortearContraAtaque as sortearContraAtaqueG, defesaAutomatica as defesaAutomaticaG } from './game/guerra';
+import { CRIMES as CRIMES_P, VARAS as VARAS_P, dosar as dosarP, sentenciar as sentenciarP, anosEMeses, numeroProcesso } from './game/penal';
+import { REGRAS as REGRAS_C, completar as completarCadeia, fazerAtividade, virarMes as virarMesC, sortearEvento, resolver as resolverC, aplicar as aplicarC, cabe as cabeC, atividadesDisponiveis as atividadesC, podeProgredir as podeProgredirC, progredir as progredirC, faltaPraProgredir as faltaPraProgredirC, podeLivramento as podeLivramentoC, faltaPraLivramento as faltaPraLivramentoC, classeComportamento, faltaGrave as faltaGraveC } from './game/cadeia';
 import { clamp, comInflacao, inflacaoDoMes, jurosPorScore, jurosEmprestimo, aliquotaInss, custoDeVida, tituloDaVida } from './game/economia';
 import dados_armas_combate from '../data/armas_combate.json';
 import dados_arte from '../data/arte_pixel.json';
@@ -884,7 +888,7 @@ function power(){const es=escolta().slice(0,6);return Math.round(10+WEAP[s.weapo
 const chance=e=>Math.round(power()/(power()+e)*100);
 function fight(enemy,lo=20,hi=45){const win=Math.random()<power()/(power()+enemy);const dm=Math.round((win?ri(0,15):ri(lo,hi))*(1-VESTS[s.vest].r));s.health=clamp(s.health-dm);return{win,dm}}
 function startCombat(o){
- const es=o.allies===false?[]:[...escolta(),...(o.extra||[])].filter(c=>(c.hp??100)>15).slice(0,8);
+ const es=o.allies===false?[]:(o.squad?o.squad.slice():[...escolta(),...(o.extra||[])]).filter(c=>(c.hp??100)>15).slice(0,8);
  combat={title:o.title,lethal:!!o.lethal,deadly:!!o.deadly,canFlee:o.canFlee!==false,onWin:o.onWin,onLose:o.onLose,onFlee:o.onFlee,
   en:o.enemies.map(e=>({...e,max:e.hp})),log:[o.intro||'A treta começou!'],round:1,cover:false,aim:false,cd:0,hits:null,
   allies:es.map(c=>c.id),all0:es.map(c=>c.id),aff:o.allies===false||!affFighter()?null:s.aff.n,allyG:o.allies===false?null:(Object.keys(s.ally||{}).find(g=>s.ally[g]&&!s.deadG[g])||null)};
@@ -2809,7 +2813,7 @@ WEAP[3].mag=0;
 let _ac=null,_nb=null;
 function acx(){if(typeof window==='undefined')return null;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!_ac){try{_ac=new C()}catch(e){return null}}if(_ac.state==='suspended')_ac.resume();return _ac}
 const sndOn=()=>s&&!(s.ui&&s.ui.mute);
-function toggleSnd(){s.ui=s.ui||{};s.ui.mute=!s.ui.mute;if(!s.ui.mute)sfx('pistol');save();if(combat)drawEvent();else render()}
+function toggleSnd(){s.ui=s.ui||{};s.ui.mute=!s.ui.mute;if(!s.ui.mute)somArma(s.weapon||5,1);save();if(combat)drawEvent();else render()}
 function bang(o){const a=acx();if(!a||!sndOn())return;try{const t0=a.currentTime+(o.t||0),dur=o.dur||.2,vol=o.vol||.6;
  if(!_nb){const n=Math.floor(a.sampleRate*2),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;_nb=b}
  const src=a.createBufferSource();src.buffer=_nb;const f=a.createBiquadFilter();f.type=o.hp?'highpass':'lowpass';const f0=o.f||3000;f.frequency.setValueAtTime(f0,t0);if(!o.hp)f.frequency.exponentialRampToValueAtTime(Math.max(60,f0*.12),t0+dur);
@@ -2827,7 +2831,7 @@ const SFX={
  rifle1:t=>{bang({t,dur:.3,f:6200,low:95,vol:.9});bang({t:t+.12,dur:.6,f:1500,vol:.18})},
  sniper:t=>{bang({t,dur:.65,f:3400,low:55,vol:1});bang({t:t+.2,dur:1.1,f:900,vol:.25})},
  melee:t=>{bang({t,dur:.12,f:2500,hp:1,vol:.25});bang({t:t+.08,dur:.12,f:400,low:90,vol:.6})},
- boom:t=>{bang({t,dur:1.4,f:1400,low:45,vol:1});bang({t:t+.25,dur:1.4,f:500,vol:.3})},
+ boom:t=>{SOM.tocar({eventos:[{k:'estalo',t,vol:1,hp:900,dur:.012},{k:'corpo',t,vol:1,f0:2600,f1:50,dur:1.1},{k:'grave',t,vol:1,f:38,dur:.9},{k:'raspa',t:t+.15,vol:.15,f0:3000,f1:600,dur:.6}],distorcao:1,cauda:1,corte:18000,vol:1,pan:0})},
  reload:t=>{tone({t,f:1800,dur:.03,vol:.12});tone({t:t+.16,f:900,dur:.05,vol:.16});tone({t:t+.42,f:2400,f2:1200,dur:.06,vol:.14})},
  empty:t=>tone({t,f:2600,dur:.025,vol:.12}),
  jam:t=>{tone({t,f:700,dur:.05,vol:.14});tone({t:t+.07,f:500,dur:.05,vol:.12})},
@@ -2839,8 +2843,13 @@ const SFX={
  siren:t=>{for(let k=0;k<4;k++)tone({t:t+k*.35,f:k%2?700:950,f2:k%2?950:700,dur:.34,w:'sine',vol:.07})},
  surr:t=>tone({t,f:660,f2:440,dur:.3,w:'sine',vol:.1})};
 function sfx(k,t){if(!sndOn()||typeof window==='undefined')return;const f=SFX[k];if(f)f(t||0)}
-function sfxShots(cat,n,t0,dist){t0=t0||0;const gap=cat==='smg'?.075:cat==='rifle'?.095:.13;for(let k=0;k<n;k++){if(dist){const o=SFX[cat]||SFX.pistol;const a=acx();if(!a)return;// tiro distante: mais baixo e abafado
-   bang({t:t0+k*gap,dur:cat==='shotgun'?.4:.16,f:cat==='shotgun'?1400:2600,low:120,vol:.32})}else sfx(cat,t0+k*gap)}}
+// tiro de verdade: cada arma tem seu som (src/audio/tiros.ts, data/sons_armas.json)
+const SOM=criarMotorDeSom(acx,sndOn);
+const CAT_ARMA={pistol:5,revolver:4,shotgun:7,smg:8,rifle:17,rifle1:10,sniper:21,melee:0};
+const nomeArma=wi=>(WEAP[wi]||WEAP[0]).n;
+/** Toca n tiros (ou golpes) da arma wi; dist 0 = teu, 1 = longe; pan -1..1. */
+function somArma(wi,n,t0,dist,pan){if(!sndOn()||typeof window==='undefined')return;SOM.tiro(nomeArma(wi),n||1,dist||0,t0||0,pan||0)}
+function sfxShots(cat,n,t0,dist){somArma(typeof cat==='number'?cat:(CAT_ARMA[cat]??5),n,t0,dist?.55:0)}
 
 // ---------- combate 3.0 ----------
 Object.assign(INTS,{rend:{e:'🏳️',t:'se rendeu'},foge:{e:'🏃',t:'vai fugir'},call:{e:'📣',t:'chamando reforço'},reload:{e:'🔄',t:'recarregando'}});
@@ -2854,6 +2863,8 @@ function nextInt(e){if(e.out)return e.int;const r=Math.random();if(e.boss&&!e.ca
  return e.boss?(r<.35?'aim':r<.5?'cover':'atk'):r<.55?'atk':r<.75?'aim':r<.88?'cover':'rush'}
 function setTgt(i){if(!combat||!combat.en[i]||combat.en[i].hp<=0)return;combat.tgt=i;drawEvent()}
 function moraleHit(ex,v){combat.en.forEach(o=>{if(o!==ex&&o.hp>0&&!o.boss)o.mor=Math.max(0,(o.mor??70)-v)})}
+/** A arma que o inimigo usa (pro som): polícia de .40 ou fuzil, soldado de facção misturado, vagabundo com o que tiver. */
+function armaInimiga(e){if(e.w!=null)return e.w;const n=e.n||'';e.w=/BOPE|ROTAM|Choque/i.test(n)?pick([9,9,6]):/PM|Polícia|Civil|cop/i.test(n)?pick([6,6,9,7]):e.boss?pick([17,9,10]):/Soldado|Contenção|Frente/i.test(n)?pick([5,12,15,16,17,9,4,14]):pick([4,4,12,14,5,0]);return e.w}
 function cAct(a){
  const c=combat;if(!c)return;cPrep(c);const L=[];const W=WEAP[s.weapon],cat=wCat(s.weapon),loud=!c._q&&!W.sil;c.hits={me:0,heal:0,en:{},fx:''};let myShots=0,sndT=0;
  const kill=t=>{t.hp=0;c.st.tk++;SC('kills_'+(t.boss?'boss':/PM|Polícia|ROTAM|BOPE|Civil/i.test(t.n)?'pol':/Soldado/.test(t.n)?'sol':'out'));SC('kw_'+s.weapon);moraleHit(t,ri(14,24))};
@@ -2861,22 +2872,22 @@ function cAct(a){
   t.hp-=d;const i=c.en.indexOf(t);c.hits.en[i]=(c.hits.en[i]||0)+d;c.adr=Math.min(100,c.adr+10);if(!t.boss)t.mor=Math.max(0,(t.mor??70)-Math.round(d/3));if(byMe){c.st.dmg+=d;SC('dmgD',d)}
   if(t.hp<=0){if(byMe)kill(t);else{t.hp=0;moraleHit(t,ri(10,20))}}return true};
  const tgt=()=>{let t=c.en[c.tgt];if(!t||t.hp<=0){t=alive().sort((x,y)=>x.hp-y.hp)[0];c.tgt=c.en.indexOf(t)}return t};
- const useAmmo=n=>{if(!W.mag)return true;if(c.jam){L.push('⚠️ Arma travada! Destrava primeiro.');if(loud)sfx('jam');return false}if(c.ammo<=0){L.push('🔫 Sem bala! Recarrega.');if(loud)sfx('empty');return false}c.ammo=Math.max(0,c.ammo-n);
+ const useAmmo=n=>{if(!W.mag)return true;if(c.jam){L.push('⚠️ Arma travada! Destrava primeiro.');if(loud)SOM.seco(true);return false}if(c.ammo<=0){L.push('🔫 Sem bala! Recarrega.');if(loud)SOM.seco(false);return false}c.ammo=Math.max(0,c.ammo-n);
   if(W.c<12000&&Math.random()<.035){c.jam=true;L.push('⚠️ A arma engasgou e travou!')}return true};
  const aimB=(s.aimB||0)*.01+(c.steady?.25:0);
  const shot=(t,accM,dmM,tag)=>{if(!t)return;c.st.sh++;SC('tiros');myShots++;if(Math.random()<Math.min(.97,W.acc+(c.aim?.15:0)+accM+aimB)){let d=Math.round(ri(W.d[0],W.d[1])*dmM*(c.fury?1.5:1)*(c.steady?1.3:1));const cr=Math.random()<(c.flank?.5:/Revólver/.test(W.n)?.24:W.sniper?.3:.12);if(cr){d=Math.round(d*1.8);c.st.cr++;SC('crits')}
    c.st.hit++;SC('acertos');if(hitE(t,d,true)){if(tag&&/CABEÇA/.test(tag)){c.st.hd++;SC('heads');if(loud)sfx('head',.08)}L.push(`${cr?'💥 CRÍTICO! ':tag||'🎯 '}Acertou ${t.n} (-${d})${t.hp<=0?' 💀':''}`)}return true}L.push('💨 Errou.');return false};
- if(a==='atk'){if(!W.mag){const t=tgt();c.hits.fx='shot';const d=Math.round(ri(W.d[0],W.d[1])+((s.str||5)-5));c.st.sh++;if(Math.random()<W.acc+aimB){c.st.hit++;hitE(t,d,true);L.push(`${W.e||'👊'} Pegou ${t.n} (-${d})${t.hp<=0?' 💀':''}`)}else L.push('💨 Errou o golpe.');if(loud)sfx('melee')}
-  else if(useAmmo(1)){const t=tgt();c.hits.fx='shot';shot(t,0,W.sniper?1.35:W.spread?1.25:1);if(W.spread){const o=alive().filter(x=>x!==t)[0];if(o){const d=Math.round(ri(W.d[0],W.d[1])*.5);hitE(o,d,true);L.push(`💥 Chumbo pegou ${o.n} também (-${d})`)}}if(loud)sfxShots(cat,1)}c.aim=false;c.steady=false;c.flank=0}
- if(a==='head'){if(useAmmo(1)){c.hits.fx='shot';shot(tgt(),-.25+(W.sniper?.22:0),W.sniper?3.6:W.spread?1.6:2.5,'💀 NA CABEÇA! ');if(loud)sfxShots(cat,1)}c.aim=false;c.steady=false;c.flank=0}
- if(a==='burst'){if(!W.auto)return;const n0=Math.min(c.ammo,5);if(useAmmo(n0)){c.hits.fx='burst';for(let k=0;k<3;k++){const al=alive();if(!al.length)break;shot(k===0?tgt():pick(al),-.15,.8,'🔁 ')}if(loud)sfxShots(cat,n0)}c.aim=false;c.steady=false;c.flank=0}
- if(a==='melee'){const t=tgt();if(!t)return;c.hits.fx='shot';const d=ri(6,13)+((s.str||5)-5)+(s.weapon&&W.mag?3:0);c.st.sh++;if(Math.random()<.72){c.st.hit++;hitE(t,d,true);L.push(`🤜 ${W.mag?'Coronhada':'Porrada'} em ${t.n} (-${d})${t.hp<=0?' 💀':''}`);if(!t.boss&&t.hp>0)t.int='cover'}else L.push('💨 Ele se esquivou.');if(loud)sfx('melee');c.flank=0}
+ if(a==='atk'){if(!W.mag){const t=tgt();c.hits.fx='shot';const d=Math.round(ri(W.d[0],W.d[1])+((s.str||5)-5));c.st.sh++;if(Math.random()<W.acc+aimB){c.st.hit++;hitE(t,d,true);L.push(`${W.e||'👊'} Pegou ${t.n} (-${d})${t.hp<=0?' 💀':''}`)}else L.push('💨 Errou o golpe.');if(loud)somArma(s.weapon,1)}
+  else if(useAmmo(1)){const t=tgt();c.hits.fx='shot';shot(t,0,W.sniper?1.35:W.spread?1.25:1);if(W.spread){const o=alive().filter(x=>x!==t)[0];if(o){const d=Math.round(ri(W.d[0],W.d[1])*.5);hitE(o,d,true);L.push(`💥 Chumbo pegou ${o.n} também (-${d})`)}}if(loud)somArma(s.weapon,1)}c.aim=false;c.steady=false;c.flank=0}
+ if(a==='head'){if(useAmmo(1)){c.hits.fx='shot';shot(tgt(),-.25+(W.sniper?.22:0),W.sniper?3.6:W.spread?1.6:2.5,'💀 NA CABEÇA! ');if(loud)somArma(s.weapon,1)}c.aim=false;c.steady=false;c.flank=0}
+ if(a==='burst'){if(!W.auto)return;const n0=Math.min(c.ammo,5);if(useAmmo(n0)){c.hits.fx='burst';for(let k=0;k<3;k++){const al=alive();if(!al.length)break;shot(k===0?tgt():pick(al),-.15,.8,'🔁 ')}if(loud)somArma(s.weapon,n0)}c.aim=false;c.steady=false;c.flank=0}
+ if(a==='melee'){const t=tgt();if(!t)return;c.hits.fx='shot';const d=ri(6,13)+((s.str||5)-5)+(s.weapon&&W.mag?3:0);c.st.sh++;if(Math.random()<.72){c.st.hit++;hitE(t,d,true);L.push(`🤜 ${W.mag?'Coronhada':'Porrada'} em ${t.n} (-${d})${t.hp<=0?' 💀':''}`);if(!t.boss&&t.hp>0)t.int='cover'}else L.push('💨 Ele se esquivou.');if(loud)somArma(W.mag?0:s.weapon,1);c.flank=0}
  if(a==='steady'){c.steady=true;L.push('🎯 Respirou fundo e travou a mira. Próximo tiro: +precisão e +dano.')}
- if(a==='supp'){if(!W.mag||c.ammo<4){L.push('Precisa de 4 balas pra suprimir.');return}if(!useAmmo(4))return;c.hits.fx='burst';c.supp=1;alive().forEach(e=>{if(!e.boss){e.int='cover';e.mor=Math.max(0,(e.mor??70)-12)}});const t=pick(alive());if(t&&Math.random()<.4){const d=Math.round(ri(W.d[0],W.d[1])*.5);hitE(t,d,true);L.push(`🌪️ Fogo de supressão! ${t.n} tomou de raspão (-${d}). Todo mundo se escondeu.`)}else L.push('🌪️ Fogo de supressão! Os caras se jogaram no chão.');if(loud)sfxShots(cat==='melee'?'pistol':cat,4);SC('tiros',4);c.st.sh+=4}
+ if(a==='supp'){if(!W.mag||c.ammo<4){L.push('Precisa de 4 balas pra suprimir.');return}if(!useAmmo(4))return;c.hits.fx='burst';c.supp=1;alive().forEach(e=>{if(!e.boss){e.int='cover';e.mor=Math.max(0,(e.mor??70)-12)}});const t=pick(alive());if(t&&Math.random()<.4){const d=Math.round(ri(W.d[0],W.d[1])*.5);hitE(t,d,true);L.push(`🌪️ Fogo de supressão! ${t.n} tomou de raspão (-${d}). Todo mundo se escondeu.`)}else L.push('🌪️ Fogo de supressão! Os caras se jogaram no chão.');if(loud)somArma(s.weapon,4);SC('tiros',4);c.st.sh+=4}
  if(a==='flank'){c.flank=2;L.push('🏃 Correu pelo beco pra flanquear. Próximo ataque ignora cobertura e tem 50% de crítico, mas tu fica exposto.')}
- if(a==='unjam'){if(!c.jam)return;c.jam=false;L.push('🔧 Destravou a arma.');if(loud)sfx('reload')}
- if(a==='reload'){c.ammo=W.mag;c.jam=false;L.push(`🔄 Recarregou (${W.mag} balas).`);if(loud)sfx('reload')}
- if(a==='fury'){if(c.adr<100)return;c.adr=0;c.hits.fx='fury';alive().forEach(e=>{const d=Math.round(ri(W.d[0],W.d[1])*1.2+8);hitE(e,d,true);if(!e.boss)e.mor=Math.max(0,e.mor-20)});L.push('🔥 ADRENALINA! Tu foi pra cima de todo mundo!');if(loud)sfxShots(cat==='melee'?'melee':cat,W.auto?6:3)}
+ if(a==='unjam'){if(!c.jam)return;c.jam=false;L.push('🔧 Destravou a arma.');if(loud)SOM.seco(true)}
+ if(a==='reload'){c.ammo=W.mag;c.jam=false;L.push(`🔄 Recarregou (${W.mag} balas).`);if(loud&&sndOn())SOM.recarga(nomeArma(s.weapon))}
+ if(a==='fury'){if(c.adr<100)return;c.adr=0;c.hits.fx='fury';alive().forEach(e=>{const d=Math.round(ri(W.d[0],W.d[1])*1.2+8);hitE(e,d,true);if(!e.boss)e.mor=Math.max(0,e.mor-20)});L.push('🔥 ADRENALINA! Tu foi pra cima de todo mundo!');if(loud)somArma(s.weapon,W.auto?6:3)}
  if(a==='cover'){c.cover=true;c.aim=true;L.push('🧱 Se protegeu e mirou melhor.')}
  if(a==='gran'){if(!s.items.gran)return;s.items.gran--;c.hits.fx='boom';SC('gran');alive().forEach(e=>{hitE(e,ri(20,38),true);if(!e.boss)e.mor=Math.max(0,e.mor-25)});L.push('💣 Granada! Todo mundo tomou dano.');if(loud)sfx('boom')}
  if(a==='kit'){if(!s.items.kit)return;s.items.kit--;s.health=clamp(s.health+30);c.bleed=0;c.hits.heal=30;L.push('🩹 Usou kit médico (+30) e estancou o sangue.');if(loud)sfx('heal')}
@@ -2884,7 +2895,7 @@ function cAct(a){
  if(a==='focus'){if(!allyM().length||c.fcd>0)return;c.focus=1;c.fcd=2;L.push(`👉 Mandou a tropa toda em ${tgt().n}!`)}
  if(a==='flee'){const ch=.32+carFuga()+s.health/400-alive().length*.04;if(Math.random()<ch){c.log.unshift('🏃 Tu conseguiu fugir!');return endCombat('flee')}L.push('🏃 Tentou fugir e não deu.')}
  if(a==='auto'){c._q=true;const sh0=c.st.sh;for(let k=0;k<60&&combat;k++){const C=combat;cPrep(C);const W0=WEAP[s.weapon];if(C.jam)cAct('unjam');else if(s.health<35&&s.items.kit)cAct('kit');else if(C.adr>=100)cAct('fury');else if(W0.mag&&C.ammo<=0)cAct('reload');else if(C.cd===0&&(allyM().length||C.allyG||C.aff))cAct('call');else if(W0.auto&&alive().length>1&&C.ammo>=3)cAct('burst');else cAct('atk')}
-  c._q=false;sfxShots(cat==='melee'?'melee':cat,Math.min(8,Math.max(2,(c.st.sh-sh0))));if(combat===c){save();drawEvent()}return}
+  c._q=false;somArma(s.weapon,Math.min(8,Math.max(2,(c.st.sh-sh0))));if(combat===c){save();drawEvent()}return}
  // aliados
  const reps=c.rally?2:1;
  for(let r=0;r<reps;r++){
@@ -2892,11 +2903,11 @@ function cAct(a){
   if(c.allyG&&alive().length&&Math.random()<.7){const t=alive()[0],d=ri(8,15);hitE(t,d,false);L.push(`🤝 Aliado da ${GANGS[c.allyG].s} acertou ${t.n} (-${d})`)}
   if(c.aff&&alive().length&&Math.random()<.7){const t=alive()[0],d=ri(8,16);hitE(t,d,false);L.push(`🤝 Parceiro do ${c.aff} acertou ${t.n} (-${d})`)}
  }
- if(loud&&allyM().length)sfxShots('pistol',Math.min(3,allyM().length),.22,true);
+ if(loud)allyM().slice(0,3).forEach((m,k)=>somArma(m.w||5,1,.22+k*.11,.3,-.5+k*.25));
  c.rally=false;c.focus=0;if(c.cd>0&&a!=='call')c.cd--;if(c.fcd>0&&a!=='focus')c.fcd--;if(c.fury)c.fury--;if(c.flank>0&&a!=='flank')c.flank--;
  if(!alive().length){c.log=L.concat(c.log);return endCombat('win')}
  // inimigos
- const vr=VESTS[s.vest].r;let eS=0;
+ const vr=VESTS[s.vest].r;let eS=0;const eW=[];
  for(const e of alive()){
   const am=allyM(),tp=1/(1+am.length*.4+(c.allyG?.3:0)),T=ETY[e.ty]||ETY.normal;
   if(e.int==='rend'){e.hp=0;e.rend=1;e.out=1;SC('rendidos');L.push(`🏳️ ${e.n} largou a arma e se rendeu!`);if(loud)sfx('surr',.3);moraleHit(e,8);continue}
@@ -2904,7 +2915,7 @@ function cAct(a){
   if(e.int==='call'){e.called=1;const g=Object.keys(GANGS).find(x=>e.n.includes(GANGS[x].boss));const n=ri(1,2);for(let k=0;k<n;k++){const ne=g?gangSol(g):thug(3);ne.max=ne.hp;ne.ty='normal';ne.mor=ri(60,85);ne.int='atk';c.en.push(ne)}L.push(`📣 ${e.n} chamou reforço! Chegaram mais ${n}.`);e.int=nextInt(e);continue}
   if(e.int==='cover'){e.int=nextInt(e);continue}
   if(e.int==='reload'){e.int=nextInt(e);continue}
-  const dm=(e.int==='aim'?1.6:e.int==='rush'?1.25:1)*(T.dmg||1),ac=e.acc+(e.int==='aim'?.15:0)+(e.int==='rush'?-.05:0)-(c.supp?.25:0)+(c.flank?.1:0);eS++;
+  const dm=(e.int==='aim'?1.6:e.int==='rush'?1.25:1)*(T.dmg||1),ac=e.acc+(e.int==='aim'?.15:0)+(e.int==='rush'?-.05:0)-(c.supp?.25:0)+(c.flank?.1:0);eS++;eW.push(armaInimiga(e));
   if(Math.random()<tp){if(Math.random()<ac*(c.cover?.5:1)){const d=Math.round(ri(e.atk[0],e.atk[1])*dm*(1-vr)*1.6);s.health=clamp(s.health-d);c.hits.me+=d;SC('dmgT',d);c.adr=Math.min(100,c.adr+8);L.push(`🩸 ${e.n} te acertou (-${d})${e.int==='aim'?' 🎯':''}`);
     if(d>=16&&!c.bleed&&Math.random()<.3){c.bleed=3;L.push('🩸 Tu tá sangrando! Usa um kit.')}}else if(e.int==='aim')L.push(`😮‍💨 ${e.n} mirou e errou.`)}
   else if(am.length&&Math.random()<ac){const m=pick(am),d=Math.round(ri(e.atk[0],e.atk[1])*dm*(1-VESTS[m.v||0].r));m.hp=(m.hp??100)-d;L.push(`🩸 ${e.n} acertou ${m.n.split(' ')[0]} (-${d})`);
@@ -2912,7 +2923,7 @@ function cAct(a){
    if(m.hp<=0){c.allies=c.allies.filter(x=>x!==m.id);if(Math.random()<.4){if(m.w)s.arsenal.push(m.w);s.crew=s.crew.filter(x=>x!==m);if(m.biel)s.bielCrew=false;SC('crewDead');L.push(`⚰️ ${m.n} caiu na treta.`);log(`⚰️ ${m.n} morreu numa treta.`)}else{m.hp=5;m.loy=clamp(m.loy-8);L.push(`🤕 ${m.n} ficou ferido e saiu da treta.`)}}}
   e.int=nextInt(e);
  }
- if(loud&&eS)sfxShots('pistol',Math.min(4,eS),.38,true);
+ if(loud)eW.slice(0,4).forEach((w,k)=>somArma(w,1,.42+k*.13,.6,.35+k*.15));
  if(!alive().length&&s.health>0){c.log=L.concat(c.log).slice(0,9);return endCombat('win')}
  if(c.hits.me&&loud)sfx('hurt',.45);
  if(c.bleed>0){c.bleed--;s.health=clamp(s.health-3);c.hits.me+=3;L.push('🩸 Sangrando (-3)')}
@@ -5541,6 +5552,221 @@ function fichaDetCard(){const C=crimes();if(!C.length)return'';let mortes=0,feri
 {const _fc=fichaCrimCard;fichaCrimCard=function(){return _fc.apply(this,arguments)+fichaDetCard()}}
 
 
+
+
+// ===== v24: código penal de verdade e cadeia com rotina =====
+// Regras: src/game/penal.ts + data/codigo_penal.json; src/game/cadeia.ts + data/cadeia_rotina.json.
+for(const [k,T] of Object.entries(CRIMES_P)){CRT[k]=Object.assign(CRT[k]||{base:T.base},{n:T.n,e:T.e,pena:dosarP(k).definitiva,art:T.artigo})}
+const facs=()=>(s.fac=s.fac||[]);
+/** Reincidente: condenado antes e ainda dentro dos 5 anos depois de cumprir (art. 64, I). */
+function reincidenteP(){return facs().some(f=>f.st!=='cumprida'||s.month-(f.fim??s.month)<=60)}
+function procNum(){s.procSeq=(s.procSeq||ri(100000,900000))+ri(1,4000);return numeroProcesso(s.procSeq,2026+Math.floor(s.month/12))}
+const armaRestrita=wi=>{const W=WEAP[wi]||{};return(W.hv||0)>=2||/9mm|\.40|\.357|silenciador|Glock/i.test(W.n||'')};
+/** O que o juiz vê em cada crime da ficha. */
+function circDoCrime(c){const D=c.det||{},txt=`${D.situacao||''} ${c.nota||''}`;const idade=s.age-Math.floor((s.month-c.m)/12);
+ return{vezes:c.k||1,arma:D.arma?!/mão|faca|facão|taco|soco/i.test(D.arma):['hom','pol','roubo','extorsao'].includes(c.tp),covardia:/madrugada|emboscada|rendid|X9|cobrança|Cobrança/i.test(txt),execucao:(D.cab||0)>0,consequencias:(c.k||1)>=3,menor21:idade<21}}
+function tipoPenal(c){const C=circDoCrime(c);return c.tp==='hom'&&(C.covardia||C.execucao)?'hom_q':c.tp}
+// propina pra polícia é corrupção ativa (art. 333)
+{const _bp=raidEvent;raidEvent=function(){const r=_bp.apply(this,arguments);try{const ev=queue[queue.length-1];if(ev&&/Batida/.test(ev.title)&&ev.choices[0]){const f=ev.choices[0].fn;ev.choices[0].fn=()=>{f();addCrime('corrup',{ev:4,tw:0,nota:'propina na batida em casa'})}}}catch(e){}return r}}
+
+// ---------- prisão: audiência e sentença ----------
+{const _ar=arrest;arrest=function(mult,why){
+ if(s.prison)return _ar.apply(this,arguments);
+ const wi=s.weapon,inv=invCount(),sv=val(s.inv),hot=!!(carObj()&&carObj().hot),reinc=reincidenteP(),revoga=s.cond>s.month?s.cond-s.month:0;
+ const pend=crimes().filter(c=>c.st==='indiciado'||(c.st==='investigado'&&c.ev>=60));
+ const r=_ar.apply(this,arguments);if(!s.prison)return r;
+ queue=queue.filter(e=>e.title!=='⛓️ Você foi preso');
+ const acs=[],fl=o=>Object.assign(o,{flag:1});
+ // tráfico em flagrante absorve o tráfico que já tava sendo investigado (é o mesmo crime); privilégio só pra quem não vive do crime
+ if(inv>0){const tr=pend.filter(c=>c.tp==='trafico');tr.forEach(c=>c.st='julgado');acs.push(fl({tipo:'trafico',rotulo:`Tráfico de drogas (flagrante com ${inv} un.)`,circ:{privilegiado:!reinc&&!s.member&&!s.bonde&&sv<P(15000)&&!pend.some(c=>c.tp!=='trafico')}}));pend.splice(0,pend.length,...pend.filter(c=>c.tp!=='trafico'))}
+ if(wi>0)acs.push(fl({tipo:armaRestrita(wi)?'porte_r':'porte',rotulo:`Porte ilegal de arma (${WEAP[wi].n})`}));
+ if(hot)acs.push(fl({tipo:'recep',rotulo:'Receptação (carro roubado)'}));
+ if(/resist|troca de tiro/i.test(why||''))acs.push(fl({tipo:'resist',rotulo:'Resistência à prisão'}));
+ pend.forEach(c=>{const tp=tipoPenal(c);if(!CRIMES_P[tp])return;acs.push({tipo:tp,rotulo:CRIMES_P[tp].n+(c.vit&&c.vit.length?` (${c.vit.slice(0,3).join(', ')})`:''),circ:circDoCrime(c),cr:c.id,ev:c.ev})});
+ const p=s.prison;Object.assign(p,{acs,why,reinc,revoga,proc:procNum(),sent:0});
+ if(!acs.length&&!revoga){s.prison=null;s.arrests=Math.max(0,s.arrests-1);log('⚖️ Audiência de custódia: o juiz não viu crime e mandou soltar.');
+  showEvent({title:'⚖️ Audiência de custódia',face:myFace(),text:`Te levaram pro fórum em 24 horas. Sem flagrante de nada e sem processo contra ti, o juiz relaxou a prisão.<br><small>Processo nº ${p.proc}</small>`,choices:[{t:'😮‍💨 Ir embora'}]});return r}
+ showEvent(audienciaEv());return r}}
+function audienciaEv(){const p=s.prison;const vp=P(20000);
+ return{title:'⚖️ Audiência de instrução e julgamento',face:myFace(),text:`<small>Processo nº <b>${p.proc}</b></small><div class="ficha">${p.acs.map(a=>`<div><span>${CRIMES_P[a.tipo].e} ${esc(a.rotulo)}</span><b>${a.flag?'flagrante':'inquérito'}</b></div>`).join('')}${p.revoga?`<div class="mod">⚠️ Tava cumprindo pena em liberdade: o benefício é revogado e volta ${anosEMeses(p.revoga)} de pena (art. 86).</div>`:''}</div><small>Tu esperou preso (preventiva) e esse tempo conta na pena (detração, art. 42). ${p.reinc?'<b>Tu é reincidente</b>: +1/6 e regime mais duro.':facs().length?'Tu tem antecedentes.':'Tu é réu primário.'} Como tu se defende?</small>`,
+ choices:[{t:'🤐 Ficar calado (direito de não produzir prova contra si)',fn:()=>julgarP('calado')},
+  {t:'🗣️ Confessar tudo (−1/6 em cada pena, mas não tem como absolver)',fn:()=>julgarP('confessa')},
+  {t:s.lawyer?'👔 Deixar o advogado trabalhar (chance de absolvição)':`👔 Contratar advogado agora (${fmt(vp)})`,disabled:!s.lawyer&&avail()<vp,fn:()=>{if(!s.lawyer)payAny(vp);julgarP('advogado')}}]}}
+function sentencaHtml(S,abs,extra){return`<div class="sent">${S.itens.map(i=>`<details class="crd"><summary>${CRIMES_P[i.tipo].e} <b>${esc(i.rotulo)}</b> · ${anosEMeses(i.total)}</summary><div class="crdb"><div>📜 ${i.artigo}</div>${i.passos.map(x=>`<div class="vit">${['','1ª','2ª','3ª'][x.fase]} fase: ${x.t} <b>${x.t[0]==='P'?'':x.meses<0?'−':'+'}${anosEMeses(Math.abs(x.meses))}</b></div>`).join('')}${i.vezes>1?`<div class="vit">× ${i.vezes} vítimas (concurso material, art. 69)</div>`:''}<div>➡️ Pena definitiva: <b>${anosEMeses(i.total)}</b></div></div></details>`).join('')}
+ ${abs.length?`<div class="ficha">${abs.map(a=>`<div><span>✅ Absolvido: ${esc(a.rotulo)}</span><b>falta de provas</b></div>`).join('')}</div>`:''}
+ <div class="ficha"><div><span>Total (somando os crimes)</span><b>${anosEMeses(S.total)}</b></div>${S.total>S.cumprir?`<div class="mod">Limite de cumprimento: 40 anos (art. 75)</div>`:''}${extra||''}<div><span>Regime inicial</span><b>${S.alternativa?'pena alternativa':S.regime}</b></div>${S.alternativa?'':`<div><span>Progressão (${Math.round(S.fracaoProgressao*100)}% da pena, LEP art. 112)</span><b>${anosEMeses(S.mesesProgressao)}</b></div><div><span>Livramento condicional</span><b>${S.mesesLivramento==null?'sem direito':anosEMeses(S.mesesLivramento)}</b></div>`}</div></div>`}
+function julgarP(modo){const p=s.prison;if(!p||!p.acs||p.sent)return;p.sent=1;
+ const adv=modo==='advogado',abs=[],cond=[],relA=(s.npcs.adv&&s.npcs.adv.rel)||0;
+ p.acs.forEach(a=>{let ch=a.flag?.04:.1+Math.max(0,100-(a.ev||100))/200;if(adv)ch+=a.flag?.12:.3;ch+=relA/600;if(modo==='confessa')ch=0;(Math.random()<ch?abs:cond).push(a)});
+ cond.forEach(a=>{a.circ=Object.assign({},a.circ,{confessou:modo==='confessa',antecedentes:facs().length>0,menor21:a.circ&&a.circ.menor21!=null?a.circ.menor21:s.age<21})});
+ abs.forEach(a=>{const c=a.cr&&crimes().find(x=>x.id===a.cr);if(c)c.st='absolvido'});cond.forEach(a=>{const c=a.cr&&crimes().find(x=>x.id===a.cr);if(c)c.st='julgado'});
+ if(!cond.length&&!p.revoga){s.prison=null;log('✅ Absolvido de todas as acusações.');showEvent({title:'✅ Absolvido!',face:myFace(),text:`O juiz não achou prova suficiente. Tu saiu pela porta da frente do fórum.<div class="ficha">${abs.map(a=>`<div><span>${esc(a.rotulo)}</span><b>absolvido</b></div>`).join('')}</div>`,choices:[{t:'🙌 Liberdade'}]});save();render();return}
+ const S=sentenciarP(cond,{reincidente:p.reinc,comando:!!s.bonde||(!!s.member&&s.rank>=5)});
+ const pior=cond.slice().sort((a,b)=>CRIMES_P[b.tipo].max_anos-CRIMES_P[a.tipo].max_anos)[0];const vara=pior?VARAS_P[CRIMES_P[pior.tipo].vara]:VARAS_P.execucao;
+ const cumprir=Math.min(480,S.cumprir+(p.revoga||0)),extra=p.revoga?`<div><span>+ pena anterior revogada</span><b>${anosEMeses(p.revoga)}</b></div>`:'';
+ const F={proc:p.proc,vara,m:s.month,itens:S.itens.map(i=>({r:i.rotulo,art:i.artigo,meses:i.total,e:CRIMES_P[i.tipo].e})),total:S.total,regime:S.alternativa?'alternativa':S.regime,st:'em execução',abs:abs.map(a=>a.rotulo)};
+ if(cond.length)facs().unshift(F);SC('condenacoes');
+ const solto=(S.alternativa||S.regime==='aberto')&&!p.revoga;
+ if(solto){s.prison=null;s.cond=s.month+cumprir;F.st=S.alternativa?'prestando serviços':'regime aberto';F.fim=s.month+cumprir;
+  log(`⚖️ Condenado a ${anosEMeses(S.total)}, ${S.alternativa?'trocados por prestação de serviços à comunidade':'em regime aberto'}. Não pode rodar de novo até ${MESES[s.cond%12]}/${2026+Math.floor(s.cond/12)}.`);
+  showEvent({title:'🔨 Sentença: pena em liberdade',face:myFace(),text:`<small>${vara} · Processo nº ${p.proc}</small>${sentencaHtml(S,abs,extra)}<small>${S.alternativa?'Pena de até 4 anos, sem violência e réu não reincidente: o juiz trocou a prisão por <b>prestação de serviços à comunidade</b> e multa (art. 44).':'No regime aberto tu trabalha de dia e dorme em casa, com recolhimento à noite.'} Se cometer outro crime nesse tempo, o benefício cai e tu vai preso.</small>`,choices:[{t:'😮‍💨 Sair do fórum'}]});save();render();return}
+ Object.assign(p,{left:cumprir,total:cumprir,regime:S.regime==='aberto'?'semiaberto':S.regime,fracProg:S.fracaoProgressao,fracLiv:S.livramento,db:p.m,penaNaDb:cumprir,fac:p.proc,vara,ficha:S.itens.map(i=>[`⚖️ ${i.rotulo}`,i.total]),mods:[]});
+ completarCadeia(p,s.month);p.turnos=REGRAS_C.turnos_mes;
+ log(`🔨 Condenado: ${anosEMeses(cumprir)} em regime ${p.regime} (${p.place}).`);feed(`🔨 ${s.name} é condenado a ${anosEMeses(cumprir)}.`);
+ showEvent({title:'🔨 Sentença',face:myFace(),text:`<small>${vara} · Processo nº ${p.proc}</small>${sentencaHtml(S,abs,extra)}<small>Vai cumprir no <b>${p.place}</b>. Trabalho, estudo e leitura diminuem a pena (remição). Falta grave atrasa tudo.</small>`,choices:[{t:'😔 Encarar'},{t:'⚖️ Apelar (advogado)',fn:()=>apelarP()}]});save();render()}
+function apelarP(){const p=s.prison;if(!p)return;const v=P(15000);if(avail()<v){log('⚖️ Sem grana pro advogado apelar. Ficou com a Defensoria.');return}payAny(v);
+ if(Math.random()<.3+((s.npcs.adv&&s.npcs.adv.rel)||0)/300){const cut=Math.ceil(p.left*.25);p.left=Math.max(1,p.left-cut);p.penaNaDb=p.left;log(`⚖️ O Tribunal de Justiça diminuiu a pena na apelação: −${anosEMeses(cut)}.`)}else log('⚖️ O Tribunal manteve a sentença.')}
+// soltura: a condenação fica cumprida (ou segue em liberdade)
+{const _rl=release;release=function(){const p=s.prison;const r=_rl.apply(this,arguments);try{const F=p&&facs().find(f=>f.proc===p.fac);if(F&&F.st==='em execução'){if(s.cond>s.month){F.st='livramento / aberto';F.fim=s.cond}else{F.st='cumprida';F.fim=s.month}}}catch(e){}return r}}
+
+// ---------- folha de antecedentes ----------
+function facCard(){const F=facs(),st=reincidenteP()?'🔁 Reincidente':F.length?'⚠️ Tem antecedentes':'✅ Réu primário';
+ const rg=s.rgN||(s.rgN=`${ri(1,9)}.${ri(100,999)}.${ri(100,999)} SDS/PE`);
+ return`<div class="card fcrim"><h3>📇 FOLHA DE ANTECEDENTES CRIMINAIS</h3><div class="ficha"><div><span>Nome</span><b>${esc(s.name)} ${esc(s.sn||'')}</b></div><div><span>RG</span><b>${rg}</b></div><div><span>Situação</span><b>${st}</b></div><div><span>Prisões</span><b>${s.arrests}</b></div><div><span>Condenações</span><b>${F.length}</b></div>${s.cond>s.month?`<div class="mod">⚖️ Cumprindo pena em liberdade até ${MESES[s.cond%12]}/${2026+Math.floor(s.cond/12)}: outro crime revoga o benefício.</div>`:''}${s.wanted>s.month?'<div class="mod">🚨 Mandado de prisão em aberto no Banco Nacional de Mandados.</div>':''}</div>
+ ${F.map(f=>`<details class="crd"><summary>🔨 Processo ${f.proc} · ${anosEMeses(f.total)} · ${f.st}</summary><div class="crdb"><div>🏛️ ${f.vara}</div><div>📅 Sentença em ${mesAno2(f.m)}${f.fim?` · fim ${mesAno2(f.fim)}`:''}</div>${f.itens.map(i=>`<div class="vit">${i.e} ${esc(i.r)} — ${anosEMeses(i.meses)}<br><small>${i.art}</small></div>`).join('')}${(f.abs||[]).map(a=>`<div class="vit">✅ Absolvido: ${esc(a)}</div>`).join('')}<div>⚖️ Regime: <b>${f.regime}</b></div></div></details>`).join('')||'<small>Nenhuma condenação.</small>'}
+ <small>Reincidência vale por 5 anos depois de cumprir a pena (art. 64). Antecedente pesa na pena-base pra sempre.</small></div>`}
+{const _fc2=fichaCrimCard;fichaCrimCard=function(){return facCard()+_fc2.apply(this,arguments)}}
+{const _cd=crimeDet;crimeDet=function(c){const h=_cd.apply(this,arguments);try{const tp=tipoPenal(c),T=CRIMES_P[tp];if(!T)return h;c.ip=c.ip||`${ri(100,9999)}/${2026+Math.floor(c.m/12)}`;const d=dosarP(tp,circDoCrime(c));
+ return h.replace('<div class="crdb">',`<div class="crdb"><div>📜 <b>Tipificação:</b> ${T.n} — ${T.artigo}${T.hediondo?' · <b>hediondo</b>':''}</div><div>🗂️ <b>Inquérito policial</b> nº ${c.ip} · ${T.vara==='juri'?'Delegacia de Homicídios':'Delegacia de Repressão ao Crime Organizado'}</div><div>⚖️ <b>Pena se condenado hoje:</b> ${anosEMeses(d.total)} (${T.min_anos} a ${T.max_anos} anos${T.por_vitima&&(c.k||1)>1?' por vítima':''})</div>`)}catch(e){return h}}}
+
+// ---------- cadeia com rotina ----------
+const ctxCadeia=()=>({familia:s.fam.some(f=>!f.dead&&f.rel>=40),parceira:!!s.partner,medio:!!s.edu.medio,grana:s.cash});
+/** Aplica no jogo o que a cadeia devolveu (dinheiro, saúde, família, facção...). */
+function fxCadeia(r){const p=s.prison;if(!p)return;const f=r.fx||{};
+ if(f.grana){const v=P(Math.abs(f.grana));if(f.grana>0)s.cash+=v;else if(s.cash>=v)s.cash-=v;else{p.divida=(p.divida||0)+Math.round((v-s.cash)/(s.infl||1));s.cash=0}}
+ if(f.saude)s.health=clamp(s.health+f.saude);if(f.humor)s.happy=clamp(s.happy+f.humor);
+ if(f.fam)s.fam.forEach(x=>{if(!x.dead)x.rel=clamp(x.rel+f.fam)});if(f.parceira&&s.partner)s.partner.rel=clamp(s.partner.rel+f.parceira);
+ if(f.facc&&p.side)s.gangRel[p.side]=clamp(s.gangRel[p.side]+f.facc,-100);if(f.x9)s.x9=true;
+ if(f.transfere){p.place=pick(PRISONS.filter(x=>x!==p.place));log(`🚌 Transferido pro ${p.place}.`)}
+ if(f.certificado)s.certs=(s.certs||0)+f.certificado;
+ if(f.eja&&!s.edu.medio){s.edu.ejaP=(s.edu.ejaP||0)+1;if(s.edu.ejaP>=6){s.edu.medio=true;log('🎓 Concluiu o ensino médio estudando na cadeia!')}}
+ if(f.medio&&!s.edu.medio){s.edu.medio=true;log('🎓 Passou no ENCCEJA: ensino médio concluído!')}
+ if(r.msg)log(`⛓️ ${r.msg}`);if(r.caiu)log(`📉 Remição: −${r.caiu} ${r.caiu>1?'meses':'mês'} de pena.`);
+ if(r.falta)log(`🚨 FALTA GRAVE: comportamento despencou${r.falta.perdeuMeses?`, perdeu ${r.falta.perdeuMeses} ${r.falta.perdeuMeses>1?'meses':'mês'} de remição`:''}, a contagem pra progressão recomeçou${r.falta.regrediu?' e tu voltou pro fechado':''}.`);
+ if(r.luta){const L=r.luta,mk=()=>({f:mkFace('pr'+Math.random(),{g:'m',acc:['stripes'],brow:1,mo:2}),n:L.n,hp:L.hp,atk:L.atk,acc:L.acc});
+  startCombat({title:`👊 ${L.n} no pátio`,allies:false,enemies:L.dois?[mk(),mk()]:[mk()],intro:'Roda formada no pátio. Os agentes demoram a chegar.',onWin:()=>{const o={fx:{},msg:''};aplicarC(p,L.venc,o);fxCadeia(o)},onLose:()=>{const o={fx:{},msg:''};aplicarC(p,L.perd,o);fxCadeia(o)}});drawEvent()}
+ if(r.fuga!=null){if(Math.random()<r.fuga){s.prison=null;s.wanted=s.month+12;s.heat=90;log('🕳️ FUGIU DA CADEIA! Agora é foragido.');feed(`🕳️ Fuga em massa do ${p.place}.`);showEvent({title:'🕳️ Você fugiu!',face:myFace(),text:'Tá livre, mas foragido. Fugir sem violência não é crime, mas é falta grave: se te pegarem, volta pro fechado sem remição.',choices:[{t:'🏃 Sumir no mundo'}]})}else{s.health=clamp(s.health-20);const o=faltaGraveC(p,'tentativa de fuga');p.left+=6;log(`🚨 A fuga deu errado. Falta grave${o.perdeuMeses?` e perdeu ${o.perdeuMeses} meses de remição`:''}.`)}}}
+function cadeiaAt(id){const p=s.prison;if(!p)return;completarCadeia(p,s.month);const r=fazerAtividade(p,id,ctxCadeia(),Math.random,s.health);if(r.erro)return toast(r.erro);fxCadeia(r);if(!combat){save();render()}}
+function cadeiaEvento(){const p=s.prison;if(!p)return;completarCadeia(p,s.month);const E=sortearEvento(p,ctxCadeia(),Math.random,p.ultEv);if(!E)return;p.ultEv=E.id;
+ showEvent({title:E.t,text:E.txt,choices:E.op.map(o=>({t:o.t+(o.custo?` (${fmt(P(o.custo))})`:''),lethal:!!o.luta,disabled:!cabeC(p,o.precisa,ctxCadeia())||(o.custo&&s.cash<P(o.custo))||(o.pagar_divida&&avail()<P(p.divida||0)),fn:()=>fxCadeia(resolverC(p,o,Math.random,s.health))}))})}
+prisonEvent=cadeiaEvento;
+{const _pmC=prisonMonth;prisonMonth=function(quiet){const p=s.prison;if(p)completarCadeia(p,s.month);const q0=queue.length;const r=_pmC.apply(this,arguments);
+ try{const p2=s.prison;if(p2&&p2===p){virarMesC(p2,s.month);if(!quiet&&queue.length===q0&&Math.random()<.65)cadeiaEvento();
+  if(podeProgredirC(p2)&&!p2.avisoProg){p2.avisoProg=1;log('📣 Tu já pode pedir progressão de regime. Vai em "Pedir ao juiz".')}}}catch(e){console.error(e)}
+ if(!quiet){save();render()}return r}}
+{const _pa2=prisonAct;prisonAct=function(a){if(a==='cumprir'&&s.prison){let g=0;while(s.prison&&s.alive&&g++<480){const p=s.prison;completarCadeia(p,s.month);['oficina','escola','leitura','externo'].forEach(id=>{if((p.turnos||0)>0){const r=fazerAtividade(p,id,ctxCadeia(),Math.random,s.health);if(!r.erro&&r.fx){const f=r.fx;if(f.grana>0)s.cash+=P(f.grana);if(f.eja)fxCadeia({fx:{eja:1}})}}});
+  if(podeProgredirC(p)&&p.regime==='fechado'&&Math.random()<.8)progredirC(p);else if(podeLivramentoC(p)||(p.regime==='semiaberto'&&podeProgredirC(p))){s.cond=s.month+p.left;log(`🔓 Saiu em ${p.regime==='semiaberto'?'regime aberto':'livramento condicional'}. Termina a pena em liberdade.`);release();break}
+  prisonMonth(true)}save();render();return}return _pa2.apply(this,arguments)}}
+/** Pedido ao juiz da execução: progressão ou livramento. */
+function cadeiaPede(o){const p=s.prison;if(!p)return;completarCadeia(p,s.month);
+ if(o==='prog'){if(!podeProgredirC(p))return toast('Ainda não dá: falta tempo ou comportamento bom');if((p.negado||-1)>p.m)return toast('O juiz negou há pouco. Espera uns meses.');const ch=.55+(p.comport-70)/60+(p.certificados||0)*.03-(p.faltas||[]).length*.05;
+  showEvent({title:'🧠 Exame criminológico',text:`Desde 2024 (Lei 14.843) a progressão depende de exame criminológico: psicólogo e assistente social conversam contigo e mandam um laudo pro juiz. Chance: ~${Math.round(Math.min(.95,ch)*100)}%.`,choices:[{t:'🗣️ Ser sincero',fn:()=>{if(Math.random()<Math.min(.95,ch)){const n=progredirC(p);if(n==='aberto'){s.cond=s.month+p.left;log('🔓 Progrediu pro regime aberto. Cumpre o resto em casa, com recolhimento à noite.');release()}else{log('🔓 PROGREDIU PRO SEMIABERTO! Agora tem trabalho externo e saída pra estudar.');promoAnim({e:'🔓',n:'SEMIABERTO'})}}else{p.negado=p.m+4;log('📄 O laudo saiu desfavorável. O juiz negou; dá pra pedir de novo em 4 meses.')}save();render()}},{t:'Agora não'}]});return}
+ if(o==='liv'){if(!podeLivramentoC(p))return toast('Ainda não dá livramento');if(Math.random()<.8){s.cond=s.month+p.left;log(`🕊️ LIVRAMENTO CONDICIONAL! Termina os ${anosEMeses(p.left)} de pena em liberdade, com condições.`);release()}else log('🕊️ O juiz negou o livramento por enquanto.');save();render()}}
+function tabCadeiaNova(){const p=s.prison;completarCadeia(p,s.month);const cb=classeComportamento(p.comport),cm=p.m+(p.remMeses||0),pena=cm+p.left;
+ const fp=faltaPraProgredirC(p),fl=faltaPraLivramentoC(p),ctx=ctxCadeia(),ats=atividadesC(p,ctx);
+ let h=`<div class="card prison"><div class="nrow">${face(myFace(),64)}<div class="nb"><b style="font-size:17px">⛓️ ${p.place}</b><small>${p.pav} · Detento nº ${p.num}${p.fac?` · Proc. ${p.fac}`:''}</small><small>Regime <b>${p.regime}</b> · Comportamento <b style="color:${cb==='bom'?'#3ddc84':cb==='mau'?'#ff4d5e':'#ffb84d'}">${cb}</b> (${Math.round(p.comport)}) · Respeito ${Math.round(p.prep)}${p.side?` · 🏴 ${GANGS[p.side].s}`:''}${p.irmao?' · ⛪ irmão':''}</small></div></div>
+ <div class="prog"><i style="width:${Math.min(100,cm/Math.max(1,pena)*100)}%"></i></div><small>Cumpriu <b>${anosEMeses(p.m)}</b> + ${anosEMeses(p.remMeses||0)} remidos (+${p.remDias||0} dias) · falta <b>${anosEMeses(p.left)}</b></small>
+ <div class="ficha"><div><span>🔓 Progressão ${p.regime==='fechado'?'pro semiaberto':'pro aberto'}</span><b>${fp?`em ${anosEMeses(fp)}`:cb==='bom'?'✅ já pode':'precisa comportamento bom'}</b></div><div><span>🕊️ Livramento condicional</span><b>${fl==null?'sem direito':fl?`em ${anosEMeses(fl)}`:'✅ já pode'}</b></div>${p.divida?`<div class="mod">💸 Tu deve ${fmt(P(p.divida))} no pavilhão (10% de juros por mês).</div>`:''}${(p.faltas||[]).slice(0,2).map(f=>`<div class="mod">🚨 Falta grave: ${esc(f.t)} (há ${p.m-f.m} meses)</div>`).join('')}</div>
+ <div class="btns" style="margin-top:6px">${B('🔓 Pedir progressão',"cadeiaPede('prog')",!podeProgredirC(p))}${B('🕊️ Pedir livramento',"cadeiaPede('liv')",!podeLivramentoC(p),'alt')}</div></div>`;
+ h+=`<div class="card"><h3>🕐 ESSE MÊS · ${'●'.repeat(p.turnos||0)}${'○'.repeat(Math.max(0,REGRAS_C.turnos_mes-(p.turnos||0)))} ${p.turnos||0} turno(s)</h3><div class="grid-acts">${ats.map(a=>{const feita=(p.feitas||[]).includes(a.id),dis=feita||!(p.turnos>0);return`<button class="alt tile ${feita?'done':''}" ${dis?'disabled':''} onclick="cadeiaAt('${a.id}')"><span>${a.e}</span><b>${a.n}</b><small>${a.d}</small></button>`}).join('')}</div>
+ <small>Remição: 3 dias trabalhados = 1 de pena (LEP art. 126); leitura vale 4 dias por livro (até 12 por ano, ${p.livros||0} esse ano).</small>
+ <div class="row" style="margin-top:12px">${B('⏭️ Passar o mês',"prisonAct('passar')")}${B('⏩ Cumprir o resto',"prisonAct('cumprir')",0,'alt')}</div></div>`;
+ h+=`<div class="card"><h3>🔓 OUTRAS SAÍDAS</h3>${A('⚖️ Habeas corpus',`${fmt(P(25000))} · 1x a cada 3 meses`,B('Tentar',"prisonOut('hc')",(p.hcM||-9)>p.m-3||avail()<P(25000),'alt'))}${A('📱 Celular na cela',p.cel?'✅ Bocas rendem quase normal · risco na revista':`${fmt(P(2500))} · é falta grave se acharem`,p.cel?'':B('Arrumar',"prisonOut('cel')",avail()<P(2500),'alt'))}${A('🛏️ Regalias',p.vip?`✅ ${fmt(P(3000))}/mês`:`${fmt(P(3000))}/mês · +saúde, +humor`,B(p.vip?'Cortar':'Pagar',"prisonOut('vip')",0,'alt'))}${A('🐀 Delação premiada','-60% de pena, mas vira X9',B('Ver',"prisonOut('delacao')",s.x9,'alt'))}${A('🔑 Comprar a fuga',`${fmt(P(100000))} · 55% · foragido`,B('Ver',"prisonOut('fuga')",avail()<P(100000),'red'))}</div>`;
+ if(!p.side&&!p.irmao)h+=`<div class="card"><h3>🏴 FACÇÃO NA CADEIA</h3><small>Fechar com uma facção dá proteção e libera os corres lá dentro, mas as outras ficam de olho.</small><div class="btns">${liveGangs().map(g=>B(`${GANGS[g].s} · ${GANGS[g].boss}`,`prisonSide('${g}')`,0,'alt')).join('')}</div></div>`;
+ if(s.bocas.length)h+=`<div class="card"><h3>🏪 SUAS BOCAS LÁ FORA</h3>${s.bocas.map(b=>A(`🏪 ${PLACES[b.i].n}`,`📦 ${cnt(b.stock)} un. · último mês ${fmt(b.last.net||0)}`)).join('')}<small>A equipe segue vendendo, mas mais devagar.</small></div>`;
+ h+=`<div class="card log"><h3>📰 ÚLTIMAS</h3>${s.log.slice(0,8).map(l=>`<div>${l.t}</div>`).join('')}</div>`;return h}
+tabCadeia=tabCadeiaNova;
+if(typeof window!=='undefined')Object.assign(window,{cadeiaAt,cadeiaPede,julgarP,apelarP});
+// só no servidor de desenvolvimento: atalhos pra testar sem jogar meses
+if(typeof window!=='undefined'&&import.meta.env&&import.meta.env.DEV)window.__dev={arrest:(...a)=>arrest(...a),addCrime:(...a)=>addCrime(...a),prisonMonth:()=>prisonMonth(),startCombat:o=>startCombat(o),render:()=>render(),drawEvent:()=>drawEvent(),get queue(){return queue}};
+
+
+// ===== v24: PvE — guerra por quarteirão, bonde escalado e ação com plano =====
+// Regras: src/game/guerra.ts + data/guerra_territorio.json.
+const atacante=()=>s.bonde?'EU':s.member||null;
+/** Os quarteirões do bairro i (cria na primeira vez; acompanha quando o bairro troca de dono por fora). */
+function qsDe(i){s.guerra=s.guerra||{};s.guerraT=s.guerraT||{};const g=s.terr[i],pow=g&&GANGS[g]?GANGS[g].pow||50:50;
+ if(!s.guerra[i]){s.guerra[i]=criarQuarteiroes(i,PLACES[i].dg,g||null,pow);s.guerraT[i]=g||null}
+ if((s.guerraT[i]??null)!==(g||null)){const qs=s.guerra[i];if(donoDoBairroG(qs,s.guerraT[i]??null)!==(g||null))qs.forEach(q=>{q.dono=g||null;q.def=defesaInicialG(PLACES[i].dg,pow,g||null)});s.guerraT[i]=g||null}
+ return s.guerra[i]}
+const donoNome=d=>d==='EU'?s.bonde.n:d?GANGS[d].s:'ninguém';
+/** Depois de tomar ou perder um quarteirão: vê se o bairro mudou de mão. */
+function conferirBairro(i){const qs=qsDe(i),antes=s.terr[i]||null,novo=donoDoBairroG(qs,antes);if(novo===antes)return;
+ s.terr[i]=novo;s.guerraT[i]=novo;s.city.wars=s.city.wars.filter(w=>w.i!==i);bocaHostile(i);
+ if(novo===atacante()){promoAnim({e:'👑',n:`${PLACES[i].n.toUpperCase()} É NOSSO`});gainRep(10);if(novo!=='EU'){s.fxp=(s.fxp||0)+30;checkPromo()}log(`👑 Com ${qs.filter(q=>q.dono===novo).length} de ${qs.length} quarteirões, ${PLACES[i].n} agora é ${novo==='EU'?'do '+s.bonde.n:'da '+GANGS[novo].n}.`);feed(`👑 ${donoNome(novo)} toma ${PLACES[i].n}${antes&&antes!=='EU'?` da ${GANGS[antes].n}`:''}.`)}
+ else{log(`🏳️ ${PLACES[i].n} passou pra ${donoNome(novo)}.`);feed(`🏴 ${donoNome(novo)} toma ${PLACES[i].n}.`)}}
+function guerraHtml(i){const qs=qsDe(i),A0=atacante(),here=i===s.place,dono=s.terr[i]||null,meus=A0?qs.filter(q=>q.dono===A0).length:0;
+ let h=`<h3 class="sh3">🗺️ QUARTEIRÕES · ${qs.length}</h3><div class="qbar">${qs.map(q=>`<i style="background:${gCol(q.dono)}" title="${esc(q.n)}"></i>`).join('')}</div>
+ <small>Quem tem mais quarteirões manda no bairro. ${A0?`Tu tem <b>${meus}</b>; precisa de <b>${Math.floor(qs.length/2)+1}</b> pra tomar ${PLACES[i].n}.`:'Pra entrar na guerra precisa ter bonde ou ser de facção.'}</small>`;
+ h+=qs.map((q,k)=>{const F=FORTS_G[q.fort]||FORTS_G[0],meu=q.dono===A0&&A0;const pode=A0&&!meu&&here&&!(q.dono&&q.dono!=='EU'&&(s.ally[q.dono]||q.dono===s.member));
+  return`<div class="qrow" style="--c:${gCol(q.dono)}"><div class="nb"><b>${esc(q.n)}</b><small>${q.dono?gangTag(q.dono):'<span class="gtag">neutro</span>'} · 💂 ${q.def}${F.e?` · ${F.e} ${F.n}`:''}</small></div><div class="btns">${pode?B('⚔️ Atacar',`guerraPlano(${i},${k})`,0,'red'):''}${meu?B(q.fort<3?`${FORTS_G[q.fort+1].e} ${fmt(P(FORTS_G[q.fort+1].custo))}`:'🛡️ máx.',`guerraFort(${i},${k})`,q.fort>=3||avail()<P((FORTS_G[q.fort+1]||{}).custo||0),'alt')+B(`💂+1 ${fmt(P(2000))}`,`guerraReforco(${i},${k})`,q.def>=8||avail()<P(2000),'alt'):''}</div></div>`}).join('');
+ if(A0&&!here)h+='<small>Vá até o bairro pra atacar.</small>';
+ if(meus&&A0==='EU'&&dono!=='EU')h+=`<small>💰 Teus quarteirões aqui rendem ${fmt(P(rendaDoMesG(qs,'EU',PLACES[i].dg)))}/mês.</small>`;
+ return h}
+// tela de plano: escolhe a abordagem
+let _gp=null;
+function guerraPlano(i,k){if(i!==s.place)return toast('Vá até o bairro');const q=qsDe(i)[k];if(!q)return;_gp={i,k};openSheet(planoSheet)}
+function planoSheet(){if(!_gp)return'';const{i,k}=_gp,q=qsDe(i)[k];if(!q)return'';const rel=q.dono&&q.dono!=='EU'?s.gangRel[q.dono]||0:0;
+ return`<div class="sh-hero" style="--hc:${gCol(q.dono)}88">${q.dono&&q.dono!=='EU'?face(bossFaceG(q.dono),58):'<div style="font-size:42px">🏘️</div>'}<div><b>${esc(q.n)}</b><small>${PLACES[i].n} · ${q.dono?gangTag(q.dono):'neutro'} · 💂 ${q.def} na contenção${q.fort?` · ${FORTS_G[q.fort].e} ${FORTS_G[q.fort].n}`:''}</small></div></div>
+ <h3 class="sh3">🧠 QUAL É O PLANO?</h3>${ABORD_G.map(a=>{const c=P(custoDaAbordagemG(q,a)),fal=a.precisa_carro&&!car(),est=a.luta?Math.max(1,Math.round(q.def*(a.inimigos||1))+(FORTS_G[q.fort].extra||0)):0;
+  const info=a.id==='moral'?`chance ~${Math.round(chanceNaMoralG(q,a,s.rep,rel)*100)}% · se der errado é cilada`:a.luta?`~${est} inimigo${est>1?'s':''}${a.acc?` · eles miram ${a.acc<0?'pior':'melhor'}`:''}${a.detectar?` · ${Math.round(a.detectar*100)}% de descobrirem`:''}${a.policia?` · ${Math.round(a.policia*100)}% de PM`:''}`:`derruba ${a.dano_def} da defesa · não toma`;
+  return`<div class="plano"><div><b>${a.e} ${a.n}</b><small>${a.d}</small><small>${info} · 🔥 +${a.oleo} óleo · ⭐ +${a.rep}${c?` · 💵 ${fmt(c)}`:''}</small></div>${B(fal?'precisa de carro':'Escolher',`guerraAbord('${a.id}')`,fal||avail()<c,a.luta?'red':'')}</div>`}).join('')}`}
+function guerraAbord(id){if(!_gp)return;const{i,k}=_gp,q=qsDe(i)[k],a=ABORD_G.find(x=>x.id===id);if(!q||!a)return;const c=P(custoDaAbordagemG(q,a));if(avail()<c)return toast(liso());
+ if(a.luta){_gp.ab=id;_gp.sel=_gp.sel||s.crew.filter(m=>podeIrG(m)&&m.loc==='escolta').slice(0,vagasDoBondeG(!!(s.bups&&s.bups.qg))).map(m=>m.id);openSheet(bondeSheet);return}
+ payAny(c);sheetFn=null;s.heat=clamp(s.heat+a.oleo);const A0=atacante();
+ if(a.id==='moral'){const rel=q.dono&&q.dono!=='EU'?s.gangRel[q.dono]||0:0;if(Math.random()<chanceNaMoralG(q,a,s.rep,rel)){const d0=q.dono;tomarG(q,A0,1+Math.min(3,escolta().length));gainRep(a.rep);if(d0&&d0!=='EU')s.gangRel[d0]=clamp(s.gangRel[d0]-5,-100);log(`🤝 Desenrolou na moral: ${q.n} agora é ${A0==='EU'?'teu':'da '+GANGS[A0].s}. Sem um tiro.`);conferirBairro(i)}
+  else{log(`🪤 O desenrolo era cilada! Os caras da ${donoNome(q.dono)} tavam esperando.`);const g=q.dono&&q.dono!=='EU'?q.dono:null;startCombat({title:`🪤 Cilada no desenrolo (${q.n})`,lethal:1,enemies:Array.from({length:Math.max(1,q.def)},()=>g?gangSol(g):thug(PLACES[i].dg)),intro:'Tu chegou pra conversar e os caras já tavam com a arma na mão.',onWin:()=>{tomarG(q,A0,1+allyM().length);gainRep(a.rep+3);log(`👊 Virou o jogo na cilada e tomou ${q.n}.`);conferirBairro(i)}})}}
+ if(a.id==='carro'){const d=a.dano_def||2;q.def=Math.max(0,q.def-d);gainRep(a.rep);if(q.dono&&q.dono!=='EU')s.gangRel[q.dono]=clamp(s.gangRel[q.dono]-15,-100);somArma(s.weapon||5,6,0,0);somArma(5,3,.6,.6,.4);
+  let ex='';if(Math.random()<(a.risco_baixa||0)){const m=pick(s.crew.filter(podeIrG));if(m){m.hp=Math.max(5,(m.hp??100)-ri(30,55));ex=` ${m.n.split(' ')[0]} tomou um tiro na volta.`}}
+  log(`🚗 Bonde de carro em ${q.n}: a contenção perdeu ${d} soldado${d>1?'s':''}.${ex}`);addCrime('lesao',{vit:['contenção da '+donoNome(q.dono)],k:d,ev:6,tw:ri(0,2),nota:'bonde de carro'})}
+ save();render();drawEvent()}
+// tela do bonde: quem vai, com que arma e que colete
+function bondeSheet(){if(!_gp||!_gp.ab)return'';const{i,k}=_gp,q=qsDe(i)[k],a=ABORD_G.find(x=>x.id===_gp.ab),vg=vagasDoBondeG(!!(s.bups&&s.bups.qg));
+ const cand=s.crew.filter(m=>m.role!=='aviao'),sel=_gp.sel.filter(id=>cand.some(m=>m.id===id&&podeIrG(m)));_gp.sel=sel;
+ const wl=[...new Set(s.arsenal)].sort((x,y)=>WEAP[y].p-WEAP[x].p),vl=[...new Set(s.vestInv||[])].sort((x,y)=>VESTS[y].r-VESTS[x].r);
+ const nos=10+WEAP[s.weapon].p+s.health/10+VESTS[s.vest].r*20+sel.map(memb).reduce((t,m)=>t+mPow(m),0),est=Math.max(1,Math.round(q.def*(a.inimigos||1))+(FORTS_G[q.fort].extra||0)),eles=est*(q.dono&&GANGS[q.dono]?28+GANGS[q.dono].pow/8:24);
+ const pct=Math.round(nos/(nos+eles*.55)*100);
+ const row=m=>{const on=sel.includes(m.id),ok=podeIrG(m);return`<div class="brow2 ${on?'on':''} ${ok?'':'off'}">${face(m.face,38)}<div class="nb"><b>${esc(m.n)}</b><small>❤️ ${Math.round(m.hp??100)} · ⭐ ${m.skill} · 💪 ${mPow(m)}${ok?'':' · 🤕 ferido, não vai'}</small>
+  <div class="row2"><select onchange="bondeArma('${m.id}',this.value)" aria-label="Arma de ${esc(m.n)}"><option value="${m.w||0}">${WEAP[m.w||0].e} ${WEAP[m.w||0].n}</option>${wl.filter(x=>x!==m.w).map(x=>`<option value="${x}">${WEAP[x].e} ${WEAP[x].n}</option>`).join('')}${m.w?'<option value="0">✊ tirar a arma</option>':''}</select>
+  <select onchange="bondeColete('${m.id}',this.value)" aria-label="Colete de ${esc(m.n)}"><option value="${m.v||0}">🦺 ${VESTS[m.v||0].n}</option>${vl.filter(x=>x!==m.v).map(x=>`<option value="${x}">🦺 ${VESTS[x].n}</option>`).join('')}</select></div></div>${ok?B(on?'✅ Vai':'➕ Chamar',`bondeSel('${m.id}')`,!on&&sel.length>=vg,on?'':'alt'):''}</div>`};
+ return`<div class="sh-hero" style="--hc:#5a2f2f">${face(myFace(),58)}<div><b>${a.e} ${a.n}: ${esc(q.n)}</b><small>${PLACES[i].n} · ~${est} inimigo${est>1?'s':''} · vagas no bonde: ${sel.length}/${vg}${s.bups&&s.bups.qg?'':' (o QG dá +2)'}</small></div></div>
+ <div class="kpi"><div>💪 Teu bonde<b>${Math.round(nos)}</b></div><div>☠️ Eles<b>${Math.round(eles*.55)}</b></div><div>🎯 Chance<b style="color:${pct>=60?'#3ddc84':pct>=40?'#ffb84d':'#ff4d5e'}">~${pct}%</b></div></div>
+ <small>Tu vai de ${WEAP[s.weapon].e} ${WEAP[s.weapon].n}${s.vest?' com '+VESTS[s.vest].n:''}. Quem cai na troca pode morrer de vez; ferido volta pra casa e se recupera com o tempo.</small>
+ <h3 class="sh3">👥 ESCALAR O BONDE</h3>${cand.length?cand.map(row).join(''):'<small>Tu não tem soldado. Vai sozinho, ou contrata na aba Rua → Equipe.</small>'}
+ <div class="btns" style="margin-top:10px">${B(`⚔️ Partir pra ação (${sel.length+1})`,'bondeIr()',0,'red')}${B('↩️ Mudar o plano',`guerraPlano(${i},${k})`,0,'alt')}</div>`}
+function bondeSel(id){if(!_gp)return;const vg=vagasDoBondeG(!!(s.bups&&s.bups.qg));const k=_gp.sel.indexOf(id);if(k>=0)_gp.sel.splice(k,1);else if(_gp.sel.length<vg)_gp.sel.push(id);drawEvent()}
+function bondeArma(id,v){const m=memb(id);v=+v;if(!m||v===(m.w||0))return;if(v&&!takeOne(s.arsenal,v))return;if(m.w)s.arsenal.push(m.w);m.w=v;save();drawEvent()}
+function bondeColete(id,v){const m=memb(id);v=+v;if(!m||v===(m.v||0))return;s.vestInv=s.vestInv||[];if(v&&!takeOne(s.vestInv,v))return;if(m.v)s.vestInv.push(m.v);m.v=v;save();drawEvent()}
+function bondeIr(){if(!_gp||!_gp.ab)return;const{i,k}=_gp,q=qsDe(i)[k],a=ABORD_G.find(x=>x.id===_gp.ab),A0=atacante();if(!q||!A0)return;const c=P(custoDaAbordagemG(q,a));if(avail()<c)return toast(liso());payAny(c);
+ const sq=_gp.sel.map(memb).filter(m=>m&&podeIrG(m)),I=inimigosDoAtaqueG(q,a),g=q.dono&&q.dono!=='EU'?q.dono:null,d0=q.dono;
+ const en=Array.from({length:I.n},()=>{const e=g?gangSol(g):thug(Math.ceil(PLACES[i].dg/2));e.acc=Math.max(.2,e.acc+I.acc);return e});
+ s.heat=clamp(s.heat+a.oleo);if(g)s.gangRel[g]=clamp(s.gangRel[g]-25,-100);sheetFn=null;invadeAnim(`${q.n} · ${PLACES[i].n}`,g?GANGS[g].s:'');
+ const intro={frente:'Vocês chegaram de frente, no peito, com o sol a pino.',emboscada:I.detectado?'Deu ruim: alguém avisou. Tão esperando vocês com reforço.':'Pegaram a troca de turno: metade da contenção desprevenida.',madrugada:'4 da manhã. Pegaram eles dormindo.'}[a.id]||'';
+ if(I.detectado)log(`🐀 A emboscada vazou: ${I.n} soldados esperando em ${q.n}.`);
+ startCombat({title:`⚔️ ${a.id==='madrugada'?'Madrugada':a.id==='emboscada'?'Emboscada':'Invasão'}: ${q.n} (${PLACES[i].n})`,lethal:1,squad:sq,enemies:en,intro,
+  onWin:()=>{const vivos=sq.filter(m=>s.crew.includes(m)&&(m.hp??100)>0).length;tomarG(q,A0,1+vivos);gainRep(a.rep);const cx=Math.round(P(ri(1500,4000))*Math.max(1,I.n)*(a.saque||1)*(g?1.3:.6));s.cash+=cx;
+   if(I.policia){s.heat=clamp(s.heat+15);s.pol.inv=clamp(s.pol.inv+8);log('🚔 O tiroteio de madrugada chamou a PM. A investigação subiu.')}
+   log(`🏴 Tomou ${q.n} em ${PLACES[i].n}${d0?` da ${donoNome(d0)}`:''} e achou ${fmt(cx)} no caixa deles.`);SC('quarteiroes');conferirBairro(i)},
+  onLose:()=>{q.def=Math.max(1,q.def-Math.floor(I.n/3));log(`🩸 A ação em ${q.n} deu errado.`)},onFlee:()=>log(`🏃 O bonde recuou de ${q.n}.`)});
+ drawEvent()}
+function guerraFort(i,k){const q=qsDe(i)[k];if(!q||q.dono!==atacante()||q.fort>=3)return;const F=FORTS_G[q.fort+1],v=P(F.custo);if(avail()<v)return toast(liso());payAny(v);q.fort++;log(`${F.e} ${F.n} em ${q.n} (${PLACES[i].n}): ${F.d}.`);save();render();drawEvent()}
+function guerraReforco(i,k){const q=qsDe(i)[k];if(!q||q.dono!==atacante()||q.def>=8)return;const v=P(2000);if(avail()<v)return toast(liso());payAny(v);q.def++;log(`💂 Botou mais um na contenção de ${q.n}.`);save();render();drawEvent()}
+// o painel do bairro troca a "tropa/dominar/invadir o bairro inteiro" pelos quarteirões
+garHtml=()=>'';
+{const _bs=bairroSheet;bairroSheet=function(i){let h=_bs.apply(this,arguments);try{h=h.replace(/<h3 class="sh3">👑 TOMAR O BAIRRO<\/h3>(<button[^]*?<\/button>|<small>[^<]*<\/small>)/,'');const anc='<h3 style="font-size:12px;color:var(--ac);margin:14px 0 6px">🏪 BOCA</h3>';h=h.includes(anc)?h.replace(anc,guerraHtml(i)+anc):h+guerraHtml(i)}catch(e){console.error(e)}return h}}
+// todo mês: renda dos quarteirões, facções repondo soldado, e contra-ataque nos teus
+function guerraMes(){if(!s.guerra)return;const A0=atacante();
+ for(const k in s.guerra){const i=+k,qs=qsDe(i);recuperarG(qs,PLACES[i].dg,g=>GANGS[g]?GANGS[g].pow||50:50);
+  if(A0==='EU'&&s.terr[i]!=='EU'){const r=rendaDoMesG(qs,'EU',PLACES[i].dg);if(r){s.cash+=P(r);SC('rendaQuart',P(r))}}
+  if(!A0||s.prison)continue;const q=sortearContraAtaqueG(qs,A0);if(!q)continue;
+  const riv=pick(liveGangs().filter(g=>g!==A0&&!s.ally[g]&&g!==s.member));if(!riv)continue;const n=Math.max(1,Math.round((q.def+1)*rnd(.8,1.4)));
+  const sabe=i===s.place||Math.random()<(FORTS_G[q.fort].aviso||0);
+  if(sabe){showEvent({title:`⚔️ A ${GANGS[riv].s} tá vindo tomar ${q.n}`,face:bossFaceG(riv),text:`${FORTS_G[q.fort].aviso&&i!==s.place?'Teus olheiros avisaram: ':''}${n} soldados da ${GANGS[riv].n} tão subindo pra ${q.n}, em ${PLACES[i].n}. Lá tem ${q.def} dos teus na contenção${q.fort?` e ${FORTS_G[q.fort].n.toLowerCase()}`:''}.`,choices:[
+   {lethal:1,t:'🛡️ Ir defender com o bonde',fn:()=>{s.place=i;startCombat({title:`🛡️ Defendendo ${q.n} (${PLACES[i].n})`,lethal:1,enemies:Array.from({length:n},()=>{const e=gangSol(riv);e.acc=Math.max(.2,e.acc-(FORTS_G[q.fort].acc||0));return e}),onWin:()=>{gainRep(6);s.gangRel[riv]=clamp(s.gangRel[riv]-10,-100);log(`🛡️ Segurou ${q.n} contra a ${GANGS[riv].n}.`)},onLose:()=>{tomarG(q,riv,Math.max(1,n-1));log(`🏳️ Perdeu ${q.n} pra ${GANGS[riv].n}.`);conferirBairro(i)}})}},
+   {t:'💂 Deixar a contenção segurar',fn:()=>{if(defesaAutomaticaG(q,n)){q.def=Math.max(1,q.def-1);log(`💂 A contenção segurou ${q.n} sozinha (perdeu um).`)}else{tomarG(q,riv,Math.max(1,n-1));log(`🏳️ A ${GANGS[riv].s} tomou ${q.n} em ${PLACES[i].n}.`);conferirBairro(i)}}}]});break}
+  if(defesaAutomaticaG(q,n)){q.def=Math.max(1,q.def-1);log(`💂 A ${GANGS[riv].s} atacou ${q.n} (${PLACES[i].n}) e tua contenção segurou.`)}else{tomarG(q,riv,Math.max(1,n-1));log(`🏳️ Enquanto tu tava longe, a ${GANGS[riv].s} tomou ${q.n} em ${PLACES[i].n}.`);conferirBairro(i)}}}
+{const _moG=monthly;monthly=function(){const r=_moG.apply(this,arguments);try{guerraMes()}catch(e){console.error(e)}return r}}
+if(typeof window!=='undefined')Object.assign(window,{guerraPlano,guerraAbord,bondeSel,bondeArma,bondeColete,bondeIr,guerraFort,guerraReforco});
 
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
 WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});
