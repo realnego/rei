@@ -1,0 +1,163 @@
+{
+  "LEIA": "Histórias encadeadas da Cadeia 2.0. Cada história se prende a um preso ({a}) ou agente ({g}) e anda em capítulos que acontecem meses depois. Nas opções: 'vai' = próximo capítulo, 'em' = daqui a quantos meses, 'fim' = desfecho (a história acaba), 'amigo'/'inimigo' = como ele fica pra um reencontro na rua, 'solta_a' = ele sai da cadeia, 'chance' sorteia com 'ok'/'falha' (cada um pode ter 'vai'/'fim'). Se o preso sair ou morrer antes, a história fecha sozinha. 'rua' é o reencontro quando tu também estiver solto.",
+  "chance_inicio": 0.35,
+  "max_ativas": 2,
+  "historias": [
+    { "id": "carta_juiz", "n": "A carta pro juiz", "npc": { "naCela": true, "tracos": ["novato", "tranquilo", "crente", "veterano"] },
+      "caps": {
+        "c1": { "t": "✉️ {a} pede uma carta", "txt": "{a} não sabe escrever direito e quer pedir ao juiz da execução a revisão do cálculo da pena. 'Tu escreve bonito, faz isso por mim?'",
+          "op": [ { "t": "✍️ Escrever com capricho agora", "rel_a": 12, "ato": "solid", "mem": "escreveu a carta pro juiz", "vai": "c2", "em": 3 },
+                  { "t": "⏳ Prometer escrever amanhã", "promessa_a": true, "vai": "c1b", "em": 2 },
+                  { "t": "🙅 Dizer que não sabe", "rel_a": -4, "fim": "{a} pediu pra outro preso. Nunca mais te pediu nada." } ] },
+        "c1b": { "t": "⏳ {a} cobra a carta", "txt": "'E a carta, parceiro? Faz dois meses que tu disse amanhã.' {a} tá chateado.",
+          "op": [ { "t": "✍️ Escrever na hora e pedir desculpa", "rel_a": 4, "ato": "palavra", "vai": "c2", "em": 3 }, { "t": "😅 Inventar desculpa", "rel_a": -15, "ato": "quebra", "fim": "{a} espalhou que tua palavra não vale nada.", "inimigo": true } ] },
+        "c2": { "t": "📬 Resposta do juiz", "txt": "Chegou resposta: o juiz mandou recalcular a pena de {a}. Ele pode ter direito ao semiaberto. Tá nervoso e pediu ajuda pra se preparar pro exame criminológico.",
+          "op": [ { "t": "🗣️ Treinar as perguntas com ele", "rel_a": 10, "ato": "solid", "vai": "c3", "em": 2 }, { "t": "🙏 Desejar sorte", "rel_a": 3, "vai": "c3", "em": 2 } ] },
+        "c3": { "t": "🔓 {a} ganhou o semiaberto", "txt": "{a} progrediu. Antes de sair, te deu o chinelo dele e disse: 'Lá fora, se tu precisar de mim, tu me acha.'",
+          "op": [ { "t": "🫂 Guardar o contato dele", "fim": "{a} saiu pro semiaberto. Tu ficou com o contato e a dívida de gratidão dele.", "solta_a": true, "amigo": true, "itens": { "chinelo": 1 }, "fx": { "esperanca": 5 } } ] }
+      },
+      "rua": { "t": "🤝 Reencontro: {a}", "txt": "Tu tava na fila do posto e alguém gritou teu nome. Era {a}, de camisa de empresa. 'A carta que tu escreveu mudou minha vida, visse?'", "fx": { "humor": 10, "esperanca": 5 }, "emprego": true } },
+
+    { "id": "veterano", "n": "O veterano", "npc": { "tracos": ["veterano"] },
+      "caps": {
+        "c1": { "t": "👴 Histórias de {a}", "txt": "{a} tá preso desde antes de tu nascer. Começou a contar como era a cadeia nos anos 2000: sem celular, sem facção organizada, tudo na faca.",
+          "op": [ { "t": "👂 Ouvir até de madrugada", "rel_a": 10, "fx": { "solidao": -5 }, "mem": "ouviu as histórias dele", "vai": "c2", "em": 4 }, { "t": "🥱 'Tio, quero dormir'", "rel_a": -3, "fim": "{a} não contou mais histórias pra ti." } ] },
+        "c2": { "t": "😟 {a} vai sair", "txt": "{a} sai mês que vem depois de 22 anos. Não come, não dorme. 'Eu não tenho ninguém lá fora. Aqui eu sou alguém.'",
+          "op": [ { "t": "🗺️ Ajudar a fazer um plano: abrigo, documento, trabalho", "rel_a": 15, "ato": "solid", "vai": "c3a", "em": 5, "solta_a": true },
+                  { "t": "😂 'Fica, então'", "rel_a": -8, "vai": "c3b", "em": 4, "solta_a": true } ] },
+        "c3a": { "t": "📮 Carta de {a}", "txt": "Chegou carta de {a}: tá num abrigo, tirou o RG, arrumou bico de pedreiro. 'Ainda estranho a rua, mas tô de pé.'",
+          "op": [ { "t": "✍️ Responder", "fim": "{a} seguiu firme lá fora. Vocês trocam carta de vez em quando.", "amigo": true, "fx": { "esperanca": 6 } } ] },
+        "c3b": { "t": "🔙 {a} voltou", "txt": "Quatro meses depois, {a} voltou preso. Furtou um supermercado no primeiro mês na rua. Sentou na jega dele de sempre e não falou com ninguém.",
+          "op": [ { "t": "🤝 Puxar conversa", "fim": "{a} voltou pra casa que ele conhece: a cadeia.", "fx": { "esperanca": -5, "adaptacao": 3 } } ] }
+      },
+      "rua": { "t": "👴 {a} na praça", "txt": "Na praça do bairro, um senhor de boné te reconheceu: era {a}, vendendo picolé. 'Tô vivo, parceiro. Devagar, mas tô.'", "fx": { "humor": 6 } } },
+
+    { "id": "aprendiz", "n": "O aprendiz", "npc": { "tracos": ["novato"], "naCela": true },
+      "caps": {
+        "c1": { "t": "🐣 {a} quer andar contigo", "txt": "Depois que tu ensinou o proceder, {a} vive atrás de ti. Copia teu jeito de falar, senta onde tu senta.",
+          "op": [ { "t": "🤝 Deixar ele andar junto", "rel_a": 10, "vai": "c2", "em": 3 }, { "t": "🙄 Mandar ele criar vergonha", "rel_a": -10, "fim": "{a} arrumou outra referência no pavilhão." } ] },
+        "c2": { "t": "🛤️ O caminho de {a}", "txt": "{a} perguntou o que tu faria no lugar dele: entrar pra facção e ter proteção, ou se matricular na escola e tentar o ENCCEJA.",
+          "op": [ { "t": "📚 'Estuda. Facção não tira ninguém daqui'", "rel_a": 8, "vai": "c3a", "em": 6 }, { "t": "🏴 'Fecha com a facção, aqui dentro é o que segura'", "rel_a": 5, "fx": { "facc": 3 }, "vai": "c3b", "em": 5 } ] },
+        "c3a": { "t": "🎓 {a} passou", "txt": "{a} passou no ENCCEJA. Correu pra cela com o papel na mão: 'Primeiro diploma da minha família!'",
+          "op": [ { "t": "👏 Comemorar", "fim": "{a} virou exemplo na escola da unidade.", "amigo": true, "fx": { "esperanca": 8, "humor": 6 } } ] },
+        "c3b": { "t": "⚰️ {a} caiu", "txt": "Na guerra do pátio entre as facções, {a} tava na linha de frente. Não voltou da enfermaria.",
+          "op": [ { "t": "🕯️ Guardar o chinelo dele", "fim": "{a} morreu numa guerra que não era dele.", "fx": { "mente": -10, "esperanca": -6 }, "morre_a": true } ] }
+      } },
+
+    { "id": "divida", "n": "A dívida do jumbo", "npc": { "pobre": true },
+      "caps": {
+        "c1": { "t": "🙏 {a} pede R$ 150", "txt": "{a} deve na cantina paralela e tão cobrando ele. Pediu R$ 150 emprestado. 'Minha mãe vem mês que vem e eu te pago.'",
+          "op": [ { "t": "💸 Emprestar", "custo": 150, "rel_a": 12, "vai": "c2", "em": 2, "mem": "te emprestou R$ 150" }, { "t": "🙅 Não emprestar", "rel_a": -6, "fim": "{a} apanhou no banheiro por causa da dívida." } ] },
+        "c2": { "t": "⏳ A mãe de {a} não veio", "txt": "A mãe de {a} não conseguiu vir. Ele tá envergonhado e pede mais prazo.",
+          "op": [ { "t": "🤝 Dar mais dois meses", "rel_a": 8, "ato": "solid", "vai": "c3a", "em": 2 }, { "t": "😠 Cobrar duro na frente da cela", "rel_a": -20, "ato": "interesse", "vai": "c3b", "em": 2 }, { "t": "🕊️ Perdoar a dívida", "rel_a": 20, "ato": "solid", "fim": "{a} nunca esqueceu que tu perdoou. Virou teu chapa pra vida.", "amigo": true } ] },
+        "c3a": { "t": "💵 {a} pagou", "txt": "A mãe de {a} veio e ele te pagou com juros e um pote de doce de goiaba caseiro.",
+          "op": [ { "t": "🙏 Aceitar", "fx": { "grana": 180, "humor": 4 }, "ato": "palavra", "fim": "{a} cumpriu a palavra. Agora vocês confiam um no outro.", "amigo": true } ] },
+        "c3b": { "t": "🔪 {a} guardou rancor", "txt": "Desde a cobrança na frente de todo mundo, {a} não te olha. Disseram que ele tá falando mal de ti pros outros.",
+          "op": [ { "t": "🗣️ Chamar pra conversar", "chance": { "base": 0.5 }, "ok": { "rel_a": 15, "fim": "Vocês desenrolaram. Ficou tudo certo." }, "falha": { "rel_a": -10, "fim": "Não teve conversa. Virou rixa.", "inimigo": true } }, { "t": "🤷 Deixar", "fim": "{a} virou um inimigo silencioso.", "inimigo": true } ] }
+      } },
+
+    { "id": "mae_doente", "n": "A mãe de {a}", "npc": { "rel_min": 10 },
+      "caps": {
+        "c1": { "t": "🏥 A mãe de {a} foi internada", "txt": "A mãe de {a} foi internada no Hospital da Restauração. Ele tá desesperado, sem notícia. A LEP permite permissão de saída escoltada em caso de doença grave de familiar.",
+          "op": [ { "t": "⚖️ Ajudar a pedir a permissão de saída", "rel_a": 14, "ato": "solid", "vai": "c2", "em": 1 }, { "t": "📱 Oferecer o celular escondido", "req_cel": true, "rel_a": 18, "chance": { "base": 0.75 }, "ok": { "vai": "c2", "em": 1 }, "falha": { "falta": "grave", "fim": "Pegaram o celular na hora da ligação. Falta grave pra ti." } }, { "t": "🙏 Rezar com ele", "rel_a": 6, "vai": "c2", "em": 2 } ] },
+        "c2": { "t": "🚐 Notícia de {a}", "txt": "{a} conseguiu notícia da mãe. Ele voltou da enfermaria com o olho vermelho e foi direto falar contigo.",
+          "op": [ { "t": "👂 Escutar", "chance": { "base": 0.6 }, "ok": { "rel_a": 10, "fim": "A mãe de {a} melhorou e saiu do hospital. Ele diz que deve isso a ti.", "amigo": true, "fx": { "esperanca": 4 } }, "falha": { "rel_a": 10, "fim": "A mãe de {a} faleceu. Ele não foi ao enterro. Tu ficou do lado dele a noite toda.", "fx": { "mente": -4 }, "amigo": true } } ] }
+      } },
+
+    { "id": "padeiro", "n": "O padeiro", "npc": { "tracos": ["tranquilo", "veterano", "crente"] },
+      "caps": {
+        "c1": { "t": "🥖 {a} era padeiro", "txt": "{a} trabalhou 15 anos numa padaria em Casa Amarela antes de rodar. Quer abrir a dele quando sair. Ofereceu te ensinar o ofício na oficina de cozinha.",
+          "op": [ { "t": "🥖 Aprender", "rel_a": 10, "fx": { "esperanca": 4, "certificado": 1 }, "vai": "c2", "em": 5 }, { "t": "🙅 'Não é minha praia'", "fim": "{a} ensinou outro preso." } ] },
+        "c2": { "t": "🚪 {a} vai sair", "txt": "{a} sai na semana que vem. 'Quando tu sair, me procura. Vai ter vaga na padaria pra ti, se tu quiser trabalhar direito.'",
+          "op": [ { "t": "🤝 Prometer que procura", "solta_a": true, "amigo": true, "promessa": { "t": "procurar o padeiro quando sair", "meses": 60 }, "fim": "{a} saiu. Tu tem uma vaga te esperando, se quiser." } ] }
+      },
+      "rua": { "t": "🥖 A padaria de {a}", "txt": "Tu passou numa padaria nova no bairro e lá dentro tava {a}, de touca e avental. 'Eu disse que ia ter vaga. Tu quer?'", "emprego": true, "fx": { "esperanca": 10 } } },
+
+    { "id": "radio", "n": "A rádio do pavilhão", "npc": { "rel_min": 0 },
+      "caps": {
+        "c1": { "t": "📻 Ideia de {a}", "txt": "{a} teve uma ideia: um programa de recados pelo sistema de som do pavilhão, uma hora por semana. Precisa de alguém que fale bem.",
+          "op": [ { "t": "🎙️ Topar ser o locutor", "rel_a": 8, "vai": "c2", "em": 2 }, { "t": "🙅 Deixar pra outro", "fim": "O programa saiu com outro locutor." } ] },
+        "c2": { "t": "🎙️ O programa pegou", "txt": "Teu programa virou o ponto alto da semana: recado pra mãe, brega pedido e piada. A direção quer ler o roteiro antes.",
+          "op": [ { "t": "📄 Aceitar a censura", "fx": { "comport": 5, "prep": 3 }, "vai": "c3", "em": 4 }, { "t": "🎤 Falar da comida ruim no ar", "chance": { "base": 0.4 }, "ok": { "prep": 10, "vai": "c3", "em": 4 }, "falha": { "comport": -8, "fim": "A direção tirou o programa do ar e te mandou pro castigo." } } ] },
+        "c3": { "t": "📺 A TV quer te entrevistar", "txt": "Uma repórter de TV veio fazer matéria sobre projetos de ressocialização e quer entrevistar o locutor do pavilhão.",
+          "op": [ { "t": "🎤 Dar a entrevista", "fx": { "esperanca": 8, "humor": 6, "prep": 6 }, "fim": "Tua voz passou na TV. Tua família viu.", "amigo": true } ] }
+      } },
+
+    { "id": "encomenda", "n": "A encomenda", "npc": { "rel_min": 0 },
+      "caps": {
+        "c1": { "t": "🖼️ Uma lojista gostou", "txt": "Uma peça de artesanato tua chegou numa loja de Olinda. A dona quer 20 peças em dois meses. Tu vai precisar de material e de ajuda de {a}.",
+          "op": [ { "t": "🤝 Chamar {a} e dividir meio a meio", "rel_a": 12, "ato": "solid", "custo": 80, "vai": "c2", "em": 2, "flag": "dividiu" }, { "t": "💰 Chamar {a} e pagar pouco", "rel_a": -5, "ato": "interesse", "custo": 80, "vai": "c2", "em": 2 }, { "t": "🙅 Não dá conta", "fim": "A lojista arrumou outro fornecedor." } ] },
+        "c2": { "t": "💵 Pagamento da lojista", "txt": "As 20 peças ficaram prontas e a lojista pagou.",
+          "op": [ { "t": "💵 Receber", "chance": { "base": 0.8 }, "ok": { "fx": { "grana": 900, "esperanca": 6 }, "fim": "Pagou certinho e já quer mais. Teu artesanato tem nome lá fora." }, "falha": { "fx": { "estresse": 6 }, "fim": "A lojista deu calote. {a} acha que tu ficou com o dinheiro dele.", "rel_a": -10 } } ] }
+      } },
+
+    { "id": "perseguidor", "n": "O agente que implicou", "agente": { "tracos": ["carrasco", "ganancioso"] },
+      "caps": {
+        "c1": { "t": "👁️ {g} tá de marcação", "txt": "{g} decidiu que tu é o alvo dele. Revista tua jega todo dia e anota qualquer coisa.",
+          "op": [ { "t": "😶 Andar na linha", "fx": { "estresse": 5, "comport": 2 }, "vai": "c2", "em": 2 }, { "t": "💸 Oferecer um agrado (R$ 600)", "custo": 600, "chance": { "base": 0.6 }, "ok": { "fim": "{g} pegou o dinheiro e foi implicar com outro.", "corrupcao": true }, "falha": { "falta": "grave", "fim": "{g} fez relatório da tentativa de suborno.", "corrupcao": true } } ] },
+        "c2": { "t": "📝 {g} forjou uma falta", "txt": "{g} escreveu que achou um celular na tua jega. Tu nunca viu esse celular.",
+          "op": [ { "t": "⚖️ Chamar a Defensoria e testemunhas", "chance": { "base": 0.55 }, "ok": { "fim": "Dois presos e um agente testemunharam a teu favor. {g} foi afastado.", "fx": { "comport": 8, "prep": 6 }, "troca_agente": true }, "falha": { "falta": "grave", "fim": "Tua palavra contra a dele. Ficou a falta." } }, { "t": "🚌 Pedir transferência", "fim": "Pediu transferência pra fugir da perseguição.", "transfere": true } ] }
+      } },
+
+    { "id": "irmao_vitima", "n": "O irmão de quem tu derrubou", "npc": { "faccao_rival": true },
+      "caps": {
+        "c1": { "t": "😠 {a} sabe quem tu é", "txt": "{a} chegou no pavilhão e te olhou por um minuto inteiro. Depois disseram: ele é irmão de um cara que caiu numa treta tua na rua.",
+          "op": [ { "t": "🕊️ Mandar recado pedindo pra conversar", "vai": "c2a", "em": 2 }, { "t": "🛡️ Andar com os chapas e esperar", "fx": { "estresse": 8 }, "vai": "c2b", "em": 2 } ] },
+        "c2a": { "t": "🗣️ Conversa com {a}", "txt": "{a} aceitou conversar no culto, terreno neutro. Ficou calado muito tempo. 'Meu irmão tinha 23 anos.'",
+          "op": [ { "t": "🙏 Pedir perdão de verdade", "chance": { "base": 0.45 }, "ok": { "rel_a": 40, "fim": "{a} não disse que perdoou. Mas nunca levantou a mão pra ti.", "fx": { "mente": 4 } }, "falha": { "rel_a": -30, "fim": "{a} levantou e saiu. A rixa ficou.", "inimigo": true } }, { "t": "😐 'Era guerra. Ele sabia o risco'", "rel_a": -40, "fim": "{a} jurou que um dia acerta contigo.", "inimigo": true } ] },
+        "c2b": { "t": "🔪 {a} veio", "txt": "No banho de sol, {a} veio direto em tu com um estoque na mão.",
+          "op": [ { "t": "👊 Se defender", "luta_a": true, "fim": "A briga acabou com os dois no castigo e a rixa mais viva que nunca.", "inimigo": true, "fx": { "falta": "grave" } } ] }
+      },
+      "rua": { "t": "🔪 {a} te achou", "txt": "Na saída do mercado, tu viu {a} do outro lado da rua, olhando. Ele não esqueceu.", "fx": { "estresse": 10 }, "perigo": true } },
+
+    { "id": "batismo", "n": "O batismo", "npc": { "tracos": ["crente"] },
+      "caps": {
+        "c1": { "t": "📖 {a} não desiste", "txt": "{a} toda semana te chama pro culto. Diz que viu em sonho tu pregando.",
+          "op": [ { "t": "🙏 Começar a ir", "rel_a": 10, "fx": { "estresse": -6 }, "vai": "c2", "em": 3 }, { "t": "🙅 'Respeito, mas não'", "rel_a": -2, "fim": "{a} continua orando por ti, de longe." } ] },
+        "c2": { "t": "💧 Convite pro batismo", "txt": "O pastor de fora vem batizar os presos no tanque do pátio. {a} quer que tu seja batizado.",
+          "op": [ { "t": "💧 Aceitar", "irmao": true, "fx": { "esperanca": 10, "mente": 6, "prep": -6 }, "fim": "Tu virou irmão. A igreja da unidade te acolheu.", "amigo": true }, { "t": "⏳ Pedir mais tempo", "rel_a": -2, "fim": "{a} disse que Deus espera." } ] }
+      },
+      "rua": { "t": "⛪ {a} na igreja", "txt": "{a} agora é obreiro numa igreja do bairro. Te convidou pra um trabalho social que ajuda egresso a arrumar emprego.", "emprego": true, "fx": { "esperanca": 6 } } },
+
+    { "id": "fuga_amigo", "n": "O plano do túnel", "npc": { "rel_min": 30, "naCela": true },
+      "caps": {
+        "c1": { "t": "🕳️ {a} conta um segredo", "txt": "{a} tá cavando um buraco atrás da jega há meses. Pediu pra tu esconder a terra no teu colchão.",
+          "op": [ { "t": "🤐 Ajudar", "rel_a": 15, "ato": "confiavel", "vai": "c2", "em": 2 }, { "t": "🙅 Recusar, mas guardar segredo", "ato": "confiavel", "vai": "c2", "em": 3 }, { "t": "🐀 Avisar a direção", "fx": { "comport": 15, "prep": -20, "x9": true }, "ato": "lingua", "rel_a": -80, "fim": "O túnel foi descoberto. {a} sabe que foi tu.", "inimigo": true } ] },
+        "c2": { "t": "🌙 A noite da fuga", "txt": "{a} vai fugir hoje. Disse que cabe mais um.",
+          "op": [ { "t": "🏃 Ir junto", "fuga": 0.2, "fim": "Tu tentou o túnel com {a}." }, { "t": "🛏️ Ficar", "chance": { "base": 0.4 }, "ok": { "solta_a": true, "fim": "{a} conseguiu. Ninguém sabe dele até hoje.", "amigo": true }, "falha": { "fim": "Pegaram {a} no muro. Voltou espancado e com falta grave.", "fx": { "estresse": 4 } } } ] }
+      } },
+
+    { "id": "carta_da_rua", "n": "Notícias de quem saiu", "npc": { "rel_min": 35 },
+      "caps": {
+        "c1": { "t": "🚪 {a} sai amanhã", "txt": "{a} ganhou o alvará. Antes de sair, perguntou o endereço da tua família.",
+          "op": [ { "t": "📝 Dar o endereço", "solta_a": true, "vai": "c2", "em": 3, "contato": true }, { "t": "🙅 Melhor não", "solta_a": true, "fim": "{a} saiu sem levar teu contato." } ] },
+        "c2": { "t": "📮 Carta de {a}", "txt": "Chegou carta de {a}: tá trabalhando de servente e visitou tua mãe pra levar notícia tua. Mandou um jumbo junto.",
+          "op": [ { "t": "✍️ Responder agradecendo", "itens": { "higiene": 2, "comida": 2 }, "fx": { "saudade": -8, "esperanca": 6, "fam": 3 }, "fim": "{a} seguiu escrevendo. Lá fora tu tem um amigo.", "amigo": true } ] }
+      },
+      "rua": { "t": "🤝 {a} veio te buscar", "txt": "Quando tu saiu, quem tava no portão foi {a}, de moto. 'Tua mãe disse o dia. Bora pra casa.'", "fx": { "humor": 12, "esperanca": 8 } } },
+
+    { "id": "irmaos", "n": "Os irmãos da cela", "npc": { "naCela": true },
+      "caps": {
+        "c1": { "t": "👬 {a} e o irmão", "txt": "{a} e o irmão caíram juntos no mesmo processo. Na cela, vivem brigando: um culpa o outro.",
+          "op": [ { "t": "🕊️ Tentar fazer os dois se entenderem", "ato": "desenrolo", "chance": { "base": 0.5, "prep": 0.003 }, "ok": { "rel_a": 15, "vai": "c2", "em": 4 }, "falha": { "rel_a": -5, "vai": "c2", "em": 4 } }, { "t": "🙈 Não se meter", "vai": "c2", "em": 4 } ] },
+        "c2": { "t": "😢 O irmão de {a} foi transferido", "txt": "O irmão de {a} foi transferido pro Sertão sem aviso. {a} não fala com ninguém há uma semana.",
+          "op": [ { "t": "✉️ Ajudar ele a escrever pro irmão", "rel_a": 15, "ato": "solid", "fim": "Os irmãos voltaram a se falar por carta. {a} diz que foi por tu.", "amigo": true }, { "t": "😶 Respeitar o silêncio", "rel_a": 4, "fim": "{a} levou meses pra voltar a falar." } ] }
+      } },
+
+    { "id": "enem", "n": "O sonho da faculdade", "npc": { "rel_min": 0 },
+      "caps": {
+        "c1": { "t": "🎓 {a} quer fazer o ENEM", "txt": "{a} quer fazer o ENEM PPL, a prova pra quem tá preso. Diz que sempre quis ser enfermeiro. Chamou tu pra estudar junto.",
+          "op": [ { "t": "📚 Estudar junto toda noite", "rel_a": 10, "fx": { "esperanca": 4 }, "vai": "c2", "em": 6 }, { "t": "🙄 'Faculdade não é pra gente'", "rel_a": -5, "fx": { "esperanca": -2 }, "fim": "{a} estudou sozinho." } ] },
+        "c2": { "t": "📝 O resultado", "txt": "Saiu o resultado do ENEM PPL.",
+          "op": [ { "t": "📄 Ver as notas", "chance": { "base": 0.45 }, "ok": { "fx": { "esperanca": 12, "dias": 20, "humor": 8 }, "fim": "{a} passou em Enfermagem a distância. Tu fez nota boa também e ganhou remição.", "amigo": true }, "falha": { "fx": { "esperanca": -3 }, "fim": "Não passaram dessa vez. {a} disse que tenta no ano que vem." } } ] }
+      } },
+
+    { "id": "agente_amigo", "n": "O agente que acreditou", "agente": { "tracos": ["correto", "tranquilo"] },
+      "caps": {
+        "c1": { "t": "🗨️ {g} puxou conversa", "txt": "{g} viu tu lendo e perguntou o livro. Contou que cresceu no mesmo bairro que tu.",
+          "op": [ { "t": "🤝 Conversar com respeito", "rel_g": 12, "vai": "c2", "em": 4 }, { "t": "😒 Ignorar: agente é agente", "rel_g": -6, "fim": "{g} não puxou mais conversa." } ] },
+        "c2": { "t": "📋 {g} te indicou", "txt": "{g} te indicou pra vaga de trabalho na biblioteca da unidade, que dá remição e é tranquila.",
+          "op": [ { "t": "📚 Aceitar", "fx": { "dias": 15, "comport": 6, "esperanca": 5 }, "rel_g": 10, "fim": "Tu virou o bibliotecário da unidade. {g} acompanha teu progresso." }, { "t": "🙅 Recusar: vão achar que tu é do lado deles", "fx": { "prep": 3 }, "fim": "{g} entendeu. Não insistiu." } ] }
+      } }
+  ]
+}

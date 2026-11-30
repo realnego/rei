@@ -13,7 +13,7 @@ export interface Prisao {
   regime?: 'fechado' | 'semiaberto' | 'aberto'; comport?: number; turnos?: number; feitas?: string[];
   remDias?: number; remMeses?: number; livros?: number; livrosAno?: number; divida?: number; faltas?: { m: number; t: string }[];
   db?: number; penaNaDb?: number; fracProg?: number; fracLiv?: number | null; irmao?: boolean; cultos?: number; escola?: number; certificados?: number;
-  mesAtual?: number; work?: number; study?: number; [k: string]: unknown;
+  mesAtual?: number; work?: number; study?: number; pad?: { m: number; t: string }; penaTotal?: number; [k: string]: unknown;
 }
 
 /** O que acontece fora do estado da prisão. */
@@ -62,17 +62,33 @@ export function remir(p: Prisao, dias: number): number {
   return caiu;
 }
 
-/** Falta grave (LEP art. 50): comportamento despenca, perde até 1/3 da remição, reinicia a data-base e regride de regime. */
-export function faltaGrave(p: Prisao, motivo: string): { perdeuMeses: number; regrediu: boolean } {
+/**
+ * Falta grave (LEP art. 50): o comportamento cai na hora e abre um PAD (procedimento disciplinar).
+ * Quem decide a perda de remição (até 1/3, art. 127) e a regressão (art. 118) é o juiz, depois — ver `decidirPAD`.
+ */
+export function faltaGrave(p: Prisao, motivo: string): { pendente: true; perdeuMeses: number; regrediu: boolean } {
   p.comport = Math.max(0, (p.comport ?? CP.inicial) + CP.falta_grave);
-  const perde = Math.floor((p.remMeses || 0) * CP.perde_remicao_grave + 0.001);
-  p.remMeses = (p.remMeses || 0) - perde; p.left += perde; p.remDias = Math.floor((p.remDias || 0) * (1 - CP.perde_remicao_grave));
-  p.db = p.m; p.penaNaDb = p.left;
-  const regrediu = p.regime === 'semiaberto'; if (regrediu) p.regime = 'fechado';
   (p.faltas ??= []).unshift({ m: p.m, t: motivo });
-  return { perdeuMeses: perde, regrediu };
+  p.pad = { m: p.m, t: motivo };
+  return { pendente: true, perdeuMeses: 0, regrediu: false };
 }
-
+/**
+ * O juiz decide o PAD. Com defesa (Defensoria ou advogado) a chance de anular é maior. Se confirmar: perde de 0 a 1/3
+ * da remição (o juiz gradua), a data-base da progressão recomeça (Súmula 534 do STJ; o livramento não, Súmula 441)
+ * e o semiaberto pode regredir pro fechado.
+ */
+export function decidirPAD(p: Prisao, defesa: 'nenhuma' | 'defensoria' | 'advogado', rnd: () => number = Math.random): { absolvido: boolean; perdeuMeses: number; regrediu: boolean; motivo: string } {
+  const pad = p.pad as { m: number; t: string } | undefined; if (!pad) return { absolvido: true, perdeuMeses: 0, regrediu: false, motivo: '' };
+  delete p.pad;
+  const anula = rnd() < (defesa === 'advogado' ? 0.3 : defesa === 'defensoria' ? 0.2 : 0.06);
+  if (anula) { (p.faltas ??= []).shift(); p.comport = Math.min(100, (p.comport ?? CP.inicial) + 20); return { absolvido: true, perdeuMeses: 0, regrediu: false, motivo: pad.t }; }
+  const fracao = CP.perde_remicao_grave * (0.4 + rnd() * 0.6);
+  const perde = Math.floor((p.remMeses || 0) * fracao + 0.001);
+  p.remMeses = (p.remMeses || 0) - perde; p.left += perde; p.remDias = Math.floor((p.remDias || 0) * (1 - fracao));
+  p.db = p.m; p.penaNaDb = p.left;
+  const regrediu = p.regime === 'semiaberto' && rnd() < 0.65; if (regrediu) p.regime = 'fechado';
+  return { absolvido: false, perdeuMeses: perde, regrediu, motivo: pad.t };
+}
 /** Meses de pena cumprida desde a data-base (remição conta como pena cumprida, LEP art. 128). */
 export const cumpridoNaDb = (p: Prisao) => (p.m - (p.db ?? 0)) + (p.remMeses || 0);
 /** Meses que faltam pra poder pedir a progressão. */
@@ -90,7 +106,8 @@ export function progredir(p: Prisao): 'semiaberto' | 'aberto' {
 /** Meses que faltam pro livramento condicional (null = a lei não deixa). */
 export function faltaPraLivramento(p: Prisao): number | null {
   if (p.fracLiv == null) return null;
-  const cumprido = p.m + (p.remMeses || 0); const pena = cumprido + p.left;
+  // a fração conta sobre a pena total aplicada, não sobre o limite de 40 anos (Súmula 715 do STF)
+  const cumprido = p.m + (p.remMeses || 0); const pena = (p.penaTotal as number | undefined) ?? (cumprido + p.left);
   return Math.max(0, Math.ceil(pena * p.fracLiv) - cumprido);
 }
 /** Livramento: cumpriu a fração, comportamento bom e nenhuma falta grave nos últimos 12 meses (art. 83, III). */
@@ -137,7 +154,7 @@ export function aplicar(p: Prisao, e: Record<string, unknown> | undefined, out: 
   if (e.irmao) p.irmao = true;
   for (const k of ['grana', 'saude', 'humor', 'fam', 'parceira', 'facc', 'certificado'] as const) if (n(k)) out.fx[k] = (out.fx[k] || 0) + n(k);
   if (e.x9) out.fx.x9 = true; if (e.transfere) out.fx.transfere = true;
-  if (e.falta === 'grave') out.falta = faltaGrave(p, out.msg || 'falta grave');
+  if (e.falta === 'grave') out.falta = faltaGrave(p, (typeof e.msg === 'string' && e.msg) || out.msg || 'falta grave');
   else if (e.falta === 'media') p.comport = Math.max(0, (p.comport ?? CP.inicial) + CP.falta_media);
   if (typeof e.msg === 'string' && e.msg) out.msg = e.msg;
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { completar, remir, faltaGrave, podeProgredir, progredir, faltaPraProgredir, podeLivramento, fazerAtividade, virarMes, sortearEvento, resolver, atividadesDisponiveis, EVENTOS, classeComportamento, type Prisao } from '../../src/game/cadeia';
+import { completar, remir, faltaGrave, decidirPAD, faltaPraLivramento, podeProgredir, progredir, faltaPraProgredir, podeLivramento, fazerAtividade, virarMes, sortearEvento, resolver, atividadesDisponiveis, EVENTOS, classeComportamento, type Prisao } from '../../src/game/cadeia';
 
 /** Uma prisão nova de 60 meses no fechado, com fração de progressão de 16%. */
 const nova = (o: Partial<Prisao> = {}): Prisao => completar({ left: 60, total: 60, m: 0, prep: 10, side: null, ...o, fracProg: o.fracProg ?? 0.16, penaNaDb: o.penaNaDb ?? 60, fracLiv: o.fracLiv ?? 1 / 3 });
@@ -27,10 +27,25 @@ describe('cadeia', () => {
     expect(p.turnos).toBe(3); expect(p.feitas).toEqual([]);
   });
 
-  it('falta grave perde 1/3 da remição, reinicia a data-base e regride o semiaberto', () => {
+  it('falta grave abre PAD: comportamento cai na hora, a decisão vem depois', () => {
     const p = nova({ m: 20 }); remir(p, 90); p.regime = 'semiaberto'; const antes = p.left;
-    const f = faltaGrave(p, 'celular'); expect(f.perdeuMeses).toBe(1); expect(p.left).toBe(antes + 1);
-    expect(p.db).toBe(20); expect(p.regime).toBe('fechado'); expect(classeComportamento(p.comport!)).not.toBe('bom');
+    const f = faltaGrave(p, 'celular'); expect(f.pendente).toBe(true); expect(p.left).toBe(antes); expect(p.regime).toBe('semiaberto');
+    expect(classeComportamento(p.comport!)).not.toBe('bom'); expect(p.pad).toBeTruthy();
+  });
+
+  it('o juiz confirma o PAD: perde até 1/3 da remição e a data-base recomeça', () => {
+    const p = nova({ m: 20 }); remir(p, 180); p.regime = 'semiaberto'; faltaGrave(p, 'celular');
+    const d = decidirPAD(p, 'nenhuma', () => 0.99); expect(d.absolvido).toBe(false);
+    expect(d.perdeuMeses).toBeLessThanOrEqual(2); expect(d.perdeuMeses).toBeGreaterThan(0); expect(p.db).toBe(20); expect(p.pad).toBeUndefined();
+  });
+
+  it('com defesa o PAD pode ser anulado e a falta sai do prontuário', () => {
+    const p = nova({ m: 20 }); faltaGrave(p, 'briga'); const d = decidirPAD(p, 'advogado', () => 0.1);
+    expect(d.absolvido).toBe(true); expect(p.faltas).toHaveLength(0);
+  });
+
+  it('livramento conta a fração sobre a pena total, não sobre o limite de 40 anos', () => {
+    const p = nova({ left: 480, fracLiv: 0.5 }); p.penaTotal = 600; expect(faltaPraLivramento(p)).toBe(300);
   });
 
   it('progride depois da fração e com bom comportamento', () => {
@@ -51,7 +66,7 @@ describe('cadeia', () => {
 
   it('corre que dá errado vira falta grave', () => {
     const p = nova({ side: 'CM' }); const r = fazerAtividade(p, 'corre', {}, nunca);
-    expect('falta' in r && r.falta).toBeTruthy(); expect(p.faltas!.length).toBe(1);
+    expect('falta' in r && r.falta).toBeTruthy(); expect(p.faltas!.length).toBe(1); expect(p.pad).toBeTruthy();
   });
 
   it('trabalho externo só no semiaberto', () => {

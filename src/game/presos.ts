@@ -17,7 +17,7 @@ export interface Guarda { id: string; nome: string; traco: string; rel: number; 
 /** Tudo da convivência de quem tá preso. */
 export interface Convivio { cela: { n: string; lotacao: number; vagas: number }; presos: Preso[]; guardas: Guarda[]; seq: number; aviso?: number }
 /** Contexto do jogo que a cadeia precisa. */
-export interface Ctx { faccoes: string[]; side: string | null; relFac?: Record<string, number>; bairros: string[]; mes: number; estudo?: boolean; amigos?: { nome: string; vulgo?: string }[] }
+export interface Ctx { faccoes: string[]; side: string | null; separacao?: number; relFac?: Record<string, number>; bairros: string[]; mes: number; estudo?: boolean; amigos?: { nome: string; vulgo?: string }[] }
 /** O que voltou de uma interação. `fx` usa as mesmas chaves dos efeitos da cadeia (src/game/cadeia.ts). */
 export interface Result { msg: string; fx: Record<string, unknown>; luta?: { n: string; hp: number; atk: [number, number]; acc: number; alvo: string }; erro?: string; revelou?: boolean }
 
@@ -40,7 +40,8 @@ export function relInicial(faccao: string | null, ctx: Ctx, traco: string): numb
 
 /** Gera um preso. Na cela, a maioria é da tua facção (a cadeia separa por facção). */
 export function gerarPreso(id: string, ctx: Ctx, naCela: boolean, rnd: Rnd = Math.random): Preso {
-  const fac = naCela && ctx.side ? (rnd() < 0.75 ? ctx.side : null) : (ctx.faccoes.length && rnd() < 0.8 ? pick(ctx.faccoes, rnd) : null);
+  // quanto a unidade separa por facção (Barro Alto quase tudo; colônia do semiaberto bem menos)
+  const fac = naCela && ctx.side ? (rnd() < (ctx.separacao ?? 0.75) ? ctx.side : (ctx.faccoes.length && rnd() < 0.5 ? pick(ctx.faccoes, rnd) : null)) : (ctx.faccoes.length && rnd() < 0.8 ? pick(ctx.faccoes, rnd) : null);
   const tp = sorteiaPeso(DADOS.crimes, rnd).tp; const T = CRIMES[tp];
   const pena = Math.max(6, Math.round(dosar(tp).definitiva * (1 + rnd() * 0.8)));
   const traco = pick(Object.keys(TR), rnd); const bairro = ctx.bairros.length ? pick(ctx.bairros, rnd) : 'Recife';

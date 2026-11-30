@@ -1,0 +1,798 @@
+{
+  "LEIA": "Cadeia 2.0 (src/game/cadeia2.ts). Tudo inventado: unidades, presos, agentes e facções são fictícios. Escalas: atributos de 0 a 100; dinheiro em reais antes da inflação; 'meses' é tempo de jogo. As unidades são inspiradas na realidade de Pernambuco, mas não são presídios reais.",
+  "unidades": {
+    "barro_alto": {
+      "n": "Presídio do Barro Alto",
+      "regimes": [
+        "fechado"
+      ],
+      "capacidade": 1200,
+      "populacao": 3400,
+      "infra": 2,
+      "seguranca": 2,
+      "sanitaria": 1,
+      "comida": 2,
+      "trabalho": 0.3,
+      "estudo": 0.4,
+      "distancia": 1,
+      "faccoes": 0.85,
+      "d": "No Recife. Lotado até o teto, família perto, facção mandando nos pavilhões."
+    },
+    "engenho_seco": {
+      "n": "Complexo do Engenho Seco",
+      "regimes": [
+        "fechado"
+      ],
+      "capacidade": 2000,
+      "populacao": 4100,
+      "infra": 3,
+      "seguranca": 3,
+      "sanitaria": 2,
+      "comida": 3,
+      "trabalho": 0.5,
+      "estudo": 0.5,
+      "distancia": 2,
+      "faccoes": 0.6,
+      "d": "Na Zona da Mata. Grande, com oficinas e escola, mas longe pra visita."
+    },
+    "mata_norte": {
+      "n": "Penitenciária da Mata Norte",
+      "regimes": [
+        "fechado"
+      ],
+      "capacidade": 900,
+      "populacao": 1450,
+      "infra": 3,
+      "seguranca": 4,
+      "sanitaria": 3,
+      "comida": 3,
+      "trabalho": 0.6,
+      "estudo": 0.6,
+      "distancia": 3,
+      "faccoes": 0.35,
+      "d": "Mais organizada e mais dura na disciplina. Tem roça e marcenaria."
+    },
+    "capibaribe": {
+      "n": "Unidade do Capibaribe",
+      "regimes": [
+        "fechado"
+      ],
+      "capacidade": 600,
+      "populacao": 1900,
+      "infra": 1,
+      "seguranca": 2,
+      "sanitaria": 1,
+      "comida": 1,
+      "trabalho": 0.1,
+      "estudo": 0.2,
+      "distancia": 1,
+      "faccoes": 0.75,
+      "d": "Cadeia pública velha na beira do rio. Quente, alaga e fede, mas a família chega a pé."
+    },
+    "pajeu": {
+      "n": "Presídio Regional do Pajeú",
+      "regimes": [
+        "fechado"
+      ],
+      "capacidade": 700,
+      "populacao": 1300,
+      "infra": 2,
+      "seguranca": 3,
+      "sanitaria": 2,
+      "comida": 2,
+      "trabalho": 0.3,
+      "estudo": 0.3,
+      "distancia": 4,
+      "faccoes": 0.45,
+      "d": "No Sertão. Pra onde mandam quem dá trabalho. Visita é raríssima."
+    },
+    "cajueiro": {
+      "n": "Colônia Penal do Cajueiro",
+      "regimes": [
+        "semiaberto"
+      ],
+      "capacidade": 700,
+      "populacao": 1150,
+      "infra": 3,
+      "seguranca": 1,
+      "sanitaria": 3,
+      "comida": 3,
+      "trabalho": 0.85,
+      "estudo": 0.5,
+      "distancia": 2,
+      "faccoes": 0.3,
+      "d": "Semiaberto. Trabalho externo, menos grade, mais tentação."
+    }
+  },
+  "unidades_antigas": {
+    "Presídio do Mangue": "barro_alto",
+    "Penitenciária da Ilha": "engenho_seco",
+    "Cadeia Pública de Abreu": "capibaribe",
+    "Complexo Penal do Agreste": "engenho_seco"
+  },
+  "hierarquia": {
+    "LEIA": "Consideração = respeito + tempo de cadeia + atos (solidariedade, palavra, desenrolo) − quebra de palavra − caguetagem. A posição muda o que tu pode fazer e como te tratam. Frente da facção exige facção, Referência, relação 60+ com a facção, 12 meses de casa e o convite.",
+    "pesos": {
+      "prep": 1,
+      "mes": 0.8,
+      "solid": 3,
+      "palavra": 4,
+      "desenrolo": 5,
+      "quebra": -5,
+      "lingua": -8,
+      "briga": 1
+    },
+    "posicoes": [
+      {
+        "id": "novato",
+        "n": "Novato",
+        "e": "🐣",
+        "min": 0,
+        "desconto": 0,
+        "rel_mes": 0,
+        "d": "Ninguém te conhece. Tudo é teste."
+      },
+      {
+        "id": "conhecido",
+        "n": "Conhecido",
+        "e": "🙂",
+        "min": 20,
+        "desconto": 0.05,
+        "rel_mes": 0.5,
+        "d": "Já sabem teu nome e de onde tu é."
+      },
+      {
+        "id": "respeitado",
+        "n": "Respeitado",
+        "e": "🤝",
+        "min": 45,
+        "desconto": 0.1,
+        "rel_mes": 1,
+        "d": "Tua palavra pesa. Te chamam pra resolver treta.",
+        "libera": [
+          "mediar"
+        ]
+      },
+      {
+        "id": "referencia",
+        "n": "Referência",
+        "e": "⭐",
+        "min": 80,
+        "desconto": 0.15,
+        "rel_mes": 1.5,
+        "d": "O pavilhão te escuta. Os agentes também te observam.",
+        "libera": [
+          "mediar",
+          "organizar"
+        ]
+      },
+      {
+        "id": "frente",
+        "n": "Frente da facção",
+        "e": "👑",
+        "min": 80,
+        "desconto": 0.2,
+        "rel_mes": 2,
+        "d": "Tu responde pela facção no pavilhão. Poder e alvo.",
+        "libera": [
+          "mediar",
+          "organizar",
+          "disciplina"
+        ],
+        "exige": {
+          "side": true,
+          "rel_faccao": 60,
+          "meses": 12
+        }
+      }
+    ]
+  },
+  "reputacao": {
+    "LEIA": "A fama nasce dos atos, ninguém escolhe. 'se' diz quantos atos precisam. 'fx' mexe nas relações e chances.",
+    "tags": [
+      {
+        "id": "palavra",
+        "n": "Palavra firme",
+        "e": "🫡",
+        "se": {
+          "palavra": 3,
+          "quebra_max": 0
+        },
+        "fx": {
+          "favor": 0.15,
+          "rel_mes": 0.5
+        }
+      },
+      {
+        "id": "solidario",
+        "n": "Solidário",
+        "e": "🤲",
+        "se": {
+          "solid": 4
+        },
+        "fx": {
+          "rel_mes": 1,
+          "rixa": -0.05
+        }
+      },
+      {
+        "id": "encrenqueiro",
+        "n": "Encrenqueiro",
+        "e": "🔥",
+        "se": {
+          "briga": 3
+        },
+        "fx": {
+          "rixa": 0.1,
+          "guarda": -8
+        }
+      },
+      {
+        "id": "desenrolado",
+        "n": "Desenrolado",
+        "e": "🗣️",
+        "se": {
+          "desenrolo": 3
+        },
+        "fx": {
+          "mediar": 0.15
+        }
+      },
+      {
+        "id": "interesseiro",
+        "n": "Interesseiro",
+        "e": "💰",
+        "se": {
+          "interesse": 3
+        },
+        "fx": {
+          "favor": -0.15
+        }
+      },
+      {
+        "id": "reservado",
+        "n": "Reservado",
+        "e": "🤐",
+        "se": {
+          "reservado": 4
+        },
+        "fx": {
+          "rixa": -0.05
+        }
+      },
+      {
+        "id": "lingua",
+        "n": "Língua solta",
+        "e": "👅",
+        "se": {
+          "lingua": 1
+        },
+        "fx": {
+          "rixa": 0.15,
+          "rel_mes": -1,
+          "favor": -0.2
+        }
+      },
+      {
+        "id": "confiavel",
+        "n": "Confiável",
+        "e": "🔐",
+        "se": {
+          "confiavel": 2,
+          "lingua_max": 0
+        },
+        "fx": {
+          "favor": 0.1
+        }
+      },
+      {
+        "id": "arrogante",
+        "n": "Arrogante",
+        "e": "😤",
+        "se": {
+          "arrogante": 3
+        },
+        "fx": {
+          "rel_mes": -0.5,
+          "rixa": 0.05
+        }
+      }
+    ]
+  },
+  "psico": {
+    "LEIA": "Mente (saúde mental), esperança, saudade, solidão, estresse e adaptação à cadeia. Mexem no sono, na disposição (turnos), nos testes, nas brigas e na volta pra rua.",
+    "inicial": {
+      "mente": 70,
+      "esperanca": 55,
+      "saudade": 30,
+      "solidao": 35,
+      "estresse": 40,
+      "adaptacao": 5
+    },
+    "saudade": {
+      "base": 4,
+      "sem_visita_mes": 1.5,
+      "visita": -18,
+      "carta": -7
+    },
+    "solidao": {
+      "base": 3,
+      "por_chapa": -2.5,
+      "visita": -8,
+      "conversa": -2
+    },
+    "estresse": {
+      "base": -3,
+      "lotacao": 4,
+      "rixa": 6,
+      "falta_pendente": 8,
+      "fome": 5,
+      "sem_higiene": 4,
+      "coletivo": 1,
+      "culto": -5,
+      "malhar": -4,
+      "leitura": -3,
+      "futebol": -4
+    },
+    "esperanca": {
+      "base": -1,
+      "pena_longa_anos": -0.15,
+      "estudo": 2,
+      "curso": 2,
+      "progressao_perto": 4,
+      "visita": 3,
+      "noticia_ruim": -6
+    },
+    "adaptacao": {
+      "mes": 1.6,
+      "referencia": 0.8,
+      "solto_mes": -4
+    },
+    "mente": {
+      "alvo_base": 95,
+      "estresse": -0.45,
+      "solidao": -0.25,
+      "saudade": -0.15,
+      "esperanca": 0.25,
+      "passo": 0.3
+    },
+    "limites": {
+      "insonia_estresse": 70,
+      "sem_disposicao_mente": 35,
+      "crise_mente": 22,
+      "teste_mente": 40
+    }
+  },
+  "economia": {
+    "LEIA": "Itens que o preso usa. 'consumo' é quanto gasta por mês. Sem higiene ou sem comida extra (quando a comida da unidade é ruim) a saúde e o estresse sofrem. Preço da cantina varia com a unidade, a escassez e o mês.",
+    "itens": {
+      "higiene": {
+        "n": "Kit de higiene",
+        "e": "🧼",
+        "preco": 45,
+        "consumo": 1,
+        "d": "sabonete, pasta, papel"
+      },
+      "comida": {
+        "n": "Rancho extra",
+        "e": "🥫",
+        "preco": 70,
+        "consumo": 1,
+        "d": "biscoito, cuscuz, sardinha"
+      },
+      "chinelo": {
+        "n": "Chinelo",
+        "e": "🩴",
+        "preco": 25,
+        "consumo": 0,
+        "d": "dura uns meses"
+      },
+      "roupa": {
+        "n": "Roupa",
+        "e": "👕",
+        "preco": 60,
+        "consumo": 0,
+        "d": "bermuda e camisa (das cores permitidas)"
+      },
+      "livro": {
+        "n": "Livro",
+        "e": "📕",
+        "preco": 30,
+        "consumo": 0,
+        "d": "conta pra remição por leitura"
+      },
+      "baralho": {
+        "n": "Baralho",
+        "e": "🃏",
+        "preco": 15,
+        "consumo": 0,
+        "d": "moeda de troca e passatempo"
+      },
+      "material": {
+        "n": "Material de artesanato",
+        "e": "🧶",
+        "preco": 40,
+        "consumo": 0,
+        "d": "linha, palito, papel"
+      },
+      "artesanato": {
+        "n": "Peça de artesanato",
+        "e": "🖼️",
+        "preco": 0,
+        "venda": 120,
+        "consumo": 0,
+        "d": "a família vende ou vende na feira"
+      }
+    },
+    "variacao": 0.15,
+    "fiado_juros": 0.1,
+    "riqueza_npc": [
+      "sem nada",
+      "pouco",
+      "remediado",
+      "bem de vida"
+    ]
+  },
+  "coletivos": {
+    "LEIA": "Acontecimentos que pegam o presídio inteiro e duram meses. 'fx' muda os sistemas de verdade enquanto dura. 'mes_do_ano' prende a data (0 = janeiro).",
+    "chance_mes": 0.18,
+    "lista": [
+      {
+        "id": "agua",
+        "n": "Falta de água",
+        "e": "🚱",
+        "dur": [
+          1,
+          3
+        ],
+        "peso": 4,
+        "sanitaria_max": 2,
+        "fx": {
+          "preco": {
+            "higiene": 1.8
+          },
+          "saude": -2,
+          "estresse": 5
+        },
+        "d": "Torneira seca. Balde racionado. Banho de caneca."
+      },
+      {
+        "id": "energia",
+        "n": "Falta de energia",
+        "e": "🔌",
+        "dur": [
+          1,
+          2
+        ],
+        "peso": 3,
+        "fx": {
+          "estresse": 4,
+          "estudo": false,
+          "revista": 0.15
+        },
+        "d": "Ventilador parado, calor de 40 graus, escola sem aula."
+      },
+      {
+        "id": "surto",
+        "n": "Surto de doença",
+        "e": "🦠",
+        "dur": [
+          2,
+          4
+        ],
+        "peso": 3,
+        "sanitaria_max": 2,
+        "fx": {
+          "saude": -4,
+          "visitas": false,
+          "estresse": 4
+        },
+        "d": "Tuberculose e sarna correndo nos pavilhões. Visita suspensa."
+      },
+      {
+        "id": "visitas",
+        "n": "Visitas suspensas",
+        "e": "🚫",
+        "dur": [
+          1,
+          3
+        ],
+        "peso": 3,
+        "fx": {
+          "visitas": false,
+          "estresse": 5,
+          "esperanca": -2
+        },
+        "d": "Depois de uma apreensão, a direção suspendeu as visitas."
+      },
+      {
+        "id": "direcao",
+        "n": "Mudança na direção",
+        "e": "🏛️",
+        "dur": [
+          3,
+          6
+        ],
+        "peso": 2,
+        "fx": {
+          "guardas_trocam": true,
+          "revista": 0.2,
+          "trabalho_bonus": 0.1
+        },
+        "d": "Diretor novo, regras novas. Uns agentes saíram, outros chegaram."
+      },
+      {
+        "id": "reforma",
+        "n": "Reforma de pavilhão",
+        "e": "🏗️",
+        "dur": [
+          3,
+          6
+        ],
+        "peso": 2,
+        "fx": {
+          "lotacao": 4,
+          "estresse": 3,
+          "oficina": false
+        },
+        "d": "Um pavilhão interditado pra obra. O teu ficou com o dobro de gente."
+      },
+      {
+        "id": "lotacao",
+        "n": "Superlotação crescente",
+        "e": "📈",
+        "dur": [
+          4,
+          8
+        ],
+        "peso": 3,
+        "fx": {
+          "lotacao": 3,
+          "estresse": 2,
+          "preco": {
+            "comida": 1.2,
+            "higiene": 1.2
+          }
+        },
+        "d": "Chega bonde de preso toda semana e não sai ninguém."
+      },
+      {
+        "id": "inspecao",
+        "n": "Inspeção judicial",
+        "e": "⚖️",
+        "dur": [
+          1,
+          2
+        ],
+        "peso": 2,
+        "fx": {
+          "revisao_pena": true,
+          "guarda_comporta": true,
+          "comida_bonus": 1
+        },
+        "d": "Juíza da execução e a Defensoria passaram os pavilhões. Comida melhorou do nada."
+      },
+      {
+        "id": "oficinas",
+        "n": "Oficinas paradas",
+        "e": "🔧",
+        "dur": [
+          2,
+          4
+        ],
+        "peso": 2,
+        "fx": {
+          "oficina": false,
+          "esperanca": -1
+        },
+        "d": "Acabou o contrato com a empresa das bolas. Sem trabalho, sem remição."
+      },
+      {
+        "id": "comida_boa",
+        "n": "Comida melhorou",
+        "e": "🍛",
+        "dur": [
+          3,
+          6
+        ],
+        "peso": 2,
+        "fx": {
+          "comida_bonus": 1,
+          "saude": 1
+        },
+        "d": "Trocaram a empresa da quentinha. Feijão com caldo, arroz soltinho."
+      },
+      {
+        "id": "vagas",
+        "n": "Novas vagas de trabalho",
+        "e": "🧰",
+        "dur": [
+          3,
+          6
+        ],
+        "peso": 2,
+        "fx": {
+          "trabalho_bonus": 0.3,
+          "esperanca": 1
+        },
+        "d": "Uma empresa de reciclagem abriu vagas dentro da unidade."
+      },
+      {
+        "id": "sao_joao",
+        "n": "São João",
+        "e": "🌽",
+        "dur": [
+          1,
+          1
+        ],
+        "peso": 0,
+        "mes_do_ano": 5,
+        "fx": {
+          "humor": 6,
+          "saudade": 6,
+          "visita_bonus": 0.2
+        },
+        "d": "Quadrilha no pátio, milho cozido, forró no radinho e saudade de casa."
+      },
+      {
+        "id": "natal",
+        "n": "Natal e Ano Novo",
+        "e": "🎄",
+        "dur": [
+          1,
+          1
+        ],
+        "peso": 0,
+        "mes_do_ano": 11,
+        "fx": {
+          "humor": 4,
+          "saudade": 10,
+          "visita_bonus": 0.3,
+          "esperanca": 2
+        },
+        "d": "Ceia de quentinha melhorada, culto especial e choro escondido."
+      }
+    ]
+  },
+  "visitas": {
+    "LEIA": "Cada visitante tem relação própria. Chance de vir no mês = base × relação × distância. Família pobre falta mais por causa da passagem.",
+    "base": 0.55,
+    "distancia_reduz": 0.14,
+    "parceira_bonus": 0.15,
+    "jumbo": 0.6,
+    "longo_sem_visita": 4
+  },
+  "reintegracao": {
+    "LEIA": "Ao sair: quem ficou muito tempo e se adaptou à cadeia estranha a rua; estudo e curso ajudam a arrumar emprego; contatos da cadeia aparecem.",
+    "adaptacao_alta": 60,
+    "meses_estranhamento": 6,
+    "humor_mes": -3,
+    "emprego_bonus_curso": 0.15,
+    "emprego_bonus_estudo": 0.1,
+    "reencontro_chance": 0.06
+  },
+  "npc": {
+    "LEIA": "Vida própria dos presos: cada um ganha objetivo, medo, esperança de liberdade, rotina e dinheiro. Todo mês fazem alguma coisa, podem adoecer, receber visita, progredir e sair. Os presos também criam amizade e rixa entre si.",
+    "objetivos": [
+      "sair e abrir um negócio",
+      "voltar pra casa da mãe",
+      "aprender a ler",
+      "tirar o diploma",
+      "conseguir o semiaberto",
+      "virar frente da facção",
+      "se converter de verdade",
+      "pagar o que deve",
+      "reconquistar a ex",
+      "ver o Sport subir de novo",
+      "trabalhar de carteira assinada",
+      "nunca mais voltar pra cá"
+    ],
+    "medos": [
+      "morrer aqui dentro",
+      "ser esquecido pela família",
+      "a guerra de facção",
+      "a rua depois de tanto tempo",
+      "ser transferido pro Sertão",
+      "pegar tuberculose",
+      "dever pra quem não deve",
+      "perder a mãe sem se despedir",
+      "ser visto como X9",
+      "enlouquecer"
+    ],
+    "rotinas": {
+      "oficina": "trabalha na oficina",
+      "escola": "vai pra escola",
+      "culto": "vive no culto",
+      "malhar": "malha no pátio",
+      "ocio": "fica na jega olhando o teto",
+      "negocio": "faz seus negócios no pavilhão",
+      "artesanato": "faz artesanato",
+      "cozinha": "trabalha na cozinha"
+    },
+    "rotina_por_traco": {
+      "tranquilo": [
+        "oficina",
+        "escola",
+        "artesanato"
+      ],
+      "brabo": [
+        "malhar",
+        "ocio",
+        "negocio"
+      ],
+      "crente": [
+        "culto",
+        "escola",
+        "oficina"
+      ],
+      "malandro": [
+        "negocio",
+        "ocio"
+      ],
+      "veterano": [
+        "oficina",
+        "cozinha",
+        "artesanato"
+      ],
+      "novato": [
+        "escola",
+        "ocio",
+        "malhar"
+      ],
+      "doido": [
+        "ocio",
+        "malhar"
+      ],
+      "x9": [
+        "ocio",
+        "negocio"
+      ]
+    },
+    "chance_doenca": 0.03,
+    "chance_visita": 0.3,
+    "chance_progride": 0.02,
+    "chance_par": 0.35,
+    "memoria_max": 8,
+    "par_amizade": [
+      "{a} e {b} viraram parceiros de dominó.",
+      "{a} dividiu o jumbo com {b}.",
+      "{a} defendeu {b} numa discussão."
+    ],
+    "par_rixa": [
+      "{a} e {b} discutiram por causa da jega.",
+      "{a} acusou {b} de mexer nas coisas dele.",
+      "{a} e {b} saíram na mão no banho de sol."
+    ]
+  },
+  "agentes": {
+    "LEIA": "Agentes com idade, humor do dia, histórico e fama entre os presos. Podem ser transferidos, afastados ou substituídos.",
+    "historicos": [
+      "entrou no concurso de 2009 e já viu de tudo",
+      "era motorista de ônibus antes do concurso",
+      "é filho de agente aposentado",
+      "estuda Direito à noite",
+      "já foi refém numa rebelião",
+      "tá a dois anos de se aposentar",
+      "veio transferido do Sertão",
+      "é pastor nas horas vagas"
+    ],
+    "fama": {
+      "correto": "respeitado",
+      "corrupto": "comprado",
+      "ganancioso": "comprado",
+      "carrasco": "odiado",
+      "tranquilo": "gente boa"
+    },
+    "chance_troca": 0.03,
+    "humores": [
+      "de boa",
+      "cansado",
+      "irritado",
+      "animado"
+    ]
+  },
+  "ex_presos": {
+    "LEIA": "Quem sai da cadeia pode reencontrar o jogador na rua. 'chance' por mês, quando os dois estão soltos.",
+    "chance": 0.05
+  }
+}
