@@ -17,7 +17,7 @@ test('save antigo preso migra pra Cadeia 2.0 e os meses passam com eventos, visi
   await page.getByText('Bora').click();
   for (let i = 0; i < 5 && await page.locator('#ov.on').count(); i++) await page.locator('#md button:not([disabled])').first().click();
   // prisão no formato antigo: nome de presídio velho, sem unidade, sem cabeça, sem pertences
-  await page.evaluate(() => { const w = window as unknown as W; w.s.prison = { left: 60, total: 60, place: 'Presídio do Mangue', pav: 'Pavilhão A', num: '1234', work: 0, study: 0, prep: 10, side: null, m: 0, why: 'teste', ficha: [], mods: [] }; w.go('corre'); });
+  await page.evaluate(() => { const w = window as unknown as W; w.s.partner = { n: 'Bruna', rel: 9, face: w.s.fam[0].face, m: 0, g: 'f' }; w.s.prison = { left: 60, total: 60, place: 'Presídio do Mangue', pav: 'Pavilhão A', num: '1234', work: 0, study: 0, prep: 10, side: null, m: 0, why: 'teste', ficha: [], mods: [] }; w.go('corre'); });
   await expect(page.getByText('Presídio do Barro Alto').first()).toBeVisible();
   for (const [k, txt] of [['cela', /CELA \d+/], ['lafora', /QUEM PODE TE VISITAR/], ['agentes', /AGENTES DE PLANTÃO/], ['processo', /TUA PENA/], ['rotina', /ESSE MÊS/]] as const) {
     await page.evaluate(k => (window as unknown as W).cadeiaSub(k), k);
@@ -35,5 +35,10 @@ test('save antigo preso migra pra Cadeia 2.0 e os meses passam com eventos, visi
   expect(p!.uni).toBe('barro_alto');
   expect(p!.psi).toBe(true);
   expect(p!.m).toBeGreaterThanOrEqual(6);
+  // o término com a Bruna aconteceu lá fora: não aparece direto no diário, só por quem trouxer a notícia
+  const diario = await page.evaluate(() => (window as unknown as W).s.log.map((l: { t: string }) => l.t).join('\n'));
+  expect(diario).not.toMatch(/Bruna e tu terminaram/);
+  const sabe = await page.evaluate(() => { const x = (window as unknown as W).s.prison; return [...(x.rua || []), ...(x.ruaSabidas || [])].map((n: { t: string }) => n.t).join(' '); });
+  expect(sabe).toMatch(/Bruna e tu terminaram/);
   expect(errors).toEqual([]);
 });

@@ -6000,7 +6000,7 @@ function ctxC2(){const p=c2(),cv=conv(),pos=posicaoC2(p),u=UNI();return{mes:s.mo
  familia:s.fam.some(f=>!f.dead&&f.rel>=20),parceira:!!s.partner,medio:!!s.edu.medio,itens:p.itens,coletivos:(p.coletivos||[]).map(c=>c.id),cel:!!p.cel,irmao:!!p.irmao,podeFrente:podeSerFrenteC2(p,p.side?s.gangRel[p.side]||0:0),
  visitantes:visitantesC2(),atividades:p.feitasMes||[],prep:p.prep,comport:p.comport||60,saude:s.health,modMente:modMenteC2(p),unidade:u.n,grana:s.cash}}
 // ---- notícias da rua: preso só sabe por visita, carta, advogado, rádio ----
-{const _lg=log;log=function(t){if(s&&s.prison&&s._rua&&typeof t==='string'&&!/^(🎂|📈|⛓️|🔨)/.test(t)){const p=s.prison;p.rua=p.rua||[];p.rua.unshift({t,d:dateStr()});if(p.rua.length>40)p.rua.length=40;return}return _lg.apply(this,arguments)}}
+{const _lg=log;log=function(t){if(s&&s.alive&&s.prison&&s._rua&&typeof t==='string'&&!/^(🎂|📈|⛓️|🔨|🪦|🚑|💔 Tu|😵)/.test(t)){const p=s.prison;p.rua=p.rua||[];p.rua.unshift({t,d:dateStr()});if(p.rua.length>40)p.rua.length=40;return}return _lg.apply(this,arguments)}}
 {const _mtR=monthTick;monthTick=function(prison){if(prison&&s.prison)s._rua=1;try{return _mtR.apply(this,arguments)}finally{s._rua=0}}}
 /** Entrega n notícias da rua por alguém (visita, carta, advogado, rádio). */
 function entregarNoticias(n,quem,filtro){const p=s.prison;if(!p||!p.rua||!p.rua.length)return 0;let k=0;for(let i=0;i<p.rua.length&&k<n;){const x=p.rua[i];if(filtro&&!filtro.test(x.t)){i++;continue}p.rua.splice(i,1);p.ruaSabidas.unshift({t:x.t,d:x.d,por:quem});k++;if(/faleceu|morreu|preso|terminaram|largou|tomou|perdeu|despejad|fechou/.test(x.t))p.mesC2.noticiaRuim++}
@@ -6021,7 +6021,7 @@ function cadeia2Mes(feitas,quiet){const p=c2();if(!p||!s.alive)return;const cv=c
  if(fx.revisao_pena&&Math.random()<.35){const d=ri(1,3);p.left=Math.max(1,p.left-d);log(`⚖️ Na inspeção judicial acharam erro no teu cálculo: −${d} ${d>1?'meses':'mês'}.`)}
  cv.cela.lotacao=lotacaoCelaC2(p,CONV_D.cela.lotacao[0]+4);
  // necessidades
- const n=consumoMesC2(p,u.comida+((fx.comida_bonus)||0));if(n.fome){s.health=clamp(s.health-3);log('🥣 Sem rancho e com a comida da unidade ruim: passou fome esse mês.')}if(n.semHigiene){s.health=clamp(s.health-2);log('🧼 Sem kit de higiene esse mês. Os colegas de cela reclamaram.');cv.presos.filter(x=>x.naCela).forEach(x=>x.rel=Math.max(-100,x.rel-2))}
+ const n=consumoMesC2(p,u.comida+((fx.comida_bonus)||0));if(n.fome){s.health=clamp(s.health-1.5);log('🥣 Sem rancho e com a comida da unidade ruim: passou fome esse mês.')}if(n.semHigiene){s.health=clamp(s.health-1);log('🧼 Sem kit de higiene esse mês. Os colegas de cela reclamaram.');cv.presos.filter(x=>x.naCela).forEach(x=>x.rel=Math.max(-100,x.rel-2))}
  // visitas
  visitasMes();
  // gente: vida dos presos, agentes
@@ -6037,9 +6037,11 @@ function cadeia2Mes(feitas,quiet){const p=c2();if(!p||!s.alive)return;const cv=c
  (p.promessas||[]).filter(x=>x.npc&&x.ate<=s.month&&!x.ok).forEach(x=>{x.ok='quebrada';registrarC2(p,'quebra');const a=cv.presos.find(y=>y.id===x.npc);if(a)a.rel=Math.max(-100,a.rel-10);log(`🤥 Tu não cumpriu o que prometeu pra ${x.quem}.`)});
  // cabeça
  const ps=psicoMesC2(p,{lotacao:superlotacaoC2(u),rixas:cv.presos.filter(temRixa).length,faltaPendente:!!p.pad,fome:n.fome,semHigiene:n.semHigiene,coletivos:(p.coletivos||[]).length,atividades:feitas,visitas:p.mesC2.visitas,cartas:p.mesC2.cartas,chapas:cv.presos.filter(ehChapa).length,conversas:p.mesC2.conversas,penaAnos:Math.round((p.left)/12),progressaoPerto:faltaPraProgredirC(p)<=3,noticiaRuim:p.mesC2.noticiaRuim,referencia:['referencia','frente'].includes(posicaoC2(p).id),fx});
- if(ps.insonia){s.health=clamp(s.health-2);s.happy=clamp(s.happy-3);log('🌙 Passou o mês dormindo mal.')}
+ if(ps.insonia){s.health=clamp(s.health-1);s.happy=clamp(s.happy-3);log('🌙 Passou o mês dormindo mal.')}
  if(ps.semDisposicao){p.turnos=Math.min(p.turnos||3,2);log('😶 Sem disposição: esse mês só dá pra fazer 2 coisas.')}
  s.happy=clamp(s.happy+(p.psi.mente-55)/25);p.crise=ps.crise;
+ // enfermaria: quem tá muito mal é atendido (devagar, mas é)
+ if(s.health<25){const g=ri(4,9)+(u.sanitaria>=3?3:0);s.health=clamp(s.health+g);log(`🏥 Te levaram pra enfermaria da unidade. Saiu um pouco melhor (+${g} de saúde).`)}
  p.mesC2={conversas:0,cartas:0,visitas:0,noticiaRuim:0};
  // vagas de trabalho e estudo do mês
  p.fechadas=['oficina','escola','curso','externo'].filter(id=>!atividadeAbertaC2(p,id));
@@ -6092,6 +6094,7 @@ function eventoDoMes(){const p=c2();if(!p)return;const cv=conv(),ctx=ctxC2();
  if(Math.random()<.6){const inst=sortearC2(p,cv,ctx);if(inst)return mostrarInst(inst)}
  return _ceAntigo()}
 cadeiaEvento=eventoDoMes;prisonEvent=eventoDoMes;
+if(typeof window!=='undefined'&&window.__dev)window.__dev.evento=()=>eventoDoMes();
 // o mês: guarda o que foi feito, roda o mês antigo, depois a Cadeia 2.0
 {const _pm27=prisonMonth;prisonMonth=function(quiet){const p=s.prison;const feitas=p?[...(p.feitas||[])]:[];if(p)c2(p);const r=_pm27.apply(this,arguments);try{if(s.prison&&s.prison===p)cadeia2Mes(feitas,quiet)}catch(e){console.error(e)}return r}}
 // convivência conta pra fama e solidão
@@ -6125,6 +6128,7 @@ function psiChips(p){return`<div class="psirow" onclick="openSheet(psiSheet)">${
 function psiSheet(){const p=c2();const L=leituraPsicoC2(p.psi);return`<div class="sh-hero" style="--hc:#2a2f4a"><div style="font-size:40px">🧠</div><div><b>Como tu tá</b><small>A cadeia mexe com a cabeça. Isso muda teu sono, tua disposição e tuas tretas.</small></div></div>
  ${PSI_N.map(([k,e,n])=>`<div class="pmr"><span>${e} ${n}</span><div class="mbar" style="--c:${['saudade','solidao','estresse','adaptacao'].includes(k)?'#ff9f43':'#4da3ff'}"><i style="width:${p.psi[k]}%"></i></div><b>${Math.round(p.psi[k])}</b></div>`).join('')}
  <div class="opin"><b>💭 Por dentro</b>${(L.length?L:['Tá aguentando.']).map(t=>`<span>${t}</span>`).join('')}</div>
+ ${(()=>{const cv=conv(),u=UNI(),it=p.itens||{},P0=[];if(!(it.higiene>0))P0.push('🧼 Sem kit de higiene: compra na cantina ou espera o jumbo');if(!(it.comida>0)&&u.comida<=2)P0.push('🥣 Sem rancho e a comida da unidade é ruim');const rx=cv.presos.filter(temRixa).length;if(rx)P0.push(`🔪 ${rx} rixa${rx>1?'s':''} aberta${rx>1?'s':''} no pavilhão`);const sl=superlotacaoC2(u);if(sl>1.5)P0.push(`📈 ${u.n} com ${Math.round(sl*100-100)}% acima da capacidade`);if(p.pad)P0.push('⚖️ PAD esperando decisão');if((p.semVisita||0)>=3)P0.push(`🕳️ ${p.semVisita} meses sem visita`);(p.coletivos||[]).forEach(c=>{const C=COLETIVOS_C2.find(x=>x.id===c.id);if(C&&(C.fx.estresse||0)>0)P0.push(`${C.e} ${C.n}`)});return P0.length?`<div class="opin"><b>⚠️ O que tá pesando agora</b>${P0.map(t=>`<span>${t}</span>`).join('')}</div>`:''})()}
  <small>Visita e carta matam a saudade. Chapa e conversa contra a solidão. Culto, malhar, leitura e futebol baixam o estresse. Escola, curso e progressão perto dão esperança. Quanto mais tempo preso, mais adaptado à cadeia: a rua vai estranhar.</small>`}
 // topo com posição, fama e cabeça; 5 abas
 cadeiaTopo=function(p){c2(p);const cb=classeComportamento(p.comport),cm=p.m+(p.remMeses||0),pena=cm+p.left,pos=posicaoC2(p),F=famaC2(p),col=(p.coletivos||[]).map(c=>COLETIVOS_C2.find(x=>x.id===c.id)).filter(Boolean);
