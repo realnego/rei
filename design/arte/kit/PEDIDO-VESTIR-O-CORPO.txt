@@ -1,0 +1,22 @@
+NOVO JEITO DE PEDIR AS ROUPAS (é o que faz a roupa parecer VESTIDA e não colada por cima)
+
+Anexe a imagem 01-corpos-base/corpo_masc_adulto.png (ou corpo_fem_adulto.png) e cole:
+
+Esta é a base do personagem do meu jogo, em pixel art. VISTA ESTE PERSONAGEM com a roupa abaixo,
+editando esta mesma imagem. Regras:
+- Mantenha o personagem IDÊNTICO: mesma pose, mesmo tamanho, mesma posição na imagem, mesmo rosto,
+  mesma cor de pele, mesmo fundo. Não mova, não aumente, não diminua, não recorte.
+- Mude SÓ o que a roupa cobre. A roupa tem que vestir o corpo de verdade: manga em volta do braço,
+  gola em volta do pescoço, tecido com dobras e caimento acompanhando o corpo, sombra da roupa no corpo.
+- UMA peça por imagem. Mesmo estilo de pixel art do personagem.
+- Imagem final do mesmo tamanho da base (1024 x 1536).
+
+Peça: [escreva aqui, ex.: camiseta básica branca]
+
+Faça uma imagem para cada peça da lista, sempre partindo da base sem roupa:
+1. camiseta básica branca
+2. moletom com capuz preto
+3. calça cargo preta
+4. bermuda jeans
+5. tênis branco
+6. boné preto (de frente)

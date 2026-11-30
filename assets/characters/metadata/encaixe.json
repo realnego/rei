@@ -116,11 +116,11 @@
   "moletom": {
    "modo": "largura",
    "medida": "tronco",
-   "fator": 1.98,
+   "fator": 2.18,
    "ref": "total",
    "ancora": "pescoco",
    "alinhar": "topo",
-   "dy": -0.012,
+   "dy": -0.029,
    "cobrir": "cos",
    "margem": 0.03,
    "limite": 1.3,
