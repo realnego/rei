@@ -18,6 +18,9 @@ import { enriquecer as enriquecerM2, mesMembro as mesMembroM2, promocao as promo
 import { criarCidade as criarCidadeR2, completarCidade as completarCidadeR2, mesCidade as mesCidadeR2, moradoresDe as moradoresDeR2, calendario as calendarioR2, periodo as periodoR2, ambiente as ambienteR2, repsIniciais as repsIniciaisR2, mexerRep as mexerRepR2, BM as BMR2 } from './game/bairros2';
 import { sortear as sortearR2, resolver as resolverR2, memoriaNova as memoriaNovaR2 } from './game/eventos-mundo';
 import { falaMembro as falaMembroR2, falaLider as falaLiderR2, falaMorador as falaMoradorR2 } from './game/falas';
+import { iconesUI, EMOJI_ICONE } from './arte/icones2';
+import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDoProtagonista, cenaDoEvento, marcoDe, cenaDaConversa } from './ui/cenas-regras';
+import { cenaURL, veiculoURL } from './ui/cenas';
 import { novaGente as novaGenteG, novaPessoa as novaPessoaG, ligarFilho as ligarFilhoG, unir as unirG, separar as separarG, laco as lacoG, mexerLaco as mexerLacoG, parentesco as parentescoG, arvore as arvoreG, lembrar as lembrarG, esmaecer as esmaecerG, evoluir as evoluirG, envelhecerPsique as envelhecerPsiqueG, idade as idadeG, afinidade as afinidadeG, aversaoCrime as aversaoCrimeG, rendimento as rendimentoG, nivelAmizade as nivelAmizadeG, memoriasCom as memoriasComG, cronica as cronicaG } from './game/gente';
 import { vidaMes as vidaMesG, nome as nomeV, sobrenome as sobrenomeV, genero as generoV } from './game/vidas';
 import { partilhar as partilharG, elegiveis as elegiveisG, podeTransferir as podeTransferirG, novaGeracao as novaGeracaoG, reputacaoFamilia as reputacaoFamiliaG, pesoDoNome as pesoDoNomeG, falaLegado as falaLegadoG } from './game/geracoes';
@@ -4595,10 +4598,10 @@ function render(){
  if(!s)return renderStart();
  if(!s.alive)return renderEnd();
  const nb=(id,i,t)=>`<button class="${tab===id?'on':''}" onclick="go('${id}')"><span>${pxIcon(i,26)}</span>${t}</button>`,fabB=`<button class="fab" onclick="timeMenu()" aria-label="Passar o tempo"><span>${pxIcon('hour',34)}</span></button>`;
- if(s.prison){const body=tab==='diario'?tabDiario():tab==='vida'?tabVida():tabCadeia();$('#app').innerHTML=header()+`<div class="wrap ${_anim?'anim':''}">${body}</div><div class="nav">${nb('corre','jail','Cadeia')}${nb('vida','person','Família')}${fabB}${nb('diario','book','Diário')}</div>`;_anim=false;return}
+ if(s.prison){const body=tab==='diario'?tabDiario():tab==='vida'?tabVida():tabCadeia();$('#app').innerHTML=header()+`<div class="wrap ${_anim?'anim':''}">${body}</div><div class="nav">${navBar(nb,fabB)}</div>`;_anim=false;return}
  const T={corre:tabInicio,mapa:tabMapa,vida:tabVida,trampo:tabTrampo,rua:tabRua,grana:granaTab,diario:tabDiario,fab:fabTab};
  const body=(T[tab]||tabInicio)();
- $('#app').innerHTML=header()+`<div class="wrap ${_anim?'anim':''}">${body}</div><div class="nav">${nb('corre','tv','Início')}${nb('mapa','pin','Cidade')}${nb('vida','person','Vida')}${fabB}${nb('trampo','brief','Trampo')}${nb('rua','gun','Rua'+(s.offers.length?`<i class="badge">${s.offers.length}</i>`:''))}${nb('grana','money','Grana')}${fabOn()?nb('fab','factory','Fábrica'):''}</div>`;
+ $('#app').innerHTML=header()+`<div class="wrap ${_anim?'anim':''}">${body}</div><div class="nav">${navBar(nb,fabB)}</div>`;
  _anim=false;if(tab==='mapa')bindMap();if(sheetFn&&!queue.length&&!combat)drawEvent()}
 // ---------- ficha de pessoa: menos jargão, sem repetição ----------
 const ATTH=dados_mente_e_fala.ATTH;
@@ -6684,6 +6687,83 @@ function eventoSocial(){if(!s||!s.alive)return;const G=G2(),R=R2();if(!G||!R||R.
 {const _pmS=prisonMonth;prisonMonth=function(){const r=_pmS.apply(this,arguments);try{if(s&&s.prison)eventoSocial()}catch(e){console.error(e)}return r}}
 if(typeof window!=='undefined')Object.assign(window.__rua2||(window.__rua2={}),{eventoSocial,genteCtx});
 
+// ===== v30: VISUAL 2.0 — HUD em 3 estados, navegação, ícones, cenários, palco, ajustes (design/gdd/visual-2.md) =====
+Object.entries(iconesUI()).forEach(([n,g])=>{if(!PXI[n])PXI[n]=g});
+const V3_EMO=Object.keys(EMOJI_ICONE).sort((a,b)=>b.length-a.length),V3_RE=new RegExp(V3_EMO.map(e=>e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu');
+/** Troca emojis de interface por ícones em pixel (não mexe no Zap). */
+function iconizar(root){if(!root||typeof document==='undefined')return;root.querySelectorAll('.rseg button,.gseg button,.sh3,.card>h3,.sh-hero b,.evh h2,.ch button,.kpi>div,.pill').forEach(el=>{if(el.closest('#chatBox,.zap,.cvx-fala'))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(t=>{const v=t.nodeValue;if(!v||!V3_RE.test(v))return;V3_RE.lastIndex=0;const sp=document.createElement('span');sp.innerHTML=esc(v).replace(V3_RE,m=>{const n=EMOJI_ICONE[m];return PXI[n]?pxIcon(n,el.matches('.rseg button,.gseg button')?22:16).replace('class="pxi','class="pxi pxe'):m});t.replaceWith(...sp.childNodes)})})}
+const PER_N={amanhecer:'Amanhecer',manha:'Manhã',tarde:'Tarde',por_do_sol:'Pôr do sol',noite:'Noite',madrugada:'Madrugada'},CLI_N={limpo:'tempo aberto',nublado:'nublado',chuva:'chuva',temporal:'temporal'},FES_N={carnaval:'Carnaval',sao_joao:'São João',natal:'Natal'};
+/** O ambiente do mês: período sorteado uma vez por mês, clima pelo calendário, festa pelo mês. */
+function v3Amb(id){s.ui=s.ui||{};const m=s.month;if(s.ui.perM!==m){s.ui.perM=m;s.ui.per=periodoDoMes(Math.random);let cl='';try{cl=calendarioR2(m).clima}catch(e){}s.ui.clima=climaDe(cl,false,Math.random)}return{id,periodo:s.ui.per||'tarde',clima:s.ui.clima||'limpo',festa:festaDoMes(m%12),frio:!!s.prison}}
+const v3Noite=()=>['noite','madrugada'].includes((s.ui||{}).per);
+function v3Calmo(){return !!(s&&s.ui&&s.ui.calmo)||(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches)}
+/** Cenário (camadas) com gente por cima. pessoas: [{f,sz,x}] ; x em % */
+function cenaHtml(id,pessoas=[],o={}){if(typeof document==='undefined'||(s.ui&&s.ui.semCena))return'';const A=v3Amb(id);if(o.frio)A.frio=true;const C=cenaURL(A),nm=(CENAS.cenas[id]||{}).n||'';
+ const chuva=(A.clima==='chuva'||A.clima==='temporal')&&!C.int,bot=((90-C.chao)/90*100).toFixed(1);
+ return`<div class="cena ${o.cls||''} ${A.frio?'frio':''}" data-cena="${id}"><img class="pxi cena-bg" src="${C.url}" alt="${esc(nm)}">${chuva&&!v3Calmo()?'<i class="chuva"></i>':''}${pessoas.map(p=>`<div class="cena-p" style="left:${p.x}%;bottom:${bot}%">${p.html||face(p.f,p.sz||96,p.cls||'')}${p.n?`<span class="cena-n">${esc(p.n)}</span>`:''}</div>`).join('')}${o.tag===false?'':`<span class="cena-tag">${esc(nm)} · ${PER_N[A.periodo]} · ${CLI_N[A.clima]}${A.festa?' · '+FES_N[A.festa]:''}</span>`}${o.extra||''}</div>`}
+/** Onde o protagonista tá agora. */
+function cenaAgora(){if(s.prison){const C=['cela','cela','patio','pavilhao','corredor','refeitorio'];if(s.prison.work)C.push('oficina_cadeia');if(s.prison.study)C.push('aula_cadeia');return C[s.month%C.length]}
+ const A=v3Amb('rua');const casa=['noite','madrugada','amanhecer'].includes(A.periodo)||(!s.job&&s.month%3===0);return cenaDoProtagonista({preso:false,trampo:s.job?s.job.k:null,emCasa:casa,nivelCasa:s.house||0,bairro:s.place,noite:v3Noite()})}
+function palco(){const id=cenaAgora();return cenaHtml(id,[{f:myFace(),sz:96,x:50}],{cls:'palco',frio:!!s.prison})}
+{const _ti=tabInicio;tabInicio=function(){return palco()+_ti.apply(this,arguments)}}
+{const _tc=tabCadeia;tabCadeia=function(){const h=_tc.apply(this,arguments);return palco()+h}}
+
+// ---------- HUD ----------
+const v3Segs=(v,n=5)=>{const k=Math.max(0,Math.min(n,Math.ceil(clamp(v)/(100/n))));return`<span class="segs ${k<=1?'mal':k<=2?'meh':''}" role="img" aria-label="${Math.round(v)} de 100">${Array.from({length:n},(_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</span>`};
+const v3Humor=v=>v>=60?['feliz','de boa']:v>=35?['neutro','normal']:['triste','pra baixo'];
+const v3Tend=(a,b)=>a==null||b==null||a===b?'':a>b?'<i class="tend up" title="subindo">▲</i>':'<i class="tend dn" title="caindo">▼</i>';
+function v3Alertas(){const A=[];if(s.prison)A.push(['jail',`Preso: faltam ${anosEMeses(s.prison.left)}`,"go('corre')"]);if(s.wanted>s.month)A.push(['siren','Tu tá foragido',"go('rua')"]);if(s.health<30)A.push(['heart','Saúde baixa: cuida de ti',"go('vida')"]);if(s.happy<25)A.push(['triste','Humor lá embaixo',"go('vida')"]);
+ if(s.bk&&s.bk.conta<0)A.push(['bank','Conta no vermelho',"go('grana')"]);const td=totalDebt();if(td>Math.max(1000,netWorth()*.5))A.push(['debt','Dívida pesada',"go('grana')"]);if(s.pol&&s.pol.inv>70)A.push(['siren','Polícia investigando forte',"rsub='policia';go('rua')"]);if(s.heat>70)A.push(['flame','Óleo alto: tu tá chamando atenção',"go('rua')"]);
+ const u=Object.keys(s.unread||{}).length;if(u)A.push(['msg',`${u} conversa${u>1?'s':''} sem ler`,"go('vida')"]);if((s.offers||[]).length)A.push(['celular',`${s.offers.length} pedido${s.offers.length>1?'s':''} no zap`,"rsub='trafico';go('rua')"]);return A}
+function alertasSheet(){const A=v3Alertas();return`<h2 class="v3t">${pxIcon('alerta',22)} Avisos</h2>${A.length?A.map(([i,t,go])=>`<button class="alt v3row" onclick="closeSheet();${go}">${pxIcon(i,20)}<span>${t}</span><b>›</b></button>`).join(''):'<p class="empty">Nada urgente. Segue o corre.</p>'}`}
+/** Linha de contexto do HUD: muda com a aba. */
+function v3Ctx(){const sn=(s.snap||[]).slice(-1)[0]||{},ch=(i,t,v,x='')=>`<span class="ctx" title="${t}">${pxIcon(i,14)}<small>${t}</small><b>${v}</b>${x}</span>`;
+ if(s.prison){const p=s.prison;return ch('jail','Falta',anosEMeses(p.left))+ch('justica','Regime',p.regime||'provisório')+`<span class="ctx">${pxIcon('heart',14)}<small>Saúde</small>${v3Segs(s.health)}</span>`}
+ if(tab==='vida'){const [hi,hl]=v3Humor(s.happy),u=Object.keys(s.unread||{}).length,cp=[s.edu&&s.edu.cur?'aula':'',s.job?'trampo':'',s.partner?'par':''].filter(Boolean).length;return ch(hi,'Humor',hl)+ch('msg','Sem ler',u)+ch('calendario','Compromissos',cp)}
+ if(tab==='grana'){let g=0;try{g=livingCost().total}catch(e){}const nw=netWorth(),inc=monthIncome();return ch('grana','Patrimônio',fmtK(nw),v3Tend(nw,sn.n))+ch('cash','Renda/mês',fmtK(inc),v3Tend(inc,sn.i))+ch('debt','Gastos/mês',fmtK(g))}
+ if(tab==='rua')return ch('star','Respeito',Math.round(s.rep),v3Tend(Math.round(s.rep),sn.r))+ch('flame','Óleo',Math.round(s.heat),v3Tend(Math.round(s.heat),sn.h))+ch('siren','Polícia',Math.round(s.pol.inv));
+ if(tab==='trampo')return s.job?ch('brief','Cargo',esc(jobName()))+ch('cash','Líquido',fmtK(typeof jobNet==='function'?jobNet():0)):ch('brief','Trampo','sem carteira')+ch('escola','Estudo',s.edu&&s.edu.cur?esc(s.edu.cur.n):'—');
+ const A=v3Amb('rua');return ch('calendario',dateStr(),PER_N[A.periodo])+ch(A.clima==='limpo'?'praia':'onibus','Tempo',CLI_N[A.clima])+(A.festa?ch('musica','Festa',FES_N[A.festa]):ch('pin','Bairro',esc(pl().n)))}
+const v3Desk=()=>typeof matchMedia!=='undefined'&&matchMedia('(min-width:1024px)').matches;
+{const _hd=header;header=function(){s.ui=s.ui||{};const modo=v3Desk()?'e':(s.ui.hud||'c');
+ if(modo==='e'){const sv=s.ui.compact;s.ui.compact=false;let h=_hd.apply(this,arguments);s.ui.compact=sv;h=h.replace(`onclick="s.ui.compact=!s.ui.compact;render()">▴`,`onclick="hudModo('c')" aria-label="Recolher">▴`).replace(`onclick="openSheet(saveSheet)">${pxIcon('save',18)}`,`onclick="openSheet(maisSheet)" aria-label="Menu">${pxIcon('menu',18)}`);const AL=v3Desk()?v3Alertas():[];return h.replace('<div class="in hud ','<div class="in hud hudE ').replace(/<\/div><\/div>$/,`<div class="h3ctx">${v3Ctx()}</div>${AL.length?`<div class="h3al">${AL.map(([i,t,go])=>`<button class="alt v3row" onclick="${go}">${pxIcon(i,16)}<span>${t}</span></button>`).join('')}</div>`:''}</div></div>`)}
+ try{lastCash=s.cash}catch(e){}const al=v3Alertas(),[hi,hl]=v3Humor(s.happy);
+ return`<div class="top v3"><div class="in hud3"><button class="h3av" onclick="hudModo('e')" aria-label="Abrir painel completo">${face(myFace(),40,'ring')}</button>
+ <div class="h3id" onclick="hudModo('e')"><b>${esc(s.name)} ${esc(s.sn)}</b><small>${s.age}a · ${dateStr()} · ${esc(s.prison?s.prison.place:pl().n)}</small></div>
+ <div class="h3st"><span class="h3cash ${s.cash<0?'neg':''}">${pxIcon('cash',14)}${fmtH(s.cash)}</span><span class="h3row"><span class="h3hp" title="Saúde ${Math.round(s.health)}">${pxIcon('heart',12)}${v3Segs(s.health)}</span><span class="h3md" title="Humor: ${hl}">${pxIcon(hi,14)}</span></span></div>
+ <button class="alt h3b ${al.length?'tem':''}" onclick="openSheet(alertasSheet)" aria-label="${al.length} avisos">${pxIcon('alerta',16)}${al.length?`<i class="badge">${al.length}</i>`:''}</button>
+ <button class="alt h3b" onclick="openSheet(maisSheet)" aria-label="Menu">${pxIcon('menu',16)}</button></div>
+ <div class="h3ctx">${v3Ctx()}</div></div>`}}
+function hudModo(m){s.ui=s.ui||{};s.ui.hud=m;save();render()}
+/** Menu complementar: o que não cabe na barra de baixo. */
+function maisSheet(){const it=[['book','Diário',"closeSheet();go('diario')"],['save','Salvar e continuar',"openSheet(saveSheet)"],['ajustes','Ajustes',"openSheet(ajustesSheet)"]];if(fabOn())it.splice(1,0,['factory','Fábrica',"closeSheet();go('fab')"]);
+ return`<h2 class="v3t">${pxIcon('menu',22)} Menu</h2><div class="v3grid">${it.map(([i,t,f])=>`<button class="alt v3tile" onclick="${f}">${pxIcon(i,26)}<span>${t}</span></button>`).join('')}</div>`}
+const FONTES=[[.9,'P'],[1,'M'],[1.15,'G'],[1.3,'GG']];
+function ajuste(k,v){s.ui=s.ui||{};s.ui[k]=v;v3Aplicar();save();drawEvent();render()}
+function ajustesSheet(){const U=s.ui||{},t=(k,l,d)=>`<label class="v3sw"><input type="checkbox" ${U[k]?'checked':''} onchange="ajuste('${k}',this.checked)"><span><b>${l}</b><small>${d}</small></span></label>`;
+ return`<h2 class="v3t">${pxIcon('ajustes',22)} Ajustes</h2><h3 class="sh3">Leitura</h3><div class="v3fz" role="group" aria-label="Tamanho do texto">${FONTES.map(([v,l])=>`<button class="${(U.fz||1)===v?'':'alt'}" onclick="ajuste('fz',${v})">${l}</button>`).join('')}</div>
+ <h3 class="sh3">Movimento</h3>${t('calmo','Reduzir animações','Sem respiração, piscada, chuva animada nem transições')}${t('fxMin','Efeitos de briga reduzidos','Sem tremida nem clarão no combate')}${t('semViagem','Pular animação de viagem','Chega direto no destino')}
+ <h3 class="sh3">Cenários</h3>${t('semCena','Esconder cenários','Telas mais leves, só o essencial')}
+ <h3 class="sh3">Som</h3>${t('mute','Sem som nenhum','Desliga tudo: música, ambiente e efeitos')}${typeof somAjustes==='function'?somAjustes():''}`}
+function v3Aplicar(){if(typeof document==='undefined'||!s)return;const U=s.ui||{},r=document.documentElement;r.style.setProperty('--fz',String(U.fz||1));document.body.classList.toggle('calmo',v3Calmo());document.body.classList.toggle('fxmin',!!U.fxMin);document.body.classList.toggle('v3',true);document.body.classList.toggle('preso',!!s.prison)}
+/** Barra de baixo: 6 abas + ampulheta; Fábrica, Diário, Salvar e Ajustes vão pro Menu. */
+function navBar(nb,fabB){const u=Object.keys(s.unread||{}).length,bd=n=>n?`<i class="badge">${n}</i>`:'';
+ if(s.prison)return`${nb('corre','jail','Cadeia')}${nb('vida','person','Vida'+bd(u))}${fabB}${nb('diario','book','Diário')}`;
+ return`${nb('corre','casa','Início')}${nb('mapa','cidade','Cidade')}${nb('vida','person','Vida'+bd(u))}${fabB}${nb('trampo','brief','Trampo')}${nb('rua','gun','Rua'+bd((s.offers||[]).length))}${nb('grana','money','Grana'+(s.bk&&s.bk.conta<0?'<i class="badge">!</i>':''))}`}
+/** Faixa de subabas: rola até a aba ativa. */
+function v3Faixas(){document.querySelectorAll('.rseg,.gseg').forEach(f=>{const on=f.querySelector('button.on');if(on&&f.scrollWidth>f.clientWidth)f.scrollLeft=Math.max(0,on.offsetLeft-f.clientWidth/2+on.offsetWidth/2)})}
+{const _r=render;render=function(){if(s&&s.alive)try{v3Aplicar()}catch(e){}const r=_r.apply(this,arguments);try{if(s&&s.alive){const a=document.getElementById('app');iconizar(a);v3Faixas()}}catch(e){console.error(e)}return r}}
+
+// ---------- janelas de acontecimento: compacta, cinematográfica e marco da vida ----------
+const MARCO_N={casamento:'Casamento',formatura:'Formatura',nascimento:'Nascimento',separacao:'Separação',prisao:'Prisão',liberdade:'Liberdade',aposentadoria:'Aposentadoria',falecimento:'Despedida',protagonista:'Novo capítulo'};
+{const _de=drawEvent;drawEvent=function(){const r=_de.apply(this,arguments);try{if(typeof document==='undefined'||!s||!s.alive)return r;const md=document.getElementById('md');if(!md)return r;md.classList.remove('cine','marco');md.removeAttribute('data-marco');
+ const ev=!combat&&queue[0];if(ev&&!(s.ui&&s.ui.semCena)){const txt=(ev.title||'')+' '+String(ev.text||'').replace(/<[^>]+>/g,' ').slice(0,200),mk=marcoDe(ev.title||''),id=ev.cena||cenaDoEvento(ev.title||'')||(mk?cenaDoEvento(txt):null);
+  if(id||mk){const evh=md.querySelector('.evh');const quem=ev.face?[{f:ev.face,sz:96,x:ev.face2?36:50}]:[];if(ev.face2)quem.push({f:ev.face2,sz:96,x:64});
+   const tit=evh?evh.querySelector('h2').innerHTML:'';const c=cenaHtml(id||(s.prison?'cela':'sala'),quem,{cls:'cena-ev',tag:false,frio:mk==='prisao'||!!s.prison,extra:mk?`<span class="marco-fita">${MARCO_N[mk]}</span>`:''});
+   if(evh&&c){evh.outerHTML=c+`<h2 class="cine-t">${tit}</h2>`;md.classList.add('cine');if(mk){md.classList.add('marco');md.setAttribute('data-marco',mk)}}}}
+ iconizar(md)}catch(e){console.error(e)}return r}}
+
+if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
 WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});
 VESTS.forEach(v=>{const m=COLETES_M[v.n];if(m){v.c=m.preco;v.rep=0}});
