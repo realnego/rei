@@ -1,0 +1,348 @@
+{
+ "lote": "demo-kit-antigo",
+ "autor": "kit de referência do ChatGPT (29/11/2026)",
+ "corpos": [
+  {
+   "id": "masc_demo_adulto",
+   "arquivo": "corpo_masc_adulto.png",
+   "sexo": "m",
+   "idade": [
+    18,
+    59
+   ],
+   "estrutura": "padrao",
+   "molde": "masc_demo",
+   "ancoras": {
+    "topo_cabeca": {
+     "x": 512,
+     "y": 118
+    },
+    "olhos": {
+     "x": 512,
+     "y": 226
+    },
+    "nariz": {
+     "x": 512,
+     "y": 268
+    },
+    "boca": {
+     "x": 512,
+     "y": 288
+    },
+    "queixo": {
+     "x": 512,
+     "y": 318
+    },
+    "pescoco": {
+     "x": 512,
+     "y": 333
+    },
+    "ombros": {
+     "x": 512,
+     "y": 373
+    },
+    "peito": {
+     "x": 512,
+     "y": 448
+    },
+    "cintura": {
+     "x": 512,
+     "y": 638
+    },
+    "quadril": {
+     "x": 512,
+     "y": 712
+    },
+    "virilha": {
+     "x": 512,
+     "y": 833
+    },
+    "joelhos": {
+     "x": 512,
+     "y": 1016
+    },
+    "tornozelos": {
+     "x": 512,
+     "y": 1334
+    },
+    "pes": {
+     "x": 512,
+     "y": 1440
+    }
+   },
+   "medidas": {
+    "largura_cabeca": 160
+   },
+   "retrato": {
+    "x": 342,
+    "y": 68,
+    "lado": 340
+   },
+   "estado": "provisorio",
+   "nota": "Corpo do kit antigo do ChatGPT (rosto desenhado junto, pele já colorida). Só pra testar o motor; vai ser trocado pelos corpos novos.",
+   "tinta": [
+    {
+     "canal": "pele",
+     "mascara": "corpo_masc_adulto_pele.png"
+    }
+   ]
+  },
+  {
+   "id": "fem_demo_adulto",
+   "arquivo": "corpo_fem_adulto.png",
+   "sexo": "f",
+   "idade": [
+    18,
+    59
+   ],
+   "estrutura": "padrao",
+   "molde": "fem_demo",
+   "ancoras": {
+    "topo_cabeca": {
+     "x": 512,
+     "y": 187
+    },
+    "olhos": {
+     "x": 512,
+     "y": 289
+    },
+    "nariz": {
+     "x": 512,
+     "y": 327
+    },
+    "boca": {
+     "x": 512,
+     "y": 349
+    },
+    "queixo": {
+     "x": 512,
+     "y": 377
+    },
+    "pescoco": {
+     "x": 512,
+     "y": 397
+    },
+    "ombros": {
+     "x": 512,
+     "y": 432
+    },
+    "peito": {
+     "x": 512,
+     "y": 517
+    },
+    "cintura": {
+     "x": 512,
+     "y": 688
+    },
+    "quadril": {
+     "x": 512,
+     "y": 767
+    },
+    "virilha": {
+     "x": 512,
+     "y": 827
+    },
+    "joelhos": {
+     "x": 512,
+     "y": 1039
+    },
+    "tornozelos": {
+     "x": 512,
+     "y": 1339
+    },
+    "pes": {
+     "x": 512,
+     "y": 1440
+    }
+   },
+   "medidas": {
+    "largura_cabeca": 158
+   },
+   "retrato": {
+    "x": 350,
+    "y": 140,
+    "lado": 324
+   },
+   "estado": "provisorio",
+   "nota": "Corpo do kit antigo do ChatGPT (rosto desenhado junto, pele já colorida). Só pra testar o motor; vai ser trocado pelos corpos novos.",
+   "tinta": [
+    {
+     "canal": "pele",
+     "mascara": "corpo_fem_adulto_pele.png"
+    }
+   ]
+  }
+ ],
+ "itens": [
+  {
+   "id": "masc_demo_camiseta",
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_demo"
+   ],
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "*": "masc_camiseta.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "topo:camiseta"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  {
+   "id": "masc_demo_calca",
+   "slot": "roupa_baixo",
+   "categoria": "calca",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_demo"
+   ],
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "*": "masc_calca.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "baixo:calca",
+    "baixo:cargo"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  {
+   "id": "masc_demo_calcado",
+   "slot": "calcado",
+   "categoria": "calcado",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_demo"
+   ],
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "masc_calcado.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "calcado:tenis"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  {
+   "id": "fem_demo_camiseta",
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_demo"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "*": "fem_camiseta.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "topo:camiseta"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  {
+   "id": "fem_demo_calca",
+   "slot": "roupa_baixo",
+   "categoria": "calca",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_demo"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "*": "fem_calca.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "baixo:calca",
+    "baixo:cargo"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  {
+   "id": "fem_demo_calcado",
+   "slot": "calcado",
+   "categoria": "calcado",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_demo"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "fem_calcado.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "calcado:tenis"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  }
+ ]
+}

@@ -1,0 +1,545 @@
+{
+ "LEIA": "Manifesto central do motor de personagens v2. Documento: docs/arte/motor-personagens-v2.md. Caminhos de arquivo são relativos a assets/personagens2/jogo/ (versões otimizadas). Os mestres 1024×1536 ficam em assets/personagens2/mestres/ e não entram no build. Coordenadas (âncoras, retrato, recorte) são em pixels do MESTRE. Rampas: do tom mais escuro ao mais claro; o jogo pinta cada pixel cinza pela luminância. pele[0..5] = os 6 tons do jogo; cabelo, olhos e roupa usam a cor do personagem (rampa gerada).",
+ "versao": 1,
+ "tela_mestre": {
+  "largura": 1024,
+  "altura": 1536
+ },
+ "grade": 4,
+ "recorte_corpo": {
+  "x": 184,
+  "y": 0,
+  "largura": 656,
+  "altura": 1536
+ },
+ "ordem": [
+  "sombra",
+  "cabelo_tras",
+  "acessorio_tras",
+  "corpo",
+  "idade_corpo",
+  "roupa_intima",
+  "calcado",
+  "roupa_baixo",
+  "roupa_cima",
+  "uniforme",
+  "jaqueta",
+  "cinto_bolsa",
+  "gravata",
+  "corrente",
+  "relogio",
+  "cabeca",
+  "orelha",
+  "idade_rosto",
+  "marca",
+  "olhos",
+  "sobrancelha",
+  "nariz",
+  "boca",
+  "expressao_extra",
+  "barba",
+  "cabelo_frente",
+  "brinco",
+  "chapeu",
+  "oculos",
+  "acessorio_frente"
+ ],
+ "slots": {
+  "cabeca": [
+   "cabeca",
+   "orelha"
+  ],
+  "olhos": [
+   "olhos"
+  ],
+  "sobrancelha": [
+   "sobrancelha"
+  ],
+  "nariz": [
+   "nariz"
+  ],
+  "boca": [
+   "boca"
+  ],
+  "expressao_extra": [
+   "expressao_extra"
+  ],
+  "idade_rosto": [
+   "idade_rosto"
+  ],
+  "idade_corpo": [
+   "idade_corpo"
+  ],
+  "marca": [
+   "marca"
+  ],
+  "cabelo": [
+   "cabelo_tras",
+   "cabelo_frente"
+  ],
+  "barba": [
+   "barba"
+  ],
+  "roupa_cima": [
+   "roupa_cima"
+  ],
+  "jaqueta": [
+   "jaqueta"
+  ],
+  "roupa_baixo": [
+   "roupa_baixo"
+  ],
+  "calcado": [
+   "calcado"
+  ],
+  "uniforme": [
+   "uniforme",
+   "roupa_cima",
+   "roupa_baixo"
+  ],
+  "chapeu": [
+   "chapeu"
+  ],
+  "oculos": [
+   "oculos"
+  ],
+  "brinco": [
+   "brinco"
+  ],
+  "corrente": [
+   "corrente"
+  ],
+  "relogio": [
+   "relogio"
+  ],
+  "bolsa": [
+   "cinto_bolsa",
+   "acessorio_tras"
+  ],
+  "gravata": [
+   "gravata"
+  ],
+  "acessorio": [
+   "acessorio_frente",
+   "acessorio_tras"
+  ]
+ },
+ "estruturas": {
+  "padrao": 5,
+  "magro": 2,
+  "forte": 2,
+  "gordo": 1.5
+ },
+ "rampas": {
+  "pele": [
+   [
+    "#574743",
+    "#8c776a",
+    "#c0a691",
+    "#f5d6b8",
+    "#f7dcc1",
+    "#f8e2c9",
+    "#fae8d2"
+   ],
+   [
+    "#533d36",
+    "#846552",
+    "#b58c6e",
+    "#e6b48a",
+    "#ebc09b",
+    "#efccad",
+    "#f4d8be"
+   ],
+   [
+    "#4b322a",
+    "#75503c",
+    "#9f6f4d",
+    "#c98d5f",
+    "#d3a078",
+    "#ddb491",
+    "#e7c7aa"
+   ],
+   [
+    "#412923",
+    "#623f2e",
+    "#83563a",
+    "#a46c45",
+    "#b58563",
+    "#c59f81",
+    "#d6b89f"
+   ],
+   [
+    "#35201c",
+    "#4c2e21",
+    "#633c27",
+    "#7a4a2c",
+    "#926a4e",
+    "#ab8971",
+    "#c3a993"
+   ],
+   [
+    "#2b1919",
+    "#39211b",
+    "#472a1e",
+    "#553220",
+    "#745645",
+    "#937a69",
+    "#b29e8e"
+   ]
+  ],
+  "metal_ouro": [
+   "#5a3a08",
+   "#8a5e12",
+   "#c08a1e",
+   "#e2b64a",
+   "#f4d684",
+   "#fff2c4"
+  ],
+  "metal_prata": [
+   "#3a3e46",
+   "#646a74",
+   "#9098a4",
+   "#c0c6ce",
+   "#e2e6ec",
+   "#ffffff"
+  ]
+ },
+ "corpos": {
+  "masc_demo_adulto": {
+   "arquivo": "corpos/masc_demo_adulto/corpo_masc_adulto.png",
+   "sexo": "m",
+   "idade": [
+    18,
+    59
+   ],
+   "estrutura": "padrao",
+   "molde": "masc_demo",
+   "ancoras": {
+    "topo_cabeca": {
+     "x": 512,
+     "y": 118
+    },
+    "olhos": {
+     "x": 512,
+     "y": 226
+    },
+    "nariz": {
+     "x": 512,
+     "y": 268
+    },
+    "boca": {
+     "x": 512,
+     "y": 288
+    },
+    "queixo": {
+     "x": 512,
+     "y": 318
+    },
+    "pescoco": {
+     "x": 512,
+     "y": 333
+    },
+    "ombros": {
+     "x": 512,
+     "y": 373
+    },
+    "peito": {
+     "x": 512,
+     "y": 448
+    },
+    "cintura": {
+     "x": 512,
+     "y": 638
+    },
+    "quadril": {
+     "x": 512,
+     "y": 712
+    },
+    "virilha": {
+     "x": 512,
+     "y": 833
+    },
+    "joelhos": {
+     "x": 512,
+     "y": 1016
+    },
+    "tornozelos": {
+     "x": 512,
+     "y": 1334
+    },
+    "pes": {
+     "x": 512,
+     "y": 1440
+    }
+   },
+   "medidas": {
+    "largura_cabeca": 160
+   },
+   "retrato": {
+    "x": 342,
+    "y": 68,
+    "lado": 340
+   },
+   "estado": "provisorio",
+   "nota": "Corpo do kit antigo do ChatGPT (rosto desenhado junto, pele já colorida). Só pra testar o motor; vai ser trocado pelos corpos novos.",
+   "tinta": [
+    {
+     "canal": "pele",
+     "mascara": "corpos/masc_demo_adulto/corpo_masc_adulto_pele.png"
+    }
+   ],
+   "mascaras": {}
+  },
+  "fem_demo_adulto": {
+   "arquivo": "corpos/fem_demo_adulto/corpo_fem_adulto.png",
+   "sexo": "f",
+   "idade": [
+    18,
+    59
+   ],
+   "estrutura": "padrao",
+   "molde": "fem_demo",
+   "ancoras": {
+    "topo_cabeca": {
+     "x": 512,
+     "y": 187
+    },
+    "olhos": {
+     "x": 512,
+     "y": 289
+    },
+    "nariz": {
+     "x": 512,
+     "y": 327
+    },
+    "boca": {
+     "x": 512,
+     "y": 349
+    },
+    "queixo": {
+     "x": 512,
+     "y": 377
+    },
+    "pescoco": {
+     "x": 512,
+     "y": 397
+    },
+    "ombros": {
+     "x": 512,
+     "y": 432
+    },
+    "peito": {
+     "x": 512,
+     "y": 517
+    },
+    "cintura": {
+     "x": 512,
+     "y": 688
+    },
+    "quadril": {
+     "x": 512,
+     "y": 767
+    },
+    "virilha": {
+     "x": 512,
+     "y": 827
+    },
+    "joelhos": {
+     "x": 512,
+     "y": 1039
+    },
+    "tornozelos": {
+     "x": 512,
+     "y": 1339
+    },
+    "pes": {
+     "x": 512,
+     "y": 1440
+    }
+   },
+   "medidas": {
+    "largura_cabeca": 158
+   },
+   "retrato": {
+    "x": 350,
+    "y": 140,
+    "lado": 324
+   },
+   "estado": "provisorio",
+   "nota": "Corpo do kit antigo do ChatGPT (rosto desenhado junto, pele já colorida). Só pra testar o motor; vai ser trocado pelos corpos novos.",
+   "tinta": [
+    {
+     "canal": "pele",
+     "mascara": "corpos/fem_demo_adulto/corpo_fem_adulto_pele.png"
+    }
+   ],
+   "mascaras": {}
+  }
+ },
+ "itens": {
+  "masc_demo_camiseta": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_demo"
+   ],
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "*": "itens/roupa_cima/masc_demo_camiseta/masc_camiseta.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "topo:camiseta"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  "masc_demo_calca": {
+   "slot": "roupa_baixo",
+   "categoria": "calca",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_demo"
+   ],
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "*": "itens/roupa_baixo/masc_demo_calca/masc_calca.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "baixo:calca",
+    "baixo:cargo"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  "masc_demo_calcado": {
+   "slot": "calcado",
+   "categoria": "calcado",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_demo"
+   ],
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/masc_demo_calcado/masc_calcado.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "calcado:tenis"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  "fem_demo_camiseta": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_demo"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "*": "itens/roupa_cima/fem_demo_camiseta/fem_camiseta.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "topo:camiseta"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  "fem_demo_calca": {
+   "slot": "roupa_baixo",
+   "categoria": "calca",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_demo"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "*": "itens/roupa_baixo/fem_demo_calca/fem_calca.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "baixo:calca",
+    "baixo:cargo"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  "fem_demo_calcado": {
+   "slot": "calcado",
+   "categoria": "calcado",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_demo"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/fem_demo_calcado/fem_calcado.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "calcado:tenis"
+   ],
+   "estado": "provisorio",
+   "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  }
+ }
+}

@@ -22,6 +22,9 @@ import { iconesUI, EMOJI_ICONE } from './arte/icones2';
 import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDaCasa, cenaDoProtagonista, cenaDoEvento, marcoDe, cenaDaConversa } from './ui/cenas-regras';
 import { cenaURL, veiculoURL } from './ui/cenas';
 import { emblemaURL } from './ui/emblema';
+import { criarMotorV2 } from './arte/v2/motor';
+import { visualDe as visualDeV2 } from './arte/v2/traduzir';
+import MAN_V2 from '../assets/personagens2/manifesto.json';
 import { criarSom as criarSomV, SOM as SOM_D } from './audio/musica';
 import dados_jornal_variedades from '../data/jornal_variedades.json';
 import { novaGente as novaGenteG, novaPessoa as novaPessoaG, ligarFilho as ligarFilhoG, unir as unirG, separar as separarG, laco as lacoG, mexerLaco as mexerLacoG, parentesco as parentescoG, arvore as arvoreG, lembrar as lembrarG, esmaecer as esmaecerG, evoluir as evoluirG, envelhecerPsique as envelhecerPsiqueG, idade as idadeG, afinidade as afinidadeG, aversaoCrime as aversaoCrimeG, rendimento as rendimentoG, nivelAmizade as nivelAmizadeG, memoriasCom as memoriasComG, cronica as cronicaG } from './game/gente';
@@ -6747,7 +6750,7 @@ function ajustesSheet(){const U=s.ui||{},t=(k,l,d)=>`<label class="v3sw"><input 
  return`<h2 class="v3t">${pxIcon('ajustes',22)} Ajustes</h2><h3 class="sh3">Leitura</h3><div class="v3fz" role="group" aria-label="Tamanho do texto">${FONTES.map(([v,l])=>`<button class="${(U.fz||1)===v?'':'alt'}" onclick="ajuste('fz',${v})">${l}</button>`).join('')}</div>
  <h3 class="sh3">Movimento</h3>${t('calmo','Reduzir animações','Sem respiração, piscada, chuva animada nem transições')}${t('fxMin','Efeitos de briga reduzidos','Sem tremida nem clarão no combate')}${t('semViagem','Pular animação de viagem','Chega direto no destino')}
  <h3 class="sh3">Cenários</h3>${t('semCena','Esconder cenários','Telas mais leves, só o essencial')}
- <h3 class="sh3">Som</h3>${t('mute','Sem som nenhum','Desliga tudo: música, ambiente e efeitos')}${typeof somAjustes==='function'?somAjustes():''}`}
+ <h3 class="sh3">Som</h3>${t('mute','Sem som nenhum','Desliga tudo: música, ambiente e efeitos')}${typeof somAjustes==='function'?somAjustes():''}${typeof motorAjustes==='function'?motorAjustes():''}`}
 function v3Aplicar(){if(typeof document==='undefined'||!s)return;const U=s.ui||{},r=document.documentElement;r.style.setProperty('--fz',String(U.fz||1));document.body.classList.toggle('calmo',v3Calmo());document.body.classList.toggle('fxmin',!!U.fxMin);document.body.classList.toggle('v3',true);document.body.classList.toggle('preso',!!s.prison)}
 /** Barra de baixo: 6 abas + ampulheta; Fábrica, Diário, Salvar e Ajustes vão pro Menu. */
 function navBar(nb,fabB){const u=Object.keys(s.unread||{}).length,bd=n=>n?`<i class="badge">${n}</i>`:'';
@@ -6899,7 +6902,23 @@ const MARCO_BOM={casamento:1,formatura:1,nascimento:1,liberdade:1,aposentadoria:
 {const _de3=drawEvent;drawEvent=function(){const r=_de3.apply(this,arguments);try{const ev=!combat&&queue[0],md=document.getElementById('md');if(!ev||!md||ev._fx)return r;ev._fx=1;const mk=md.getAttribute('data-marco');
  if(mk&&MARCO_BOM[mk]){SOMV.efeito('conquista');if(!v3Calmo()){const c=document.createElement('div');c.className='confete';c.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffc93c','#ff5a7a','#4da3ff','#3ddc84','#b67cff'][i%5]};animation-delay:${(i%9)*.06}s;animation-duration:${1.1+(i%5)*.15}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}}
  else if(mk&&MARCO_DURO[mk]){document.querySelectorAll('.confete').forEach(x=>x.remove());SOMV.efeito('perda');md.classList.add('luto')}}catch(e){}return r}}
-if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear});
+// ---------- motor de personagens v2 (sprites de alta qualidade, docs/arte/motor-personagens-v2.md) ----------
+// O motor antigo continua sendo o padrão e o reserva: o novo só desenha quem tem corpo no manifesto e
+// só depois que as imagens carregaram. Nada novo vai no save: o visual sai do mesmo `face` de sempre.
+const URLS_V2=import.meta.glob('../assets/personagens2/jogo/**/*.png',{eager:true,query:'?url',import:'default'});
+const MOTOR2=criarMotorV2(MAN_V2,a=>URLS_V2['../assets/personagens2/jogo/'+a],()=>{try{if(motorNovo()&&s&&s.alive){render();if(sheetFn||queue.length)drawEvent()}}catch(e){}});
+let _motorParam=null;try{if(typeof location!=='undefined'){const q=new URLSearchParams(location.search).get('motor');if(q==='novo'||q==='antigo')_motorParam=q}}catch(e){}
+/** O motor novo está ligado (Ajustes → Personagens, ou ?motor=novo no endereço pra teste). */
+function motorNovo(){return(_motorParam||(typeof s!=='undefined'&&s&&s.ui&&s.ui.motor))==='novo'}
+const _vis2=new Map();
+function visualV2(f){const k=JSON.stringify(f);if(_vis2.has(k))return _vis2.get(k);const v=visualDeV2(MAN_V2,f);if(_vis2.size>500)_vis2.delete(_vis2.keys().next().value);_vis2.set(k,v);return v}
+{const _px2=pxURL;pxURL=function(f,mode){if(motorNovo()&&f&&typeof f==='object'&&!temArte(f.art)){try{const v=visualV2(f);if(v){const bg=BGC[f.bg]||BGC[0];const u=mode==='p'||mode==='pb'?MOTOR2.retratoURL(v,pxFundo(bg),bg):MOTOR2.corpoURL(v);if(u)return u}}catch(e){console.error(e)}}return _px2.apply(this,arguments)}}
+let _pre2=false;function v2Precarregar(){if(_pre2||typeof document==='undefined')return;_pre2=true;MOTOR2.precarregar().then(()=>{try{if(s&&s.alive)render()}catch(e){}})}
+{const _r3=render;render=function(){if(motorNovo())v2Precarregar();try{document.body.classList.toggle('motor2',motorNovo())}catch(e){}return _r3.apply(this,arguments)}}
+function motorAjustes(){const M=MAN_V2,nc=Object.keys(M.corpos).length,ni=Object.keys(M.itens).length,novo=motorNovo();
+ return`<h3 class="sh3">Personagens (teste)</h3><div class="v3fz" role="group" aria-label="Motor dos personagens"><button class="${novo?'alt':''}" onclick="ajuste('motor','antigo')">Desenho atual</button><button class="${novo?'':'alt'}" onclick="ajuste('motor','novo')">Motor novo</button></div><small>Motor novo: ${nc} corpo${nc===1?'':'s'} e ${ni} peça${ni===1?'':'s'} no manifesto. Quem ainda não tem corpo novo (criança, idoso…) continua no desenho atual. Teu save não muda.</small>`}
+if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear,motorNovo});
+if(typeof window!=='undefined')Object.assign(window.__rua2||(window.__rua2={}),{MOTOR2,visualV2,motorNovo});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
 WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});
 VESTS.forEach(v=>{const m=COLETES_M[v.n];if(m){v.c=m.preco;v.rep=0}});
