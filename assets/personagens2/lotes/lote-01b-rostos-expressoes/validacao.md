@@ -21,3 +21,9 @@ Importados em 01/12/2026 como `teste`. A correção do 01A foi aplicada primeiro
 - Peles 4–5: a boca neutra e a sobrancelha ficam com pouco contraste; no retrato de 40 px a boca quase some.
 - A sobrancelha só usa os tons 30 e 60, então todo cabelo vira sobrancelha escura (loiro = castanho escuro). Usar também 90/126 deixaria seguir a cor do cabelo.
 - No retrato de 40 px, só "surpreso" e "feliz" leem com folga.
+
+## Revisão de contraste (01/12/2026)
+- **Importação:** as feições foram substituídas pelos arquivos revisados, com os mesmos IDs. O formato está ok e as correções de oclusão foram mantidas.
+- **Boca:** tinta `pele` com `ate: 196`, compatível com o motor. O dente (230) fica branco e os lábios (≤160) pegam a cor da pele.
+- **Sobrancelha:** agora usa os tons 60, 126 e 160 e segue a cor do cabelo (preto, loiro, ruivo, grisalho). Resolvido.
+- **Peles 4 e 5:** a boca e a sobrancelha ganharam contraste. Triste e irritado leem em 96 e 56 px; em 40 px continuam sutis, mas legíveis.

@@ -858,7 +858,7 @@
     }
    ],
    "estado": "teste",
-   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+   "nota": "Revisao de contraste e legibilidade; preservar IDs e validar no motor atualizado."
   },
   "sobrancelha_masc_01": {
    "slot": "sobrancelha",
@@ -896,7 +896,7 @@
     }
    ],
    "estado": "teste",
-   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+   "nota": "Revisao de contraste e legibilidade; preservar IDs e validar no motor atualizado."
   },
   "nariz_masc_01": {
    "slot": "nariz",
@@ -920,7 +920,7 @@
     }
    ],
    "estado": "teste",
-   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+   "nota": "Revisao de contraste e legibilidade; preservar IDs e validar no motor atualizado."
   },
   "boca_masc_01": {
    "slot": "boca",
@@ -953,13 +953,13 @@
      "tinta": [
       {
        "canal": "pele",
-       "ate": 200
+       "ate": 196
       }
      ]
     }
    ],
    "estado": "teste",
-   "nota": "Tinta de pele com teto 200 adicionada na integração (01/12/2026): lábios na cor da pele, dente (230) fica branco."
+   "nota": "Revisao de contraste e legibilidade; preservar IDs e validar no motor atualizado."
   },
   "olhos_fem_01": {
    "slot": "olhos",
@@ -998,7 +998,7 @@
     }
    ],
    "estado": "teste",
-   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+   "nota": "Revisao de contraste e legibilidade; preservar IDs e validar no motor atualizado."
   },
   "sobrancelha_fem_01": {
    "slot": "sobrancelha",
@@ -1036,7 +1036,7 @@
     }
    ],
    "estado": "teste",
-   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+   "nota": "Revisao de contraste e legibilidade; preservar IDs e validar no motor atualizado."
   },
   "nariz_fem_01": {
    "slot": "nariz",
@@ -1060,7 +1060,7 @@
     }
    ],
    "estado": "teste",
-   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+   "nota": "Revisao de contraste e legibilidade; preservar IDs e validar no motor atualizado."
   },
   "boca_fem_01": {
    "slot": "boca",
@@ -1093,13 +1093,13 @@
      "tinta": [
       {
        "canal": "pele",
-       "ate": 200
+       "ate": 196
       }
      ]
     }
    ],
    "estado": "teste",
-   "nota": "Tinta de pele com teto 200 adicionada na integração (01/12/2026): lábios na cor da pele, dente (230) fica branco."
+   "nota": "Revisao de contraste e legibilidade; preservar IDs e validar no motor atualizado."
   }
  }
 }
