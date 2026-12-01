@@ -49,13 +49,13 @@ describe('regras de cenário', () => {
     expect(festaDoMes(1)).toBe('carnaval'); expect(festaDoMes(5)).toBe('sao_joao'); expect(festaDoMes(11)).toBe('natal'); expect(festaDoMes(3)).toBeNull();
   });
   it('casa por nível, com limite', () => {
-    expect(cenaDaCasa(0)).toBe('quarto'); expect(cenaDaCasa(99)).toBe('mansao'); expect(cenaDaCasa(-3)).toBe('quarto');
+    expect(cenaDaCasa(0)).toBe('casa_popular'); expect(cenaDaCasa(1)).toBe('quarto'); expect(cenaDaCasa(99)).toBe('mansao'); expect(cenaDaCasa(-3)).toBe('casa_popular');
   });
   it('protagonista: cadeia vence tudo; trabalho de dia; casa; rua do bairro', () => {
     const b = { preso: false, trampo: null, emCasa: false, nivelCasa: 1, bairro: 3, noite: false };
     expect(cenaDoProtagonista({ ...b, preso: true, trampo: 'medico' })).toBe('cela');
     expect(cenaDoProtagonista({ ...b, trampo: 'medico' })).toBe('consultorio');
-    expect(cenaDoProtagonista({ ...b, trampo: 'medico', noite: true, emCasa: true })).toBe('casa_popular');
+    expect(cenaDoProtagonista({ ...b, trampo: 'medico', noite: true, emCasa: true })).toBe('quarto');
     expect(cenaDoProtagonista(b)).toBe('orla');
     expect(cenaDoProtagonista({ ...b, bairro: 999 })).toBe('rua');
   });
@@ -102,5 +102,19 @@ describe('rosto: expressões e envelhecimento sem perder a identidade', () => {
     expect(aparenciaDe({ ...base, ageV: 56 }).rugas).toBe(2);
     expect(aparenciaDe({ ...base, ageV: 64 }).rugas).toBe(3);
     expect(aparenciaDe({ ...base, ageV: 52 }).cabelo.cor).not.toBe(jovem.cabelo.cor);
+  });
+});
+
+import { gradeEmblema, escolhaEmblema } from '../../src/ui/emblema';
+describe('emblemas fictícios das organizações', () => {
+  it('a mesma organização tem sempre o mesmo emblema 16×16 com contorno', () => {
+    const a = gradeEmblema('CM'), b = gradeEmblema('CM');
+    expect(a).toEqual(b); expect(a.length).toBe(16); for (const l of a) expect(l.length).toBe(16);
+    expect(a.join('')).toMatch(/k/); expect(a.join('')).toMatch(/w/);
+  });
+  it('organizações diferentes variam forma ou símbolo', () => {
+    const ids = ['CM', 'BDM', 'TDR', 'OA', 'X1', 'X2', 'X3', 'X4'];
+    const v = new Set(ids.map(i => JSON.stringify(escolhaEmblema(i))));
+    expect(v.size).toBeGreaterThan(3);
   });
 });

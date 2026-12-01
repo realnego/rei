@@ -19,8 +19,10 @@ import { criarCidade as criarCidadeR2, completarCidade as completarCidadeR2, mes
 import { sortear as sortearR2, resolver as resolverR2, memoriaNova as memoriaNovaR2 } from './game/eventos-mundo';
 import { falaMembro as falaMembroR2, falaLider as falaLiderR2, falaMorador as falaMoradorR2 } from './game/falas';
 import { iconesUI, EMOJI_ICONE } from './arte/icones2';
-import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDoProtagonista, cenaDoEvento, marcoDe, cenaDaConversa } from './ui/cenas-regras';
+import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDaCasa, cenaDoProtagonista, cenaDoEvento, marcoDe, cenaDaConversa } from './ui/cenas-regras';
 import { cenaURL, veiculoURL } from './ui/cenas';
+import { emblemaURL } from './ui/emblema';
+import dados_jornal_variedades from '../data/jornal_variedades.json';
 import { novaGente as novaGenteG, novaPessoa as novaPessoaG, ligarFilho as ligarFilhoG, unir as unirG, separar as separarG, laco as lacoG, mexerLaco as mexerLacoG, parentesco as parentescoG, arvore as arvoreG, lembrar as lembrarG, esmaecer as esmaecerG, evoluir as evoluirG, envelhecerPsique as envelhecerPsiqueG, idade as idadeG, afinidade as afinidadeG, aversaoCrime as aversaoCrimeG, rendimento as rendimentoG, nivelAmizade as nivelAmizadeG, memoriasCom as memoriasComG, cronica as cronicaG } from './game/gente';
 import { vidaMes as vidaMesG, nome as nomeV, sobrenome as sobrenomeV, genero as generoV } from './game/vidas';
 import { partilhar as partilharG, elegiveis as elegiveisG, podeTransferir as podeTransferirG, novaGeracao as novaGeracaoG, reputacaoFamilia as reputacaoFamiliaG, pesoDoNome as pesoDoNomeG, falaLegado as falaLegadoG } from './game/geracoes';
@@ -6824,7 +6826,51 @@ function exprConversa(tom,j){const X=CENAS.expressao_conversa,t=tom==='pos'?'pos
  const reac=r?`<span class="cvx-reac ${r.tom}">${pxIcon(r.tom==='pos'?'feliz':r.tom==='neg'?'triste':'neutro',14)}</span>`:'';
  const topo=`${sc}<div class="cvx-quem"><b>${esc(P.n)}</b><small>${esc(rel)} · ${idadeG(P,m)} anos${P.prof?` · ${esc(generoV(P.prof,P.g))}`:''}</small>${reac}</div>`;
  return h.replace(/^<div class="sh-hero"[\s\S]*?<\/small><\/div><\/div>/,topo).replace('<div class="speech"','<div class="speech cvx-fala"')}catch(e){console.error(e);return h}}}
-if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel});
+// ---------- telas especiais: casa, trampo, jornal, facção, zap, círculo próximo, árvore, cadeia ----------
+const pessoaPalco=(f,x,n,e)=>({f:comExpr(f,e),sz:96,x,n});
+/** Casa: o nível da moradia vira cenário com mobília; quem mora junto aparece. */
+{const _hc=houseCard;houseCard=function(){const h=_hc.apply(this,arguments);try{if(typeof document==='undefined'||s.ui.semCena)return h;const P=[pessoaPalco(myFace(),s.partner&&s.partner.liveIn?40:50,s.name.split(' ')[0])];if(s.partner&&s.partner.liveIn&&s.partner.face)P.push(pessoaPalco(s.partner.face,62,nomeCurto(s.partner.n)));(s.kids||[]).filter(k=>k.face&&!k.dead&&(k.age||0)<18).slice(0,2).forEach((k,i)=>P.push(pessoaPalco(k.face,24+i*52,k.n)));
+ return h.replace(/(<h3>[^<]*MINHA CASA<\/h3>)/,`$1${cenaHtml(cenaDaCasa(s.house||0),P,{cls:'cena-casa'})}`)}catch(e){console.error(e);return h}}}
+/** Trampo: o lugar do trabalho com o uniforme e os colegas. */
+{const _tt=tabTrampo;tabTrampo=function(){const h=_tt.apply(this,arguments);try{if(tsub!=='emprego'||!s.job||s.ui.semCena||typeof document==='undefined')return h;const J=s.job,id=(CENAS.trabalho||{})[J.k]||'escritorio',M=(J.mates||[]).filter(m=>m.face).slice(0,2);
+ const est=(J.stress||0)>70?'cansado':(J.boss||50)>70?'feliz':'neutro';const P=[pessoaPalco(myFace(),M.length?40:50,s.name.split(' ')[0],est),...M.map((m,i)=>pessoaPalco(m.face,i?82:64,nomeCurto(m.n)))];
+ const i=h.indexOf('</div>')+6;return h.slice(0,i)+cenaHtml(id,P,{cls:'cena-job'})+h.slice(i)}catch(e){console.error(e);return h}}}
+/** Jornal: estúdio da TV Capibaribe, apresentador em cena e o letreiro com notícia que não é de polícia. */
+function variedades(){let V={};try{V=dados_jornal_variedades}catch(e){}const m=s.month;let z=(m*7919+13)%9973;const r=()=>(z=(z*7919+13)%9973)/9973,pk=a=>a&&a.length?a[Math.floor(r()*a.length)]:'';let cal={};try{cal=calendarioR2(m)}catch(e){}
+ const b=PLACES[Math.floor(r()*PLACES.length)].n,f=t=>t.replace(/\{bairro\}/g,b).replace(/\{clima\}/g,cal.clima||'tempo firme').replace(/\{festa\}/g,cal.festa||'festa');
+ const L=[['⚽','ESPORTE',f(pk(V.esporte))],['🎭','CULTURA',f(pk(V.cultura))],['💰','ECONOMIA',f(pk(V.economia))],['🌦️','TEMPO',f(pk(V.tempo))]];if(cal.festa&&V.festa)L.push(['🎉','FESTA',f(pk(V.festa))]);return L}
+{const _jc=jornalCard;jornalCard=function(curto){const h=_jc.apply(this,arguments);try{if(typeof document==='undefined'||s.ui.semCena)return h;const V=variedades(),tk=V.map(([e,k,t])=>`<span><b>${k}</b> ${esc(t)}</span>`).join('<i>◆</i>');
+ const st=cenaHtml('estudio_tv',[{f:apresentadorFace(),sz:96,x:50}],{cls:'cena-tv',tag:false,extra:`<span class="tv-selo">TV CAPIBARIBE</span><div class="tv-ticker" aria-label="Letreiro de notícias"><div class="${v3Calmo()?'':'corre'}">${tk}<i>◆</i>${tk}</div></div>`});
+ return h.replace(/<div class="jfala">[\s\S]*?<\/div><\/div>/,m=>`${st}<div class="jfala">${m.replace(/^<div class="jfala">/,'').replace(/<div class="fc-av[\s\S]*?<\/div>/,'')}`)+(curto?'':`<div class="card tv-var"><h3>📺 OUTRAS NOTÍCIAS</h3>${V.map(([e,k,t])=>`<div class="tvn"><b>${e} ${k}</b><span>${esc(t)}</span></div>`).join('')}</div>`)}catch(e){console.error(e);return h}}}
+/** Facção: emblema fictício gerado pela identidade e organograma do comando. */
+function organograma(g,f){const ld=f.lider,eu=ld.id==='EU',meu=s.member===g?s.rank||0:-1,T=[[7,6],[5,4],[3,2],[1,0]];
+ return`<h3 class="sh3">🧭 ORGANOGRAMA</h3><div class="orgx"><div class="orgn topo">${eu?face(myFace(),48):face(bossFaceG(g),48)}<b>${esc(eu?s.name:ld.vulgo)}</b><small>${esc(crkN(7))}</small></div>${T.slice(1).map(t=>`<div class="orgl"></div><div class="orgr">${t.map(k=>`<div class="orgn ${k===meu?'eu':''}"><b>${esc(crkN(k))}</b>${k===meu?'<small>tu tá aqui</small>':''}</div>`).join('')}</div>`).join('')}</div>`}
+{const _fs=faccaoSheet;faccaoSheet=function(g){let h=_fs.apply(this,arguments);try{const f=M2().faccoes[g],G=GANGS[g];if(!f||!G)return h;const em=`<img class="pxi emb" src="${emblemaURL(g,G.c)}" width="48" height="48" alt="Emblema de ${esc(f.n)}">`;
+ h=h.replace(/(<div class="sh-hero"[^>]*>)/,`$1${em}`);if(f.viva)h=h.replace('<h3 class="sh3">📊 INDICADORES</h3>',organograma(g,f)+'<h3 class="sh3">📊 INDICADORES</h3>')}catch(e){console.error(e)}return h}}
+/** Zap dentro de um celular do jogo (app fictício "Zapzinho"). */
+{const _cs=chatSheet;chatSheet=function(ref){const h=_cs.apply(this,arguments);if(!h||typeof document==='undefined')return h;const hr=`${String(8+(s.month*7)%14).padStart(2,'0')}:${String((s.month*13)%60).padStart(2,'0')}`;
+ return`<div class="fone"><div class="fone-bar"><span>${hr}</span><span class="fone-app">Zapzinho</span><span>▮▮▮ ${60+(s.month*11)%40}%</span></div><div class="fone-tela">${h}</div></div>`}}
+/** Vida → Pessoas: o círculo mais próximo com retrato maior, corações de afeto e o humor que a pessoa mostra. */
+const coracoes=v=>{const n=Math.round(clamp(v)/20);return`<span class="hearts" role="img" aria-label="afeto ${Math.round(v)} de 100">${'♥'.repeat(n)}<i>${'♥'.repeat(5-n)}</i></span>`};
+function circuloCard(){const L=[];if(s.partner&&s.partner.face)L.push(['par',s.partner,s.partner.married?'casad'+(s.partner.g==='f'?'a':'o'):'par']);(s.kids||[]).filter(k=>!k.dead&&k.face).slice(0,3).forEach(k=>L.push(['k:'+k.id,k,k.g==='f'?'filha':'filho']));(s.fam||[]).filter(f=>!f.dead&&f.face).sort((a,b)=>(b.rel||0)-(a.rel||0)).slice(0,3).forEach(f=>L.push(['f:'+f.id,f,(f.role||'família').toLowerCase()]));
+ const fr=(s.friends||[]).filter(f=>f.face).sort((a,b)=>(b.rel||0)-(a.rel||0))[0];if(fr)L.push(['fr:'+fr.id,fr,'amigo']);if(!L.length)return'';
+ return`<div class="card circ"><h3>👪 TEU CÍRCULO</h3><div class="circg">${L.slice(0,6).map(([ref,p,r])=>{const md=p.mood!=null?v3Humor(p.mood)[0]:'neutro';return`<button class="alt circp" onclick="openSheet(()=>personSheet('${ref}'))">${face(p.face,56)}<b>${esc(nomeCurto(p.n))}</b><small>${esc(r)}</small>${coracoes(p.rel||0)}<span class="circm" title="Humor que mostra">${pxIcon(md,12)}</span></button>`}).join('')}</div></div>`}
+{const _pt=peopleTab;peopleTab=function(){return circuloCard()+_pt.apply(this,arguments)}}
+/** Cadeia: cada unidade tem o seu tom (tinta, luz e paredes). */
+{const _pa2=palco;palco=function(){const h=_pa2.apply(this,arguments);if(!s.prison)return h;const u=[...String(s.prison.place||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%4;return h.replace('class="cena ','class="cena unid'+u+' ')}}
+// ---------- árvore: zoom, navegação por geração, álbum e o "novo capítulo" ----------
+function arvZoom(d){s.ui.arvZ=Math.max(.6,Math.min(1.6,Math.round(((s.ui.arvZ||1)+d)*10)/10));render()}
+function arvIr(g){const el=document.getElementById('arvg'+g);if(el)el.scrollIntoView({behavior:v3Calmo()?'auto':'smooth',block:'center'})}
+{const _at=arvoreTab;arvoreTab=function(){let h=_at.apply(this,arguments);try{const G=G2(),T=arvoreG(G,G.eu,3);let k=0;h=h.replace(/<div class="arvg">/g,()=>`<div class="arvg" id="arvg${T[k]?T[k++].ger:k++}">`);
+ const nav=`<div class="arvnav"><div class="arvz" role="group" aria-label="Zoom da árvore"><button class="alt" onclick="arvZoom(-.2)" aria-label="Diminuir">−</button><span>${Math.round((s.ui.arvZ||1)*100)}%</span><button class="alt" onclick="arvZoom(.2)" aria-label="Aumentar">+</button></div><div class="arvgs">${T.map(r=>`<button class="chipb" onclick="arvIr(${r.ger})">${esc(GER_N[r.ger]||'Geração '+r.ger)}</button>`).join('')}</div>${B('🖼️ Álbum','openSheet(albumSheet)',0,'alt')}</div>`;
+ h=h.replace(/(<small>Toca em qualquer pessoa[^<]*<\/small>)/,`$1${nav}<div class="arvzoom" style="zoom:${s.ui.arvZ||1}">`).replace(/(<\/div><\/div>)(<\/div><div class="card"><h3>[^<]*LEGADO)/,'$1</div>$2')}catch(e){console.error(e)}return h}}
+/** Álbum: todo mundo da família, por geração, com os anos de vida e o primeiro registro na crônica. */
+function albumSheet(){const G=G2(),P=Object.values(G.p).filter(p=>p.sn===G.p[G.eu].sn||p.protag||parentescoG(G,G.eu,p.id)).sort((a,b)=>a.nasc-b.nasc);
+ return`<h2 class="v3t">${pxIcon('legado',22)} Álbum da família ${esc(s.sn||'')}</h2><small>${P.length} pessoas guardadas. Quem já se foi aparece em sépia.</small><div class="album">${P.slice(0,80).map(p=>{const mo=p.status==='morto';return`<button class="alt alb ${mo?'morto':''} ${p.id===G.eu?'eu':''}" onclick="openSheet(()=>pessoaSheet('${p.id}'))">${face(faceDe(p.id),56,mo?'mini':'mini')}<b>${esc(nomeCurto(p.n))}</b><small>${anoDeF2(p.nasc)}${mo?'–'+anoDeF2(p.morte):''}</small>${p.protag?`<i class="albp">${p.protag.ger}ª</i>`:''}</button>`}).join('')}</div>`}
+/** Troca de protagonista: cartão de capítulo, curto e pulável. */
+function capituloAnim(n,t){if(typeof document==='undefined')return;const el=document.createElement('div');el.className='capitulo';el.setAttribute('role','status');el.innerHTML=`<small>Capítulo ${n}</small><b>${esc(t)}</b><i>Toca pra seguir</i>`;const fim=()=>{el.classList.add('sai');setTimeout(()=>el.remove(),250)};el.onclick=fim;document.body.appendChild(el);setTimeout(fim,v3Calmo()?1200:2600)}
+{const _as=assumir;assumir=function(pid){const ant=G2().ger;const r=_as.apply(this,arguments);try{const G=G2();if(G.ger!==ant)capituloAnim(G.ger,`${s.name} ${s.sn||''}`.trim())}catch(e){}return r}}
+if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
 WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});
 VESTS.forEach(v=>{const m=COLETES_M[v.n];if(m){v.c=m.preco;v.rep=0}});

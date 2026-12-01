@@ -238,13 +238,11 @@
     }
   },
   "casa_por_moradia": [
-    "quarto",
     "casa_popular",
+    "quarto",
     "apto",
     "confortavel",
     "alto_padrao",
-    "mansao",
-    "mansao",
     "mansao"
   ],
   "trabalho": {
@@ -464,5 +462,6 @@
       "neg": "preocupado",
       "neu": "neutro"
     }
-  }
+  },
+  "casa_por_moradia_LEIA": "Índice = HOUSES de data/bens_investimentos.json: 0 casa da família, 1 quarto em Boa Vista, 2 kitnet no Pina, 3 casa em Casa Amarela, 4 apê em Boa Viagem, 5 mansão em Aldeia."
 }
