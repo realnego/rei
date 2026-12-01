@@ -820,6 +820,286 @@
    ],
    "estado": "arquivado",
    "nota": "Camada de exemplo do kit antigo, em cinza (o jogo pinta com a cor da roupa da pessoa)."
+  },
+  "olhos_masc_01": {
+   "slot": "olhos",
+   "categoria": "olhos",
+   "sexo": "m",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "partes": [
+    {
+     "camada": "olhos",
+     "arquivos": {
+      "*": "itens/olhos/olhos_masc_01/olhos_masc_01.png"
+     },
+     "expr": {
+      "feliz": {
+       "*": "itens/olhos/olhos_masc_01/olhos_masc_01_feliz.png"
+      },
+      "triste": {
+       "*": "itens/olhos/olhos_masc_01/olhos_masc_01_triste.png"
+      },
+      "irritado": {
+       "*": "itens/olhos/olhos_masc_01/olhos_masc_01_irritado.png"
+      },
+      "surpreso": {
+       "*": "itens/olhos/olhos_masc_01/olhos_masc_01_surpreso.png"
+      }
+     },
+     "tinta": [
+      {
+       "canal": "olhos",
+       "mascara": "itens/olhos/olhos_masc_01/olhos_masc_01_iris.png"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+  },
+  "sobrancelha_masc_01": {
+   "slot": "sobrancelha",
+   "categoria": "sobrancelha",
+   "sexo": "m",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "partes": [
+    {
+     "camada": "sobrancelha",
+     "arquivos": {
+      "*": "itens/sobrancelha/sobrancelha_masc_01/sobrancelha_masc_01.png"
+     },
+     "expr": {
+      "feliz": {
+       "*": "itens/sobrancelha/sobrancelha_masc_01/sobrancelha_masc_01_feliz.png"
+      },
+      "triste": {
+       "*": "itens/sobrancelha/sobrancelha_masc_01/sobrancelha_masc_01_triste.png"
+      },
+      "irritado": {
+       "*": "itens/sobrancelha/sobrancelha_masc_01/sobrancelha_masc_01_irritado.png"
+      },
+      "surpreso": {
+       "*": "itens/sobrancelha/sobrancelha_masc_01/sobrancelha_masc_01_surpreso.png"
+      }
+     },
+     "tinta": [
+      {
+       "canal": "cabelo"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+  },
+  "nariz_masc_01": {
+   "slot": "nariz",
+   "categoria": "nariz",
+   "sexo": "m",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "partes": [
+    {
+     "camada": "nariz",
+     "arquivos": {
+      "*": "itens/nariz/nariz_masc_01/nariz_masc_01.png"
+     },
+     "tinta": [
+      {
+       "canal": "pele"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+  },
+  "boca_masc_01": {
+   "slot": "boca",
+   "categoria": "boca",
+   "sexo": "m",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "partes": [
+    {
+     "camada": "boca",
+     "arquivos": {
+      "*": "itens/boca/boca_masc_01/boca_masc_01.png"
+     },
+     "expr": {
+      "feliz": {
+       "*": "itens/boca/boca_masc_01/boca_masc_01_feliz.png"
+      },
+      "triste": {
+       "*": "itens/boca/boca_masc_01/boca_masc_01_triste.png"
+      },
+      "irritado": {
+       "*": "itens/boca/boca_masc_01/boca_masc_01_irritado.png"
+      },
+      "surpreso": {
+       "*": "itens/boca/boca_masc_01/boca_masc_01_surpreso.png"
+      }
+     },
+     "tinta": [
+      {
+       "canal": "pele",
+       "ate": 200
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Tinta de pele com teto 200 adicionada na integração (01/12/2026): lábios na cor da pele, dente (230) fica branco."
+  },
+  "olhos_fem_01": {
+   "slot": "olhos",
+   "categoria": "olhos",
+   "sexo": "f",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "partes": [
+    {
+     "camada": "olhos",
+     "arquivos": {
+      "*": "itens/olhos/olhos_fem_01/olhos_fem_01.png"
+     },
+     "expr": {
+      "feliz": {
+       "*": "itens/olhos/olhos_fem_01/olhos_fem_01_feliz.png"
+      },
+      "triste": {
+       "*": "itens/olhos/olhos_fem_01/olhos_fem_01_triste.png"
+      },
+      "irritado": {
+       "*": "itens/olhos/olhos_fem_01/olhos_fem_01_irritado.png"
+      },
+      "surpreso": {
+       "*": "itens/olhos/olhos_fem_01/olhos_fem_01_surpreso.png"
+      }
+     },
+     "tinta": [
+      {
+       "canal": "olhos",
+       "mascara": "itens/olhos/olhos_fem_01/olhos_fem_01_iris.png"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+  },
+  "sobrancelha_fem_01": {
+   "slot": "sobrancelha",
+   "categoria": "sobrancelha",
+   "sexo": "f",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "partes": [
+    {
+     "camada": "sobrancelha",
+     "arquivos": {
+      "*": "itens/sobrancelha/sobrancelha_fem_01/sobrancelha_fem_01.png"
+     },
+     "expr": {
+      "feliz": {
+       "*": "itens/sobrancelha/sobrancelha_fem_01/sobrancelha_fem_01_feliz.png"
+      },
+      "triste": {
+       "*": "itens/sobrancelha/sobrancelha_fem_01/sobrancelha_fem_01_triste.png"
+      },
+      "irritado": {
+       "*": "itens/sobrancelha/sobrancelha_fem_01/sobrancelha_fem_01_irritado.png"
+      },
+      "surpreso": {
+       "*": "itens/sobrancelha/sobrancelha_fem_01/sobrancelha_fem_01_surpreso.png"
+      }
+     },
+     "tinta": [
+      {
+       "canal": "cabelo"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+  },
+  "nariz_fem_01": {
+   "slot": "nariz",
+   "categoria": "nariz",
+   "sexo": "f",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "partes": [
+    {
+     "camada": "nariz",
+     "arquivos": {
+      "*": "itens/nariz/nariz_fem_01/nariz_fem_01.png"
+     },
+     "tinta": [
+      {
+       "canal": "pele"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+  },
+  "boca_fem_01": {
+   "slot": "boca",
+   "categoria": "boca",
+   "sexo": "f",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "partes": [
+    {
+     "camada": "boca",
+     "arquivos": {
+      "*": "itens/boca/boca_fem_01/boca_fem_01.png"
+     },
+     "expr": {
+      "feliz": {
+       "*": "itens/boca/boca_fem_01/boca_fem_01_feliz.png"
+      },
+      "triste": {
+       "*": "itens/boca/boca_fem_01/boca_fem_01_triste.png"
+      },
+      "irritado": {
+       "*": "itens/boca/boca_fem_01/boca_fem_01_irritado.png"
+      },
+      "surpreso": {
+       "*": "itens/boca/boca_fem_01/boca_fem_01_surpreso.png"
+      }
+     },
+     "tinta": [
+      {
+       "canal": "pele",
+       "ate": 200
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Tinta de pele com teto 200 adicionada na integração (01/12/2026): lábios na cor da pele, dente (230) fica branco."
   }
  }
 }

@@ -9,7 +9,7 @@ export type Sexo = 'm' | 'f';
 /** Ponto no mestre (pixels do 1024×1536). */
 export interface Ponto { x: number; y: number }
 /** Tinta de uma parte: canal (pele, cabelo, olhos, roupa, roupa2, metal...) e máscara opcional. */
-export interface Tinta { canal: string; mascara?: string }
+export interface Tinta { canal: string; mascara?: string; /** Teto de luminância (0–255): mais claro que isso não é pintado (dente, brilho). */ ate?: number }
 /** Uma parte desenhada de um item, numa camada. */
 export interface Parte {
   camada: string;
@@ -62,7 +62,7 @@ export interface Visual {
   rampas: Record<string, string[]>;
 }
 /** Um passo do desenho. Coordenadas no mestre. */
-export interface Op { camada: string; arquivo: string; x: number; y: number; escala: number; tinta: { rampa: string[]; mascara?: string }[]; item: string }
+export interface Op { camada: string; arquivo: string; x: number; y: number; escala: number; tinta: { rampa: string[]; mascara?: string; ate?: number }[]; item: string }
 /** O plano completo de um personagem. */
 export interface Plano { corpo: string; ops: Op[]; esconde: string[]; recortes: { camada: string; mascara: string; x: number; y: number; escala: number }[]; faltando: string[] }
 
@@ -114,7 +114,7 @@ export function planejar(M: Manifesto, v: Visual): Plano {
   const c = M.corpos[v.corpo], faltando: string[] = [];
   if (!c) return { corpo: v.corpo, ops: [], esconde: [], recortes: [], faltando: ['corpo:' + v.corpo] };
   const rampa = (canal: string, item: string) => v.rampas[`${item}:${canal}`] ?? v.rampas[canal] ?? null;
-  const ops: Op[] = [{ camada: 'corpo', arquivo: c.arquivo, x: 0, y: 0, escala: 1, item: v.corpo, tinta: (c.tinta ?? []).flatMap(t => { const r = rampa(t.canal, v.corpo); return r ? [{ rampa: r, mascara: t.mascara }] : []; }) }];
+  const ops: Op[] = [{ camada: 'corpo', arquivo: c.arquivo, x: 0, y: 0, escala: 1, item: v.corpo, tinta: (c.tinta ?? []).flatMap(t => { const r = rampa(t.canal, v.corpo); return r ? [{ rampa: r, mascara: t.mascara, ate: t.ate }] : []; }) }];
   const esconde = new Set<string>(), recortes: Plano['recortes'] = [];
   const subst = new Set(Object.values(v.itens).flatMap(id => M.itens[id]?.substitui ?? []));
   for (const [slot, id] of Object.entries(v.itens)) {
@@ -125,7 +125,7 @@ export function planejar(M: Manifesto, v: Visual): Plano {
     for (const p of it.partes) {
       let arq = arquivoPara(p, v.corpo, c); if (!arq) { faltando.push(id + ':' + p.camada); continue; }
       if (v.expr && p.expr?.[v.expr]) arq = p.expr[v.expr][v.corpo] ?? p.expr[v.expr][c.molde] ?? p.expr[v.expr]['*'] ?? arq;
-      ops.push({ camada: p.camada, arquivo: arq, x: pos.x, y: pos.y, escala: pos.escala, item: id, tinta: (p.tinta ?? []).flatMap(t => { const r = rampa(t.canal, id); return r ? [{ rampa: r, mascara: t.mascara }] : []; }) });
+      ops.push({ camada: p.camada, arquivo: arq, x: pos.x, y: pos.y, escala: pos.escala, item: id, tinta: (p.tinta ?? []).flatMap(t => { const r = rampa(t.canal, id); return r ? [{ rampa: r, mascara: t.mascara, ate: t.ate }] : []; }) });
     }
     (it.esconde_corpo ?? []).forEach(m => esconde.add(m));
     (it.recorta ?? []).forEach(r => recortes.push({ ...r, ...pos }));

@@ -53,9 +53,9 @@ export function criarMotorV2(M: Manifesto, urlDe: (arquivo: string) => string | 
   /** A camada tingida (cache pela combinação arquivo + rampas). */
   function tingida(arq: string, im: HTMLImageElement, tinta: Plano['ops'][number]['tinta']): CanvasImageSource | undefined | null {
     if (!tinta.length) return im;
-    const k = arq + '|' + tinta.map(t => t.rampa.join(',') + '@' + (t.mascara ?? '')).join(';'); const c = tintas.get(k); if (c) return c;
+    const k = arq + '|' + tinta.map(t => t.rampa.join(',') + '@' + (t.mascara ?? '') + '^' + (t.ate ?? 255)).join(';'); const c = tintas.get(k); if (c) return c;
     let r = cru(arq, im);
-    for (const t of tinta) { let m: Raw | null = null; if (t.mascara) { const mi = img(t.mascara); if (mi === undefined) return undefined; if (mi) m = cru(t.mascara, mi); } r = tingir(r, t.rampa, m); }
+    for (const t of tinta) { let m: Raw | null = null; if (t.mascara) { const mi = img(t.mascara); if (mi === undefined) return undefined; if (mi) m = cru(t.mascara, mi); } r = tingir(r, t.rampa, m, t.ate ?? 255); }
     const cv = document.createElement('canvas'); cv.width = r.w; cv.height = r.h; cv.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(r.d), r.w, r.h), 0, 0);
     return guardar(tintas, k, cv);
   }

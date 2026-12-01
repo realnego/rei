@@ -1,0 +1,283 @@
+{
+  "lote": "lote-01b-rostos-expressoes",
+  "autor": "ChatGPT",
+  "corpos": [],
+  "itens": [
+    {
+      "id": "olhos_masc_01",
+      "slot": "olhos",
+      "categoria": "olhos",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "olhos",
+          "arquivos": {
+            "*": "olhos_masc_01.png"
+          },
+          "expr": {
+            "feliz": {
+              "*": "olhos_masc_01_feliz.png"
+            },
+            "triste": {
+              "*": "olhos_masc_01_triste.png"
+            },
+            "irritado": {
+              "*": "olhos_masc_01_irritado.png"
+            },
+            "surpreso": {
+              "*": "olhos_masc_01_surpreso.png"
+            }
+          },
+          "tinta": [
+            {
+              "canal": "olhos",
+              "mascara": "olhos_masc_01_iris.png"
+            }
+          ]
+        }
+      ],
+      "estado": "teste",
+      "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+    },
+    {
+      "id": "sobrancelha_masc_01",
+      "slot": "sobrancelha",
+      "categoria": "sobrancelha",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "sobrancelha",
+          "arquivos": {
+            "*": "sobrancelha_masc_01.png"
+          },
+          "expr": {
+            "feliz": {
+              "*": "sobrancelha_masc_01_feliz.png"
+            },
+            "triste": {
+              "*": "sobrancelha_masc_01_triste.png"
+            },
+            "irritado": {
+              "*": "sobrancelha_masc_01_irritado.png"
+            },
+            "surpreso": {
+              "*": "sobrancelha_masc_01_surpreso.png"
+            }
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "estado": "teste",
+      "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+    },
+    {
+      "id": "nariz_masc_01",
+      "slot": "nariz",
+      "categoria": "nariz",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "nariz",
+          "arquivos": {
+            "*": "nariz_masc_01.png"
+          },
+          "tinta": [
+            {
+              "canal": "pele"
+            }
+          ]
+        }
+      ],
+      "estado": "teste",
+      "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+    },
+    {
+      "id": "boca_masc_01",
+      "slot": "boca",
+      "categoria": "boca",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "boca",
+          "arquivos": {
+            "*": "boca_masc_01.png"
+          },
+          "expr": {
+            "feliz": {
+              "*": "boca_masc_01_feliz.png"
+            },
+            "triste": {
+              "*": "boca_masc_01_triste.png"
+            },
+            "irritado": {
+              "*": "boca_masc_01_irritado.png"
+            },
+            "surpreso": {
+              "*": "boca_masc_01_surpreso.png"
+            }
+          }
+        }
+      ],
+      "estado": "teste",
+      "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+    },
+    {
+      "id": "olhos_fem_01",
+      "slot": "olhos",
+      "categoria": "olhos",
+      "sexo": "f",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "olhos",
+          "arquivos": {
+            "*": "olhos_fem_01.png"
+          },
+          "expr": {
+            "feliz": {
+              "*": "olhos_fem_01_feliz.png"
+            },
+            "triste": {
+              "*": "olhos_fem_01_triste.png"
+            },
+            "irritado": {
+              "*": "olhos_fem_01_irritado.png"
+            },
+            "surpreso": {
+              "*": "olhos_fem_01_surpreso.png"
+            }
+          },
+          "tinta": [
+            {
+              "canal": "olhos",
+              "mascara": "olhos_fem_01_iris.png"
+            }
+          ]
+        }
+      ],
+      "estado": "teste",
+      "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+    },
+    {
+      "id": "sobrancelha_fem_01",
+      "slot": "sobrancelha",
+      "categoria": "sobrancelha",
+      "sexo": "f",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "sobrancelha",
+          "arquivos": {
+            "*": "sobrancelha_fem_01.png"
+          },
+          "expr": {
+            "feliz": {
+              "*": "sobrancelha_fem_01_feliz.png"
+            },
+            "triste": {
+              "*": "sobrancelha_fem_01_triste.png"
+            },
+            "irritado": {
+              "*": "sobrancelha_fem_01_irritado.png"
+            },
+            "surpreso": {
+              "*": "sobrancelha_fem_01_surpreso.png"
+            }
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "estado": "teste",
+      "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+    },
+    {
+      "id": "nariz_fem_01",
+      "slot": "nariz",
+      "categoria": "nariz",
+      "sexo": "f",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "nariz",
+          "arquivos": {
+            "*": "nariz_fem_01.png"
+          },
+          "tinta": [
+            {
+              "canal": "pele"
+            }
+          ]
+        }
+      ],
+      "estado": "teste",
+      "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+    },
+    {
+      "id": "boca_fem_01",
+      "slot": "boca",
+      "categoria": "boca",
+      "sexo": "f",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "boca",
+          "arquivos": {
+            "*": "boca_fem_01.png"
+          },
+          "expr": {
+            "feliz": {
+              "*": "boca_fem_01_feliz.png"
+            },
+            "triste": {
+              "*": "boca_fem_01_triste.png"
+            },
+            "irritado": {
+              "*": "boca_fem_01_irritado.png"
+            },
+            "surpreso": {
+              "*": "boca_fem_01_surpreso.png"
+            }
+          }
+        }
+      ],
+      "estado": "teste",
+      "nota": "Feicoes modulares de teste; conferir expressao e contraste em todos os tons."
+    }
+  ]
+}

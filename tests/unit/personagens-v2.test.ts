@@ -53,6 +53,12 @@ describe('imagem: rampas e tinta', () => {
     expect(px(t, 0, 0)[0]).toBeGreaterThan(200); expect(px(t, 0, 0)[1]).toBeLessThan(20); expect(px(t, 1, 0)).toEqual([128, 128, 128, 200]); expect(px(t, 0, 0)[3]).toBe(200);
   });
 });
+describe('imagem: teto da tinta', () => {
+  it('pinta a boca com a pele mas deixa o dente branco como veio', () => {
+    const img = raw(2, 1, x => (x ? [230, 230, 230, 255] : [90, 90, 90, 255])), t = tingir(img, ['#000000', '#8a4a2a', '#ffffff'], null, 200);
+    expect(px(t, 1, 0)).toEqual([230, 230, 230, 255]); expect(px(t, 0, 0)[0]).toBeGreaterThan(px(t, 0, 0)[2]);
+  });
+});
 describe('imagem: importação', () => {
   it('tira o fundo verde e mantém a peça', () => {
     const t = tirarVerde(raw(2, 1, x => (x ? [0, 255, 0, 255] : [200, 50, 50, 255])));

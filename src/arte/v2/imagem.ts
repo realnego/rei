@@ -32,14 +32,15 @@ export function corNaRampa(r: Rampa, lum: number): [number, number, number] {
 }
 /**
  * Tinge uma camada: cada pixel visível (dentro da máscara, se houver) vira a cor da rampa na luminância dele.
- * A camada vem em tons de cinza; o alfa nunca muda. Devolve uma cópia.
+ * Pixels mais claros que `ate` ficam como vieram (dente, brilho). A camada vem em cinza; o alfa nunca muda. Devolve uma cópia.
  */
-export function tingir(img: Raw, rampa: Rampa, mascara?: Raw | null): Raw {
+export function tingir(img: Raw, rampa: Rampa, mascara?: Raw | null, ate = 255): Raw {
   const d = new Uint8ClampedArray(img.d);
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] === 0) continue;
     if (mascara && mascara.d[i + 3] < 128) continue;
-    const [r, g, b] = corNaRampa(rampa, luminancia(d[i], d[i + 1], d[i + 2]));
+    const L = luminancia(d[i], d[i + 1], d[i + 2]); if (L > ate) continue; // acima do teto fica como veio (ex.: dente branco na boca)
+    const [r, g, b] = corNaRampa(rampa, L);
     d[i] = r; d[i + 1] = g; d[i + 2] = b;
   }
   return { w: img.w, h: img.h, d };

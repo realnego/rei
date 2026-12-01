@@ -1,0 +1,287 @@
+{
+  "lote": "lote-01a-oclusao-corrigido",
+  "autor": "ChatGPT",
+  "corpos": [
+    {
+      "id": "masc_padrao_adulto",
+      "arquivo": "corpo_masc_padrao_adulto.png",
+      "sexo": "m",
+      "idade": [
+        18,
+        59
+      ],
+      "estrutura": "padrao",
+      "molde": "masc_padrao",
+      "tinta": [
+        {
+          "canal": "pele",
+          "mascara": "corpo_masc_padrao_adulto_pele.png"
+        }
+      ],
+      "ancoras": {
+        "topo_cabeca": {
+          "x": 512,
+          "y": 176
+        },
+        "centro_cabeca": {
+          "x": 512,
+          "y": 256
+        },
+        "olhos": {
+          "x": 512,
+          "y": 260
+        },
+        "nariz": {
+          "x": 512,
+          "y": 292
+        },
+        "boca": {
+          "x": 512,
+          "y": 308
+        },
+        "queixo": {
+          "x": 512,
+          "y": 332
+        },
+        "pescoco": {
+          "x": 512,
+          "y": 360
+        },
+        "orelha_e": {
+          "x": 452,
+          "y": 260
+        },
+        "orelha_d": {
+          "x": 572,
+          "y": 260
+        },
+        "ombros": {
+          "x": 512,
+          "y": 404
+        },
+        "ombro_e": {
+          "x": 364,
+          "y": 404
+        },
+        "ombro_d": {
+          "x": 660,
+          "y": 404
+        },
+        "peito": {
+          "x": 512,
+          "y": 480
+        },
+        "cintura": {
+          "x": 512,
+          "y": 656
+        },
+        "quadril": {
+          "x": 512,
+          "y": 772
+        },
+        "virilha": {
+          "x": 512,
+          "y": 856
+        },
+        "cotovelo_e": {
+          "x": 344,
+          "y": 612
+        },
+        "cotovelo_d": {
+          "x": 680,
+          "y": 612
+        },
+        "pulso_e": {
+          "x": 316,
+          "y": 788
+        },
+        "pulso_d": {
+          "x": 708,
+          "y": 788
+        },
+        "joelho_e": {
+          "x": 436,
+          "y": 1040
+        },
+        "joelho_d": {
+          "x": 588,
+          "y": 1040
+        },
+        "tornozelo_e": {
+          "x": 420,
+          "y": 1380
+        },
+        "tornozelo_d": {
+          "x": 604,
+          "y": 1380
+        },
+        "pes": {
+          "x": 512,
+          "y": 1472
+        }
+      },
+      "medidas": {
+        "largura_cabeca": 112,
+        "altura_cabeca": 156,
+        "largura_ombros": 296,
+        "largura_quadril": 260
+      },
+      "retrato": {
+        "x": 380,
+        "y": 128,
+        "lado": 264
+      },
+      "mascaras": {
+        "bracos_longo": "masc_padrao_adulto_bracos_longo.png",
+        "bracos_curto": "masc_padrao_adulto_bracos_curto.png",
+        "tronco": "masc_padrao_adulto_tronco.png",
+        "pernas_longo": "masc_padrao_adulto_pernas_longo.png",
+        "pernas_curto": "masc_padrao_adulto_pernas_curto.png",
+        "pes": "masc_padrao_adulto_pes.png",
+        "orelhas": "masc_padrao_adulto_orelhas.png",
+        "pescoco": "masc_padrao_adulto_pescoco.png"
+      }
+    },
+    {
+      "id": "fem_padrao_adulto",
+      "arquivo": "corpo_fem_padrao_adulto.png",
+      "sexo": "f",
+      "idade": [
+        18,
+        59
+      ],
+      "estrutura": "padrao",
+      "molde": "fem_padrao",
+      "tinta": [
+        {
+          "canal": "pele",
+          "mascara": "corpo_fem_padrao_adulto_pele.png"
+        }
+      ],
+      "ancoras": {
+        "topo_cabeca": {
+          "x": 512,
+          "y": 176
+        },
+        "centro_cabeca": {
+          "x": 512,
+          "y": 256
+        },
+        "olhos": {
+          "x": 512,
+          "y": 260
+        },
+        "nariz": {
+          "x": 512,
+          "y": 292
+        },
+        "boca": {
+          "x": 512,
+          "y": 308
+        },
+        "queixo": {
+          "x": 512,
+          "y": 332
+        },
+        "pescoco": {
+          "x": 512,
+          "y": 360
+        },
+        "orelha_e": {
+          "x": 452,
+          "y": 260
+        },
+        "orelha_d": {
+          "x": 572,
+          "y": 260
+        },
+        "ombros": {
+          "x": 512,
+          "y": 400
+        },
+        "ombro_e": {
+          "x": 392,
+          "y": 404
+        },
+        "ombro_d": {
+          "x": 632,
+          "y": 404
+        },
+        "peito": {
+          "x": 512,
+          "y": 480
+        },
+        "cintura": {
+          "x": 512,
+          "y": 640
+        },
+        "quadril": {
+          "x": 512,
+          "y": 784
+        },
+        "virilha": {
+          "x": 512,
+          "y": 852
+        },
+        "cotovelo_e": {
+          "x": 376,
+          "y": 612
+        },
+        "cotovelo_d": {
+          "x": 648,
+          "y": 612
+        },
+        "pulso_e": {
+          "x": 336,
+          "y": 764
+        },
+        "pulso_d": {
+          "x": 688,
+          "y": 764
+        },
+        "joelho_e": {
+          "x": 436,
+          "y": 1040
+        },
+        "joelho_d": {
+          "x": 588,
+          "y": 1040
+        },
+        "tornozelo_e": {
+          "x": 420,
+          "y": 1380
+        },
+        "tornozelo_d": {
+          "x": 604,
+          "y": 1380
+        },
+        "pes": {
+          "x": 512,
+          "y": 1472
+        }
+      },
+      "medidas": {
+        "largura_cabeca": 108,
+        "altura_cabeca": 156,
+        "largura_ombros": 240,
+        "largura_quadril": 288
+      },
+      "retrato": {
+        "x": 380,
+        "y": 128,
+        "lado": 264
+      },
+      "mascaras": {
+        "bracos_longo": "fem_padrao_adulto_bracos_longo.png",
+        "bracos_curto": "fem_padrao_adulto_bracos_curto.png",
+        "tronco": "fem_padrao_adulto_tronco.png",
+        "pernas_longo": "fem_padrao_adulto_pernas_longo.png",
+        "pernas_curto": "fem_padrao_adulto_pernas_curto.png",
+        "pes": "fem_padrao_adulto_pes.png",
+        "orelhas": "fem_padrao_adulto_orelhas.png",
+        "pescoco": "fem_padrao_adulto_pescoco.png"
+      }
+    }
+  ],
+  "itens": []
+}
