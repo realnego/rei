@@ -1019,6 +1019,20 @@ img.emb{width:48px;height:48px;align-self:center;margin-right:2px;filter:drop-sh
 .capitulo small{font-family:var(--px);color:#ffc93c;font-size:15px;letter-spacing:2px}.capitulo b{font-family:var(--px);font-weight:400;font-size:28px;color:#fff;text-shadow:3px 3px 0 #000;text-align:center;padding:0 16px}.capitulo i{font-size:11px;color:#8a8098;margin-top:14px}
 .capitulo.sai{opacity:0;transition:opacity .25s}
 .fone{margin-top:30px}
+
+/* passagem do tempo, celebração, luto, efeitos reduzidos */
+.passagem{position:fixed;inset:0;z-index:42;background-color:#0b0a10!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#fff;animation:viaIn .2s ease-out;background:linear-gradient(#1a2a50ee,#0b0a10f2)}
+.passagem.per-amanhecer{background:linear-gradient(#5a4470,#a0604a)}.passagem.per-manha{background:linear-gradient(#3a78c0ee,#0b0a10f0)}.passagem.per-tarde{background:linear-gradient(#3a86d0ee,#3a2a10f0)}.passagem.per-por_do_sol{background:linear-gradient(#6a2e66,#8a3e30)}.passagem.per-madrugada{background:linear-gradient(#03040cf5,#0b1024f0)}
+.passagem.sai{opacity:0;transition:opacity .22s}
+.pt-amp{animation:virar 1s ease-in-out;filter:drop-shadow(3px 3px 0 #000)}@keyframes virar{0%{transform:rotate(0)}60%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
+.pt-d{font-family:var(--px);font-size:20px;text-shadow:2px 2px 0 #000}.pt-d s{color:#a8a0b4;font-size:15px}.pt-d b{color:#ffc93c;font-weight:400}
+.pt-l{font-size:13px;color:#e8e2ee;text-shadow:1px 1px 0 #000}
+.pt-r{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:360px;padding:0 12px}.pt-c{display:inline-flex;gap:4px;align-items:center;background:#000a;border:2px solid #000;padding:3px 8px;font-size:12.5px}.pt-c.up b{color:#7dffb0}.pt-c.dn b{color:#ff8a8a}
+.passagem>i{font-size:11px;color:#c8c0d4;margin-top:8px}
+.confete{position:fixed;inset:0;z-index:41;pointer-events:none;overflow:hidden}.confete i{position:absolute;top:-10px;width:6px;height:9px;animation:cai linear forwards}@keyframes cai{to{transform:translateY(105vh) rotate(540deg)}}
+.md.luto{box-shadow:0 -4px 0 #6a6474!important}.md.luto .cine-t{color:#d8d4dc}
+body.fxmin .fighter.hit,body.fxmin .cb-wrap.shake,body.fxmin .cb-wrap.fx-boom,body.fxmin .cb-wrap.fx-fury,body.fxmin .fx-inv,body.fxmin .cb-wrap.fx-shot .ens-grid .fighter.hit{animation:none!important}
+body.fxmin .fx-flash{animation:none!important;opacity:.25}
 </style>
 </head>
 <body>

@@ -1,0 +1,19 @@
+{
+  "LEIA": "Trilha procedural original (src/audio/musica.ts). Nada de sample nem melodia existente: cada estilo é só andamento, escala, levada de percussão (16 passos por compasso, 1 = toca) e timbre. Volumes 0..1 por canal. 'contexto' escolhe o estilo pela situação.",
+  "volumes_padrao": { "musica": 0.35, "ambiente": 0.4, "efeitos": 0.8 },
+  "estilos": {
+    "rap": { "n": "Rap (boom bap)", "bpm": 88, "escala": [0, 3, 5, 7, 10], "tonica": 45, "bumbo": [1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0], "caixa": [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], "chimbal": [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1], "baixo": [1,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0], "melodia": 0.18, "timbre": "triangle", "acordes": [0, 5, 3, 7] },
+    "brega": { "n": "Brega", "bpm": 112, "escala": [0, 2, 4, 5, 7, 9, 11], "tonica": 48, "bumbo": [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], "caixa": [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1], "chimbal": [0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0], "baixo": [1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0], "melodia": 0.32, "timbre": "sawtooth", "acordes": [0, 9, 5, 7] },
+    "frevo": { "n": "Frevo", "bpm": 150, "escala": [0, 2, 4, 5, 7, 9, 10], "tonica": 50, "bumbo": [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], "caixa": [0,1,1,0,0,1,0,1,0,1,1,0,0,1,0,1], "chimbal": [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], "baixo": [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], "melodia": 0.55, "timbre": "square", "acordes": [0, 5, 7, 0] },
+    "forro": { "n": "Forró", "bpm": 120, "escala": [0, 2, 4, 6, 7, 9, 10], "tonica": 50, "bumbo": [1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0], "caixa": [0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0], "chimbal": [1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1], "baixo": [1,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0], "melodia": 0.42, "timbre": "sawtooth", "acordes": [0, 7, 5, 7] },
+    "maracatu": { "n": "Maracatu", "bpm": 92, "escala": [0, 3, 5, 7, 8, 10], "tonica": 43, "bumbo": [1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0], "caixa": [1,0,1,1,0,1,1,0,1,0,1,1,0,1,1,0], "chimbal": [0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0], "baixo": [1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0], "melodia": 0.12, "timbre": "triangle", "acordes": [0, 0, 5, 3] }
+  },
+  "contexto": { "carnaval": "frevo", "sao_joao": "forro", "noite": "brega", "rua": "rap", "padrao": ["maracatu", "rap", "brega", "forro"] },
+  "ambiente": {
+    "cidade": { "ruido": 0.05, "corte": 600, "buzina": 0.04 },
+    "chuva": { "ruido": 0.16, "corte": 2600 },
+    "mar": { "ruido": 0.1, "corte": 900, "onda": 0.12 },
+    "noite": { "ruido": 0.025, "corte": 400, "grilo": 0.25 },
+    "cadeia": { "ruido": 0.04, "corte": 220, "eco": 0.08 }
+  }
+}

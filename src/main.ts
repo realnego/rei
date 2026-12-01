@@ -22,6 +22,7 @@ import { iconesUI, EMOJI_ICONE } from './arte/icones2';
 import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDaCasa, cenaDoProtagonista, cenaDoEvento, marcoDe, cenaDaConversa } from './ui/cenas-regras';
 import { cenaURL, veiculoURL } from './ui/cenas';
 import { emblemaURL } from './ui/emblema';
+import { criarSom as criarSomV, SOM as SOM_D } from './audio/musica';
 import dados_jornal_variedades from '../data/jornal_variedades.json';
 import { novaGente as novaGenteG, novaPessoa as novaPessoaG, ligarFilho as ligarFilhoG, unir as unirG, separar as separarG, laco as lacoG, mexerLaco as mexerLacoG, parentesco as parentescoG, arvore as arvoreG, lembrar as lembrarG, esmaecer as esmaecerG, evoluir as evoluirG, envelhecerPsique as envelhecerPsiqueG, idade as idadeG, afinidade as afinidadeG, aversaoCrime as aversaoCrimeG, rendimento as rendimentoG, nivelAmizade as nivelAmizadeG, memoriasCom as memoriasComG, cronica as cronicaG } from './game/gente';
 import { vidaMes as vidaMesG, nome as nomeV, sobrenome as sobrenomeV, genero as generoV } from './game/vidas';
@@ -2838,7 +2839,7 @@ function bang(o){const a=acx();if(!a||!sndOn())return;try{const t0=a.currentTime
  const g=a.createGain();g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.004);g.gain.exponentialRampToValueAtTime(.0008,t0+dur);
  src.connect(f);f.connect(g);g.connect(a.destination);src.start(t0,Math.random()*1.2);src.stop(t0+dur+.05);
  if(o.low){const os=a.createOscillator(),g2=a.createGain();os.type='sine';os.frequency.setValueAtTime(o.low,t0);os.frequency.exponentialRampToValueAtTime(28,t0+dur*.7);g2.gain.setValueAtTime(vol*.95,t0);g2.gain.exponentialRampToValueAtTime(.0008,t0+dur*.7);os.connect(g2);g2.connect(a.destination);os.start(t0);os.stop(t0+dur)}}catch(e){}}
-function tone(o){const a=acx();if(!a||!sndOn())return;try{const t0=a.currentTime+(o.t||0),os=a.createOscillator(),g=a.createGain();os.type=o.w||'square';os.frequency.setValueAtTime(o.f,t0);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t0+o.dur);g.gain.setValueAtTime(o.vol||.15,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+o.dur);os.connect(g);g.connect(a.destination);os.start(t0);os.stop(t0+o.dur+.02)}catch(e){}}
+function tone(o){const a=acx();if(!a||!sndOn())return;try{const t0=a.currentTime+(o.t||0),os=a.createOscillator(),g=a.createGain();os.type=o.w||'square';os.frequency.setValueAtTime(o.f,t0);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t0+o.dur);g.gain.setValueAtTime(o.vol||.15,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+o.dur);os.connect(g);let _dst=a.destination;try{_dst=SOMV.saidaEfeitos()||_dst}catch(e){}g.connect(_dst);os.start(t0);os.stop(t0+o.dur+.02)}catch(e){}}
 function wCat(i){const W=WEAP[i]||WEAP[0];if(!W.mag)return'melee';if(W.sniper)return'sniper';if(W.spread)return'shotgun';if(i===18)return'sniper';if(W.auto)return W.p>=45?'rifle':'smg';if(i===10)return'rifle1';if(/Revólver/.test(W.n))return'revolver';return'pistol'}
 const SFX={
  pistol:t=>bang({t,dur:.17,f:5200,low:150,vol:.7}),
@@ -6870,7 +6871,35 @@ function albumSheet(){const G=G2(),P=Object.values(G.p).filter(p=>p.sn===G.p[G.e
 /** Troca de protagonista: cartão de capítulo, curto e pulável. */
 function capituloAnim(n,t){if(typeof document==='undefined')return;const el=document.createElement('div');el.className='capitulo';el.setAttribute('role','status');el.innerHTML=`<small>Capítulo ${n}</small><b>${esc(t)}</b><i>Toca pra seguir</i>`;const fim=()=>{el.classList.add('sai');setTimeout(()=>el.remove(),250)};el.onclick=fim;document.body.appendChild(el);setTimeout(fim,v3Calmo()?1200:2600)}
 {const _as=assumir;assumir=function(pid){const ant=G2().ger;const r=_as.apply(this,arguments);try{const G=G2();if(G.ger!==ant)capituloAnim(G.ger,`${s.name} ${s.sn||''}`.trim())}catch(e){}return r}}
-if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir});
+// ---------- som: trilha, ambiente e efeitos com volume separado ----------
+const SOMV=criarSomV(acx);
+const CANAIS_N={musica:'Música',ambiente:'Ambiente',efeitos:'Efeitos'};
+function somAjustes(){const V=(s.ui&&s.ui.vol)||SOM_D.volumes_padrao,e=SOMV.estado();return Object.keys(CANAIS_N).map(c=>`<label class="v3vol"><span>${CANAIS_N[c]}</span><input type="range" min="0" max="100" step="5" value="${Math.round((V[c]??.5)*100)}" oninput="ajusteVol('${c}',this.value/100)" aria-label="Volume de ${CANAIS_N[c]}"><b>${Math.round((V[c]??.5)*100)}</b></label>`).join('')+`<small>Trilha original gerada na hora (rap, brega, frevo, forró, maracatu), muda com a festa, a hora e a aba.${e.estilo?` Tocando agora: <b>${SOM_D.estilos[e.estilo].n}</b>.`:''}</small>`}
+function ajusteVol(c,v){s.ui=s.ui||{};s.ui.vol=Object.assign({},SOM_D.volumes_padrao,s.ui.vol||{},{[c]:v});SOMV.volume(c,v);const b=document.querySelector(`input[aria-label="Volume de ${CANAIS_N[c]}"]`);if(b&&b.nextElementSibling)b.nextElementSibling.textContent=Math.round(v*100);save()}
+let _somOk=false;
+function v3Som(){if(!s||!s.alive||typeof document==='undefined'||!_somOk)return;try{const U=s.ui||{},V=Object.assign({},SOM_D.volumes_padrao,U.vol||{});SOMV.mudo(!!U.mute);if(U.mute)return;Object.keys(V).forEach(c=>SOMV.volume(c,V[c]));const A=v3Amb('rua');
+ SOMV.contexto({festa:A.festa,noite:['noite','madrugada'].includes(A.periodo),aba:tab,preso:!!s.prison,mes:s.month,clima:A.clima,perto_do_mar:['orla','praia'].includes((CENAS.bairro_ext||{})[String(s.place)])})}catch(e){}}
+if(typeof document!=='undefined'){document.addEventListener('pointerdown',ev=>{if(!_somOk){_somOk=true;v3Som()}try{if(s&&!(s.ui&&s.ui.mute)&&ev.target.closest&&ev.target.closest('button'))SOMV.efeito('clique')}catch(e){}},true)}
+{const _os=openSheet;openSheet=function(){try{if(!sheetFn)SOMV.efeito('abrir')}catch(e){}return _os.apply(this,arguments)}}
+{const _cl=closeSheet;closeSheet=function(){try{SOMV.efeito('fechar')}catch(e){}return _cl.apply(this,arguments)}}
+let _v3cash=null;
+{const _r2=render;render=function(){const r=_r2.apply(this,arguments);try{if(s&&s.alive){v3Som();if(_v3cash!=null&&s.cash>_v3cash+50)SOMV.efeito('moeda');_v3cash=s.cash}}catch(e){}return r}}
+
+// ---------- passagem do tempo: ampulheta, data, luz e resumo (curta e pulável) ----------
+function passagemAnim(antes){if(typeof document==='undefined'||!s||!s.alive)return;const A=v3Amb('rua'),d=(k,l,i,fmtF)=>{const v=Math.round((s[k]??0)-(antes[k]??0));return v?`<span class="pt-c ${v>0?'up':'dn'}">${pxIcon(i,14)}${l} <b>${v>0?'+':''}${fmtF?fmtF(v):v}</b></span>`:''};
+ const ch=[d('cash','Bolso','cash',fmtK),d('health','Saúde','heart'),d('happy','Humor','feliz'),d('rep','Respeito','star'),d('heat','Óleo','flame')].join('');
+ const el=document.createElement('div');el.className=`passagem per-${A.periodo}`;el.setAttribute('role','status');
+ el.innerHTML=`<div class="pt-amp">${pxIcon('hour',48)}</div><div class="pt-d"><s>${esc(antes.data)}</s> → <b>${dateStr()}</b></div><div class="pt-l">${PER_N[A.periodo]} · ${CLI_N[A.clima]}${A.festa?' · '+FES_N[A.festa]:''}</div>${ch?`<div class="pt-r">${ch}</div>`:'<div class="pt-r"><small>Mês tranquilo.</small></div>'}<i>Toca pra seguir</i>`;
+ const fim=()=>{el.classList.add('sai');setTimeout(()=>el.remove(),220)};el.onclick=fim;document.body.appendChild(el);try{SOMV.efeito('tempo')}catch(e){}setTimeout(fim,v3Calmo()?900:1700)}
+let _quieto=0;{const _py=passYear;passYear=function(){_quieto++;try{return _py.apply(this,arguments)}finally{_quieto--}}}
+{const _tv3=travel;travel=function(i){const fica=!_quieto&&s&&i===s.place&&!s.prison,antes=s?{cash:s.cash,health:s.health,happy:s.happy,rep:s.rep,heat:s.heat,data:dateStr(),m:s.month}:null;const r=_tv3.apply(this,arguments);try{if(fica&&antes&&s.month!==antes.m&&!(s.ui&&s.ui.semViagem&&s.ui.calmo))passagemAnim(antes)}catch(e){}return r}}
+
+// ---------- celebração e respeito: confete nas conquistas, silêncio nas perdas ----------
+const MARCO_BOM={casamento:1,formatura:1,nascimento:1,liberdade:1,aposentadoria:1,protagonista:1},MARCO_DURO={falecimento:1,prisao:1,separacao:1};
+{const _de3=drawEvent;drawEvent=function(){const r=_de3.apply(this,arguments);try{const ev=!combat&&queue[0],md=document.getElementById('md');if(!ev||!md||ev._fx)return r;ev._fx=1;const mk=md.getAttribute('data-marco');
+ if(mk&&MARCO_BOM[mk]){SOMV.efeito('conquista');if(!v3Calmo()){const c=document.createElement('div');c.className='confete';c.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ffc93c','#ff5a7a','#4da3ff','#3ddc84','#b67cff'][i%5]};animation-delay:${(i%9)*.06}s;animation-duration:${1.1+(i%5)*.15}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}}
+ else if(mk&&MARCO_DURO[mk]){document.querySelectorAll('.confete').forEach(x=>x.remove());SOMV.efeito('perda');md.classList.add('luto')}}catch(e){}return r}}
+if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
 WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});
 VESTS.forEach(v=>{const m=COLETES_M[v.n];if(m){v.c=m.preco;v.rep=0}});
