@@ -1,0 +1,88 @@
+{
+  "LEIA": "Facções 2.0 (src/game/faccoes2.ts). Todas as organizações, fundadores e chefes são inventados; os bairros são só cenário. 'perfil' do chefe pesa nas decisões da facção: guerra = vontade de brigar, diplomacia = de fazer acordo, ganancia, desconfianca = caça a traidor dentro, carisma = segura a união, tradicao = cobra o código. Escalas de 0 a 100; anos são anos de calendário.",
+  "faccoes": {
+    "CM": { "fundacao": 2003, "fundadores": ["Zé do Mangue", "Galego Velho"], "lideres_antigos": [["Zé do Mangue", 2003, 2014, "morreu de infarto"], ["Galego Velho", 2014, 2019, "preso"]],
+      "historia": "Nasceu de um grupo de pescadores e vendedores de caranguejo que se juntaram pra não pagar taxa a ninguém. Cresceu no mangue e nas palafitas, e até hoje se acha dona do rio.",
+      "cultura": "Tradicional e desconfiada de gente de fora. Valoriza quem é cria e quem segura a palavra.", "codigo": ["Cria primeiro, de fora depois", "Não se mexe com morador", "Palavra dada é palavra cumprida", "Dívida com a família se paga antes de tudo"],
+      "fala": "Fala pouco e devagar, cheia de ditado de pescador.", "personalidade": "tradicional", "visual": { "simbolo": "🦀", "c": "#3ddc84" }, "reputacao": "Respeitada nas palafitas, temida no resto.",
+      "estab": 70, "uniao": 65, "comunidade": 55, "lider_perfil": "tradicionalista", "lider_idade": 51 },
+    "BDM": { "fundacao": 2008, "fundadores": ["Tubarão", "Nego Robson"], "lideres_antigos": [["Nego Robson", 2008, 2016, "rompeu e foi pra fora do estado"]],
+      "historia": "Começou com o pessoal das jangadas e dos bares da beira-mar. Rompeu cedo com o Comando Mangue por causa de território, e a mágoa nunca passou.",
+      "cultura": "Festeira e exibida, com muito dinheiro rodando e pouca paciência com quem atrasa.", "codigo": ["Quem deve paga no prazo", "Não se rouba de quem é da casa", "A maré é de todos, o lucro é da Maré"],
+      "fala": "Fala alto, cheio de gíria de praia e de bar.", "personalidade": "ambiciosa", "visual": { "simbolo": "🌊", "c": "#4da3ff" }, "reputacao": "Rica e espalhafatosa. O povo da beira-mar se divide.",
+      "estab": 60, "uniao": 55, "comunidade": 40, "lider_perfil": "ganancioso", "lider_idade": 44 },
+    "TDM": { "fundacao": 2001, "fundadores": ["Caveira", "Biu do Alto", "Neném"], "lideres_antigos": [["Biu do Alto", 2001, 2010, "morreu na guerra do Alto"], ["Neném", 2010, 2012, "assassinado"]],
+      "historia": "A mais antiga da cidade. Nasceu nos morros da zona norte depois da guerra de 2001. Já trocou de chefe na bala duas vezes.",
+      "cultura": "Militar e hierárquica. Promoção só pra quem prova na hora difícil.", "codigo": ["Ordem de cima não se discute em público", "Quem foge da treta perde o lugar", "Traição não tem volta"],
+      "fala": "Curta e seca, como ordem.", "personalidade": "autoritaria", "visual": { "simbolo": "⛰️", "c": "#ff6b6b" }, "reputacao": "A mais temida. Pouca gente gosta, todo mundo obedece.",
+      "estab": 65, "uniao": 50, "comunidade": 30, "lider_perfil": "autoritario", "lider_idade": 47 },
+    "FL": { "fundacao": 2011, "fundadores": ["Madame", "Dona Iracema"], "lideres_antigos": [["Dona Iracema", 2011, 2018, "se aposentou e virou evangélica"]],
+      "historia": "Fundada por mulheres que tocavam o comércio da orla sul depois que os maridos foram presos. Sobreviveu sendo discreta e cuidando das famílias dos presos.",
+      "cultura": "Família acima de tudo. Ajuda quem tá preso e quem perdeu alguém. Não perdoa traição.", "codigo": ["Família de preso não fica desamparada", "Não se leva treta pra dentro de casa", "Traição se paga com o afastamento"],
+      "fala": "Educada e firme, chama todo mundo de 'meu filho' e 'minha filha'.", "personalidade": "familiar", "visual": { "simbolo": "🕯️", "c": "#b67cff" }, "reputacao": "Querida por muita família. Discreta com a imprensa.",
+      "estab": 72, "uniao": 75, "comunidade": 65, "lider_perfil": "conciliador", "lider_idade": 56 },
+    "CA": { "fundacao": 2015, "fundadores": ["Gibão", "Toinho Caruaru"], "lideres_antigos": [],
+      "historia": "Veio do interior pra capital seguindo a BR-232. Ainda é vista como 'de fora' pelas mais antigas, e por isso cresce brigando.",
+      "cultura": "Ambiciosa e desconfiada da capital. Fala de forró, gado e respeito.", "codigo": ["Quem é do Agreste não abandona o outro", "Acordo se faz olhando no olho", "Quem trai vai pro fim do mundo"],
+      "fala": "Sotaque do interior, cheio de 'arretado' e 'mainha'.", "personalidade": "expansionista", "visual": { "simbolo": "🐂", "c": "#ff9f43" }, "reputacao": "Nova, crescendo rápido. Os antigos olham torto.",
+      "estab": 55, "uniao": 60, "comunidade": 35, "lider_perfil": "ambicioso", "lider_idade": 39 },
+    "LB": { "fundacao": 2013, "fundadores": ["Sereia", "Lula do Rio"], "lideres_antigos": [["Lula do Rio", 2013, 2020, "afastado pela própria facção"]],
+      "historia": "Surgiu na beira do Beberibe, entre Olinda e Recife. Já se dividiu uma vez e a ferida ainda não fechou: metade lembra do Lula com saudade.",
+      "cultura": "Dividida entre os antigos do Lula e os novos da Sereia. Muita conversa, pouca confiança.", "codigo": ["O rio leva quem não respeita", "Quem fala demais sai do barco", "Divisão se resolve na conversa"],
+      "fala": "Fala rápida, cheia de indireta.", "personalidade": "dividida", "visual": { "simbolo": "🐟", "c": "#00d2d3" }, "reputacao": "Instável. Cada mês uma história.",
+      "estab": 45, "uniao": 35, "comunidade": 45, "lider_perfil": "carismatico", "lider_idade": 36 }
+  },
+  "diplomacia_inicial": [
+    ["CM", "BDM", -55, "o rompimento de 2008"], ["CM", "FL", 35, "acordo antigo de não mexer com família"], ["TDM", "CA", -40, "disputa do Agreste"],
+    ["TDM", "LB", -25, "a guerra de 2019"], ["BDM", "LB", 25, "dividem a orla"], ["FL", "LB", 15, ""], ["CM", "TDM", -15, ""], ["CA", "BDM", -10, ""], ["CA", "FL", 5, ""], ["CM", "CA", -20, ""], ["TDM", "FL", -10, ""], ["BDM", "TDM", -20, ""], ["CM", "LB", 0, ""], ["BDM", "FL", 10, ""], ["CA", "LB", -5, ""]
+  ],
+  "diplomacia_estados": [
+    { "id": "alianca", "n": "Aliança", "min": 60 }, { "id": "amizade", "n": "Amizade", "min": 30 }, { "id": "neutra", "n": "Neutralidade", "min": 0 },
+    { "id": "desconfianca", "n": "Desconfiança", "min": -20 }, { "id": "rivalidade", "n": "Rivalidade", "min": -45 }, { "id": "hostil", "n": "Hostilidade", "min": -70 }, { "id": "conflito", "n": "Conflito aberto", "min": -101 }
+  ],
+  "perfis_lider": {
+    "carismatico":    { "n": "Carismático", "guerra": 0.4, "diplomacia": 0.7, "ganancia": 0.4, "desconfianca": 0.3, "carisma": 0.9, "tradicao": 0.4 },
+    "autoritario":    { "n": "Autoritário", "guerra": 0.7, "diplomacia": 0.3, "ganancia": 0.5, "desconfianca": 0.7, "carisma": 0.4, "tradicao": 0.7 },
+    "orgulhoso":      { "n": "Orgulhoso", "guerra": 0.6, "diplomacia": 0.2, "ganancia": 0.4, "desconfianca": 0.5, "carisma": 0.5, "tradicao": 0.6 },
+    "impulsivo":      { "n": "Impulsivo", "guerra": 0.9, "diplomacia": 0.2, "ganancia": 0.5, "desconfianca": 0.4, "carisma": 0.4, "tradicao": 0.2 },
+    "desconfiado":    { "n": "Desconfiado", "guerra": 0.4, "diplomacia": 0.3, "ganancia": 0.4, "desconfianca": 0.95, "carisma": 0.3, "tradicao": 0.5 },
+    "ganancioso":     { "n": "Ganancioso", "guerra": 0.6, "diplomacia": 0.5, "ganancia": 0.95, "desconfianca": 0.5, "carisma": 0.4, "tradicao": 0.2 },
+    "tradicionalista":{ "n": "Tradicionalista", "guerra": 0.4, "diplomacia": 0.5, "ganancia": 0.3, "desconfianca": 0.5, "carisma": 0.6, "tradicao": 0.95 },
+    "ambicioso":      { "n": "Ambicioso", "guerra": 0.75, "diplomacia": 0.4, "ganancia": 0.7, "desconfianca": 0.4, "carisma": 0.6, "tradicao": 0.3 },
+    "temperamental":  { "n": "Temperamental", "guerra": 0.7, "diplomacia": 0.3, "ganancia": 0.5, "desconfianca": 0.6, "carisma": 0.5, "tradicao": 0.4 },
+    "conciliador":    { "n": "Conciliador", "guerra": 0.2, "diplomacia": 0.9, "ganancia": 0.3, "desconfianca": 0.3, "carisma": 0.7, "tradicao": 0.6 }
+  },
+  "lider": {
+    "LEIA": "Chance por mês. 'morte_idade' soma por ano acima de 50. 'prisao' cresce com a notoriedade. Abandono e perda de apoio dependem da união.",
+    "morte_base": 0.002, "morte_idade": 0.0006, "morte_guerra": 0.01, "prisao": 0.006, "prisao_notoriedade": 0.0002, "sumir": 0.0008, "abandono": 0.0012, "deposto_uniao": 25, "deposto": 0.04
+  },
+  "sucessao": {
+    "LEIA": "Pesos dos desfechos de uma crise de sucessão. A união e a estabilidade mudam os pesos.",
+    "desfechos": [
+      { "id": "assume", "n": "Um sucessor assume", "peso": 40, "uniao": 1 },
+      { "id": "disputa", "n": "Dois disputam a liderança", "peso": 20, "uniao": -1 },
+      { "id": "divide", "n": "A facção se divide", "peso": 10, "uniao": -2 },
+      { "id": "provisoria", "n": "Liderança provisória", "peso": 15, "uniao": 0 },
+      { "id": "perde", "n": "A facção perde força", "peso": 10, "uniao": -1 },
+      { "id": "acaba", "n": "A facção deixa de existir", "peso": 3, "uniao": -3, "so_fraca": true }
+    ]
+  },
+  "fases": [
+    { "id": "ascensao", "n": "Ascensão", "e": "📈" }, { "id": "estavel", "n": "Estabilidade", "e": "⚖️" }, { "id": "estagnada", "n": "Estagnação", "e": "➖" },
+    { "id": "crise", "n": "Crise", "e": "⚠️" }, { "id": "fragmentada", "n": "Fragmentação", "e": "💔" }, { "id": "declinio", "n": "Declínio", "e": "📉" }, { "id": "dissolvida", "n": "Dissolvida", "e": "🕯️" }
+  ],
+  "nova_faccao": {
+    "LEIA": "Nomes de organizações novas, montados com prefixo + lugar. Todos inventados.",
+    "prefixos": ["Bonde", "Comando", "Tropa", "Família", "Liga", "Irmandade", "Frente", "Coletivo", "Turma", "Firma"],
+    "lugares": ["do Capibaribe", "da Várzea", "do Ibura", "de Peixinhos", "da Linha", "do Mangue Novo", "do Jordão", "da Ponte", "do Alto", "da Beira-Rio", "do Canal", "da Praia"],
+    "cores": ["#e84393", "#fdcb6e", "#00b894", "#6c5ce7", "#e17055", "#81ecec", "#fab1a0", "#a29bfe"],
+    "simbolos": ["🦅", "🐍", "⚓", "🔥", "🌙", "🐺", "🦂", "🌵"],
+    "chance_mes": 0.012, "min_vivas": 4, "max_vivas": 9
+  },
+  "nomes": {
+    "homens": ["Josué", "Edson", "Márcio", "Severino", "Cícero", "Reginaldo", "Wellington", "Jefferson", "Ailton", "Genivaldo", "Luciano", "Jailson", "Rivaldo", "Erivaldo", "Damião", "Fábio", "Gilson", "Tiago", "Ruan", "Wesley", "Maycon", "Rodrigo", "Daniel", "Francisco"],
+    "mulheres": ["Rosângela", "Daiane", "Cláudia", "Josefa", "Edilene", "Kátia", "Simone", "Patrícia", "Jussara", "Adriana", "Viviane", "Luana"],
+    "sobrenomes": ["Ferreira", "Lima", "Souza", "Alves", "Cavalcanti", "Batista", "Barbosa", "Araújo", "Nascimento", "Gomes", "Bezerra", "Tavares", "Pereira", "Santos"],
+    "vulgos": ["Tubarão", "Caveira", "Gibão", "Sereia", "Jacaré", "Coruja", "Marreta", "Pantera", "Raposa", "Leão", "Furacão", "Trovão", "Cigano", "Bispo", "Capitão", "Doutor", "Mestre", "Rainha", "Dama", "Baronesa"]
+  }
+}

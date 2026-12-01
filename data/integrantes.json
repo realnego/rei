@@ -1,0 +1,42 @@
+{
+  "LEIA": "Integrantes das facções com vida própria (src/game/integrantes.ts). Atributos de 0 a 100: confianca, amizade, respeito e medo (o jogador vê aos poucos) e lealdade (escondida). 'vagas' = quantas pessoas cabem em cada cargo (índice do cargo). Tudo inventado.",
+  "vagas": [99, 8, 6, 4, 3, 2, 1, 1],
+  "meses_no_cargo": [0, 3, 4, 6, 8, 10, 12, 18],
+  "cargos_narrativos": [
+    { "fase": "Recém-chegado", "d": "Conhece as pessoas e descobre como a facção pensa." },
+    { "fase": "Integrante", "d": "Faz amizades, assume compromissos, ganha os primeiros rivais." },
+    { "fase": "Integrante reconhecido", "d": "Começa a ser chamado pros acontecimentos que importam." },
+    { "fase": "Veterano", "d": "Tem história e influência. Os novos te olham diferente." },
+    { "fase": "Liderança local", "d": "Responde pelas pessoas da área e pelos conflitos entre elas." },
+    { "fase": "Liderança superior", "d": "Senta na mesa das decisões políticas da facção." },
+    { "fase": "Braço direito", "d": "O segundo nome. Todo mundo sabe que tu pode ser o próximo." },
+    { "fase": "Patrão", "d": "O centro de tudo, e também o alvo. Tua legitimidade é questionada todo dia." }
+  ],
+  "grupos": {
+    "leais": { "n": "Leais ao comando", "d": "Fecham com quem manda, seja quem for." },
+    "veteranos": { "n": "Veteranos insatisfeitos", "d": "Acham que a facção já foi melhor e que os novos não respeitam a história." },
+    "ambiciosos": { "n": "Ambiciosos", "d": "Querem subir rápido e não ligam muito pra quem fica pelo caminho." },
+    "velhos_amigos": { "n": "Amigos de longa data", "d": "Andam juntos desde moleque. Mexeu com um, mexeu com todos." },
+    "arrependidos": { "n": "Arrependidos", "d": "Pensam em largar tudo, mas não sabem como." },
+    "criticos": { "n": "Críticos", "d": "Questionam as decisões do comando em voz alta." }
+  },
+  "vida": {
+    "familia": ["mora com a mãe e duas irmãs", "tem uma companheira e mora de aluguel", "cuida do pai doente", "mora sozinho num quarto", "divide casa com o irmão mais velho", "a família mora no interior"],
+    "relacionamento": ["casado faz dez anos", "namorando há pouco tempo", "separado e sofrendo", "solteiro e sem pressa", "num relacionamento complicado"],
+    "financas": ["vive no aperto", "se vira", "guarda dinheiro escondido", "deve pra meio mundo", "ajuda a família toda"],
+    "hobby": ["joga bola toda quarta", "torce pro Sport e vai em todo jogo", "pesca no Capibaribe", "faz brega no celular", "cuida de passarinho", "vai em toda festa de São João", "conserta moto", "joga dominó na praça"],
+    "escolaridade": ["parou na quinta série", "tem o fundamental", "terminou o ensino médio no supletivo", "fez curso técnico", "começou faculdade e parou"],
+    "objetivo": ["comprar uma casa pra mãe", "abrir um lava-jato", "subir na facção", "juntar dinheiro e sumir pra São Paulo", "voltar a estudar", "ter uma vida tranquila", "ser respeitado no bairro"],
+    "arrependimento": ["ter largado a escola", "uma briga que acabou mal", "não ter ido no enterro do avô", "ter metido o irmão nessa vida", "ter mentido pra mãe por tanto tempo", "nada, segundo ele"],
+    "sonho": ["ver o filho crescer longe disso", "conhecer o mar de Porto de Galinhas de férias", "ter um bar com música ao vivo", "tirar carteira e trabalhar de motorista", "gravar um brega que estoure"],
+    "medo": ["ser preso de novo", "morrer cedo", "virar o pai dele", "ser traído por quem confia", "ficar sozinho", "decepcionar a mãe"]
+  },
+  "autonomia": {
+    "LEIA": "Chances por mês do que o integrante decide sozinho. O jeito, o grupo e a lealdade mudam essas chances.",
+    "sai": 0.006, "sai_arrependido": 0.03, "muda_lado": 0.004, "se_entrega": 0.003, "preso": 0.008, "morre_guerra": 0.015, "sobe": 0.02, "questiona": 0.04, "pena_meses": [12, 60]
+  },
+  "codigo_reacoes": {
+    "LEIA": "O que acontece quando alguém quebra o código. Tudo abstrato: conversa, afastamento, perda de confiança.",
+    "niveis": ["advertência", "discussão interna", "perda de confiança", "afastamento", "rebaixamento", "expulsão"]
+  }
+}
