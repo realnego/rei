@@ -6763,6 +6763,43 @@ const MARCO_N={casamento:'Casamento',formatura:'Formatura',nascimento:'Nasciment
    if(evh&&c){evh.outerHTML=c+`<h2 class="cine-t">${tit}</h2>`;md.classList.add('cine');if(mk){md.classList.add('marco');md.setAttribute('data-marco',mk)}}}}
  iconizar(md)}catch(e){console.error(e)}return r}}
 
+// ---------- mapa vivo: mar, rio, barcos, carros, gente, nuvens, chuva, noite, festas (camadas por cima do mapa, sem mexer nas camadas de dados) ----------
+let _vivoK='',_vivoH=['',''];
+function mapaVivo(){if(typeof document==='undefined'||(s.ui&&s.ui.semCena))return['',''];const A=v3Amb('rua'),calmo=v3Calmo(),k=[s.month,A.periodo,A.clima,calmo?1:0].join('|');if(k===_vivoK)return _vivoH;
+ let z=(s.month*9301+49297)%233280;const r=()=>(z=(z*9301+49297)%233280)/233280,f=n=>n.toFixed(1),noite=['noite','madrugada'].includes(A.periodo),tarde=A.periodo==='por_do_sol'||A.periodo==='amanhecer';let lo='',hi='';
+ const anima=(d,dur,extra='')=>calmo?'':`<animateMotion dur="${dur}s" repeatCount="indefinite" path="${d}" ${extra}/>`;
+ // mar que brilha
+ for(let i=0;i<34;i++){const y=-8+r()*390,x=coastX(y)+4+r()*(300-coastX(y));lo+=`<rect x="${f(x)}" y="${f(y)}" width="${f(2+r()*3)}" height=".7" fill="#cfeaff" opacity=".55" class="${calmo?'':'brilho'}" style="animation-delay:${f(r()*4)}s"/>`}
+ // barcos no mar e no rio
+ for(let i=0;i<3;i++){const y=30+r()*300,x=coastX(y)+12+r()*25,d=`M0,0 L${f(-4+r()*8)},${f(10+r()*16)} L0,0`;lo+=`<g transform="translate(${f(x)},${f(y)})"><g>${anima(d,24+r()*20)}<rect x="-3" y="0" width="6" height="2" fill="#e8e2d0"/><rect x="-3" y="2" width="6" height="1" fill="#8a5a3a"/><path d="M0,0 L0,-5 L3,-1Z" fill="#fff"/></g></g>`}
+ try{RIOS.slice(0,2).forEach(R=>{const sg=R.seg[Math.floor(r()*R.seg.length)];const pts=[.1,.5,.9].map(t=>bzP(...sg,t));const d=`M${pts.map(p=>f(p[0])+','+f(p[1])).join(' L')} L${pts.slice().reverse().map(p=>f(p[0])+','+f(p[1])).join(' L')}`;lo+=`<g>${anima(d,40)}<rect x="-2" y="-1" width="4" height="1.6" fill="#c8a060"/></g>`})}catch(e){}
+ // carros e ônibus nas avenidas (faróis acesos de noite)
+ const E=EDGES.slice().sort(()=>r()-.5).slice(0,calmo?0:9);E.forEach(([a,b],i)=>{const P=PLACES[a],Q=PLACES[b],mx=(P.x+Q.x)/2+(Q.y-P.y)*.08,my=(P.y+Q.y)/2-(Q.x-P.x)*.08,d=`M${f(P.x)},${f(P.y)} Q${f(mx)},${f(my)} ${f(Q.x)},${f(Q.y)}`,bus=i%4===0,c=bus?'#e8b030':['#d84a3a','#e8e8f0','#3a6ac8','#2a2a30'][i%4];
+  lo+=`<g>${anima(d+(i%2?'':` M${f(Q.x)},${f(Q.y)} Q${f(mx)},${f(my)} ${f(P.x)},${f(P.y)}`),10+r()*14,'rotate="auto"')}<rect x="${bus?-3:-1.8}" y="-1" width="${bus?6:3.6}" height="2" fill="${c}" stroke="#000" stroke-width=".3"/>${noite?'<circle cx="2.4" cy="0" r="1.6" fill="#ffe8a0" opacity=".45"/>':''}</g>`});
+ // gente na rua (menos de madrugada e com chuva forte)
+ const gente=A.periodo==='madrugada'||A.clima==='temporal'?4:A.clima==='chuva'?10:22;for(let i=0;i<gente;i++){const P=PLACES[Math.floor(r()*PLACES.length)],x=P.x-10+r()*20,y=P.y-6+r()*14;lo+=`<rect x="${f(x)}" y="${f(y)}" width=".9" height="1.8" fill="${['#f0d0a0','#a46c45','#553220'][i%3]}" class="${calmo?'':'anda'}" style="animation-delay:${f(r()*3)}s"/>`}
+ // luz do período sobre o mapa
+ if(noite)lo+=`<rect x="-80" y="-80" width="480" height="580" fill="${A.periodo==='madrugada'?'#050a28':'#0c1640'}" opacity="${A.periodo==='madrugada'?.5:.4}" pointer-events="none"/>`;else if(tarde)lo+=`<rect x="-80" y="-80" width="480" height="580" fill="#f08850" opacity=".14" pointer-events="none"/>`;
+ if(A.clima!=='limpo')lo+=`<rect x="-80" y="-80" width="480" height="580" fill="#5a6a80" opacity="${A.clima==='nublado'?.12:.22}" pointer-events="none"/>`;
+ // janelas e postes acesos de noite
+ if(noite||tarde)PLACES.forEach(P=>{for(let i=0;i<5;i++)lo+=`<rect x="${f(P.x-9+r()*18)}" y="${f(P.y-7+r()*12)}" width=".9" height=".9" fill="#ffd870" class="${calmo?'':'pisca'}" style="animation-delay:${f(r()*5)}s"/>`});
+ // festas
+ const F=A.festa,cs=['#e84a4a','#4a9ae8','#f0c830','#3ac86a','#e87ad0'];
+ if(F==='carnaval')[0,15].forEach(i=>{const P=PLACES[i];if(!P)return;for(let k=0;k<26;k++)lo+=`<rect x="${f(P.x-12+r()*24)}" y="${f(P.y-10+r()*20)}" width="1" height="1" fill="${cs[k%5]}"/>`;hi+=`<image href="${pxIconURL('musica')}" x="${P.x-4}" y="${P.y-26}" width="8" height="8" style="image-rendering:pixelated"/>`});
+ if(F==='sao_joao')PLACES.filter((_,i)=>i%3===0).forEach(P=>{let p='';for(let k=0;k<5;k++)p+=`<path d="M${f(P.x-8+k*3.4)},${f(P.y-12)} l1.6,2.4 l1.6,-2.4Z" fill="${cs[k]}"/>`;lo+=`<path d="M${f(P.x-9)},${f(P.y-12)} L${f(P.x+9)},${f(P.y-12)}" stroke="#5a4a3a" stroke-width=".3"/>`+p});
+ if(F==='natal')PLACES.forEach(P=>{for(let k=0;k<4;k++)lo+=`<circle cx="${f(P.x-8+k*5)}" cy="${f(P.y-11)}" r=".8" fill="${['#ff5050','#50ff70','#ffd040','#50a0ff'][k]}" class="${calmo?'':'pisca'}" style="animation-delay:${k*.4}s"/>`});
+ // nuvens e chuva por cima de tudo (não pegam toque)
+ const nn=A.clima==='limpo'?2:A.clima==='nublado'?5:7;for(let i=0;i<nn;i++){const y=r()*360,x=r()*300,c=A.clima==='limpo'?'#ffffff':'#c8ccd4';hi+=`<g class="${calmo?'':'nuvem'}" style="animation-duration:${f(70+r()*60)}s;animation-delay:-${f(r()*60)}s" opacity="${A.clima==='limpo'?.22:.32}" pointer-events="none"><ellipse cx="${f(x)}" cy="${f(y)}" rx="16" ry="5" fill="${c}"/><ellipse cx="${f(x+8)}" cy="${f(y-3)}" rx="9" ry="4" fill="${c}"/></g>`}
+ if(A.clima==='chuva'||A.clima==='temporal')hi+=`<defs><pattern id="chuvaP" width="6" height="10" patternUnits="userSpaceOnUse">${calmo?'':'<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="-2 10" dur=".4s" repeatCount="indefinite"/>'}<path d="M4,0 L3,4" stroke="#c8dcf0" stroke-width=".4" opacity=".7"/></pattern></defs><rect x="-80" y="-80" width="480" height="580" fill="url(#chuvaP)" pointer-events="none"/>`;
+ _vivoK=k;return _vivoH=[`<g class="vivo" pointer-events="none">${lo}</g>`,`<g class="vivo" pointer-events="none">${hi}</g>`]}
+{const _mm=minimap;minimap=function(){const g=_mm.apply(this,arguments);try{if(!s||typeof document==='undefined')return g;const[lo,hi]=mapaVivo();if(!lo&&!hi)return g;const i=g.indexOf('<path class="cell"');return(i>0?g.slice(0,i)+lo+g.slice(i):g).replace(/<\/svg>$/,hi+'</svg>')}catch(e){console.error(e);return g}}}
+
+// ---------- deslocamento: transição curta e opcional (a pé, ônibus, carro, moto) ----------
+function viagemAnim(de,para,modo){if(typeof document==='undefined'||v3Calmo()||(s.ui&&s.ui.semViagem)||de===para)return;const A=v3Amb('avenida'),C=cenaURL({...A,id:modo==='pe'?'rua':'avenida'});
+ const v=modo==='pe'?`<div class="via-pe">${face(myFace(),64)}</div>`:`<img class="pxi via-v" src="${veiculoURL(modo==='moto'?'moto':modo==='onibus'?'onibus':'carro')}">`;
+ const el=document.createElement('div');el.className='viagem';el.setAttribute('role','status');el.innerHTML=`<img class="pxi via-bg" src="${C.url}"><div class="via-mov">${v}</div><div class="via-t">${esc(PLACES[de].n)} → <b>${esc(PLACES[para].n)}</b></div><button class="alt via-x" aria-label="Pular">Pular ›</button>`;
+ const fim=()=>{el.classList.add('sai');setTimeout(()=>el.remove(),200)};el.onclick=fim;document.body.appendChild(el);setTimeout(fim,1100)}
+{const _tv=travel;travel=function(i){const de=s?s.place:i;const r=_tv.apply(this,arguments);try{if(s&&s.alive&&!s.prison&&s.place===i&&de!==i){const m=car()?(/moto/i.test(car().n)?'moto':'carro'):(Math.abs(PLACES[de].x-PLACES[i].x)+Math.abs(PLACES[de].y-PLACES[i].y)>60?'onibus':'pe');viagemAnim(de,i,m)}}catch(e){}return r}}
 if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
 WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});
