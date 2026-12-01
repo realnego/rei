@@ -1,30 +1,468 @@
 {
   "LEIA": "Catálogo de cenários (src/ui/cenas.ts desenha, src/ui/cenas-regras.ts escolhe). Todos são pixel art procedural 160×90, desenhados em camadas: céu/parede → fundo → chão → objetos → luz do período → clima e festa. Personagens ficam por cima, em HTML. 'pendente' lista a arte desenhada à mão que ainda falta (ver docs/arte/recursos-pendentes.md).",
   "cenas": {
-    "quarto": { "n": "Quarto simples", "g": "casa" }, "sala": { "n": "Sala", "g": "casa" }, "cozinha": { "n": "Cozinha", "g": "casa" }, "apto": { "n": "Apartamento pequeno", "g": "casa" },
-    "casa_popular": { "n": "Casa popular", "g": "casa" }, "confortavel": { "n": "Casa confortável", "g": "casa" }, "alto_padrao": { "n": "Apartamento de alto padrão", "g": "casa" }, "mansao": { "n": "Mansão", "g": "casa" },
-    "varanda": { "n": "Varanda", "g": "casa", "ext": true }, "quintal": { "n": "Quintal", "g": "casa", "ext": true },
-    "rua": { "n": "Rua residencial", "g": "cidade", "ext": true }, "beco": { "n": "Beco", "g": "cidade", "ext": true }, "praca": { "n": "Praça", "g": "cidade", "ext": true }, "feira": { "n": "Feira livre", "g": "cidade", "ext": true },
-    "avenida": { "n": "Avenida", "g": "cidade", "ext": true }, "comercio": { "n": "Comércio popular", "g": "cidade", "ext": true }, "terminal": { "n": "Terminal de ônibus", "g": "cidade", "ext": true }, "estacao": { "n": "Estação de metrô", "g": "cidade", "ext": true },
-    "ponte": { "n": "Ponte", "g": "cidade", "ext": true }, "orla": { "n": "Orla", "g": "cidade", "ext": true }, "recife_antigo": { "n": "Recife Antigo", "g": "cidade", "ext": true }, "capibaribe": { "n": "Vista do Capibaribe", "g": "cidade", "ext": true },
-    "bar": { "n": "Bar", "g": "social" }, "restaurante": { "n": "Restaurante", "g": "social" }, "paredao": { "n": "Paredão", "g": "social", "ext": true }, "balada": { "n": "Balada", "g": "social" }, "academia": { "n": "Academia", "g": "social" },
-    "igreja": { "n": "Igreja", "g": "social" }, "barbearia": { "n": "Barbearia", "g": "social" }, "oficina": { "n": "Oficina", "g": "social" }, "shopping": { "n": "Shopping", "g": "social" }, "praia": { "n": "Praia", "g": "social", "ext": true }, "parque": { "n": "Parque", "g": "social", "ext": true }, "cinema": { "n": "Cinema", "g": "social" },
-    "delegacia": { "n": "Delegacia", "g": "instituicao" }, "forum": { "n": "Fórum", "g": "instituicao" }, "hospital": { "n": "Hospital", "g": "instituicao" }, "consultorio": { "n": "Consultório", "g": "instituicao" }, "sala_aula": { "n": "Sala de aula", "g": "instituicao" },
-    "faculdade": { "n": "Faculdade", "g": "instituicao" }, "escritorio": { "n": "Escritório", "g": "trabalho" }, "obra": { "n": "Construção civil", "g": "trabalho", "ext": true }, "fabrica": { "n": "Fábrica", "g": "trabalho" }, "loja": { "n": "Comércio por dentro", "g": "trabalho" }, "estudio_tv": { "n": "Estúdio da TV Capibaribe", "g": "trabalho" },
-    "cela": { "n": "Cela", "g": "cadeia" }, "corredor": { "n": "Corredor", "g": "cadeia" }, "pavilhao": { "n": "Pavilhão", "g": "cadeia" }, "patio": { "n": "Pátio", "g": "cadeia", "ext": true }, "refeitorio": { "n": "Refeitório", "g": "cadeia" },
-    "oficina_cadeia": { "n": "Oficina da cadeia", "g": "cadeia" }, "aula_cadeia": { "n": "Sala de aula da cadeia", "g": "cadeia" }, "visitas": { "n": "Área de visitas", "g": "cadeia" }, "enfermaria": { "n": "Enfermaria", "g": "cadeia" }
+    "quarto": {
+      "n": "Quarto simples",
+      "g": "casa"
+    },
+    "sala": {
+      "n": "Sala",
+      "g": "casa"
+    },
+    "cozinha": {
+      "n": "Cozinha",
+      "g": "casa"
+    },
+    "apto": {
+      "n": "Apartamento pequeno",
+      "g": "casa"
+    },
+    "casa_popular": {
+      "n": "Casa popular",
+      "g": "casa"
+    },
+    "confortavel": {
+      "n": "Casa confortável",
+      "g": "casa"
+    },
+    "alto_padrao": {
+      "n": "Apartamento de alto padrão",
+      "g": "casa"
+    },
+    "mansao": {
+      "n": "Mansão",
+      "g": "casa"
+    },
+    "varanda": {
+      "n": "Varanda",
+      "g": "casa",
+      "ext": true
+    },
+    "quintal": {
+      "n": "Quintal",
+      "g": "casa",
+      "ext": true
+    },
+    "rua": {
+      "n": "Rua residencial",
+      "g": "cidade",
+      "ext": true
+    },
+    "beco": {
+      "n": "Beco",
+      "g": "cidade",
+      "ext": true
+    },
+    "praca": {
+      "n": "Praça",
+      "g": "cidade",
+      "ext": true
+    },
+    "feira": {
+      "n": "Feira livre",
+      "g": "cidade",
+      "ext": true
+    },
+    "avenida": {
+      "n": "Avenida",
+      "g": "cidade",
+      "ext": true
+    },
+    "comercio": {
+      "n": "Comércio popular",
+      "g": "cidade",
+      "ext": true
+    },
+    "terminal": {
+      "n": "Terminal de ônibus",
+      "g": "cidade",
+      "ext": true
+    },
+    "estacao": {
+      "n": "Estação de metrô",
+      "g": "cidade",
+      "ext": true
+    },
+    "ponte": {
+      "n": "Ponte",
+      "g": "cidade",
+      "ext": true
+    },
+    "orla": {
+      "n": "Orla",
+      "g": "cidade",
+      "ext": true
+    },
+    "recife_antigo": {
+      "n": "Recife Antigo",
+      "g": "cidade",
+      "ext": true
+    },
+    "capibaribe": {
+      "n": "Vista do Capibaribe",
+      "g": "cidade",
+      "ext": true
+    },
+    "bar": {
+      "n": "Bar",
+      "g": "social"
+    },
+    "restaurante": {
+      "n": "Restaurante",
+      "g": "social"
+    },
+    "paredao": {
+      "n": "Paredão",
+      "g": "social",
+      "ext": true
+    },
+    "balada": {
+      "n": "Balada",
+      "g": "social"
+    },
+    "academia": {
+      "n": "Academia",
+      "g": "social"
+    },
+    "igreja": {
+      "n": "Igreja",
+      "g": "social"
+    },
+    "barbearia": {
+      "n": "Barbearia",
+      "g": "social"
+    },
+    "oficina": {
+      "n": "Oficina",
+      "g": "social"
+    },
+    "shopping": {
+      "n": "Shopping",
+      "g": "social"
+    },
+    "praia": {
+      "n": "Praia",
+      "g": "social",
+      "ext": true
+    },
+    "parque": {
+      "n": "Parque",
+      "g": "social",
+      "ext": true
+    },
+    "cinema": {
+      "n": "Cinema",
+      "g": "social"
+    },
+    "delegacia": {
+      "n": "Delegacia",
+      "g": "instituicao"
+    },
+    "forum": {
+      "n": "Fórum",
+      "g": "instituicao"
+    },
+    "hospital": {
+      "n": "Hospital",
+      "g": "instituicao"
+    },
+    "consultorio": {
+      "n": "Consultório",
+      "g": "instituicao"
+    },
+    "sala_aula": {
+      "n": "Sala de aula",
+      "g": "instituicao"
+    },
+    "faculdade": {
+      "n": "Faculdade",
+      "g": "instituicao"
+    },
+    "escritorio": {
+      "n": "Escritório",
+      "g": "trabalho"
+    },
+    "obra": {
+      "n": "Construção civil",
+      "g": "trabalho",
+      "ext": true
+    },
+    "fabrica": {
+      "n": "Fábrica",
+      "g": "trabalho"
+    },
+    "loja": {
+      "n": "Comércio por dentro",
+      "g": "trabalho"
+    },
+    "estudio_tv": {
+      "n": "Estúdio da TV Capibaribe",
+      "g": "trabalho"
+    },
+    "cela": {
+      "n": "Cela",
+      "g": "cadeia"
+    },
+    "corredor": {
+      "n": "Corredor",
+      "g": "cadeia"
+    },
+    "pavilhao": {
+      "n": "Pavilhão",
+      "g": "cadeia"
+    },
+    "patio": {
+      "n": "Pátio",
+      "g": "cadeia",
+      "ext": true
+    },
+    "refeitorio": {
+      "n": "Refeitório",
+      "g": "cadeia"
+    },
+    "oficina_cadeia": {
+      "n": "Oficina da cadeia",
+      "g": "cadeia"
+    },
+    "aula_cadeia": {
+      "n": "Sala de aula da cadeia",
+      "g": "cadeia"
+    },
+    "visitas": {
+      "n": "Área de visitas",
+      "g": "cadeia"
+    },
+    "enfermaria": {
+      "n": "Enfermaria",
+      "g": "cadeia"
+    }
   },
-  "casa_por_moradia": ["quarto", "casa_popular", "apto", "confortavel", "alto_padrao", "mansao", "mansao", "mansao"],
-  "trabalho": { "entregador": "avenida", "caixa": "loja", "frentista": "avenida", "tele": "escritorio", "vendedor": "shopping", "obra": "obra", "garcom": "restaurante", "cozinha": "restaurante", "barbeiro": "barbearia", "porteiro": "apto", "motoapp": "avenida", "moto": "rua", "vigilante": "shopping", "admin": "escritorio", "logistica": "fabrica", "sst": "fabrica", "eletricista": "fabrica", "tecenf": "hospital", "enfermeiro": "hospital", "medico": "consultorio", "dev": "escritorio", "professor": "sala_aula", "advogado": "forum", "pm": "delegacia", "gm": "rua", "agente": "escritorio", "delegado": "delegacia" },
-  "bairro_ext": { "0": "recife_antigo", "1": "comercio", "3": "orla", "4": "capibaribe", "5": "praia", "6": "feira", "11": "feira", "13": "rua", "14": "praca", "15": "recife_antigo", "17": "orla", "23": "orla" },
-  "evento": [
-    ["⛓️|preso|cadeia|cela|pavilh", "cela"], ["💍|casamento|casou|noivado", "igreja"], ["🎓|formatura|formou|colação", "faculdade"], ["👶|nasceu|nascimento|bebê", "hospital"],
-    ["🕊️|faleceu|velório|morreu|luto", "igreja"], ["🏥|hospital|internad|médico|doente|adoeceu", "hospital"], ["⚖️|juiz|julgamento|fórum|processo|advogado", "forum"], ["🚓|polícia|blitz|abordagem|viatura|operação", "rua"],
-    ["🍲|almoço|natal|ceia|família", "sala"], ["🍻|bar|resenha|cerveja", "bar"], ["🏖️|praia", "praia"], ["⛪|culto|igreja|pastor", "igreja"], ["🌽|são joão|junina", "praca"], ["🎭|carnaval|frevo|galo", "recife_antigo"],
-    ["🏋️|academia", "academia"], ["💈|barbearia", "barbearia"], ["🔧|oficina", "oficina"], ["🎶|show|brega|paredão", "paredao"], ["🚪|liberdade|saiu da cadeia|a rua", "rua"], ["🏙️|cidade que", "ponte"], ["🧬|geração|bastão", "sala"]
+  "casa_por_moradia": [
+    "quarto",
+    "casa_popular",
+    "apto",
+    "confortavel",
+    "alto_padrao",
+    "mansao",
+    "mansao",
+    "mansao"
   ],
-  "conversa": { "mãe": "cozinha", "pai": "sala", "avó": "sala", "avô": "varanda", "irmão": "sala", "irmã": "sala", "filho": "sala", "filha": "sala", "par": "sala", "amigo": "bar", "ex": "praca", "conhecido": "rua", "neto": "quintal", "neta": "quintal", "tio": "varanda", "tia": "cozinha" },
-  "marcos": ["casamento", "formatura", "nascimento", "separacao", "prisao", "liberdade", "aposentadoria", "falecimento", "protagonista"],
-  "periodos": [["amanhecer", 1], ["manha", 3], ["tarde", 3], ["por_do_sol", 1.5], ["noite", 3], ["madrugada", 1]],
-  "festas": { "1": "carnaval", "5": "sao_joao", "11": "natal" }
+  "trabalho": {
+    "entregador": "avenida",
+    "caixa": "loja",
+    "frentista": "avenida",
+    "tele": "escritorio",
+    "vendedor": "shopping",
+    "obra": "obra",
+    "garcom": "restaurante",
+    "cozinha": "restaurante",
+    "barbeiro": "barbearia",
+    "porteiro": "apto",
+    "motoapp": "avenida",
+    "moto": "rua",
+    "vigilante": "shopping",
+    "admin": "escritorio",
+    "logistica": "fabrica",
+    "sst": "fabrica",
+    "eletricista": "fabrica",
+    "tecenf": "hospital",
+    "enfermeiro": "hospital",
+    "medico": "consultorio",
+    "dev": "escritorio",
+    "professor": "sala_aula",
+    "advogado": "forum",
+    "pm": "delegacia",
+    "gm": "rua",
+    "agente": "escritorio",
+    "delegado": "delegacia"
+  },
+  "bairro_ext": {
+    "0": "recife_antigo",
+    "1": "comercio",
+    "3": "orla",
+    "4": "capibaribe",
+    "5": "praia",
+    "6": "feira",
+    "11": "feira",
+    "13": "rua",
+    "14": "praca",
+    "15": "recife_antigo",
+    "17": "orla",
+    "23": "orla"
+  },
+  "evento": [
+    [
+      "⛓️|preso|cadeia|cela|pavilh",
+      "cela"
+    ],
+    [
+      "💍|casamento|casou|noivado",
+      "igreja"
+    ],
+    [
+      "🎓|formatura|formou|colação",
+      "faculdade"
+    ],
+    [
+      "👶|nasceu|nascimento|bebê",
+      "hospital"
+    ],
+    [
+      "🕊️|faleceu|velório|morreu|luto",
+      "igreja"
+    ],
+    [
+      "🏥|hospital|internad|médico|doente|adoeceu",
+      "hospital"
+    ],
+    [
+      "⚖️|juiz|julgamento|fórum|processo|advogado",
+      "forum"
+    ],
+    [
+      "🚓|polícia|blitz|abordagem|viatura|operação",
+      "rua"
+    ],
+    [
+      "🍲|almoço|natal|ceia|família",
+      "sala"
+    ],
+    [
+      "🍻|bar|resenha|cerveja",
+      "bar"
+    ],
+    [
+      "🏖️|praia",
+      "praia"
+    ],
+    [
+      "⛪|culto|igreja|pastor",
+      "igreja"
+    ],
+    [
+      "🌽|são joão|junina",
+      "praca"
+    ],
+    [
+      "🎭|carnaval|frevo|galo",
+      "recife_antigo"
+    ],
+    [
+      "🏋️|academia",
+      "academia"
+    ],
+    [
+      "💈|barbearia",
+      "barbearia"
+    ],
+    [
+      "🔧|oficina",
+      "oficina"
+    ],
+    [
+      "🎶|show|brega|paredão",
+      "paredao"
+    ],
+    [
+      "🚪|liberdade|saiu da cadeia|a rua",
+      "rua"
+    ],
+    [
+      "🏙️|cidade que",
+      "ponte"
+    ],
+    [
+      "🧬|geração|bastão",
+      "sala"
+    ]
+  ],
+  "conversa": {
+    "mãe": "cozinha",
+    "pai": "sala",
+    "avó": "sala",
+    "avô": "varanda",
+    "irmão": "sala",
+    "irmã": "sala",
+    "filho": "sala",
+    "filha": "sala",
+    "par": "sala",
+    "amigo": "bar",
+    "ex": "praca",
+    "conhecido": "rua",
+    "neto": "quintal",
+    "neta": "quintal",
+    "tio": "varanda",
+    "tia": "cozinha"
+  },
+  "marcos": [
+    "casamento",
+    "formatura",
+    "nascimento",
+    "separacao",
+    "prisao",
+    "liberdade",
+    "aposentadoria",
+    "falecimento",
+    "protagonista"
+  ],
+  "periodos": [
+    [
+      "amanhecer",
+      1
+    ],
+    [
+      "manha",
+      3
+    ],
+    [
+      "tarde",
+      3
+    ],
+    [
+      "por_do_sol",
+      1.5
+    ],
+    [
+      "noite",
+      3
+    ],
+    [
+      "madrugada",
+      1
+    ]
+  ],
+  "festas": {
+    "1": "carnaval",
+    "5": "sao_joao",
+    "11": "natal"
+  },
+  "expressao_conversa": {
+    "LEIA": "Rosto que a pessoa MOSTRA na conversa, pelo tom da resposta e pelo jeito que tu falou. Nunca revela sentimento escondido.",
+    "pos": {
+      "padrao": "feliz",
+      "brincar": "sorridente",
+      "carinho": "emocionado",
+      "elogiar": "envergonhado",
+      "desculpas": "emocionado",
+      "consolar": "emocionado"
+    },
+    "neg": {
+      "padrao": "triste",
+      "discordar": "irritado",
+      "sincero": "irritado",
+      "brincar": "desconfiado",
+      "pergunta": "desconfiado"
+    },
+    "neu": {
+      "padrao": "neutro",
+      "pergunta": "surpreso",
+      "desabafar": "preocupado",
+      "conselho": "preocupado"
+    },
+    "eu": {
+      "pos": "feliz",
+      "neg": "preocupado",
+      "neu": "neutro"
+    }
+  }
 }

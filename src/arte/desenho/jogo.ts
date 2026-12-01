@@ -17,7 +17,7 @@ function lembrar<K, V>(m: Map<K, V>, k: K, v: V): V {
 
 /** A pessoa no pixel do jogo, num canvas 96×224 (com ou sem os olhos fechados). */
 function pessoaCanvas(a: Aparencia, piscando: boolean): HTMLCanvasElement {
-  const chave = JSON.stringify(a);
+  const chave = JSON.stringify({ ...a, expr: undefined, rugas: undefined }); // a base não depende do rosto do momento
   const base = bases.get(chave) ?? lembrar(bases, chave, desenharBase(a));
   const d = new ImageData(new Uint8ClampedArray(base.data), LARG, ALT);
   detalhar(d, { ...a, piscando });

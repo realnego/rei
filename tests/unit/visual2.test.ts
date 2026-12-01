@@ -79,3 +79,28 @@ describe('regras de cenário', () => {
   });
   void seq;
 });
+
+import { aparenciaDe } from '../../src/arte/desenho/aparencia';
+import { EXPRESSOES } from '../../src/arte/desenho/pessoa';
+describe('rosto: expressões e envelhecimento sem perder a identidade', () => {
+  const base = { g: 'm', sk: 3, hc: 1, hs: 2, ey: 1, mo: 0, bd: 1, sh: 4 };
+  it('a expressão não muda a semente nem a roupa', () => {
+    const a = aparenciaDe(base), b = aparenciaDe({ ...base, expr: 'triste' });
+    expect(b.semente).toBe(a.semente); expect(b.topo).toEqual(a.topo); expect(b.expr).toBe('triste'); expect(a.expr).toBeUndefined();
+  });
+  it('expressão desconhecida é ignorada', () => { expect(aparenciaDe({ ...base, expr: 'raiva-secreta' }).expr).toBeUndefined(); });
+  it('são 11 expressões', () => { expect(EXPRESSOES.length).toBe(11); });
+  it('30 anos depois: mesmo corte, mesma cor de olho, mesma semente; cabelo grisalho e rugas aparecem', () => {
+    const jovem = aparenciaDe(base);
+    for (const ageV of [40, 48, 56, 64, 72]) {
+      const v = aparenciaDe({ ...base, ageV });
+      expect(v.cabelo.estilo, `corte aos ${ageV}`).toBe(jovem.cabelo.estilo);
+      expect(v.olhos).toBe(jovem.olhos); expect(v.semente).toBe(jovem.semente); expect(v.pele).toBe(jovem.pele);
+    }
+    expect(aparenciaDe({ ...base, ageV: 30 }).rugas).toBe(0);
+    expect(aparenciaDe({ ...base, ageV: 48 }).rugas).toBe(1);
+    expect(aparenciaDe({ ...base, ageV: 56 }).rugas).toBe(2);
+    expect(aparenciaDe({ ...base, ageV: 64 }).rugas).toBe(3);
+    expect(aparenciaDe({ ...base, ageV: 52 }).cabelo.cor).not.toBe(jovem.cabelo.cor);
+  });
+});

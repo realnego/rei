@@ -89,7 +89,15 @@ export interface Aparencia {
   boca: number;
   piscando: boolean;
   semente: string;
+  /** Expressão do momento (não muda quem a pessoa é: fica fora da semente). */
+  expr?: Expressao;
+  /** Rugas pela idade: 0 nenhuma, 1 pés de galinha, 2 testa e bigode chinês, 3 bem marcadas. */
+  rugas?: number;
 }
+
+/** As 11 expressões. Mostram o que a pessoa deixa ver, nunca o que ela esconde. */
+export const EXPRESSOES = ['neutro', 'feliz', 'sorridente', 'triste', 'irritado', 'surpreso', 'preocupado', 'cansado', 'envergonhado', 'desconfiado', 'emocionado'] as const;
+export type Expressao = typeof EXPRESSOES[number];
 
 /** A amostra aprovada como base (rapaz de moletom, calça larga, coturno e franja). */
 export const AMOSTRA: Aparencia = {
@@ -608,35 +616,70 @@ export function detalhar(d: ImageData, a: Aparencia): void {
   const sobr = a.idade === 'velho' ? misturar(cab.base, '#d0cfcb', 0.5) : cab.base;
   const [ox, oy] = noJogo(a, 192, 116); // entre os olhos: x 48, y 29 no adulto
   const P = (dx: number, dy: number, c: string, al = 1) => px(d, ox + dx, oy + dy, c, al);
-  // sobrancelhas
-  for (let i = -7; i <= -3; i++) P(i, -2, sobr, f ? 0.8 : 1);
-  for (let i = 3; i <= 7; i++) P(i, -2, sobr, f ? 0.8 : 1);
-  if (!f) { P(-8, -1, sobr); P(8, -1, sobr); }
+  const e: Expressao = a.expr ?? 'neutro', rg = a.rugas ?? (a.idade === 'velho' ? 3 : 0);
+  // sobrancelhas: altura do lado de dentro (perto do nariz) e de fora mudam com a expressão
+  const SB: Partial<Record<Expressao, [number, number, number, number]>> = { // [dentro esq, fora esq, dentro dir, fora dir] em y
+    triste: [-3, -1, -3, -1], preocupado: [-3, -2, -3, -2], emocionado: [-3, -2, -3, -2], irritado: [-1, -3, -1, -3],
+    surpreso: [-3, -3, -3, -3], desconfiado: [-1, -2, -3, -3], envergonhado: [-3, -2, -3, -2], cansado: [-2, -1, -2, -1],
+  };
+  const [di, fe, dd, fd] = SB[e] ?? [-2, -2, -2, -2];
+  for (let i = -7; i <= -3; i++) P(i, Math.round(fe + (di - fe) * (i + 7) / 4), sobr, f ? 0.8 : 1);
+  for (let i = 3; i <= 7; i++) P(i, Math.round(dd + (fd - dd) * (i - 3) / 4), sobr, f ? 0.8 : 1);
+  if (!f) { P(-8, fe + 1, sobr); P(8, fd + 1, sobr); }
+  if (e === 'irritado') { P(-1, -2, pele.funda, 0.6); P(1, -2, pele.funda, 0.6); }
   // olhos
   for (const [x0, dir] of [[-7, 1], [3, -1]] as [number, number][]) {
     const X = (i: number) => dir > 0 ? x0 + i : x0 + 4 - i;
-    if (a.piscando) { for (let i = 0; i < 5; i++) P(X(i), 1, cilio); continue; }
-    for (let i = 0; i < 5; i++) P(X(i), 0, cilio);
+    if (a.piscando || e === 'sorridente') { for (let i = 0; i < 5; i++) P(X(i), 1, cilio); if (e === 'sorridente' && !a.piscando) { P(X(0), 0, cilio, 0.6); P(X(4), 0, cilio, 0.6); } continue; }
+    const fecha = e === 'cansado' || (e === 'desconfiado' && dir > 0) || e === 'irritado';
+    for (let i = 0; i < 5; i++) P(X(i), 0, fecha ? pele.sombra : cilio);
+    if (e === 'surpreso') for (let i = 1; i < 4; i++) P(X(i), -1, cilio);
     P(X(4), 0, pele.funda);
     if (f) P(dir > 0 ? x0 - 1 : x0 + 5, -1, cilio);
-    P(X(0), 1, branco); P(X(1), 1, a.olhos); P(X(2), 1, '#0c0806'); P(X(3), 1, branco); P(X(4), 1, pele.sombra);
-    for (let i = 1; i < 4; i++) P(X(i), 2, pele.sombra, 0.55);
-    if (a.idade === 'velho') { P(X(0), 3, pele.funda, 0.5); P(X(4), 3, pele.funda, 0.5); }
+    // olhar: envergonhado olha pra baixo; desconfiado de lado
+    const ox2 = e === 'desconfiado' ? -dir : 0, iy = e === 'envergonhado' ? 2 : 1;
+    P(X(0), 1, fecha ? cilio : branco); P(X(1), 1, branco); P(X(2), 1, branco); P(X(3), 1, branco); P(X(4), 1, pele.sombra);
+    P(X(1) + ox2, iy, a.olhos); P(X(2) + ox2, iy, '#0c0806');
+    if (fecha) for (let i = 1; i < 4; i++) P(X(i), 1, misturar(cilio, branco, 0.4), 0.7);
+    for (let i = 1; i < 4; i++) P(X(i), iy === 2 ? 3 : 2, pele.sombra, 0.55);
+    if (e === 'cansado') for (let i = 0; i < 5; i++) P(X(i), 3, pele.funda, 0.45);
+    if (e === 'emocionado') { P(X(dir > 0 ? 3 : 1), 3, '#9fd4f0', 0.9); P(X(dir > 0 ? 3 : 1), 4, '#9fd4f0', 0.6); }
+    if (rg >= 1) { const px2 = dir > 0 ? x0 - 1 : x0 + 5; P(px2, 1, pele.funda, 0.35 + rg * 0.1); P(px2, 2, pele.funda, 0.3 + rg * 0.1); }
+    if (rg >= 3) { P(X(0), 3, pele.funda, 0.5); P(X(4), 3, pele.funda, 0.5); }
   }
+  // testa e bochechas
+  // rugas da testa só onde é pele (franja e chapéu ficam por cima)
+  const ePele = (dx: number, dy: number) => { const X = ox + dx, Y = oy + dy; if (X < 0 || Y < 0 || X >= d.width || Y >= d.height) return false; const k = (Y * d.width + X) * 4, q = d.data, b = parseInt(pele.base.slice(1), 16); return q[k + 3] > 200 && Math.abs(q[k] - (b >> 16)) + Math.abs(q[k + 1] - ((b >> 8) & 255)) + Math.abs(q[k + 2] - (b & 255)) < 90; };
+  if (rg >= 2) for (let i = -4; i <= 4; i++) if (i % 3 && ePele(i, -5)) P(i, -5, pele.sombra, 0.25 + rg * 0.08);
+  if (rg >= 3) for (let i = -3; i <= 3; i++) if (i % 2 && ePele(i, -7)) P(i, -7, pele.sombra, 0.3);
+  if (e === 'envergonhado' || e === 'emocionado') for (const x0 of [-7, 5]) for (let i = 0; i < 3; i++) P(x0 + i, 4, '#e86a6a', 0.35);
+  if (e === 'sorridente' || e === 'feliz') { P(-6, 4, pele.luz, 0.5); P(6, 4, pele.luz, 0.5); }
   // nariz
   for (let y = 2; y <= 5; y++) P(-1, y, pele.luz, 0.8);
   for (let y = 3; y <= 6; y++) P(1, y, pele.sombra);
   P(-2, 6, pele.funda); P(0, 6, pele.base); P(2, 6, pele.funda); P(-1, 6, pele.sombra);
   for (let i = -2; i <= 1; i++) P(i, 7, pele.sombra, 0.7);
-  if (a.idade === 'velho') { P(-4, 7, pele.funda, 0.6); P(-5, 8, pele.funda, 0.6); P(4, 7, pele.funda, 0.6); P(5, 8, pele.funda, 0.6); }
-  // boca
+  if (rg >= 2) { const al = rg >= 3 ? 0.6 : 0.35; P(-4, 7, pele.funda, al); P(-5, 8, pele.funda, al); P(4, 7, pele.funda, al); P(5, 8, pele.funda, al); }
+  // boca: o jeito de cada um (a.boca) + a expressão do momento
   const by = 9;
-  for (let i = -3; i <= 3; i++) P(i, by, labioCima);
-  for (let i = -1; i <= 1; i++) P(i, by, pele.contorno);
-  for (let i = -2; i <= 2; i++) P(i, by + 1, labioBaixo);
-  if (a.boca === 1) { P(-4, by - 1, pele.contorno, 0.8); P(4, by - 1, pele.contorno, 0.8); }
-  if (a.boca === 2) for (let i = -2; i <= 2; i++) P(i, by + 1, labioCima);
-  if (a.boca === 3) P(4, by - 1, pele.contorno, 0.8);
+  const bocaE: Partial<Record<Expressao, number>> = { feliz: 1, irritado: 2, desconfiado: 3, cansado: 2, preocupado: 2 };
+  const boca = e === 'neutro' ? a.boca : bocaE[e] ?? -1;
+  if (e === 'sorridente') {
+    for (let i = -3; i <= 3; i++) P(i, by, pele.contorno); for (let i = -2; i <= 2; i++) P(i, by + 1, '#f4efe6'); for (let i = -2; i <= 2; i++) P(i, by + 2, labioBaixo);
+    P(-4, by - 1, pele.contorno); P(4, by - 1, pele.contorno);
+  } else if (e === 'surpreso') {
+    for (let i = -1; i <= 1; i++) { P(i, by, labioCima); P(i, by + 2, labioBaixo); } P(-2, by + 1, labioCima); P(2, by + 1, labioCima); P(-1, by + 1, '#3a1414'); P(0, by + 1, '#3a1414'); P(1, by + 1, '#3a1414');
+  } else {
+    for (let i = -3; i <= 3; i++) P(i, by, labioCima);
+    for (let i = -1; i <= 1; i++) P(i, by, pele.contorno);
+    for (let i = -2; i <= 2; i++) P(i, by + 1, labioBaixo);
+    if (boca === 1) { P(-4, by - 1, pele.contorno, 0.8); P(4, by - 1, pele.contorno, 0.8); }
+    if (boca === 2) for (let i = -2; i <= 2; i++) P(i, by + 1, labioCima);
+    if (boca === 3) P(4, by - 1, pele.contorno, 0.8);
+    if (e === 'triste' || e === 'emocionado') { P(-4, by + 1, pele.contorno, 0.8); P(4, by + 1, pele.contorno, 0.8); }
+    if (e === 'preocupado') { P(-3, by + 1, pele.contorno, 0.5); P(3, by, pele.sombra); }
+    if (e === 'envergonhado') { P(-3, by - 1, pele.contorno, 0.6); P(3, by - 1, pele.contorno, 0.6); }
+  }
   for (let i = -2; i <= 2; i++) P(i, by + 3, pele.sombra, 0.6);
   // óculos
   if (a.oculos) {

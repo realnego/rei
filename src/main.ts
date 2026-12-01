@@ -6758,7 +6758,7 @@ function v3Faixas(){document.querySelectorAll('.rseg,.gseg').forEach(f=>{const o
 const MARCO_N={casamento:'Casamento',formatura:'Formatura',nascimento:'Nascimento',separacao:'Separação',prisao:'Prisão',liberdade:'Liberdade',aposentadoria:'Aposentadoria',falecimento:'Despedida',protagonista:'Novo capítulo'};
 {const _de=drawEvent;drawEvent=function(){const r=_de.apply(this,arguments);try{if(typeof document==='undefined'||!s||!s.alive)return r;const md=document.getElementById('md');if(!md)return r;md.classList.remove('cine','marco');md.removeAttribute('data-marco');
  const ev=!combat&&queue[0];if(ev&&!(s.ui&&s.ui.semCena)){const txt=(ev.title||'')+' '+String(ev.text||'').replace(/<[^>]+>/g,' ').slice(0,200),mk=marcoDe(ev.title||''),id=ev.cena||cenaDoEvento(ev.title||'')||(mk?cenaDoEvento(txt):null);
-  if(id||mk){const evh=md.querySelector('.evh');const quem=ev.face?[{f:ev.face,sz:96,x:ev.face2?36:50}]:[];if(ev.face2)quem.push({f:ev.face2,sz:96,x:64});
+  if(id||mk){const evh=md.querySelector('.evh');const EXM={casamento:'sorridente',formatura:'sorridente',nascimento:'emocionado',separacao:'triste',prisao:'preocupado',liberdade:'emocionado',aposentadoria:'feliz',protagonista:'neutro'};const quem=ev.face?[{f:mk==='falecimento'?ev.face:comExpr(ev.face,ev.expr||EXM[mk]),cls:mk==='falecimento'?'dead':'',sz:96,x:ev.face2?36:50}]:[];if(ev.face2)quem.push({f:ev.face2,sz:96,x:64});
    const tit=evh?evh.querySelector('h2').innerHTML:'';const c=cenaHtml(id||(s.prison?'cela':'sala'),quem,{cls:'cena-ev',tag:false,frio:mk==='prisao'||!!s.prison,extra:mk?`<span class="marco-fita">${MARCO_N[mk]}</span>`:''});
    if(evh&&c){evh.outerHTML=c+`<h2 class="cine-t">${tit}</h2>`;md.classList.add('cine');if(mk){md.classList.add('marco');md.setAttribute('data-marco',mk)}}}}
  iconizar(md)}catch(e){console.error(e)}return r}}
@@ -6800,7 +6800,31 @@ function viagemAnim(de,para,modo){if(typeof document==='undefined'||v3Calmo()||(
  const el=document.createElement('div');el.className='viagem';el.setAttribute('role','status');el.innerHTML=`<img class="pxi via-bg" src="${C.url}"><div class="via-mov">${v}</div><div class="via-t">${esc(PLACES[de].n)} → <b>${esc(PLACES[para].n)}</b></div><button class="alt via-x" aria-label="Pular">Pular ›</button>`;
  const fim=()=>{el.classList.add('sai');setTimeout(()=>el.remove(),200)};el.onclick=fim;document.body.appendChild(el);setTimeout(fim,1100)}
 {const _tv=travel;travel=function(i){const de=s?s.place:i;const r=_tv.apply(this,arguments);try{if(s&&s.alive&&!s.prison&&s.place===i&&de!==i){const m=car()?(/moto/i.test(car().n)?'moto':'carro'):(Math.abs(PLACES[de].x-PLACES[i].x)+Math.abs(PLACES[de].y-PLACES[i].y)>60?'onibus':'pe');viagemAnim(de,i,m)}}catch(e){}return r}}
-if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste});
+// ---------- rostos: semelhança de família e envelhecimento gradual ----------
+/** O bebê puxa os pais: tom de pele entre os dois, cabelo e olho de um deles, sobrancelha de um deles. */
+function herdarRosto(fc,pai,mae){if(!fc||(!pai&&!mae))return fc;const P=[pai,mae].filter(Boolean),um=()=>P[Math.floor(Math.random()*P.length)];
+ const sks=P.map(p=>p.sk).filter(v=>v!=null);if(sks.length)fc.sk=Math.max(0,Math.min(5,Math.round(sks.reduce((a,b)=>a+b,0)/sks.length+(Math.random()<.3?(Math.random()<.5?-1:1)*(sks.length>1&&Math.abs(sks[0]-sks[1])>1?1:0):0))));
+ const hc=um().hc;if(hc!=null&&hc<5)fc.hc=hc;const e=um().ey;if(e!=null)fc.ey=e;const b=um().brow;if(b!=null)fc.brow=b;const m=um().mo;if(m!=null)fc.mo=m;fc.pais=1;return fc}
+{const _mk=mkKid;mkKid=function(){const k=_mk.apply(this,arguments);try{const par=s.partner&&s.partner.face;herdarRosto(k.face,s.face,par)}catch(e){}return k}}
+{const _fd=faceDe;faceDe=function(pid){const G=G2(),P=G&&G.p[pid];const novo=P&&!P.fc&&pid!==G.eu&&!(legDe(pid)||{}).face;let f=_fd.apply(this,arguments);
+ try{if(novo&&P.fc&&(P.pai||P.mae)){const pf=id=>id&&G.p[id]?faceDe(id):null;herdarRosto(P.fc,pf(P.pai),pf(P.mae));f=P.fc}
+  if(P&&f&&f===P.fc){const a=idadeG(P,s.month);if(a>=36||a<15)return Object.assign({},f,a<15?{kidA:a}:{ageV:Math.floor(a/4)*4})}}catch(e){}return f}}
+{const _sa=syncAges;syncAges=function(){const r=_sa.apply(this,arguments);try{const all=[...(s.fam||[]),s.partner,s.amante,...(s.friends||[]),...(s.exes||[])].filter(Boolean);all.forEach(p=>{if(p.face&&!p.dead&&p.age!=null){if(p.age>=36)p.face.ageV=Math.floor(p.age/4)*4;else if(p.face.ageV!=null&&p.age<36)delete p.face.ageV}})}catch(e){}return r}}
+/** Rosto do momento: a expressão mostra o que a pessoa deixa ver (nunca o sentimento escondido). */
+const comExpr=(f,e)=>f&&typeof f==='object'&&e?Object.assign({},f,{expr:e}):f;
+// ---------- conversa cinematográfica: cenário pelo parentesco, os dois em cena, caixa de fala ----------
+let cvxJ=null;
+const nomeCurto=n=>{const w=String(n).split(' ');return /^(Dona|Seu|Vó|Vô|Tio|Tia|Dr\.?|Pastor|Irmã)$/.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0]};
+{const _fg=falarG;falarG=function(ref,j){cvxJ=j;return _fg.apply(this,arguments)}}
+function exprConversa(tom,j){const X=CENAS.expressao_conversa,t=tom==='pos'?'pos':tom==='neg'?'neg':'neu';return(X[t]||{})[j]||(X[t]||{}).padrao||'neutro'}
+{const _cg=conversaG;conversaG=function(ref){const h=_cg.apply(this,arguments);try{if(typeof document==='undefined'||(s.ui&&s.ui.semCena))return h;const G=G2(),{pid,o}=alvoConversa(ref),P=pid&&G.p[pid];if(!P)return h;
+ const r=cvx.pid===pid?cvx.res:null,m=s.month,luto=P.mem.some(x=>x.cat==='perda'&&m-x.m<6),rel=relDe(G,pid)||'conhecido';
+ const eN=r?exprConversa(r.tom,cvxJ):luto?'triste':(o&&o.mood!=null&&o.mood<30)?'cansado':'neutro',eu=r?(CENAS.expressao_conversa.eu[r.tom==='pos'?'pos':r.tom==='neg'?'neg':'neu']):'neutro';
+ const sc=cenaHtml(cenaDaConversa(rel),[{f:comExpr(myFace(),eu),sz:96,x:30,n:s.name.split(' ')[0]},{f:comExpr(faceDe(pid),eN),sz:96,x:70,n:nomeCurto(P.n)}],{cls:'cena-cvx',tag:false,frio:!!s.prison});
+ const reac=r?`<span class="cvx-reac ${r.tom}">${pxIcon(r.tom==='pos'?'feliz':r.tom==='neg'?'triste':'neutro',14)}</span>`:'';
+ const topo=`${sc}<div class="cvx-quem"><b>${esc(P.n)}</b><small>${esc(rel)} · ${idadeG(P,m)} anos${P.prof?` · ${esc(generoV(P.prof,P.g))}`:''}</small>${reac}</div>`;
+ return h.replace(/^<div class="sh-hero"[\s\S]*?<\/small><\/div><\/div>/,topo).replace('<div class="speech"','<div class="speech cvx-fala"')}catch(e){console.error(e);return h}}}
+if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
 WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});
 VESTS.forEach(v=>{const m=COLETES_M[v.n];if(m){v.c=m.preco;v.rep=0}});

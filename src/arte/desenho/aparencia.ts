@@ -5,12 +5,14 @@
 import V from '../../../data/arte_visual.json';
 import PX from '../../../data/arte_pixel.json';
 import { sorteio } from './pincel';
-import type { Aparencia, Calcado, EstiloCabelo, Idade, Topo, Baixo } from './pessoa';
+import { EXPRESSOES, type Aparencia, type Calcado, type EstiloCabelo, type Expressao, type Idade, type Topo, type Baixo } from './pessoa';
 
 /** O rosto do jogo, como mkFace devolve (todos os campos são opcionais num save antigo). */
 export interface RostoDoJogo {
   g?: string; sk?: number; hc?: number; hs?: number; ey?: number; mo?: number; bd?: number; brow?: number;
   old?: boolean; young?: boolean; acc?: string[]; sh?: number; bg?: number; kidA?: number; ageV?: number; art?: string;
+  /** Expressão do momento e rugas: só mudam o rosto desenhado, não quem a pessoa é. */
+  expr?: string;
   [k: string]: unknown;
 }
 
@@ -39,7 +41,7 @@ export function idadeVisual(f: RostoDoJogo): Idade {
 /** A aparência de uma pessoa do jogo no desenhista novo. */
 export function aparenciaDe(f: RostoDoJogo): Aparencia {
   const base: RostoDoJogo = { ...f };
-  delete base.kidA; delete base.ageV; delete base.art; delete base.roupa;
+  delete base.kidA; delete base.ageV; delete base.art; delete base.roupa; delete base.expr;
   const semente = JSON.stringify(base);
   const rnd = sorteio('v4' + semente);
   const sexo = f.g === 'f' ? 'f' : 'm', idade = idadeVisual(f), acc = new Set(f.acc ?? []);
@@ -51,12 +53,14 @@ export function aparenciaDe(f: RostoDoJogo): Aparencia {
   const escalaCabeca = k == null ? 1 : Math.min(1, 0.74 + k * 0.018);
 
   // cabelo
-  const tabela = (sexo === 'f' ? V.cabelo_f : V.cabelo_m)[idade] as Pesos;
+  // o corte vem da idade de base (sem a idade que passou): quem envelhece continua reconhecível
+  const idadeBase = idadeVisual({ ...f, ageV: undefined });
+  const tabela = (sexo === 'f' ? V.cabelo_f : V.cabelo_m)[idadeBase] as Pesos;
   const pesos: Pesos = { ...tabela };
   if (sk < V.pele_escura_minima) for (const e of V.estilos_de_pele_escura) if (pesos[e]) pesos[e] = pesos[e] / 4;
   const estilo = escolher<EstiloCabelo>(rnd, pesos);
   let corCabelo = PX.HAIRC[Math.max(0, Math.min(PX.HAIRC.length - 1, f.hc ?? 0))];
-  if (idade === 'velho') corCabelo = rnd() < 0.5 ? V.cabelo_grisalho : V.cabelo_branco;
+  if (idade === 'velho') corCabelo = (f.old ? rnd() : sorteio('v4g' + semente)()) < 0.5 ? V.cabelo_grisalho : V.cabelo_branco;
   else if ((f.ageV ?? 0) >= 40) corCabelo = misturarHex(corCabelo, V.cabelo_grisalho, Math.min(0.8, ((f.ageV ?? 0) - 40) / 24));
 
   // roupa: os acessórios de profissão mandam
@@ -98,10 +102,12 @@ export function aparenciaDe(f: RostoDoJogo): Aparencia {
   if (acc.has('chef')) chapeu = { tipo: 'touca', cor: V.cor_touca };
 
   const olhoClaro = sk <= 1 && rnd() < V.chance_olho_claro;
+  // a cor do olho é a de sempre: quando a roupa muda com a idade, o sorteio anda diferente, então vem da idade de base
+  const olhosBase = idade !== idadeBase && f.kidA == null ? aparenciaDe({ ...f, ageV: undefined, roupa: undefined, expr: undefined }).olhos : null;
   const a: Aparencia = {
     sexo, idade, escalaCorpo, escalaCabeca,
     pele: PX.SKIN[sk],
-    olhos: olhoClaro ? um(rnd, PX.IRIS.slice(3)) : um(rnd, PX.IRIS.slice(0, 3)),
+    olhos: olhosBase ?? (olhoClaro ? um(rnd, PX.IRIS.slice(3)) : um(rnd, PX.IRIS.slice(0, 3))),
     cabelo: { estilo, cor: corCabelo },
     barba: sexo === 'm' && idade !== 'crianca' ? Math.max(0, Math.min(3, f.bd ?? 0)) : 0,
     topo, baixo, calcado, chapeu,
@@ -114,6 +120,8 @@ export function aparenciaDe(f: RostoDoJogo): Aparencia {
     boca: Math.max(0, Math.min(3, f.mo ?? 0)),
     piscando: false,
     semente,
+    expr: (EXPRESSOES as readonly string[]).includes(f.expr ?? '') ? f.expr as Expressao : undefined,
+    rugas: idade === 'velho' ? 3 : (f.ageV ?? 0) >= 55 ? 2 : (f.ageV ?? 0) >= 45 ? 1 : 0,
   };
   // na cadeia vale o uniforme: a roupa do jogador fica guardada
   return f.roupa && typeof f.roupa === 'object' && !acc.has('stripes') ? vestida(a, f.roupa as Roupa, acc) : a;
