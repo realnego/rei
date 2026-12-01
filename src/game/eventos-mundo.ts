@@ -33,13 +33,19 @@ export interface Ctx {
   territorioRecente?: boolean; faccaoMorta?: boolean;
   /** situação do jogador: emprego, negocio, egresso (meses desde que saiu), relacionamento, chuva, festa... */
   flags: Record<string, unknown>;
+  /** pessoas da vida social (família, amigos, ex, filhos) pra papéis {x} e {y}. */
+  gente?: PessoaCtx[];
+  /** aplica efeitos numa pessoa da vida social (laço, memória, evolução). */
+  aplicarX?: (id: string, fx: Dict, titulo: string) => void;
 }
+/** Uma pessoa da vida social vista pelo motor de eventos. */
+export interface PessoaCtx { id: string; n: string; g: 'm' | 'f'; idade: number; rel: string; papel?: string; longe: number; amiz: number; ress: number; conj?: boolean; filhos?: number; cidade?: string; preso?: boolean; prof?: string }
 /** O que o motor lembra entre um mês e outro (vai no save). */
-export interface Memoria { ult: Record<string, number>; unicos: string[]; futuros: { m: number; id: string; p?: string; p2?: string; mo?: string }[] }
+export interface Memoria { ult: Record<string, number>; unicos: string[]; futuros: { m: number; id: string; p?: string; p2?: string; mo?: string; x?: string; y?: string }[] }
 export const memoriaNova = (): Memoria => ({ ult: {}, unicos: [], futuros: [] });
 
 /** Um evento pronto pra mostrar. */
-export interface Instancia { ev: Evento; p?: Membro; p2?: Membro; m?: Morador; titulo: string; texto: string; ops: { t: string; pode: boolean }[]; futuro?: boolean }
+export interface Instancia { ev: Evento; p?: Membro; p2?: Membro; m?: Morador; x?: PessoaCtx; y?: PessoaCtx; titulo: string; texto: string; ops: { t: string; pode: boolean }[]; futuro?: boolean }
 /** O que sobrou pro jogo aplicar depois da escolha. */
 export interface Resultado { fx: Record<string, unknown>; msg?: string; sucesso?: boolean; log: string[] }
 
@@ -50,9 +56,9 @@ const PESO: Record<string, number> = EF.pesos;
 
 /** Chaves de efeito que o motor ou o jogo sabem aplicar (o teste de conteúdo confere todas). */
 export const CHAVES_FX = ['grana', 'custo', 'humor', 'saude', 'mente', 'rep', 'confianca', 'comunidade', 'notoriedade', 'influencia', 'credibilidade', 'faccao', 'estab', 'uniao', 'dipl', 'dipl_geral', 'oleo',
-  'rel_p', 'rel_p2', 'conhece_p', 'sai_p', 'sai_p_chance', 'cura_p', 'futuro', 'flag', 'tira_flag', 'sai_faccao', 'apoia_crise', 'reflexao', 'emprego', 'bairro', 'rel_grupo', 'morador', 'verdade_p', 'msg', 'fx', 'chance', 'ok', 'falha', 't', 'conhece_m'];
+  'rel_p', 'rel_p2', 'conhece_p', 'sai_p', 'sai_p_chance', 'cura_p', 'futuro', 'flag', 'tira_flag', 'sai_faccao', 'apoia_crise', 'reflexao', 'emprego', 'bairro', 'rel_grupo', 'morador', 'verdade_p', 'msg', 'fx', 'chance', 'ok', 'falha', 't', 'conhece_m', 'rel_x', 'rel_y', 'mem_x', 'evoluir_x', 'cronica', 'romance'];
 /** Requisitos que o motor entende. */
-export const CHAVES_REQ = ['membro', 'crise', 'p', 'p2', 'm', 'rank_min', 'rank_max', 'tregua', 'rompida', 'uniao_max', 'patrao', 'territorio_recente', 'provisorio', 'ex_chefe_preso', 'faccao_morta', 'rep_min', 'mes_do_ano', 'f2_crise', 'flag', 'sem_flag', 'sem_faccao', 'grana_min', 'preso', 'rep'];
+export const CHAVES_REQ = ['membro', 'crise', 'p', 'p2', 'm', 'rank_min', 'rank_max', 'tregua', 'rompida', 'uniao_max', 'patrao', 'territorio_recente', 'provisorio', 'ex_chefe_preso', 'faccao_morta', 'rep_min', 'mes_do_ano', 'f2_crise', 'flag', 'sem_flag', 'sem_faccao', 'grana_min', 'preso', 'rep', 'x', 'y', 'idade_min', 'idade_max', 'geracao_min'];
 
 const passa = (n: Membro, f: Dict, ctx: Ctx): boolean => {
   const st = (f.status as string) || 'rua'; if ((n.status || 'rua') !== st) return false;
@@ -66,10 +72,21 @@ const passa = (n: Membro, f: Dict, ctx: Ctx): boolean => {
 };
 /** Numa história em andamento, a pessoa continua se não morreu, não largou e não mudou de lado. */
 const segue = (n: Membro) => !['morto', 'saiu', 'outro_lado'].includes(n.status || 'rua');
+const REL_GRUPOS: Record<string, string[]> = { pais: ['pai', 'mãe'], filhos: ['filho', 'filha'], irmaos: ['irmão', 'irmã'], avos: ['avô', 'avó'], netos: ['neto', 'neta'], par: ['namorado', 'namorada', 'marido', 'esposa', 'companheiro', 'companheira'], ex: ['ex'], familia: ['pai', 'mãe', 'irmão', 'irmã', 'avô', 'avó', 'tio', 'tia', 'primo', 'prima', 'sobrinho', 'sobrinha', 'filho', 'filha', 'neto', 'neta', 'cunhado', 'cunhada', 'sogro', 'sogra', 'genro', 'nora'], idosos: [] };
+/** A pessoa da vida social combina com o filtro do evento? */
+function passaX(x: PessoaCtx, f: Dict): boolean {
+  if (x.preso && !f.preso) return false;
+  if (f.rel) { const L = ([] as string[]).concat(f.rel as string).flatMap(r => REL_GRUPOS[r] || [r]); if (!(L.includes(x.rel) || (f.rel === 'amigo' && x.papel === 'amigo'))) return false; }
+  if (f.papel && x.papel !== f.papel) return false;
+  if (f.idade_min != null && x.idade < (f.idade_min as number)) return false; if (f.idade_max != null && x.idade > (f.idade_max as number)) return false;
+  if (f.longe_min != null && x.longe < (f.longe_min as number)) return false; if (f.ress_min != null && x.ress < (f.ress_min as number)) return false; if (f.amiz_min != null && x.amiz < (f.amiz_min as number)) return false;
+  if (f.fora && x.cidade === 'Recife') return false; if (f.sem_conj && x.conj) return false; if (f.com_conj && !x.conj) return false; if (f.com_filhos && !(x.filhos || 0)) return false;
+  return true;
+}
 const temFlag = (ctx: Ctx, k: string) => { const v = ctx.flags[k]; return v !== undefined && v !== null && v !== false && v !== 0; };
 
 /** O evento cabe agora? Devolve os papéis escolhidos, ou null. */
-function cabe(ev: Evento, ctx: Ctx, rnd: Rnd, fixo?: { p?: string; p2?: string; mo?: string }): { p?: Membro; p2?: Membro; m?: Morador } | null {
+function cabe(ev: Evento, ctx: Ctx, rnd: Rnd, fixo?: { p?: string; p2?: string; mo?: string; x?: string; y?: string }): { p?: Membro; p2?: Membro; m?: Morador; x?: PessoaCtx; y?: PessoaCtx } | null {
   const r = ev.req || {}; const F = ctx.faccao;
   if (r.preso ? !ctx.preso : ctx.preso) return null;
   if (r.membro && !(ctx.membro && F)) return null;
@@ -93,7 +110,16 @@ function cabe(ev: Evento, ctx: Ctx, rnd: Rnd, fixo?: { p?: string; p2?: string; 
   if (r.mes_do_ano != null) { const ms = ([] as number[]).concat(r.mes_do_ano as number | number[]); if (!ms.includes(((ctx.mes % 12) + 12) % 12)) return null; }
   if (r.flag) for (const k of ([] as string[]).concat(r.flag as string)) if (!temFlag(ctx, k)) return null;
   if (r.sem_flag) for (const k of ([] as string[]).concat(r.sem_flag as string)) if (temFlag(ctx, k)) return null;
-  const out: { p?: Membro; p2?: Membro; m?: Morador } = {};
+  if (r.idade_min != null && ((ctx.flags.idade as number) ?? 0) < (r.idade_min as number)) return null;
+  if (r.idade_max != null && ((ctx.flags.idade as number) ?? 99) > (r.idade_max as number)) return null;
+  if (r.geracao_min != null && ((ctx.flags.geracao as number) ?? 1) < (r.geracao_min as number)) return null;
+  const out: { p?: Membro; p2?: Membro; m?: Morador; x?: PessoaCtx; y?: PessoaCtx } = {};
+  for (const k of ['x', 'y'] as const) {
+    if (!(r[k] || new RegExp(`\\{${k}\\}`).test(ev.txt + ev.t))) continue;
+    const fixoId = fixo && (fixo as Record<string, string | undefined>)[k];
+    const c = (ctx.gente || []).filter(x => x.id !== out.x?.id && (fixoId ? x.id === fixoId : passaX(x, (r[k] as Dict) || {})));
+    if (!c.length) return null; out[k] = c[Math.floor(rnd() * c.length) % c.length];
+  }
   const usaP = r.p || /\{p\}/.test(ev.txt + ev.t), usaP2 = r.p2 || /\{p2\}/.test(ev.txt + ev.t);
   if (usaP) {
     out.p = fixo?.p ? ctx.membros.find(n => n.id === fixo.p && segue(n)) : undefined; if (fixo?.p && !out.p) return null;
@@ -112,9 +138,9 @@ function cabe(ev: Evento, ctx: Ctx, rnd: Rnd, fixo?: { p?: string; p2?: string; 
 
 const nome1 = (n?: { n: string }) => (n ? n.n : '');
 /** Preenche os papéis num texto. */
-export function preencher(t: string, ctx: Ctx, pp: { p?: Membro; p2?: Membro; m?: Morador }, rnd: Rnd = Math.random): string {
+export function preencher(t: string, ctx: Ctx, pp: { p?: Membro; p2?: Membro; m?: Morador; x?: PessoaCtx; y?: PessoaCtx }, rnd: Rnd = Math.random): string {
   const F = ctx.faccao; const cal = ctx.flags.festa as string | undefined;
-  return t.replace(/\{(\w+)\}/g, (_, k: string) => {
+  return t.replace(/\[(a|o)\]/g, () => (pp.x?.g === 'f' ? 'a' : 'o')).replace(/\{(\w+)\}/g, (_, k: string) => {
     switch (k) {
       case 'p': return nome1(pp.p); case 'p2': return nome1(pp.p2); case 'm': return nome1(pp.m);
       case 'f': return F?.n || 'a organização'; case 'f2': return ctx.outra?.n || 'a outra organização'; case 'l': return F?.lider || 'o chefe';
@@ -123,13 +149,15 @@ export function preencher(t: string, ctx: Ctx, pp: { p?: Membro; p2?: Membro; m?
       case 'festa': return cal || 'a festa do bairro';
       case 'trampo': return (ctx.flags.trampo as string) || 'o trampo'; case 'negocio': return (ctx.flags.negocio as string) || 'o negócio';
       case 'par': return (ctx.flags.par as string) || 'quem tu ama';
+      case 'x': return pp.x?.n || 'alguém'; case 'y': return pp.y?.n || 'alguém'; case 'x_rel': return pp.x?.rel || 'parente'; case 'y_rel': return pp.y?.rel || 'parente';
+      case 'x_prof': return pp.x?.prof || 'o trampo'; case 'sn': return (ctx.flags.sn as string) || 'da família'; case 'ante': return (ctx.flags.antepassado as string) || 'teu avô';
       default: return `{${k}}`;
     }
   });
 }
 
 const custoDe = (o: Opcao) => (o.custo as number) || ((o.fx as Dict | undefined)?.custo as number) || 0;
-function montar(ev: Evento, ctx: Ctx, pp: { p?: Membro; p2?: Membro; m?: Morador }, rnd: Rnd, futuro = false): Instancia {
+function montar(ev: Evento, ctx: Ctx, pp: { p?: Membro; p2?: Membro; m?: Morador; x?: PessoaCtx; y?: PessoaCtx }, rnd: Rnd, futuro = false): Instancia {
   return { ev, ...pp, futuro, titulo: preencher(ev.t, ctx, pp, rnd), texto: preencher(ev.txt, ctx, pp, rnd), ops: ev.op.map(o => ({ t: preencher(o.t, ctx, pp, rnd), pode: ctx.grana >= custoDe(o) })) };
 }
 
@@ -142,10 +170,10 @@ export function sortear(ctx: Ctx, mem: Memoria, rnd: Rnd = Math.random, cats?: s
   for (const f of venc) {
     mem.futuros = mem.futuros.filter(x => x !== f); const ev = EVENTOS[f.id]; if (!ev) continue;
     const pp = cabe({ ...ev, req: { ...ev.req, membro: false } }, ctx, rnd, f); if (!pp) continue;
-    if ((f.p && !pp.p) || (f.mo && !pp.m)) continue;   // a pessoa já não tá (morreu, saiu): a história acaba aqui
+    if ((f.p && !pp.p) || (f.mo && !pp.m) || (f.x && !pp.x)) continue;   // a pessoa já não tá (morreu, saiu): a história acaba aqui
     mem.ult[ev.id] = ctx.mes; return montar(ev, ctx, pp, rnd, true);
   }
-  const ok: { ev: Evento; pp: { p?: Membro; p2?: Membro; m?: Morador }; w: number }[] = [];
+  const ok: { ev: Evento; pp: { p?: Membro; p2?: Membro; m?: Morador; x?: PessoaCtx; y?: PessoaCtx }; w: number }[] = [];
   for (const ev of TODOS) {
     if (ev.so_futuro || (cats && !cats.includes(ev.cat))) continue;
     if (ev.raridade === 'unico' && mem.unicos.includes(ev.id)) continue;
@@ -184,7 +212,7 @@ export function resolver(inst: Instancia, idx: number, ctx: Ctx, mem: Memoria, r
     const r = (sucesso ? o.ok : o.falha) || {}; soma(fx, r); msg = (r.msg as string) ?? msg; delete fx.msg;
   }
   const custo = (fx.custo as number) || 0; delete fx.custo; if (custo) fx.grana = ((fx.grana as number) || 0) - custo;
-  const pp = { p: inst.p, p2: inst.p2, m: inst.m };
+  const pp = { p: inst.p, p2: inst.p2, m: inst.m, x: inst.x, y: inst.y };
   if (inst.p && fx.rel_p) mexer(inst.p, fx.rel_p as Dict as never);
   if (inst.p2 && fx.rel_p2) mexer(inst.p2, fx.rel_p2 as Dict as never);
   if (inst.p && fx.conhece_p) inst.p.conhece = Math.min(5, (inst.p.conhece || 0) + (fx.conhece_p as number));
@@ -194,9 +222,13 @@ export function resolver(inst: Instancia, idx: number, ctx: Ctx, mem: Memoria, r
   if (inst.m) { if (fx.morador) { const d = fx.morador as { opiniao?: number }; inst.m.opiniao = cl(inst.m.opiniao + (d.opiniao || 0)); } if (fx.conhece_m) inst.m.conhece = Math.min(5, (inst.m.conhece || 0) + (fx.conhece_m as number));
     inst.m.mem = [{ m: ctx.mes, t: preencher(inst.ev.t, ctx, pp, rnd).replace(/^\S+\s/, '') + ': ' + preencher(o.t, ctx, pp, rnd).replace(/^\S+\s/, '') }, ...(inst.m.mem || [])].slice(0, 6); }
   if (inst.p) inst.p.mem = [{ m: ctx.mes, t: preencher(o.t, ctx, pp, rnd).replace(/^\S+\s/, '') }, ...((inst.p.mem as unknown[]) || [])].slice(0, 6);
-  if (fx.futuro) { const f = fx.futuro as { meses: number; evento: string }; mem.futuros.push({ m: ctx.mes + f.meses, id: f.evento, p: inst.p?.id, p2: inst.p2?.id, mo: inst.m?.id }); }
+  if (fx.futuro) { const f = fx.futuro as { meses: number; evento: string }; mem.futuros.push({ m: ctx.mes + f.meses, id: f.evento, p: inst.p?.id, p2: inst.p2?.id, mo: inst.m?.id, x: inst.x?.id, y: inst.y?.id }); }
+  const tit = preencher(inst.ev.t, ctx, pp, rnd);
+  if (inst.x && ctx.aplicarX && (fx.rel_x || fx.mem_x || fx.evoluir_x || fx.romance)) ctx.aplicarX(inst.x.id, { laco: fx.rel_x, mem: fx.mem_x ? preencher(String(fx.mem_x), ctx, pp, rnd) : undefined, evoluir: fx.evoluir_x, romance: fx.romance, op: preencher(o.t, ctx, pp, rnd) }, tit);
+  if (inst.y && ctx.aplicarX && fx.rel_y) ctx.aplicarX(inst.y.id, { laco: fx.rel_y }, tit);
+  if (fx.cronica) fx.cronica = preencher(String(fx.cronica), ctx, pp, rnd);
   if (mem.futuros.length > 12) mem.futuros = mem.futuros.slice(-12);
   if (msg) msg = preencher(msg, ctx, pp, rnd);
-  for (const k of ['rel_p', 'rel_p2', 'conhece_p', 'cura_p', 'sai_p', 'sai_p_chance', 'rel_grupo', 'morador', 'conhece_m', 'futuro']) delete fx[k];
+  for (const k of ['rel_p', 'rel_p2', 'conhece_p', 'cura_p', 'sai_p', 'sai_p_chance', 'rel_grupo', 'morador', 'conhece_m', 'futuro', 'rel_x', 'rel_y', 'mem_x', 'evoluir_x', 'romance']) delete fx[k];
   return { fx, msg, sucesso, log };
 }

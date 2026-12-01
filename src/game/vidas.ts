@@ -17,6 +17,8 @@ export const VD = D;
 /** Uma notícia da vida de alguém. `imp` alto = vale avisar o jogador. */
 export interface Fato { tipo: string; t: string; ids: string[]; imp: number }
 const gen = (p: Pessoa, t: string) => t.replace(/\[o\]/g, p.g === 'f' ? 'a' : 'o');
+/** Só entra na crônica o que é da família do protagonista (ou da linhagem). */
+const daFamilia = (G: Gente, ids: string[]) => ids.some(id => id === G.eu || !!parentesco(G, G.eu, id));
 const fato = (tipo: string, p: Pessoa, x = '', ids: string[] = [], imp = 1): Fato => ({ tipo, t: gen(p, ((D.noticias as Record<string, string>)[tipo] || '{n}').replace('{n}', p.n).replace('{x}', x)), ids: [p.id, ...ids], imp });
 
 /** Um nome novo de pessoa (sobrenome dado). */
@@ -47,7 +49,7 @@ function morre(G: Gente, p: Pessoa, mes: number, causa: string, rnd: Rnd, out: F
   // quem gostava sente
   for (const id of [p.pai, p.mae, p.conj, ...p.filhos].filter(Boolean) as string[]) { const q = G.p[id]; if (vivo(q)) { evoluir(q, 'luto', mes, rnd); lembrar(q, mes, `a morte de ${p.n}`, 'perda', -80, [p.id]); } }
   out.push(fato('morte', p, causa, [], p.det ? 3 : 1));
-  if (p.det) cronica(G, mes, `Falecimento de ${p.n} ${p.sn}`.trim(), 'falecimento', [p.id]);
+  if (p.det && daFamilia(G, [p.id])) cronica(G, mes, `Falecimento de ${p.n} ${p.sn}`.trim(), 'falecimento', [p.id]);
 }
 const escolaridade = (p: Pessoa) => (p.esc === 'superior' ? 'superior' : p.esc === 'medio' ? 'medio' : 'fundamental');
 
@@ -75,7 +77,7 @@ export function vidaMes(G: Gente, mes: number, rnd: Rnd = Math.random, protegido
     const anual = Math.min(M.max_ano, M.base * Math.exp(M.k * (a - 30)) * (p.saude < 35 ? M.saude_baixa : 1));
     if (rnd() < anual / 12) { morre(G, p, mes, a < 50 ? pick(M.causas_jovem, rnd) : pick(M.causas_velho, rnd), rnd, out); continue; }
     if (!p.det || protegidos.includes(p.id)) continue;
-    if (p.status === 'preso') { if ((p as Pessoa & { soltoEm?: number }).soltoEm! <= mes) { p.status = 'vivo'; out.push(fato('solto', p, '', [], 2)); cronica(G, mes, `${p.n} sai da cadeia`, 'libertacao', [p.id]); } continue; }
+    if (p.status === 'preso') { if ((p as Pessoa & { soltoEm?: number }).soltoEm! <= mes) { p.status = 'vivo'; out.push(fato('solto', p, '', [], 2)); if (daFamilia(G, [p.id])) cronica(G, mes, `${p.n} sai da cadeia`, 'libertacao', [p.id]); } continue; }
     if (p.status === 'sumido') { if (rnd() < C.sumido_volta / 4) { p.status = 'vivo'; out.push(fato('sumido_volta', p, '', [], 3)); } continue; }
     if (a < 18) continue;
     const renda = (D.renda as Record<string, number>)[p.prof ? (a >= D.chances.aposenta_idade ? 'aposentado' : escolaridade(p)) : 'nenhuma'];
@@ -84,7 +86,7 @@ export function vidaMes(G: Gente, mes: number, rnd: Rnd = Math.random, protegido
     // estudo e trabalho
     if (a === 18 && !p.esc) p.esc = 'medio';
     if (a >= 18 && a <= 24 && p.esc === 'medio' && !(p as { fac?: number }).fac && r() < C.faculdade / 60 * (p.psy.b.O + p.psy.b.C) / 100) { (p as { fac?: number }).fac = mes; (p as { curso?: string }).curso = pick(D.cursos, rnd); out.push(fato('faculdade', p, (p as { curso?: string }).curso, [], 2)); }
-    const fac = (p as { fac?: number }).fac; if (fac && mes - fac >= C.formatura_meses && p.esc !== 'superior') { p.esc = 'superior'; p.prof = (p as { curso?: string }).curso ? profDoCurso((p as { curso?: string }).curso!) : pick(D.profissoes.superior, rnd); out.push(fato('formatura', p, (p as { curso?: string }).curso || '', [], 3)); cronica(G, mes, `Formatura de ${p.n} em ${(p as { curso?: string }).curso}`, 'formatura', [p.id]); lembrar(p, mes, `a formatura em ${(p as { curso?: string }).curso}`, 'conquista', 80); continue; }
+    const fac = (p as { fac?: number }).fac; if (fac && mes - fac >= C.formatura_meses && p.esc !== 'superior') { p.esc = 'superior'; p.prof = (p as { curso?: string }).curso ? profDoCurso((p as { curso?: string }).curso!) : pick(D.profissoes.superior, rnd); out.push(fato('formatura', p, (p as { curso?: string }).curso || '', [], 3)); if (daFamilia(G, [p.id])) cronica(G, mes, `Formatura de ${p.n} em ${(p as { curso?: string }).curso}`, 'formatura', [p.id]); lembrar(p, mes, `a formatura em ${(p as { curso?: string }).curso}`, 'conquista', 80); continue; }
     if (!p.prof && a < 62 && r() < C.emprego) { p.prof = pick((D.profissoes as Record<string, string[]>)[escolaridade(p)], rnd); out.push(fato('emprego', p, p.prof)); continue; }
     if (p.prof && a < 62 && r() < C.desemprego) { const j = p.prof; p.prof = undefined; evoluir(p, 'desemprego', mes, rnd); lembrar(p, mes, `quando perdeu o trampo de ${j}`, 'negativa', -50); out.push(fato('desemprego', p, j, [], 2)); continue; }
     if (p.prof && r() < C.sucesso) { evoluir(p, 'sucesso', mes, rnd); p.grana += 3000; out.push(fato('sucesso', p)); continue; }
@@ -93,21 +95,22 @@ export function vidaMes(G: Gente, mes: number, rnd: Rnd = Math.random, protegido
     // amor (o par do protagonista é decidido pelo jogador, não aqui)
     const doEu = p.conj === G.eu;
     if (!p.conj && a >= 18 && a <= 65 && r() < C.namoro * (p.psy.b.E / 60)) { const q = novoParceiro(G, p, mes, rnd); unir(G, p.id, q.id, 'namoro', mes); mexerLaco(G, p.id, q.id, { amiz: 40, intim: 30, conf: 20 }, mes); q.det = 1; out.push(fato('namoro', p, q.n, [q.id], 1)); continue; }
-    if (!doEu && p.conj && p.uniao?.tipo === 'namoro' && mes - p.uniao.desde >= 12 && r() < C.casamento) { const q = G.p[p.conj]; unir(G, p.id, q.id, 'casamento', mes); p.uniao!.desde = mes; q.uniao!.desde = mes; evoluir(p, 'casamento', mes, rnd); evoluir(q, 'casamento', mes, rnd); lembrar(p, mes, `o casamento com ${q.n}`, 'romantica', 85, [q.id]); out.push(fato('casamento', p, q.n, [q.id], 3)); cronica(G, mes, `Casamento de ${p.n} e ${q.n}`, 'casamento', [p.id, q.id]); continue; }
-    if (!doEu && p.conj && r() < C.separacao * (1 + (laco(G, p.id, p.conj, mes).ress / 30)) * (afinidade(p, G.p[p.conj]) < 45 ? 2 : 1)) { const q = G.p[p.conj]; separar(G, p.id, q.id, mes); evoluir(p, 'separacao', mes, rnd); evoluir(q, 'separacao', mes, rnd); out.push(fato('separacao', p, q.n, [q.id], 2)); cronica(G, mes, `${p.n} e ${q.n} se separam`, 'separacao', [p.id, q.id]); continue; }
+    if (!doEu && p.conj && p.uniao?.tipo === 'namoro' && mes - p.uniao.desde >= 12 && r() < C.casamento) { const q = G.p[p.conj]; unir(G, p.id, q.id, 'casamento', mes); p.uniao!.desde = mes; q.uniao!.desde = mes; evoluir(p, 'casamento', mes, rnd); evoluir(q, 'casamento', mes, rnd); lembrar(p, mes, `o casamento com ${q.n}`, 'romantica', 85, [q.id]); out.push(fato('casamento', p, q.n, [q.id], 3)); if (daFamilia(G, [p.id, q.id])) cronica(G, mes, `Casamento de ${p.n} e ${q.n}`, 'casamento', [p.id, q.id]); continue; }
+    if (!doEu && p.conj && r() < C.separacao * (1 + (laco(G, p.id, p.conj, mes).ress / 30)) * (afinidade(p, G.p[p.conj]) < 45 ? 2 : 1)) { const q = G.p[p.conj]; separar(G, p.id, q.id, mes); evoluir(p, 'separacao', mes, rnd); evoluir(q, 'separacao', mes, rnd); out.push(fato('separacao', p, q.n, [q.id], 2)); if (daFamilia(G, [p.id, q.id])) cronica(G, mes, `${p.n} e ${q.n} se separam`, 'separacao', [p.id, q.id]); continue; }
     const mae = p.g === 'f' ? p : p.conj ? G.p[p.conj] : undefined;
     if (!doEu && p.conj && mae && mae.g === 'f' && p.uniao?.tipo !== 'namoro' && idade(mae, mes) >= D.fertil.mae_min && idade(mae, mes) <= D.fertil.mae_max && p.filhos.length < C.filhos_max && r() < C.filho / (1 + p.filhos.length * 0.8) && p.g === 'f') {
       const pai = G.p[p.conj]; const g: 'm' | 'f' = r() < 0.5 ? 'm' : 'f';
-      const k = novaPessoa(G, { n: nome(g, rnd), sn: (pai && pai.g === 'm' ? pai.sn : p.sn) || p.sn, g, nasc: mes, cidade: p.cidade, mora: 'pais', bairro: p.bairro }, rnd);
+      let nk = nome(g, rnd); for (let t = 0; t < 8 && [p.n, pai?.n].includes(nk); t++) nk = nome(g, rnd);
+      const k = novaPessoa(G, { n: nk, sn: (pai && pai.g === 'm' ? pai.sn : p.sn) || p.sn, g, nasc: mes, cidade: p.cidade, mora: 'pais', bairro: p.bairro }, rnd);
       ligarFilho(G, p.id, k.id); if (pai) ligarFilho(G, pai.id, k.id); k.det = 1;
       for (const x of [p, pai]) if (x) { evoluir(x, 'filho', mes, rnd); lembrar(x, mes, `o nascimento de ${k.n}`, 'familiar', 90, [k.id]); mexerLaco(G, x.id, k.id, { amiz: 60, intim: 50, conf: 50 }, mes); }
-      out.push(fato('nascimento', p, k.n, [k.id], 3)); cronica(G, mes, `Nasce ${k.n}, filh${g === 'f' ? 'a' : 'o'} de ${p.n}`, 'nascimento', [k.id, p.id]); continue;
+      out.push(fato('nascimento', p, k.n, [k.id], 3)); if (daFamilia(G, [k.id, p.id])) cronica(G, mes, `Nasce ${k.n}, filh${g === 'f' ? 'a' : 'o'} de ${p.n}`, 'nascimento', [k.id, p.id]); continue;
     }
     // reviravoltas
     if (p.cidade === 'Recife' && a >= 20 && r() < C.muda_cidade) { p.cidade = pick(D.cidades, rnd); evoluir(p, 'mudanca', mes, rnd); out.push(fato('muda_cidade', p, p.cidade, [], 2)); continue; }
     if (p.cidade !== 'Recife' && r() < C.volta_cidade / 4) { const c = p.cidade; p.cidade = 'Recife'; out.push(fato('volta_cidade', p, c, [], 2)); continue; }
-    if (r() < C.preso * (p.psy.valores.includes('quebrada') ? 4 : 0.5)) { p.status = 'preso'; (p as Pessoa & { soltoEm?: number }).soltoEm = mes + D.chances.solto_meses[0] + Math.floor(r() * (D.chances.solto_meses[1] - D.chances.solto_meses[0])); evoluir(p, 'prisao', mes, rnd); out.push(fato('preso', p, '', [], 2)); cronica(G, mes, `${p.n} é preso`, 'prisao', [p.id]); continue; }
-    if (r() < C.negocio * (p.psy.ambicao / 50) && p.grana > 5000) { const n = pick(D.negocios, rnd); p.grana -= 5000; (p as { negocio?: string }).negocio = n; out.push(fato('negocio', p, n, [], 2)); cronica(G, mes, `${p.n} abre ${n}`, 'negocio', [p.id]); continue; }
+    if (r() < C.preso * (p.psy.valores.includes('quebrada') ? 4 : 0.5)) { p.status = 'preso'; (p as Pessoa & { soltoEm?: number }).soltoEm = mes + D.chances.solto_meses[0] + Math.floor(r() * (D.chances.solto_meses[1] - D.chances.solto_meses[0])); evoluir(p, 'prisao', mes, rnd); out.push(fato('preso', p, '', [], 2)); if (daFamilia(G, [p.id])) cronica(G, mes, `${p.n} é preso`, 'prisao', [p.id]); continue; }
+    if (r() < C.negocio * (p.psy.ambicao / 50) && p.grana > 5000) { const n = pick(D.negocios, rnd); p.grana -= 5000; (p as { negocio?: string }).negocio = n; out.push(fato('negocio', p, n, [], 2)); if (daFamilia(G, [p.id])) cronica(G, mes, `${p.n} abre ${n}`, 'negocio', [p.id]); continue; }
     if (r() < C.aperto) { p.grana = Math.round(p.grana * 0.4); evoluir(p, 'aperto', mes, rnd); out.push(fato('aperto', p, '', [], 1)); }
   }
   out.push(...redeMes(G, mes, rnd));
