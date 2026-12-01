@@ -1,0 +1,18 @@
+{
+  "LEIA": "Herança simplificada (src/game/geracoes.ts), baseada no Código Civil (Lei 10.406/2002): ordem da vocação hereditária (art. 1.829), quinhão do cônjuge em concorrência com descendentes, no mínimo 1/4 se for ascendente dos herdeiros (art. 1.832), direito de representação dos netos (arts. 1.851 e 1.835), cônjuge com ascendentes (art. 1.837), metade indisponível pros herdeiros necessários (arts. 1.789 e 1.846), herdeiro não paga dívida acima do valor da herança (art. 1.792), renúncia (arts. 1.806 e 1.810). Companheiro equiparado ao cônjuge (STF, RE 878.694, Tema 809). Regime padrão: comunhão parcial (art. 1.640): metade dos bens comuns é meação do cônjuge, que herda junto com os filhos só nos bens particulares. Bens comuns são estimados pela fração da vida adulta em união. Produto de crime não entra (dinheiro vivo sem origem, droga, armas, bocas): perdimento (Código Penal, art. 91, II). ITCMD de Pernambuco: regras novas pela LC 563/2025 (Anexo 2 da Lei 13.974/2009); o jogo usa alíquota única simplificada e uma faixa de isenção.",
+  "regime_padrao": "comunhao_parcial",
+  "itcmd": { "aliquota": 0.04, "isento_ate": 80000 },
+  "disponivel_testamento": 0.5,
+  "colaterais_grau_max": 4,
+  "fontes": ["https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm", "https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=809", "https://www.sefaz.pe.gov.br/Servicos/ICD/Paginas/Perguntas-e-Respostas.aspx"],
+  "transferencia": { "LEIA": "Passar o bastão em vida: idade mínima do protagonista e intervalo mínimo entre trocas (meses).", "idade_min": 55, "intervalo_meses": 120 },
+  "legado": {
+    "LEIA": "Primeira impressão de quem conheceu a família. Pesa no começo e some com o tempo: o descendente faz a própria fama.",
+    "peso_inicial": 0.35, "meia_vida_meses": 36,
+    "falas": {
+      "bom": ["Oxente, tu é filh[o] de {p}? Conheci teu {pp} faz uma cota. Gente boa demais.", "Teu {av} me ajudou numa hora que ninguém ajudou. Manda um abraço pra família, visse?", "Tua {mae_pai} falava muito de tu, visse? Tinha um orgulho danado.", "Conheci teu {pp} antes de tu nascer. Palavra dele valia ouro."],
+      "ruim": ["Tu é d[o] {sn}? Hum. Conheci teu {pp}. Espero que tu seja diferente.", "Teu {av} me deve até hoje. Mas não é contigo, não, fica tranquil[o].", "O nome {sn} ainda pesa por aqui. Tu vai ter que mostrar quem tu é.", "Conheci teu {pp} antes de tu nascer. O cabra era outra pessoa naquela época."],
+      "neutro": ["{sn}? Acho que conheci alguém da tua família. Faz tempo.", "Teu {av} trabalhou comigo naquele tempo. Era calado, mas firme.", "Tu tem a cara de {p} quando era nov[o]."]
+    }
+  }
+}

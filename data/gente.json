@@ -1,0 +1,52 @@
+{
+  "LEIA": "Motor social (src/game/gente.ts). Personalidade única para todo NPC importante: Big Five (0-100) + traços derivados (0-100) + listas. Os tipos antigos (parceiro, filho, colega, integrante, traço de família) viram 'arquetipos' complementares que puxam os números numa direção, nunca um sistema separado. Memórias por categoria com meia-vida em meses. Laços entre pessoas com seis dimensões. Valores 'evolucao' são passos por evento (pequenos: a mudança é gradual).",
+  "big5": ["O", "C", "E", "A", "N"],
+  "tracos": ["ie", "maturidade", "empatia", "impulsividade", "orgulho", "ambicao", "paciencia"],
+  "apego": ["seguro", "ansioso", "evitativo", "desorganizado"],
+  "conflito": ["compete", "colabora", "cede", "evita", "negocia"],
+  "comunicacao": ["direto", "carinhoso", "seco", "prolixo", "brincalhão", "reservado"],
+  "humor": ["zoeiro", "sarcastico", "figurinha", "seco", "autodep"],
+  "amor": ["palavras", "tempo", "presentes", "ajuda", "toque"],
+  "valores": ["familia", "dinheiro", "fe", "quebrada", "lei", "curticao", "estudo", "liberdade", "lealdade", "estabilidade"],
+  "aversao_crime": { "familia": 55, "dinheiro": 25, "fe": 75, "quebrada": 10, "lei": 90, "curticao": 35, "estudo": 70, "liberdade": 40, "lealdade": 30, "estabilidade": 65 },
+  "insegurancas": ["a aparência", "não ter estudado", "o dinheiro curto", "ser trocad[o]", "não ser bo[m] o bastante pros pais", "a idade", "o próprio corpo", "falar em público"],
+  "medos": ["ficar sozinh[o]", "perder a mãe", "a violência no bairro", "ficar doente", "ser preso injustamente", "não deixar nada pros filhos", "ser abandonad[o]", "morrer cedo"],
+  "sonhos": ["casa própria", "abrir um negócio", "fazer faculdade", "viajar pra fora do país", "ver os filhos formados", "ter um carro", "morar na praia", "cantar profissionalmente", "ser respeitad[o] no bairro", "ter paz"],
+  "limites": ["mentira", "traição", "violência dentro de casa", "falta de respeito com a família dele(a)", "sumir sem avisar", "envolver ele(a) no crime", "ciúme exagerado", "dívida escondida"],
+  "preferencias": ["brega", "forró", "frevo", "pagode", "evangélica", "funk", "MPB", "rap", "praia", "cinema", "churrasco", "novela", "futebol na TV", "dormir até tarde"],
+  "habitos": ["acorda cedo", "fuma", "toma café forte", "vai à academia", "joga bet", "lê a Bíblia", "cozinha bem", "vive no celular", "caminha na orla", "joga dominó", "assiste jogo no bar"],
+  "crencas": ["Deus sabe o que faz", "quem trabalha vence", "a polícia não protege pobre", "família vem primeiro", "dinheiro não traz felicidade", "cada um colhe o que planta", "o bairro é uma família", "não se confia em ninguém"],
+  "arquetipos": {
+    "carinhosa": { "A": 15, "empatia": 15 }, "ciumenta": { "N": 20, "apego": "ansioso" }, "ambiciosa": { "ambicao": 25, "O": 5 }, "festeira": { "E": 20, "impulsividade": 10 },
+    "religiosa": { "C": 10, "valor": "fe" }, "independente": { "orgulho": 10, "apego": "seguro" }, "tranquila": { "N": -15, "paciencia": 15 }, "bandida": { "valor": "quebrada", "impulsividade": 10 }, "estudiosa": { "O": 15, "valor": "estudo" },
+    "trabalhadora": { "C": 15, "valor": "familia" }, "braba": { "A": -25, "orgulho": 15 }, "doente": { "N": 5 }, "encrenqueiro": { "impulsividade": 20, "A": -10 }, "sonhador": { "O": 15, "ambicao": 10 }, "vaidosa": { "orgulho": 15, "E": 10 }, "trabalhador": { "C": 15 },
+    "Esperto": { "O": 15 }, "Calmo": { "N": -15, "paciencia": 15 }, "Agitado": { "impulsividade": 20, "E": 10 }, "Criativo": { "O": 20 }, "Atleta": { "C": 5, "E": 10 }, "Bagunceiro": { "C": -15 }, "Falante": { "E": 20 }, "Tímido": { "E": -25 },
+    "Brincalhão": { "E": 15 }, "Certinho": { "C": 20 }, "Fofoqueiro": { "E": 10, "A": -5 }, "Tranquilo": { "N": -15 }, "Ambicioso": { "ambicao": 25 }, "Carente": { "apego": "ansioso" }, "Estressado": { "N": 20, "paciencia": -15 }, "Pirangueiro": { "A": -10 }, "Galeroso": { "impulsividade": 20 }, "Comédia": { "E": 15 },
+    "Leal": { "A": 10, "valor": "lealdade" }, "Traíra": { "A": -20, "empatia": -15 }, "Ganancioso": { "ambicao": 20, "valor": "dinheiro" }, "Esquentado": { "impulsividade": 25, "paciencia": -15 }
+  },
+  "evolucao": {
+    "LEIA": "Cada evento empurra traços um pouco. 'chance' é a probabilidade de a mudança acontecer (nem todo mundo muda igual).",
+    "casamento": { "chance": 0.7, "maturidade": 4, "impulsividade": -3, "E": 0 },
+    "separacao": { "chance": 0.6, "N": 4, "E": -2, "trauma": "a separação" },
+    "filho": { "chance": 0.8, "maturidade": 6, "impulsividade": -4, "empatia": 3, "C": 3 },
+    "luto": { "chance": 0.7, "N": 5, "E": -3, "empatia": 2, "trauma": "a perda de alguém querido" },
+    "prisao": { "chance": 0.8, "N": 6, "A": -3, "paciencia": 3, "trauma": "a cadeia" },
+    "desemprego": { "chance": 0.5, "N": 4, "orgulho": -2 },
+    "sucesso": { "chance": 0.6, "orgulho": 3, "ambicao": 2, "N": -2 },
+    "aperto": { "chance": 0.5, "N": 3, "C": 2 },
+    "traicao": { "chance": 0.7, "A": -4, "N": 4, "apego": "evitativo", "trauma": "a traição" },
+    "amizade": { "chance": 0.4, "E": 2, "empatia": 2 },
+    "terapia": { "chance": 0.8, "N": -6, "ie": 6, "maturidade": 3 },
+    "mudanca": { "chance": 0.5, "O": 3 },
+    "idade_ano": { "maturidade": 0.6, "impulsividade": -0.5, "paciencia": 0.3, "N": -0.15, "E": -0.1 }
+  },
+  "memoria": {
+    "LEIA": "meia-vida em meses (importância cai pela metade); teto de memórias por pessoa; abaixo do piso a memória vira resumo.",
+    "meia_vida": { "cotidiana": 6, "positiva": 36, "negativa": 48, "marcante": 360, "traumatica": 600, "familiar": 240, "romantica": 120, "promessa": 600, "conquista": 240, "perda": 480 },
+    "teto": 24, "piso": 6
+  },
+  "laco": { "LEIA": "dimensões dos laços (0-100); deriva mensal em direção à afinidade; contato mantém, distância esfria devagar.", "dims": ["amiz", "conf", "intim", "ress", "resp", "afin"], "esfria_mes": 0.25, "ress_cura_mes": 0.4 },
+  "amizade_niveis": [[0, "Conhecido"], [15, "Colega"], [30, "Parceiro"], [45, "Amigo"], [60, "Amigo próximo"], [75, "Melhor amigo"]],
+  "rede": { "LEIA": "chances por mês de um acontecimento entre NPCs (sem o jogador).", "evento_mes": 0.35, "max_noticias": 3 },
+  "rendimento": { "LEIA": "repetir a mesma ação com a mesma pessoa rende menos (multiplicador pela quantidade de vezes nos últimos 'janela' meses).", "janela": 6, "fatores": [1, 0.7, 0.45, 0.25, 0.1, 0] }
+}
