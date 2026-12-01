@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Laboratório v2</title>
+<style>
+  /* Bancada do motor novo: montagem à esquerda, o personagem e os tamanhos reais no meio, importação à direita. */
+  :root{--fundo:#16171c;--painel:#202229;--linha:#33363f;--tinta:#e9e6df;--suave:#9a9ca6;--acento:#f3c623;--ok:#5fc48a;--aviso:#f0a040;--erro:#e05a5a;
+        --mono:ui-monospace,"SF Mono",Menlo,monospace;--corpo:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+  *{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--tinta);font:14px/1.4 var(--corpo)}
+  .lab{display:grid;grid-template-columns:290px minmax(0,1fr) 320px;gap:12px;padding:12px;min-height:100vh}
+  @media (max-width:1000px){.lab{grid-template-columns:1fr}.palco{order:-1}}
+  .caixa{background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  h1{font-size:16px;margin:0}h2{font-size:11.5px;margin:8px 0 0;text-transform:uppercase;letter-spacing:.8px;color:var(--suave)}
+  a{color:var(--acento)}
+  label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--suave)}
+  .lh{flex-direction:row;align-items:center;gap:6px}
+  select,input[type=number],input[type=text]{background:#15161b;color:var(--tinta);border:1px solid var(--linha);border-radius:6px;padding:5px 6px;font:13px var(--corpo);width:100%}
+  input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--linha);border-radius:4px;background:none}
+  button{background:#2c2f38;color:var(--tinta);border:1px solid var(--linha);border-radius:6px;padding:6px 10px;font:600 13px var(--corpo);cursor:pointer}
+  button:hover{border-color:var(--acento)}button.prim{background:var(--acento);color:#1a1400;border-color:var(--acento)}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acento);outline-offset:1px}
+  .linha{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tons button{width:24px;height:24px;border-radius:50%;padding:0}.tons button[aria-pressed=true]{outline:2px solid var(--acento);outline-offset:2px}
+  .slot{display:grid;grid-template-columns:1fr auto auto;gap:4px;align-items:end}
+  .palco{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .tela{border-radius:10px;border:1px solid var(--linha);overflow:auto;display:flex;justify-content:center;padding:12px;min-height:420px}
+  .tela canvas{image-rendering:pixelated;cursor:crosshair}
+  .f-escuro{background:#1d2129}.f-claro{background:#e8e6e0}.f-verde{background:#00c060}.f-xadrez{background:repeating-conic-gradient(#3a3a3a 0 25%,#2a2a2a 0 50%) 0 0/16px 16px}
+  .reais{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;background:#15161b;border-radius:8px;padding:10px}
+  .reais figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}.reais figcaption{font-size:11px;color:var(--suave)}
+  .reais img{image-rendering:pixelated;object-fit:contain;object-position:50% 100%}
+  .cena{position:relative;width:320px;height:180px;border-radius:6px;overflow:hidden}.cena img.bg{width:100%;height:100%;image-rendering:pixelated}.cena img.p{position:absolute;bottom:14%;height:70%;left:50%;transform:translateX(-50%)}
+  .comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .comp>div{background:#15161b;border-radius:8px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;font-size:11px;color:var(--suave)}
+  .comp img{width:100%;height:150px;object-fit:contain;image-rendering:pixelated}
+  .nota{font-size:12px;color:var(--suave);background:#15161b;border-radius:6px;padding:6px 8px}
+  .prob{font-size:12px;max-height:120px;overflow:auto}.prob li{color:var(--aviso)}
+  table{border-collapse:collapse;width:100%;font-size:11.5px}td,th{border-bottom:1px solid var(--linha);padding:3px 4px;text-align:left}
+  .ok{color:var(--ok)}.av{color:var(--aviso)}.er{color:var(--erro)}
+  textarea{width:100%;min-height:130px;background:#15161b;color:var(--tinta);border:1px solid var(--linha);border-radius:6px;font:11px var(--mono);padding:6px}
+  .estado{font-size:12px;color:var(--suave);min-height:1.2em}
+</style>
+</head>
+<body>
+<main class="lab">
+  <section class="caixa" aria-label="Montagem">
+    <h1>Laboratório v2 · motor novo</h1>
+    <small><a href="./index.html">← laboratório antigo</a> · manual: docs/arte/motor-personagens-v2.md</small>
+    <div class="nota" id="status"></div>
+    <ul class="prob" id="probs"></ul>
+    <label>Corpo<select id="corpo"></select></label>
+    <div class="linha"><label style="flex:1">Idade<input type="number" id="idade" min="0" max="110" value="25"></label><label style="flex:2">Expressão<select id="expr"></select></label></div>
+    <h2>Pele</h2><div class="linha tons" id="tons"></div>
+    <div class="linha"><label class="lh">Cabelo <input type="color" id="corCabelo" value="#2a1a10"></label><label class="lh">Olhos <input type="color" id="corOlhos" value="#3b2412"></label></div>
+    <div class="linha"><button class="prim" id="sortear">🎲 Pessoa do jogo</button><button id="limpar">Tirar tudo</button></div>
+    <h2>Peças por slot</h2>
+    <div id="slots"></div>
+  </section>
+
+  <section class="palco" aria-label="Personagem">
+    <div class="linha">
+      <label class="lh">Fundo <select id="fundo"><option value="escuro">escuro</option><option value="claro">claro</option><option value="xadrez">xadrez</option><option value="verde">verde</option></select></label>
+      <label class="lh">Zoom <select id="zoom"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+      <label class="lh"><input type="checkbox" id="vAnc" checked> âncoras</label>
+      <label class="lh"><input type="checkbox" id="vRec" checked> recorte do jogo</label>
+      <label class="lh"><input type="checkbox" id="vRet"> retrato</label>
+      <label class="lh"><input type="checkbox" id="vGrade"> grade</label>
+      <label class="lh"><input type="checkbox" id="vMasc" checked> máscaras</label>
+      <label class="lh"><input type="checkbox" id="vCebola"> cebola (corpo por cima)</label>
+      <label class="lh">Só a camada <select id="soCam"><option value="">todas</option></select></label>
+    </div>
+    <div class="tela f-escuro" id="tela"><canvas id="cv"></canvas></div>
+    <div class="estado" id="estado" role="status"></div>
+    <h2>Tamanhos reais no jogo</h2>
+    <div class="reais" id="reais"></div>
+    <h2>Antigo × novo (mesmas pessoas)</h2>
+    <div class="linha"><button id="comparar">🔁 Sortear 8 pessoas</button></div>
+    <div class="comp" id="comp"></div>
+  </section>
+
+  <section class="caixa" aria-label="Importação">
+    <h2>Importar imagens (PNG 1024×1536)</h2>
+    <input type="file" id="arquivos" accept="image/png" multiple>
+    <label>Tipo<select id="iTipo"><option value="item">peça (camada)</option><option value="corpo">corpo-base</option><option value="mascara">máscara (do corpo ou da peça)</option></select></label>
+    <label>Id (minúsculas_com_underline)<input type="text" id="iId" placeholder="ex.: cabelo_black_power"></label>
+    <div id="iItem">
+      <div class="linha"><label style="flex:1">Slot<select id="iSlot"></select></label><label style="flex:1">Camada<select id="iCamada"></select></label></div>
+      <div class="linha"><label style="flex:1">Ajuste<select id="iAjuste"><option value="tela">tela (desenhada no molde)</option><option value="ancora">âncora (posicionada)</option></select></label><label style="flex:1">Tinta<select id="iTinta"><option value="">nenhuma</option><option>pele</option><option>cabelo</option><option>olhos</option><option selected>roupa</option><option>roupa2</option></select></label></div>
+      <div class="linha"><label style="flex:1">Moldes (vírgula)<input type="text" id="iMoldes"></label><label style="flex:1">Feito para<select id="iFeito"></select></label></div>
+      <div class="linha"><label style="flex:1">Âncora<select id="iAncora"></select></label><label style="flex:1">Medida<select id="iMedida"><option value="">nenhuma</option><option>largura_cabeca</option><option>altura_cabeca</option><option>largura_ombros</option><option>largura_quadril</option></select></label></div>
+      <label>Equivale (vírgula, ex.: cabelo:black, topo:camiseta)<input type="text" id="iEquiv"></label>
+      <label>Expressão desta imagem (só peças de rosto)<select id="iExpr"><option value="">neutra / normal</option></select></label>
+    </div>
+    <div id="iCorpo" hidden>
+      <div class="linha"><label style="flex:1">Sexo<select id="cSexo"><option value="m">m</option><option value="f">f</option></select></label><label style="flex:1">Estrutura<select id="cEstr"></select></label></div>
+      <div class="linha"><label style="flex:1">Idade mín.<input type="number" id="cIdMin" value="18"></label><label style="flex:1">Idade máx.<input type="number" id="cIdMax" value="59"></label><label style="flex:2">Molde<input type="text" id="cMolde" placeholder="masc_padrao"></label></div>
+    </div>
+    <div id="iMasc" hidden><label>Nome da máscara (bracos, pes, orelhas, pele...) ou "recorte:camada"<input type="text" id="mNome" placeholder="bracos"></label><label>Pertence a (corpo ou peça)<select id="mDono"></select></label></div>
+    <button class="prim" id="importar">⬆ Importar</button>
+    <div id="relatorio"></div>
+    <h2>Âncoras do corpo</h2>
+    <div class="linha"><label style="flex:1">Âncora a marcar<select id="aNome"></select></label><button id="aPropor">Propor pela silhueta</button></div>
+    <small>Escolhe a âncora e clica no personagem pra marcar (coordenadas do mestre 1024×1536).</small>
+    <h2>Exportar</h2>
+    <div class="linha"><button id="exportar" class="prim">📋 lote.json do que importei</button><button id="baixar">⬇ Baixar</button></div>
+    <textarea id="saida" readonly aria-label="lote.json"></textarea>
+  </section>
+</main>
+<script type="module" src="./v2.ts"></script>
+</body>
+</html>

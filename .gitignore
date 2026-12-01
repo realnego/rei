@@ -179,3 +179,4 @@ dist-single/
 .vitest/
 /playwright-report/
 dist-lab/
+dist-lab2/

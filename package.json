@@ -16,7 +16,10 @@
     "smoke": "npm run build:single && playwright test --grep @boot",
     "pagina": "npm run build:single && node tools/pagina-teste.mjs",
     "arte": "node tools/importar-arte.mjs",
-    "laboratorio": "vite build --mode laboratorio"
+    "laboratorio": "vite build --mode laboratorio",
+    "laboratorio2": "vite build --mode laboratorio2",
+    "personagens:lote": "node tools/personagens2/importar-lote.ts",
+    "personagens:gabarito": "node tools/personagens2/gabarito.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",

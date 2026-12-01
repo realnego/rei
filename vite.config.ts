@@ -16,10 +16,14 @@ function versao(): string {
   return `${commit}${sujo} · ${quando}`;
 }
 
-export default defineConfig(({ mode }) => mode === 'laboratorio' ? {
+export default defineConfig(({ mode }) => mode === 'laboratorio2' ? {
+  // npm run laboratorio2 -> dist-lab2/v2.html: o Laboratório v2 num arquivo só (abre sem servidor)
+  root: 'tools/laboratorio', base: './', publicDir: false, plugins: [viteSingleFile()],
+  build: { outDir: '../../dist-lab2', emptyOutDir: true, rolldownOptions: { input: 'tools/laboratorio/v2.html' } },
+} : mode === 'laboratorio' ? {
   // npm run laboratorio -> dist-lab/: o Laboratório de Personagens (ferramenta, fora do jogo)
   root: 'tools/laboratorio', base: './', publicDir: false,
-  build: { outDir: '../../dist-lab', emptyOutDir: true, assetsInlineLimit: 0 },
+  build: { outDir: '../../dist-lab', emptyOutDir: true, assetsInlineLimit: 0, rolldownOptions: { input: { index: 'tools/laboratorio/index.html', v2: 'tools/laboratorio/v2.html' } } },
 } : ({
   // Relative paths, so the build works from any folder, itch.io included.
   base: './',
