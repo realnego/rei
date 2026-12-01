@@ -47,7 +47,16 @@
     "loja": {"n":"Loja de carros","e":"🚘","c":3000000,"fat":1000000,"mg":0.15},
     "trans": {"n":"Transportadora","e":"🚚","c":900000,"fat":300000,"mg":0.14},
     "constr": {"n":"Construtora","e":"🏗️","c":2000000,"fat":700000,"mg":0.17},
-    "boate": {"n":"Boate","e":"🪩","c":700000,"fat":220000,"mg":0.24}
+    "boate": {"n":"Boate","e":"🪩","c":700000,"fat":220000,"mg":0.24},
+    "lavajato": {"n":"Lava-jato","e":"🧽","c":25000,"fat":9000,"mg":0.3},
+    "salao": {"n":"Salão de beleza","e":"💅","c":35000,"fat":12000,"mg":0.28},
+    "entregas": {"n":"Empresa de entregas","e":"🛵","c":60000,"fat":24000,"mg":0.18},
+    "roupas": {"n":"Loja de roupas","e":"👕","c":70000,"fat":26000,"mg":0.22},
+    "oficina": {"n":"Oficina mecânica","e":"🔧","c":80000,"fat":28000,"mg":0.24},
+    "padaria": {"n":"Padaria","e":"🥖","c":90000,"fat":32000,"mg":0.18},
+    "conven": {"n":"Loja de conveniência","e":"🏪","c":150000,"fat":55000,"mg":0.17},
+    "restaurante": {"n":"Restaurante regional","e":"🍲","c":180000,"fat":60000,"mg":0.19},
+    "produtora": {"n":"Produtora de eventos","e":"🎤","c":200000,"fat":65000,"mg":0.21}
   },
   "VACT": [
     ["plantao","🛒","Plantão",0],

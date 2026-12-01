@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { criarCidade, mesCidade, moradoresDe, calendario, ambiente, periodo, repsIniciais, mexerRep, opiniaoInicial, BM } from '../../src/game/bairros2';
+import { criarCidade, completarCidade, mesCidade, moradoresDe, calendario, ambiente, periodo, repsIniciais, mexerRep, opiniaoInicial, BM } from '../../src/game/bairros2';
 import { enriquecer, mexer, mesMembro, promocao, temVaga, revelado, faseDoCargo, type Membro } from '../../src/game/integrantes';
 
 const semente = (sd: number) => () => { sd = (sd + 0x6d2b79f5) >>> 0; let t = sd; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -7,13 +7,17 @@ const membro = (o: Partial<Membro> = {}): Membro => ({ id: 'fn1', n: 'Biu Pancad
 
 describe('Bairros 2.0', () => {
   it('os 20 bairros nascem com atributos, lojas e moradores', () => {
-    const c = criarCidade(0, semente(1)); expect(c.bairros).toHaveLength(20);
+    const c = criarCidade(0, semente(1)); expect(c.bairros).toHaveLength(BM.bairros.length); expect(BM.bairros.length).toBe(26);
     for (const b of c.bairros) { expect(b.lojas.length).toBeGreaterThanOrEqual(2); expect(b.moradores.length).toBeGreaterThanOrEqual(BM.moradores_por_bairro); }
     expect(c.bairros[3].a.custo).toBeGreaterThan(c.bairros[12].a.custo);   // Boa Viagem mais cara que Nova Descoberta
   });
   it('violência derruba o comércio e a confiança e fica na memória do bairro', () => {
     const c = criarCidade(0, semente(2)); const b = c.bairros[7]; const com = b.a.comercio, conf = b.a.confianca;
     mesCidade(c, { mes: 1, violencia: { 7: 3 }, mudouDono: [] }, () => 0.99); expect(b.a.comercio).toBeLessThan(com); expect(b.a.confianca).toBeLessThan(conf); expect(b.mem[0].t).toMatch(/Tiroteio/);
+  });
+  it('save antigo de 20 bairros ganha os 6 novos sem repetir id', () => {
+    const c = criarCidade(0, semente(11)); c.bairros.length = 20; const ids0 = new Set(Object.keys(c.moradores)); completarCidade(c, 50, semente(12));
+    expect(c.bairros).toHaveLength(26); for (const b of c.bairros.slice(20)) { expect(moradoresDe(c, 20).length).toBeGreaterThanOrEqual(BM.moradores_por_bairro); for (const id of b.moradores) { expect(c.moradores[id]).toBeTruthy(); expect(ids0.has(id)).toBe(false); } for (const l of b.lojas) expect(c.moradores[l.dono]).toBeTruthy(); }
   });
   it('fevereiro é carnaval e junho é São João', () => { expect(calendario(1).festa).toMatch(/Carnaval/); expect(calendario(17).festa).toMatch(/São João/); });
   it('ambiente junta período, calendário e o clima do bairro', () => { const c = criarCidade(0, semente(3)); const a = ambiente(c, 0, 1, periodo(() => 0)); expect(a.join(' ')).toMatch(/Manhã/); expect(a.join(' ')).toMatch(/Fevereiro/); });

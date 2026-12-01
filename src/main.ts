@@ -13,6 +13,11 @@ import { REGRAS as REGRAS_B, MORADORES, ZECA, CONVITES, INDICACOES, completar as
 import { telaBairro, telaConversa } from './ui/bairro';
 import { NIVEIS as NIVEIS_A, ARMAS as ARMAS_M, COLETES as COLETES_M, GRANADA as GRANADA_M, REGRAS as REGRAS_A, liberado, estoqueDoMes, armasDoNivel, nivelDaArma } from './game/arsenal';
 import { criarMotorDeSom } from './audio/tiros';
+import { criarMundo as criarMundoF2, mesMundo as mesMundoF2, estado as estadoF2, podeAtacar as podeAtacarF2, vontadeGuerra as vontadeF2, apoiar as apoiarF2, comoGang as comoGangF2, artigo as artigoF2, anoDe as anoDeF2, dissolver as dissolverF2, derrubarLider as derrubarLiderF2, lembrar as lembrarF2, mexerDipl as mexerDiplF2, DADOS as FM_D } from './game/faccoes2';
+import { enriquecer as enriquecerM2, mesMembro as mesMembroM2, promocao as promocaoM2, temVaga as temVagaM2, faseDoCargo as faseDoCargoM2, revelado as reveladoM2, mexer as mexerM2 } from './game/integrantes';
+import { criarCidade as criarCidadeR2, completarCidade as completarCidadeR2, mesCidade as mesCidadeR2, moradoresDe as moradoresDeR2, calendario as calendarioR2, periodo as periodoR2, ambiente as ambienteR2, repsIniciais as repsIniciaisR2, mexerRep as mexerRepR2, BM as BMR2 } from './game/bairros2';
+import { sortear as sortearR2, resolver as resolverR2, memoriaNova as memoriaNovaR2 } from './game/eventos-mundo';
+import { falaMembro as falaMembroR2, falaLider as falaLiderR2, falaMorador as falaMoradorR2 } from './game/falas';
 import { C2 as CADEIA2_D, UNIDADES as UNIDADES_C2, unidadeDe as unidadeDeC2, escolherUnidade as escolherUnidadeC2, superlotacao as superlotacaoC2, registrar as registrarC2, posicao as posicaoC2, podeSerFrente as podeSerFrenteC2, libera as liberaC2, fama as famaC2, famaFx as famaFxC2, psicoInicial as psicoInicialC2, psicoMes as psicoMesC2, modMente as modMenteC2, leituraPsico as leituraPsicoC2, precos as precosC2, consumoMes as consumoMesC2, comprar as comprarItemC2, coletivosMes as coletivosMesC2, efeitoColetivo as efeitoColetivoC2, lotacaoCela as lotacaoCelaC2, atividadeAberta as atividadeAbertaC2, chanceVisita as chanceVisitaC2, reintegracao as reintegracaoC2 } from './game/cadeia2';
 import { EVENTOS as EVENTOS_C2, HISTORIAS as HISTORIAS_C2, enriquecer as enriquecerC2, enriquecerGuarda as enriquecerGuardaC2, revela as revelaC2, falaDe as falaDeC2, falaGuarda as falaGuardaC2, vidaMes as vidaMesC2, agentesMes as agentesMesC2, sortear as sortearC2, agendado as agendadoC2, escolher as escolherC2, historiaMes as historiaMesC2, lembrar as lembrarC2, viraExPreso as viraExPresoC2, reencontro as reencontroC2 } from './game/cadeia-vida';
 import { montarEdicao, JORNAL as JORNAL_D } from './game/jornal';
@@ -6185,6 +6190,233 @@ function egressoMes(){if(!s||!s.alive||s.prison)return;const E=s.egresso;
 {const _acP=addCrime;addCrime=function(tp){const c=_acP.apply(this,arguments);try{if(s&&!s.prison)(s.promessasRua||[]).filter(x=>!x.ok&&x.ate>s.month).forEach(x=>{x.ok='quebrada';const f=s.fam.find(y=>y.n===x.quem)||(s.partner&&s.partner.n===x.quem?s.partner:null);if(f)f.rel=clamp(f.rel-15);log(`💔 ${x.quem} soube: tu prometeu “${x.t}” e não cumpriu.`)})}catch(e){}return c}}
 // mundo lá fora continua: guerra dos quarteirões e bairros também andam enquanto tu tá preso
 {const _pmG=prisonMonth;prisonMonth=function(){const was=!!s.prison;const r=_pmG.apply(this,arguments);try{if(was&&s.alive){s._rua=1;try{if(typeof guerraMes==='function'){const a0=s.bonde;guerraMes()}}finally{s._rua=0}}}catch(e){console.error(e)}return r}}
+
+// ===== v28: RUA 2.0 — facções vivas, integrantes com vida, cidade viva, reputações e eventos do mundo =====
+// Design: prompt "Sistema de Facções e Rua 2.0". Regras puras em src/game/faccoes2.ts, integrantes.ts, bairros2.ts, eventos-mundo.ts e falas.ts.
+const BF0={};for(const g in GANGS)BF0[g]=GANGS[g].bf;
+const PERFIS_N={carismatico:'carismático',autoritario:'autoritário',orgulhoso:'orgulhoso',impulsivo:'impulsivo',desconfiado:'desconfiado',ganancioso:'ganancioso',tradicionalista:'tradicionalista',ambicioso:'ambicioso',temperamental:'temperamental',conciliador:'conciliador'};
+const hashR2=t=>[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+/** O estado da Rua 2.0 (cria no save novo e no antigo). */
+function R2(){if(!s)return null;let R=s.rua2;
+ if(!R){const base={};for(const g in GANGS)base[g]=GANGS[g];
+  R=s.rua2={v:1,mundo:criarMundoF2(base,s.month),cidade:criarCidadeR2(s.month),mem:memoriaNovaR2(),reps:repsIniciaisR2(),ult:-9,terrAnt:s.terr.slice(),terrMud:{},livres:[],flags:{},mortos:[],hist:[],reflexao:0};
+  R.reps.notoriedade=clamp(Math.round(5+s.rep*.6));R.reps.influencia=clamp(Math.round(10+(s.rank||0)*6+s.rep*.2));R.reps.credibilidade=clamp(40+(s.job?10:0)+(s.edu&&s.edu.medio?5:0));
+  for(const g in s.deadG)if(s.deadG[g]&&R.mundo.faccoes[g]){const f=R.mundo.faccoes[g];f.viva=false;f.fase='dissolvida'}
+  if(s.rank===7&&s.patraoG)liderEu(s.patraoG);
+  if(s.member&&s.desdeCargo==null)s.desdeCargo=s.month-24}
+ if(R.cidade.bairros.length<PLACES.length)completarCidadeR2(R.cidade,s.month);
+ return R}
+const M2=()=>R2().mundo;
+/** O jogador vira o chefe da facção no mundo. */
+function liderEu(g){const f=s.rua2&&s.rua2.mundo.faccoes[g];if(!f)return;if(f.lider.id!=='EU'&&f.lider.status==='ativo'){f.lider.status='deposto';f.lider.ate=s.month;f.ex.unshift(f.lider)}
+ f.lider={id:'EU',n:`${s.name} ${s.sn||''}`.trim(),vulgo:s.name,g:(s.face&&s.face.g)||'m',idade:s.age,saude:s.health,perfil:'carismatico',desde:s.month,status:'ativo'};f.crise=null;lembrarF2(f,s.month,`${s.name} assume o comando.`)}
+/** Rosto do chefe muda quando o chefe muda. */
+function bfDe(g,f){if(!f||f.lider.id==='EU')return GANGS[g].bf;const orig=BF0[g]&&GANGS[g]._boss0===f.lider.vulgo;if(orig)return BF0[g];const h=hashR2(f.lider.id);return{g:f.lider.g,sk:h%5,hs:(h>>3)%4,hc:(h>>5)%4,bd:f.lider.g==='m'?(h>>7)%4:0,acc:[['chain'],['chain','shades'],['cap'],['glasses'],['earring','chain']][(h>>9)%5],mo:1+(h>>11)%3,brow:1,sh:(h>>13)%8,old:f.lider.idade>58}}
+/** GANGS (o que o resto do jogo usa) segue o mundo: chefe, força, facção nova, facção que acabou. */
+function syncGangs(){const R=s&&s.rua2;if(!R)return;const M=R.mundo;
+ for(const id in M.faccoes){const f=M.faccoes[id];
+  if(!GANGS[id]){const gb=comoGangF2(f);GANGS[id]={...gb,bf:{g:'m'}};if(typeof GPROD!=='undefined')GPROD[id]=GPROD[f.pai]||pick(Object.values(GPROD))}
+  const G=GANGS[id];if(G._boss0==null)G._boss0=BF0[id]?G.boss:'';
+  if(f.lider.id!=='EU'){const gb=comoGangF2(f);G.boss=gb.boss;G.bossN=gb.bossN}else{G.boss=s.name+' (tu)';G.bossN=`${s.name} ${s.sn||''} (tu)`}
+  G.bf=bfDe(id,f);G.pow=Math.max(15,Math.min(95,Math.round(f.influencia*.55+f.estab*.25+f.presenca*2)));
+  if(s.gangRel[id]==null)s.gangRel[id]=f.pai&&s.member===f.pai?-30:-10;
+  if(!f.viva&&!s.deadG[id]){s.deadG[id]=true;const liv=[];s.terr=s.terr.map((x,i)=>{if(x===id){liv.push(i);return null}return x});R.livres=[...new Set([...(R.livres||[]),...liv])];s.city.wars=s.city.wars.filter(w=>w.a!==id&&w.b!==id);if(s.member===id){s.member=null;s.rank=0;R.faccaoMorta=s.month;log(`🕯️ A ${f.n} acabou. Tu tá sem facção.`)}}}}
+/** Facção nova ganha um pedaço de chão. */
+function darTerritorio(id){const R=s.rua2,f=R.mundo.faccoes[id];if(!f||s.terr.includes(id))return;
+ let i=(R.livres||[]).find(j=>s.terr[j]==null);
+ if(i==null&&f.pai){const L=s.terr.map((x,j)=>x===f.pai?j:-1).filter(j=>j>=0);if(L.length>1)i=pick(L)}
+ if(i==null){const cnt={};s.terr.forEach(x=>{if(x&&x!=='EU')cnt[x]=(cnt[x]||0)+1});const big=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];if(big&&cnt[big]>2)i=pick(s.terr.map((x,j)=>x===big?j:-1).filter(j=>j>=0))}
+ if(i==null)return;s.terr[i]=id;R.livres=(R.livres||[]).filter(j=>j!==i);feed(`🏴 ${f.n} se instala em ${PLACES[i].n}.`)}
+function noticiaR2(n,prison){const R=s.rua2,f=R.mundo.faccoes[n.g],eu=n.g&&n.g===s.member;
+ R.hist.unshift({m:s.month,t:n.t,g:n.g});if(R.hist.length>40)R.hist.length=40;
+ const imp=/^(lider_|crise|sucessao|dissolvida|nova|tregua|rompimento|acordo|solto)/.test(n.tipo);
+ if(imp||Math.random()<.3)feed(`${n.tipo==='nova'?'🆕':n.tipo==='dissolvida'?'🕯️':n.tipo.startsWith('lider')?'👑':n.tipo==='tregua'||n.tipo==='acordo'?'🕊️':n.tipo==='rompimento'?'💥':'🏴'} ${n.t}`);
+ if(eu||(prison&&imp))log(`🏴 ${n.t}`);
+ if(eu&&n.tipo==='crise'&&!prison&&s.rank>=5&&f&&f.crise)cadeiraVaziaEv(f);
+ if(eu&&n.tipo==='sucessao'&&R.apoio&&R.apoio.g===n.g){const ganhou=f&&f.lider.vulgo===R.apoio.vulgo;s.gangRel[n.g]=clamp((s.gangRel[n.g]||0)+(ganhou?10:-6),-100);mexerRepR2(R.reps,'influencia',ganhou?6:-3);log(ganhou?`🤝 ${R.apoio.vulgo}, que tu apoiou, assumiu. Ele não esquece.`:`😬 Quem tu apoiou perdeu. O novo comando sabe de que lado tu tava.`);R.apoio=null}
+ if(n.tipo==='nova')darTerritorio(n.g)}
+/** O chefe da tua facção caiu: tu decide de que lado fica (e, se for braço direito, pode reivindicar). */
+function cadeiraVaziaEv(f){const C=f.crise.candidatos,g=f.id;
+ showEvent({title:`🪑 A ${f.n} tá sem chefe`,face:bossFaceG(g),text:`${f.ex[0]?f.ex[0].vulgo:'O chefe'} caiu. Dois nomes disputam o comando: <b>${C[0].vulgo}</b> (${PERFIS_N[C[0].perfil]||C[0].perfil}) e <b>${C[1].vulgo}</b> (${PERFIS_N[C[1].perfil]||C[1].perfil}). Todo mundo quer saber de que lado tu tá.`,choices:[
+  ...(s.rank>=6?[{t:'👑 Reivindicar o comando',fn:()=>{const sup=fnSupport(),ch=Math.min(.85,.25+s.gangRel[g]/250+sup*.08+(R2().reps.influencia||0)/400);if(Math.random()<ch){becomePatrao(g)}else{s.gangRel[g]=clamp(s.gangRel[g]-12,-100);log('😤 A tropa não fechou contigo. Vai ter que esperar a tua vez.')}}}]:[]),
+  ...C.map((c,k)=>({t:`🤝 Apoiar ${c.vulgo}`,fn:()=>{apoiarF2(M2(),g,k);R2().apoio={g,vulgo:c.vulgo};mexerRepR2(R2().reps,'influencia',3);log(`🤝 Tu fechou com ${c.vulgo} na disputa pelo comando.`)}})),
+  {t:'😐 Esperar a definição',fn:()=>{}}]})}
+
+// ---------- o mês do mundo ----------
+function rua2Mes(prison){const R=R2();if(!R||!s.alive)return;const m=s.month,M=R.mundo;
+ for(const g in s.deadG)if(s.deadG[g]&&M.faccoes[g]&&M.faccoes[g].viva){const f=M.faccoes[g];noticiaR2(dissolverF2(M,f,m,'o chefe caiu e ninguém segurou'),prison)}
+ // patrão que largou o comando (ou morreu)
+ for(const f of Object.values(M.faccoes))if(f.viva&&f.lider.id==='EU'&&!(s.rank===7&&s.patraoG===f.id))derrubarLiderF2(M,f,m,s.prison?'preso':'saiu',s.prison?'foi preso':'largou o comando').forEach(n=>noticiaR2(n,prison));
+ const terr={};s.terr.forEach(g=>{if(g&&g!=='EU')terr[g]=(terr[g]||0)+1});
+ const mud=[];s.terr.forEach((g,i)=>{if(R.terrAnt[i]!==undefined&&R.terrAnt[i]!==g){mud.push(i);R.terrMud[i]=m}});R.terrAnt=s.terr.slice();
+ const guerras=s.city.wars.filter(w=>w.b&&w.b!=='EU').map(w=>({a:w.a,b:w.b}));
+ const N=mesMundoF2(M,{mes:m,territorios:terr,guerras,operacoes:s.city.ops.length,jogadorFaccao:s.member,liderJogador:s.rank===7?s.patraoG:null});
+ N.forEach(n=>noticiaR2(n,prison));syncGangs();
+ // bairro sem dono há tempo é ocupado por alguém
+ for(const i of (R.livres||[]))if(s.terr[i]==null&&Math.random()<.05){const lg=liveGangs();if(lg.length){const g=pick(lg);s.terr[i]=g;R.livres=R.livres.filter(j=>j!==i);feed(`🏴 ${GANGS[g].n} ocupa ${PLACES[i].n}, que tava sem dono.`);break}}
+ // a cidade
+ const viol={};s.city.wars.forEach(w=>viol[w.i]=(viol[w.i]||0)+2);s.city.ops.forEach(o=>viol[o.i]=(viol[o.i]||0)+1);
+ const NC=mesCidadeR2(R.cidade,{mes:m,violencia:viol,mudouDono:mud,jogadorEm:s.place});
+ const aqui=NC.filter(x=>x.b===s.place),fora=NC.filter(x=>x.b!==s.place);[...aqui.slice(0,2),...fora.slice(0,1)].forEach(x=>feed(`🏘️ ${x.t}`));
+ if(prison)aqui.slice(0,2).forEach(x=>log(`🏘️ ${x.t}`));
+ // reputações andam devagar com o que tu é
+ const Rp=R.reps;Rp.notoriedade=clamp(Rp.notoriedade+((Math.min(100,s.rep*.6+s.pol.inv*.3+(s.rank||0)*4))-Rp.notoriedade)*.06);
+ Rp.influencia=clamp(Rp.influencia+((Math.min(100,10+(s.rank||0)*9+(s.member?(s.gangRel[s.member]||0)*.15:0)))-Rp.influencia)*.04);
+ Rp.confianca=clamp(Rp.confianca+(50-Rp.confianca)*.02);Rp.comunidade=clamp(Rp.comunidade+(50-Rp.comunidade)*.02);Rp.credibilidade=clamp(Rp.credibilidade+(40-Rp.credibilidade)*.012);
+ if(s.job&&!prison)Rp.credibilidade=clamp(Rp.credibilidade+.4);if(prison)Rp.credibilidade=clamp(Rp.credibilidade-.3);
+ // quem saiu da cadeia descobre o que mudou
+ if(prison&&!R.preso0){const lid={};for(const f of Object.values(M.faccoes))lid[f.id]=f.viva?f.lider.vulgo:null;R.preso0={m,terr:s.terr.slice(),lid,vivas:Object.values(M.faccoes).filter(f=>f.viva).map(f=>f.id),lojas:R.cidade.bairros[s.place].lojas.filter(l=>l.aberta).map(l=>l.n),morad:moradoresDeR2(R.cidade,s.place).map(x=>x.n),casa:s.place}}
+ if(!prison&&R.preso0){const P0=R.preso0;R.preso0=null;if(m-P0.m>=6)setTimeout(()=>recapSaida(P0),0)}
+ if(prison)cruzarCadeia();
+}
+/** O que mudou na cidade enquanto tu tava preso. */
+function recapSaida(P0){const R=R2(),M=R.mundo,L=[];
+ for(const f of Object.values(M.faccoes)){const a=P0.lid[f.id];if(a===undefined&&f.viva)L.push(`🆕 Surgiu ${f.n}${f.pai&&M.faccoes[f.pai]?`, dissidência ${artigoF2(M.faccoes[f.pai])}`:''}.`);else if(a&&!f.viva)L.push(`🕯️ ${f.n} acabou.`);else if(a&&f.viva&&a!==f.lider.vulgo)L.push(`👑 ${f.n} tem chefe novo: ${f.lider.vulgo} (antes era ${a}).`)}
+ const casa=P0.casa;if(P0.terr[casa]!==s.terr[casa]){R.flags.area_mudou=s.month;L.push(`🏴 ${PLACES[casa].n} agora é ${s.terr[casa]?'da '+GANGS[s.terr[casa]].n:'sem dono'}.`)}
+ const lojas=R.cidade.bairros[casa].lojas.filter(l=>l.aberta).map(l=>l.n);P0.lojas.filter(n=>!lojas.includes(n)).slice(0,3).forEach(n=>L.push(`🏚️ ${n} fechou.`));lojas.filter(n=>!P0.lojas.includes(n)).slice(0,2).forEach(n=>L.push(`🛍️ Abriu ${n}.`));
+ const mor=moradoresDeR2(R.cidade,casa).map(x=>x.n);P0.morad.filter(n=>!mor.includes(n)).slice(0,3).forEach(n=>L.push(`🚚 ${n} não mora mais no bairro.`));
+ R.mortos.filter(x=>x.m>=P0.m).slice(0,3).forEach(x=>L.push(`🕯️ ${x.n} morreu.`));
+ if(!L.length)L.push('Pouca coisa mudou. Mas tu mudou.');
+ showEvent({title:'🏙️ A cidade que tu deixou',text:`Foram ${anosEMeses(s.month-P0.m)} longe da rua. Andando pelo bairro, tu vai descobrindo:<div class="ficha">${L.slice(0,9).map(t=>`<div><span>${esc(t)}</span></div>`).join('')}</div>`,choices:[{t:'🚶 Seguir em frente'}]})}
+/** Integrante preso e ex-chefe preso aparecem na cadeia (sem duplicar: é a mesma pessoa). */
+function cruzarCadeia(){try{const p=s.prison;if(!p||!p.conv)return;const cv=p.conv,R=R2();
+ cv.presos=cv.presos.filter(x=>!(x.fnId&&!(s.fnpcPresos||[]).some(n=>n.id===x.fnId&&n.status==='preso'))&&!(x.exChefe&&!Object.values(R.mundo.faccoes).some(f=>f.ex.some(l=>l.id===x.exChefe&&l.status==='preso'))));
+ for(const n of (s.fnpcPresos||[]).filter(n=>n.status==='preso').slice(0,2))if(!cv.presos.some(x=>x.fnId===n.id)){const x=gerarPresoC('fp'+n.id,ctxConv(),false);Object.assign(x,{nome:n.n,vulgo:n.n.split(' ').slice(-1)[0],idade:n.age,faccao:s.member||x.faccao,rel:Math.round(n.rel),conhece:Math.min(3,1+Math.floor(n.conhece||0)),fnId:n.id,historia:`Teu parceiro de facção. Rodou numa operação e caiu no mesmo sistema que tu.`});cv.presos.push(x);log(`🔗 ${n.n}, teu parceiro da rua, tá no mesmo pavilhão.`)}
+ if(!cv.presos.some(x=>x.exChefe))for(const f of Object.values(R.mundo.faccoes)){const ld=f.ex.find(l=>l.status==='preso');if(ld&&Math.random()<.5){const x=gerarPresoC('xc'+ld.id,ctxConv(),false);Object.assign(x,{nome:ld.n,vulgo:ld.vulgo,idade:ld.idade,faccao:f.viva&&GANGS[f.id]&&!s.deadG[f.id]?f.id:null,exChefe:ld.id,historia:`Já foi chefe ${artigoF2(f)}. Caiu em ${anoDeF2(ld.ate||s.month)} e continua sendo ouvido, mesmo daqui de dentro.`});cv.presos.push(x);break}}}catch(e){console.error(e)}}
+
+// ---------- integrantes com vida própria ----------
+monthlyFnpc=function(){if(!s.member)return;fnInit();const R=R2(),g=s.member,f=R.mundo.faccoes[g];s.fnpcPresos=s.fnpcPresos||[];
+ const todos=[...s.fnpc,...s.fnpcPresos];todos.forEach(n=>{enriquecerM2(n,s.month);if(n.status==='rua')n.rel=clamp(n.rel+(50-n.rel)*.03)});
+ const ocup=r=>s.fnpc.filter(x=>x.r===r&&x.status==='rua').length+((s.rank||0)===r?1:0);
+ const guerra=s.city.wars.some(w=>w.a===g||w.b===g),crise=!!(f&&f.crise);const L=[];
+ for(const n of todos){const d=mesMembroM2(n,{mes:s.month,vagaAcima:temVagaM2(n.r+1,ocup(n.r+1)),guerra,crise});if(d)L.push(d)}
+ for(const d of L.slice(0,4)){const n=d.n,E={sai:'🚪',muda_lado:'🐍',se_entrega:'⚖️',preso:'⛓️',morre:'🕯️',sobe:'⬆️',questiona:'🗯️',volta:'🔓',ferida_curou:'🩹'}[d.tipo]||'🏴';
+  if(d.tipo==='sobe')d.t=`${n.n} subiu pra ${CRANK[n.r]?CRANK[n.r].n:'outro cargo'}.`;if(d.tipo==='preso')d.t+=' Vai responder processo.';
+  log(`${E} ${d.t}`);if(typeof pushNews==='function')try{pushNews(n,d.t.replace(n.n+' ','').replace(/\.$/,''),E)}catch(e){}
+  if(d.tipo==='morre'){R.mortos.unshift({n:n.n,m:s.month,g});R.mortos.length=Math.min(R.mortos.length,30);if(f)lembrarF2(f,s.month,`Morre ${n.n}, ${CRANK[n.r]?CRANK[n.r].n.toLowerCase():'integrante'}.`);s.fnpc.forEach(x=>{if(x!==n&&(x.grupo===n.grupo||x.grupo==='velhos_amigos'))mexerM2(x,{amiz:-2})});if((n.amiz||0)>=65){s.happy=clamp(s.happy-8);log(`💔 ${n.n} era teu amigo de verdade.`)}if(f)f.uniao=clamp(f.uniao-2)}
+  if(d.tipo==='questiona'&&f)f.uniao=clamp(f.uniao-1);if(d.tipo==='muda_lado'&&Math.random()<.4)s.pol.inv=clamp(s.pol.inv+4)}
+ // guerra machuca gente de verdade
+ if(guerra&&Math.random()<.18){const n=pick(s.fnpc.filter(x=>x.status==='rua'));if(n){n.ferida=s.month+ri(2,5);n.trauma=clamp((n.trauma||0)+25);pushNews2(n,'se feriu no conflito e tá parado',`🩹`)}}
+ // listas: presos à parte (voltam quando a pena acaba); mortos, quem saiu e quem mudou de lado viram memória
+ s.fnpcPresos=[...s.fnpcPresos.filter(n=>n.status==='preso'),...s.fnpc.filter(n=>n.status==='preso')].slice(-8);
+ const volt=todos.filter(n=>n.status==='rua'&&s.fnpcPresos.indexOf(n)<0&&s.fnpc.indexOf(n)<0);volt.forEach(n=>{n.voltouEm=s.month});
+ s.fnpc=[...s.fnpc.filter(n=>n.status==='rua'),...volt];
+ // as vagas que abriram são preenchidas aos poucos (gente nova entra)
+ [6,5,4,3,2,1].forEach(r=>{if(!s.fnpc.some(n=>n.r===r)&&Math.random()<.4){const n=mkFnpc(r);enriquecerM2(n,s.month);s.fnpc.push(n)}});if(s.fnpc.length>16)s.fnpc.length=16;
+ // os eventos antigos de quem tem jeito ruim continuam
+ if(Math.random()<.12){const n=pick(s.fnpc.filter(x=>x.status==='rua'));if(n&&n.pers==='🐍 Traíra'&&n.rel<45)showEvent({title:`🐍 ${n.n} tá te queimando`,face:n.face,text:`Chegou no teu ouvido que ${n.n} anda falando pro comando que tu tá de olho no lugar dele. Pode ser verdade, pode ser fofoca.`,choices:[{t:'🗣️ Ir falar com o comando',fn:()=>{if(Math.random()<.5+s.gangRel[g]/250){log('🗣️ O comando acreditou em ti.');mexerM2(n,{conf:-10})}else{s.gangRel[g]=clamp(s.gangRel[g]-10,-100);log('😒 O comando ficou com a pulga atrás da orelha.')}}},{t:'😤 Tirar satisfação',fn:()=>fnAct(n.id,'treta')},{t:'🤐 Ignorar',fn:()=>{s.gangRel[g]=clamp(s.gangRel[g]-5,-100)}}]})}
+};
+// promoção não é automática: tempo no cargo, vaga e quem tá na fila
+{const _cp=checkPromo;checkPromo=function(){const g=s.member;if(!g||s.promoAsk===s.month)return _cp.apply(this,arguments);if(s.desdeCargo==null)s.desdeCargo=s.month-24;
+ const pr=promocaoM2({rank:s.rank||0,desdeCargo:s.desdeCargo,mes:s.month},s.fnpc||[]);if(pr.ok)return _cp.apply(this,arguments);
+ const nr=(s.rank||0)+1,N=CRANK[nr];if(!N||nr>=7||(s.fxp||0)<N.xp)return;
+ if(pr.motivo==='não tem vaga'&&s.gangRel[g]>=N.rel+15&&Math.random()<.2){const occ=(s.fnpc||[]).find(n=>n.r===nr);if(occ){occ.status='saiu';s.fnpc=s.fnpc.filter(n=>n!==occ);log(`🔁 ${occ.n} foi mandado pra outra área. Abriu uma vaga de ${N.n}.`);return _cp.apply(this,arguments)}}
+ if(pr.rival&&(s.promoNeg||-99)<=s.month-6&&s.gangRel[g]>=N.rel){s.promoNeg=s.month;const rv=pr.rival;rv.r=nr;rv.desdeCargo=s.month;
+  showEvent({title:'⬆️ A vaga foi pra outro',face:rv.face,text:`Tu achava que a vaga de <b>${N.n}</b> era tua. ${GANGS[g].boss} escolheu <b>${rv.n}</b>, que tá há mais tempo de casa. ${pr.motivo==='não tem vaga'?'Só tinha um lugar.':''}`,choices:[
+   {t:'🤝 Dar os parabéns de verdade',fn:()=>{mexerM2(rv,{resp:10,amiz:8});s.gangRel[g]=clamp(s.gangRel[g]+3,-100)}},
+   {t:`🗣️ Perguntar pro ${GANGS[g].boss} o que faltou`,fn:()=>{log(`🗣️ ${GANGS[g].boss}: "Tua hora chega. Falta tempo de casa e falta vaga."`)}},
+   {t:'😤 Criar rivalidade',fn:()=>{mexerM2(rv,{amiz:-25,conf:-15});rv.grupo='criticos'}}]})}}}
+{const _pr=promote;promote=function(nr){s.desdeCargo=s.month;return _pr.apply(this,arguments)}}
+{const _ga=gangAct;gangAct=function(g,a){if(a==='rank'&&s.member===g){const pr=promocaoM2({rank:s.rank||0,desdeCargo:s.desdeCargo??s.month-24,mes:s.month},s.fnpc||[]);if(!pr.ok){mark('gr');toast(pr.motivo==='pouco tempo no cargo'?`⏳ Pouco tempo de ${faseDoCargoM2(s.rank||0).fase.toLowerCase()}. Mostra serviço mais uns meses.`:'🪑 Não tem vaga no cargo de cima agora.');return}}return _ga.apply(this,arguments)}}
+{const _bp=becomePatrao;becomePatrao=function(g){const r=_bp.apply(this,arguments);try{R2();liderEu(g);syncGangs()}catch(e){console.error(e)}return r}}
+// conhecer alguém de verdade leva tempo
+{const _fa=fnAct;fnAct=function(id,a){const n=fnBy(id);const r=_fa.apply(this,arguments);try{if(n){enriquecerM2(n,s.month);const k={papo:.25,cerva:.5,presente:.35,corre:.2}[a];if(k)n.conhece=Math.min(5,(n.conhece||0)+k);if(a==='papo')mexerM2(n,{conf:2,amiz:1});if(a==='presente')mexerM2(n,{amiz:4,leal:3});if(sheetFn)openSheet(()=>fnSheet(id))}}catch(e){}return r}}
+{const _fs=fnSheet;fnSheet=function(id){const n0=fnBy(id);if(n0&&n0.conf!=null){n0.trust=n0.conf;n0.fear=n0.medo;n0.resp2=n0.resp}let h=_fs.apply(this,arguments);const n=fnBy(id);if(!n||!h)return h;try{h=h.replace(/<div class="pms">(?:<div class="pmr">[^]*?<\/b><\/div>){1,3}<\/div>/,'');enriquecerM2(n,s.month);const V=reveladoM2(n),c=n.conhece||0,v=n.vida||{},GR={leais:'Fecha com o comando',veteranos:'Anda com os mais antigos',ambiciosos:'Anda com quem quer subir',velhos_amigos:'Anda com os amigos de infância',arrependidos:'Anda calado, pensativo',criticos:'Anda com quem reclama do comando'};
+ h=h.replace(/<div class="speech">[^]*?<\/div>/,`<div class="speech">“${esc(Math.random()<.5?falaMembroR2(n):fnLine(n).replace(/^"|"$/g,''))}”</div>`);
+ const B2=V.atributos?bars([['🤝 Confia em ti',n.conf,'#4da3ff'],['😊 Amizade',n.amiz,'#3ddc84'],['🎖️ Respeito',n.resp,'#ffc93c'],['😨 Medo de ti',n.medo,'#ff4d5e']]):`<small style="display:block;margin:6px 0">🤔 Tu ainda não conhece ${esc(n.n.split(' ')[0])} direito. Conversa mais.</small>`;
+ const old=bars([['🤝 Contigo',n.rel,'#4da3ff'],['🫡 Lealdade ao patrão',n.loyB,'#ffc93c']]);h=h.includes(old)?h.replace(old,B2):h.replace('<div class="opin">',B2+'<div class="opin">');
+ const T=[];if(c>=1)T.push(`👥 ${GR[n.grupo]||'Na dele'}`);if(V.vida)T.push(`🏠 ${v.familia}`,`💞 ${v.relacionamento}`,`🎮 ${v.hobby}`,`📚 ${v.escolaridade}`,`💰 ${v.financas}`);if(V.sonhos)T.push(`🌟 Sonha com ${v.sonho}`,`😟 Tem medo de ${v.medo}`,`😔 Se arrepende de ${v.arrependimento}`);if(n.ferida>s.month)T.push('🩹 Ferido, se recuperando');if((n.trauma||0)>30)T.push('😶 Anda assustado desde o último conflito');if(n.voltouEm&&s.month-n.voltouEm<12)T.push('🔓 Saiu da cadeia faz pouco');
+ const fase=faseDoCargoM2(n.r);T.unshift(`🧭 ${fase.fase}: ${fase.d}`);
+ h=h.replace('<b>💭 O que tu sabe</b>',`<b>💭 O que tu sabe</b>${T.map(t=>`<span>${esc(t)}</span>`).join('')}`);
+ h+=`<small style="display:block;margin-top:8px">🔍 Conhece: ${'●'.repeat(Math.floor(c))}${'○'.repeat(5-Math.floor(c))} · quanto mais tu convive, mais tu sabe. Se ele é leal de verdade, só o tempo mostra.</small>`}catch(e){console.error(e)}return h}}
+
+// ---------- eventos do mundo ----------
+function ctxR2(){const R=R2(),M=R.mundo,g=s.member,f=g&&M.faccoes[g];let outra=null;
+ const vivas=Object.values(M.faccoes).filter(x=>x.viva&&x.id!==g);
+ if(vivas.length){const o=g?vivas.map(x=>({x,v:estadoF2(M,g,x.id,s.month)})).sort((a,b)=>a.v.v-b.v.v)[Math.random()<.6?0:Math.floor(Math.random()*vivas.length)]:{x:pick(vivas)};const ox=(o||{x:vivas[0]}).x;const e=g?estadoF2(M,g,ox.id,s.month).id:'neutra';const rel=g?M.dipl[[g,ox.id].sort().join('|')]:null;outra={id:ox.id,n:ox.n,tregua:e==='tregua',rompida:!!(rel&&rel.rompida&&s.month-rel.rompida<12),crise:!!ox.crise}}
+ const rec=Object.entries(R.terrMud||{}).filter(([i,mm])=>s.month-mm<=3).map(([i])=>+i);const bi=rec.find(i=>s.terr[i]===g||R.terrAnt[i]===g)??(rec.includes(s.place)?s.place:undefined);
+ const futMo=(R.mem.futuros||[]).map(x=>x.mo).filter(Boolean).map(id=>R.cidade.moradores[id]).filter(Boolean);
+ const fl={...R.flags,chuva:/chuva/.test(calendarioR2(s.month).clima),festa:calendarioR2(s.month).festa,par:s.partner?s.partner.n:null,emprego:!!s.job,trampo:s.job?jobName():null,negocio:(s.emp||[]).length?EMPT[s.emp[0].k].n:R.flags.negocio,egresso:s.egresso?1:0,egresso_um_ano:s.egresso&&s.month-s.egresso.desde===12?1:0,anos_na_rua:s.month>=48?1:0,reflexivo:(R.reflexao||0)>=2?1:0,carro:s.car>=0?1:0,area_mudou:R.flags.area_mudou&&s.month-R.flags.area_mudou<6?1:0};
+ return{mes:s.month,grana:Math.floor(avail()),rank:s.rank||0,membro:!!(g&&f),patrao:s.rank===7&&s.patraoG===g,preso:!!s.prison,
+  reps:{...R.reps,rua:s.rep,faccao:g?s.gangRel[g]||0:0},
+  faccao:f?{n:f.n,lider:f.lider.vulgo,uniao:f.uniao,estab:f.estab,crise:!!f.crise,provisorio:f.lider.status==='provisorio',codigo:f.codigo||[],viva:f.viva,exPreso:f.ex.some(x=>x.status==='preso')}:undefined,
+  outra,membros:[...(s.fnpc||[]),...(s.fnpcPresos||[])],moradores:[...moradoresDeR2(R.cidade,s.place),...futMo.filter(x=>x.b!==s.place)],
+  bairro:{i:bi??s.place,n:PLACES[bi??s.place].n},territorioRecente:bi!=null,faccaoMorta:R.faccaoMorta!=null&&s.month-R.faccaoMorta<3,flags:fl}}
+function aplicarFxR2(fx,ctx){const R=R2(),Rp=R.reps,g=s.member,f=g&&R.mundo.faccoes[g];
+ if(fx.grana){if(fx.grana<0)payAny(-fx.grana);else s.cash+=fx.grana}
+ if(fx.humor)s.happy=clamp(s.happy+fx.humor);if(fx.mente)s.happy=clamp(s.happy+fx.mente*.6);if(fx.saude)s.health=clamp(s.health+fx.saude);
+ if(fx.rep)gainRep(fx.rep);if(fx.oleo)s.heat=clamp(s.heat+fx.oleo);
+ for(const k of ['confianca','comunidade','notoriedade','credibilidade','influencia'])if(fx[k])mexerRepR2(Rp,k,fx[k]);
+ if(fx.faccao&&g)s.gangRel[g]=clamp((s.gangRel[g]||0)+fx.faccao,-100);
+ if(f){if(fx.estab)f.estab=clamp(f.estab+fx.estab);if(fx.uniao)f.uniao=clamp(f.uniao+fx.uniao);if(fx.dipl&&ctx.outra)mexerDiplF2(R.mundo,g,ctx.outra.id,fx.dipl,s.month);if(fx.dipl_geral)Object.values(R.mundo.faccoes).filter(x=>x.viva&&x.id!==g).forEach(x=>mexerDiplF2(R.mundo,g,x.id,fx.dipl_geral,s.month))}
+ if(fx.flag){R.flags[fx.flag]=s.month;if(s.partner&&/^agrado_par/.test(fx.flag))s.partner.rel=clamp(s.partner.rel+(fx.flag==='agrado_par2'?20:10));if(s.partner&&fx.flag==='magoou_par')s.partner.rel=clamp(s.partner.rel-20);if(fx.flag==='agrado_mae'){const m=s.fam.find(x=>x.id==='mae'&&!x.dead);if(m)m.rel=clamp(m.rel+10)}if(fx.flag==='negocio')R.flags.negocio='o negócio'}
+ if(fx.tira_flag)delete R.flags[fx.tira_flag];
+ if(fx.bairro){const b=R.cidade.bairros[s.place];for(const k in fx.bairro)if(b.a[k]!=null)b.a[k]=clamp(b.a[k]+fx.bairro[k])}
+ if(fx.apoia_crise!=null&&f&&f.crise){const k=fx.apoia_crise===true?0:fx.apoia_crise;apoiarF2(R.mundo,g,k);R.apoio={g,vulgo:f.crise.candidatos[k].vulgo}}
+ if(fx.reflexao){R.reflexao=(R.reflexao||0)+1;if(R.reflexao===3)log('🧭 Tu anda pensando muito na vida que leva.')}
+ if(fx.sai_faccao&&g){s.member=null;s.rank=0;s.gangRel[g]=0;log(`🚪 Tu saiu da ${GANGS[g].n} na paz. Sem dever nada, mas sem volta.`);if(f)lembrarF2(f,s.month,`${s.name} deixa a organização.`)}
+ if(fx.emprego&&!s.job){showEvent({title:'💼 Uma porta abriu',text:'Pelo que conversaram, tem uma vaga honesta pra ti. Carteira assinada, salário pouco, mas certo.',choices:[{t:'✅ Aceitar o trampo',fn:()=>{startJob(pick(['obra','caixa','frentista'].filter(k=>CAREERS[k]))||Object.keys(CAREERS)[0]);mexerRepR2(Rp,'credibilidade',5)}},{t:'🙅 Agora não'}]})}}
+function eventoMundo(){const R=R2();if(!R||s.prison||!s.alive||R.ult===s.month)return;
+ const temFut=(R.mem.futuros||[]).some(x=>x.m<=s.month);if(!temFut&&Math.random()>.42)return;
+ const ctx=ctxR2();let cats;const r=Math.random();
+ if(ctx.flags.egresso&&r<.45)cats=['reintegracao'];else if(ctx.membro&&r<.55)cats=['faccao','rua_faccao','territorio','diplomacia','sucessao'];else cats=['rua','rua_faccao','territorio','diplomacia'];
+ const inst=sortearR2(ctx,R.mem,Math.random,cats);if(!inst)return;R.ult=s.month;
+ const who=inst.p||inst.m;const fc=inst.p?inst.p.face:inst.m?mkFace('mor'+inst.m.id,{g:/^(Dona|Tânia|Patrícia|Kátia)/.test(inst.m.n)?'f':'m',old:inst.m.idade>58}):undefined;
+ showEvent({title:inst.titulo,face:fc,text:inst.texto+(inst.m?`<br><small>${esc(inst.m.n)}, ${inst.m.idade} anos · ${esc(nomeArqR2(inst.m.arq))}</small>`:''),choices:inst.ops.map((o,k)=>({t:o.t,disabled:!o.pode,fn:()=>{const res=resolverR2(inst,k,ctx,R.mem);aplicarFxR2(res.fx,ctx);res.log.forEach(t=>log(t));log(`${inst.titulo.split(' ')[0]} ${inst.titulo.replace(/^\S+\s/,'')}: ${o.t.replace(/^\S+\s/,'')}.`);if(res.msg)setTimeout(()=>{showEvent({title:res.sucesso===false?'😕 Não saiu como tu queria':res.sucesso?'🙂 Deu certo':inst.titulo,face:fc,text:res.msg,choices:[{t:'👍'}]})},0);save()}}))})}
+const nomeArqR2=id=>(BMR2.arquetipos.find(a=>a.id===id)||{n:'Morador'}).n;
+{const _mtR2=monthTick;monthTick=function(prison){const r=_mtR2.apply(this,arguments);try{if(s&&s.alive){const pz=!!(prison&&s.prison);if(pz)s._rua=1;try{rua2Mes(pz)}finally{if(pz)s._rua=0}}}catch(e){console.error(e)}return r}}
+{const _moR2=monthly;monthly=function(){const r=_moR2.apply(this,arguments);try{eventoMundo()}catch(e){console.error(e)}return r}}
+// guerra entre organizações respeita a diplomacia e o jeito do chefe
+{const _mc=monthlyCity;monthlyCity=function(){const C=s.city,n0=C.wars.length,f0=s.feed[0];const r=_mc.apply(this,arguments);try{const R=s.rua2;if(R&&C.wars.length>n0){const w=C.wars[C.wars.length-1];if(w.b&&w.b!=='EU'&&R.mundo.faccoes[w.a]&&R.mundo.faccoes[w.b]){const pode=podeAtacarF2(R.mundo,w.a,w.b,s.month),vt=vontadeF2(R.mundo,w.a);if(!pode||Math.random()>.3+vt){C.wars.pop();if(s.feed[0]!==f0&&/GUERRA/.test(s.feed[0].t))s.feed.shift();if(!pode)feed(`🕊️ A ${GANGS[w.a].n} pensou em atacar ${PLACES[w.i].n}, mas o acordo com a ${GANGS[w.b].n} segurou.`)}}}}catch(e){console.error(e)}return r}}
+{const _mg28=migrate;migrate=function(){_mg28.apply(this,arguments);try{if(s&&s.rua2){syncGangs();if(s.rua2.cidade.bairros.length<PLACES.length)completarCidadeR2(s.rua2.cidade,s.month)}}catch(e){console.error(e)}}}
+{const _ng28=newGame;newGame=function(){const r=_ng28.apply(this,arguments);try{for(const g of Object.keys(GANGS))if(!BF0[g])delete GANGS[g];for(const g in BF0){GANGS[g].bf=BF0[g];if(GANGS[g]._boss0)GANGS[g].boss=GANGS[g]._boss0}R2();save()}catch(e){console.error(e)}return r}}
+
+// ---------- painéis ----------
+const barR2=(l,v,c)=>`<div class="pmr"><span>${l}</span><div class="mbar" style="--c:${c}"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div><em>${Math.round(v)}</em></div>`;
+const ESTN={alianca:'🤝 Aliança',amizade:'🙂 Amizade',neutra:'😐 Neutra',desconfianca:'🤨 Desconfiança',rivalidade:'😠 Rivalidade',hostil:'😡 Hostilidade',conflito:'⚔️ Conflito',tregua:'🕊️ Trégua',rompido:'💥 Acordo rompido'};
+/** Ficha da facção: identidade, chefe, indicadores, diplomacia e linha do tempo. */
+function faccaoSheet(g){const R=R2(),M=R.mundo,f=M.faccoes[g],G=GANGS[g];if(!f||!G)return'<div class="empty">Sem registro dessa organização.</div>';
+ const ld=f.lider,eu=ld.id==='EU',n=s.terr.filter(x=>x===g).length,fase=(FM_D.fases.find(x=>x.id===f.fase)||{n:f.fase}).n;
+ let h=`<div class="sh-hero" style="--hc:${G.c}88">${f.viva?face(bossFaceG(g),64):`<div style="font-size:40px">🕯️</div>`}<div><b style="color:${G.c}">${f.simbolo||'🏴'} ${esc(f.n)}</b><small>Fundada em ${f.fundacao}${f.fundadores&&f.fundadores.length?` por ${esc(f.fundadores.join(', '))}`:''} · ${esc(fase)}${f.pai&&M.faccoes[f.pai]?` · dissidência ${esc(artigoF2(M.faccoes[f.pai]))}`:''}</small></div></div>`;
+ if(f.viva)h+=`<div class="speech">“${esc(eu?'Quem manda aqui agora é tu.':falaLiderR2(ld.perfil))}” <small>— ${esc(ld.vulgo)}</small></div>`;
+ h+=`<div class="opin"><b>📖 História</b><span>${esc(f.historia)}</span><span>🎭 ${esc(f.cultura)}</span>${f.fala?`<span>🗣️ Jeito de falar: ${esc(f.fala)}</span>`:''}${f.personalidade?`<span>🧬 ${esc(f.personalidade)}</span>`:''}${f.reputacao?`<span>📣 Na rua: ${esc(f.reputacao)}</span>`:''}</div>`;
+ if(f.codigo&&f.codigo.length)h+=`<div class="opin"><b>📜 Código de conduta</b>${f.codigo.map(c=>`<span>• ${esc(c)}</span>`).join('')}</div>`;
+ if(f.viva){h+=`<h3 class="sh3">👑 COMANDO</h3><div class="opin"><span><b>${esc(eu?`${s.name} (tu)`:`${ld.n} “${ld.vulgo}”`)}</b>${eu?'':` · ${ld.idade} anos · perfil ${esc(PERFIS_N[ld.perfil]||ld.perfil)}`} · no comando desde ${anoDeF2(ld.desde)}${ld.status==='provisorio'?' · <b>provisório</b>':''}</span>${ld.objetivo&&!eu?`<span>🎯 Quer ${esc(ld.objetivo)}</span>`:''}</div>`;
+  if(f.crise){const C=f.crise.candidatos;h+=`<div class="news" style="background:#3a2a10;border-color:#7a5a20">🪑 Crise de sucessão: ${C.map(c=>`<b>${esc(c.vulgo)}</b> (${esc(PERFIS_N[c.perfil]||c.perfil)})`).join(' x ')}. Decide até ${MESES[f.crise.ate%12]}.</div>`;if(s.member===g)h+=`<div class="btns">${C.map((c,k)=>B(`🤝 Apoiar ${esc(c.vulgo)}`,`apoiarR2('${g}',${k})`,R.apoio&&R.apoio.g===g,'alt')).join('')}</div>`}
+  h+=`<h3 class="sh3">📊 INDICADORES</h3><div class="rbars">${barR2('🗺️ Presença',Math.min(100,n*12),'#4da3ff')}${barR2('📣 Influência',f.influencia,'#b67cff')}${barR2('🏛️ Estabilidade',f.estab,'#3ddc84')}${barR2('🤝 União',f.uniao,'#ffc93c')}${barR2('📰 Notoriedade',f.notoriedade,'#ff9f43')}${barR2('🏘️ Comunidade',f.comunidade,'#00d2d3')}${barR2('👑 Liderança',eu?Math.min(100,40+s.rep*.6):Math.min(100,(ld.saude*.4)+(f.uniao*.4)+(ld.status==='provisorio'?0:20)),'#ff4d5e')}</div><small>${n} bairro${n===1?'':'s'} · ${f.presenca} na conta do mundo</small>`;
+  const D=Object.values(M.faccoes).filter(x=>x.viva&&x.id!==g).map(x=>{const e=estadoF2(M,g,x.id,s.month);return`<div class="prow"><span class="gdot" style="background:${GANGS[x.id]?GANGS[x.id].c:'#888'}"></span><div class="nb"><b>${esc(x.n)}</b><small>${ESTN[e.id]||esc(e.n)}</small></div></div>`}).join('');
+  h+=`<h3 class="sh3">🕊️ DIPLOMACIA</h3>${D||'<small>Sem outras organizações vivas.</small>'}`}
+ if(f.ex.length)h+=`<h3 class="sh3">📜 QUEM JÁ MANDOU</h3><div class="opin">${f.ex.slice(0,6).map(x=>`<span>${esc(x.vulgo)} · ${{morto:'🕯️ morreu',preso:'⛓️ preso',sumido:'❔ sumiu',saiu:'🚪 saiu',deposto:'⬇️ deposto',ativo:'',provisorio:''}[x.status]||x.status}${x.ate!=null?` em ${anoDeF2(x.ate)}`:''}</span>`).join('')}</div>`;
+ if(s.member===g&&R.mortos.some(x=>x.g===g))h+=`<h3 class="sh3">🕯️ QUEM SE FOI</h3><div class="opin">${R.mortos.filter(x=>x.g===g).slice(0,8).map(x=>`<span>${esc(x.n)} · ${MESES[x.m%12]}/${anoDeF2(x.m)}</span>`).join('')}</div>`;
+ h+=`<h3 class="sh3">🗓️ LINHA DO TEMPO</h3><div class="card log" style="margin:0">${f.tl.slice(-14).reverse().map(x=>`<div><span class="m">${x.ano} · </span>${esc(x.t)}</div>`).join('')}</div>`;
+ return h}
+function apoiarR2(g,k){const f=M2().faccoes[g];if(!f||!f.crise)return;apoiarF2(M2(),g,k);R2().apoio={g,vulgo:f.crise.candidatos[k].vulgo};mexerRepR2(R2().reps,'influencia',3);log(`🤝 Tu fechou com ${f.crise.candidatos[k].vulgo} na disputa pelo comando.`);save();openSheet(()=>faccaoSheet(g))}
+{const _gc=gangCard;gangCard=function(g){const h=_gc.apply(this,arguments);const bt=B('📜 Ficha',`openSheet(()=>faccaoSheet('${g}'))`,0,'alt');return h.includes('<div class="btns">')?h.replace('<div class="btns">',`<div class="btns">${bt}`):h.replace(/<\/div><\/div>$/,`</div><div class="btns">${bt}</div></div>`)}}
+/** Card das reputações separadas. */
+function repCardR2(){const R=R2(),Rp=R.reps,L=BMR2.reputacoes.lista,g=s.member;const sub=v=>v>=80?'altíssima':v>=60?'alta':v>=40?'média':v>=20?'baixa':'muito baixa';
+ return`<div class="card"><h3>🪪 TUA REPUTAÇÃO</h3><div class="rbars">${barR2('💪 Respeito na rua',Math.min(100,s.rep),'#ff9f43')}${L.map(x=>barR2(`${x.e} ${x.n}`,Rp[x.id]??50,x.id==='notoriedade'?'#ff4d5e':x.id==='comunidade'?'#3ddc84':x.id==='credibilidade'?'#4da3ff':x.id==='influencia'?'#b67cff':'#ffc93c')).join('')}${g?barR2(`🏴 Moral na ${GANGS[g].s}`,(s.gangRel[g]+100)/2,GANGS[g].c):''}</div><small>Cada uma muda com um tipo de atitude: palavra cumprida, ajuda no bairro, fama, trampo honesto e liderança. ${s.member?`Tu é <b>${esc(faseDoCargoM2(s.rank||0).fase)}</b>: ${esc(faseDoCargoM2(s.rank||0).d)}`:''} Notoriedade ${sub(Rp.notoriedade)}.</small></div>`}
+{const _tr=tabRua;tabRua=function(){let h=_tr.apply(this,arguments);try{if(rsub==='geral'||rsub==='ficha'){const nv=ruaNav();h=h.includes(nv)?h.replace(nv,nv+repCardR2()):repCardR2()+h}
+ if(rsub==='faccoes'){const R=R2();const N=R.hist.slice(0,6);h=h.replace('<div class="card"><h3>🏴 FACÇÕES</h3>',`<div class="card log"><h3>🗞️ POLÍTICA DAS FACÇÕES</h3>${N.length?N.map(x=>`<div><span class="m">${MESES[x.m%12]}/${anoDeF2(x.m)} · </span>${esc(x.t)}</div>`).join(''):'<small>Tudo calmo entre as organizações.</small>'}</div><div class="card"><h3>🏴 FACÇÕES</h3>`)}}catch(e){console.error(e)}return h}}
+/** O bairro como lugar vivo: ambiente, atributos, comércio, moradores e memória. */
+function vidaBairroHtml(i){const R=R2(),b=R.cidade.bairros[i];if(!b)return'';const per=periodoR2(),amb=ambienteR2(R.cidade,i,s.month,per),mor=moradoresDeR2(R.cidade,i),lojas=b.lojas.filter(l=>l.aberta),col=b.coletivos.map(x=>BMR2.coletivos.find(y=>y.id===x.id)).filter(Boolean);
+ const nv=v=>v>=70?'#3ddc84':v>=45?'#ffc93c':'#ff4d5e';
+ return`<h3 class="sh3">🏘️ VIDA DO BAIRRO</h3><div class="opin">${amb.map(t=>`<span>${esc(t)}</span>`).join('')}<span>👥 ~${b.pop} mil moradores · ${esc(b.cultura)}</span></div>
+ <div class="rbars">${barR2('🏗️ Infra',b.a.infra,nv(b.a.infra))}${barR2('🛍️ Comércio',b.a.comercio,nv(b.a.comercio))}${barR2('🏥 Serviços',b.a.servicos,nv(b.a.servicos))}${barR2('🌙 Noite',b.a.noite,'#b67cff')}${barR2('🚰 Esgoto',b.a.sanit,nv(b.a.sanit))}${barR2('🤝 Confiança',b.a.confianca,nv(b.a.confianca))}${barR2('⚡ Tensão',b.a.tensao,b.a.tensao>60?'#ff4d5e':'#ffc93c')}${barR2('💲 Custo',b.a.custo,'#ff9f43')}</div>
+ ${col.length?`<div class="colrow">${col.map(c=>`<span title="${esc(c.d)}">${c.e} ${esc(c.n)}</span>`).join('')}</div>`:''}
+ <h3 class="sh3">🛍️ COMÉRCIO</h3><div class="opin">${lojas.map(l=>{const d=R.cidade.moradores[l.dono];return`<span>🏪 ${esc(l.n)} · desde ${anoDeF2(l.desde)}${d?` · ${esc(d.n)}`:''}</span>`}).join('')||'<span>Quase tudo fechado.</span>'}</div>
+ <h3 class="sh3">👥 GENTE CONHECIDA</h3>${mor.map(m=>`<div class="prow" onclick="openSheet(()=>moradorSheet('${m.id}'))">${face(mkFace('mor'+m.id,{g:/^(Dona|Tânia|Patrícia|Kátia)/.test(m.n)?'f':'m',old:m.idade>58}),34)}<div class="nb"><b>${esc(m.n)}</b><small>${esc(nomeArqR2(m.arq))} · ${m.idade} anos · ${m.opiniao>=65?'😊 gosta de ti':m.opiniao>=40?'😐 neutro':'😒 desconfia de ti'}</small></div></div>`).join('')}
+ ${b.mem.length?`<h3 class="sh3">🧠 O BAIRRO LEMBRA</h3><div class="card log" style="margin:0">${b.mem.slice(0,7).map(x=>`<div><span class="m">${MESES[x.m%12]}/${anoDeF2(x.m)} · </span>${esc(x.t)}</div>`).join('')}</div>`:''}`}
+function moradorSheet(id){const R=R2(),m=R.cidade.moradores[id];if(!m)return'<div class="empty">Essa pessoa não mora mais aqui.</div>';const A=BMR2.arquetipos.find(a=>a.id===m.arq)||{};const c=m.conhece||0;
+ return`<div class="sh-hero" style="--hc:#2f4a3a">${face(mkFace('mor'+m.id,{g:/^(Dona|Tânia|Patrícia|Kátia)/.test(m.n)?'f':'m',old:m.idade>58}),64)}<div><b>${esc(m.n)}</b><small>${A.e||''} ${esc(A.n||'Morador')} · ${m.idade} anos · ${esc(PLACES[m.b]?PLACES[m.b].n:'')}</small></div></div>
+ <div class="speech">“${esc(falaMoradorR2(m))}”</div>
+ <div class="opin"><b>💭 O que tu sabe</b><span>${m.opiniao>=65?'😊 Gosta de ti.':m.opiniao>=40?'😐 Te trata normal.':'😒 Desconfia de ti.'}</span>${c>=1?`<span>🧩 Jeito ${esc(m.jeito)}.</span>`:'<span>🤔 Tu ainda não conhece direito.</span>'}${c>=2&&A.lugar?`<span>📍 Passa o dia em ${esc(A.lugar)}.</span>`:''}</div>
+ ${(m.mem||[]).length?`<div class="mems">${m.mem.slice(0,4).map(x=>`<span>🧠 ${esc(x.t)}</span>`).join('')}</div>`:''}
+ <div class="btns">${B('💬 Puxar conversa',`moradorPapo('${id}')`,once('mp_'+id),'')}</div>`}
+function moradorPapo(id){const m=R2().cidade.moradores[id];if(!m||once('mp_'+id))return;mark('mp_'+id);m.conhece=Math.min(5,(m.conhece||0)+.5);m.opiniao=clamp(m.opiniao+(m.jeito==='rabugento'?1:3));mexerRepR2(R2().reps,'comunidade',.5);toast(`💬 ${m.n.split(' ').slice(-1)[0]}: ${falaMoradorR2(m)}`);save();openSheet(()=>moradorSheet(id))}
+{const _bs=bairroSheet;bairroSheet=function(i){const h=_bs.apply(this,arguments);try{return h+vidaBairroHtml(i)}catch(e){console.error(e);return h}}}
+if(typeof window!=='undefined')Object.assign(window,{faccaoSheet,apoiarR2,moradorSheet,moradorPapo,fnAct,gangAct,bairroSheet});
+// gancho de teste (Playwright): simulação longa e cenários
+if(typeof window!=='undefined')Object.assign(window,{__rua2:{R2,syncGangs,rua2Mes,eventoMundo,ctxR2,passYear:()=>passYear(),travel:i=>travel(i),joinGang:g=>joinGang(g),becomePatrao:g=>becomePatrao(g),GANGS}});
 
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
 WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});

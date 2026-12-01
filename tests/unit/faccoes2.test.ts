@@ -72,3 +72,14 @@ describe('Facções 2.0', () => {
     });
   }
 });
+
+describe('Nomes dos chefes', () => {
+  it('dois chefes vivos nunca têm o mesmo vulgo, nem em 40 anos', () => {
+    const rnd = semente(77); const m = criarMundo(GANGS, 0, rnd); const terr: Record<string, number> = { CM: 4, BDM: 4, TDM: 3, FL: 3, CA: 3, LB: 3 };
+    for (let mes = 1; mes <= 480; mes++) {
+      mesMundo(m, { mes, territorios: terr, guerras: [], operacoes: 1 }, rnd);
+      const vivos = Object.values(m.faccoes).filter(f => f.viva).flatMap(f => f.crise ? f.crise.candidatos.map(c => c.vulgo) : [f.lider.vulgo]);
+      expect(new Set(vivos).size, `mês ${mes}: ${vivos.join(', ')}`).toBe(vivos.length);
+    }
+  });
+});

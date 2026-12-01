@@ -34,7 +34,10 @@ function novoMorador(c: Cidade, b: number, rnd: Rnd, arq?: string): Morador {
 }
 function novaLoja(c: Cidade, b: number, mes: number, rnd: Rnd): Loja {
   const [arq, tipo] = pick(D.lojas.tipos, rnd) as [string, string]; const dono = novoMorador(c, b, rnd, arq);
-  const nome = pick(D.lojas.nomes, rnd).replace('{n}', dono.n.replace(/^(Seu|Dona) /, ''));
+  // "do Seu Biu" / "da Dona Ceça": o modelo segue o tratamento do dono (sem "Seu" pra mulher)
+  const trat = /^Dona /.test(dono.n) ? 'da Dona' : /^Seu /.test(dono.n) ? 'do Seu' : null;
+  let mod = pick(D.lojas.nomes, rnd); if (/(do Seu|da Dona) \{n\}/.test(mod)) mod = trat ? `${trat} {n}` : '{n}';
+  const nome = mod.replace('{n}', dono.n.replace(/^(Seu|Dona) /, ''));
   const loja: Loja = { id: `J${c.seq++}`, n: `${tipo} ${nome}`, tipo: arq, dono: dono.id, aberta: true, desde: mes };
   c.bairros[b].moradores.push(dono.id); return loja;
 }
@@ -50,6 +53,15 @@ export function criarCidade(mes: number, rnd: Rnd = Math.random): Cidade {
     for (let k = 0; k < D.moradores_por_bairro; k++) c.bairros[i].moradores.push(novoMorador(c, i, rnd).id);
   });
   return c;
+}
+/** Save antigo com menos bairros que os dados: cria os que faltam. */
+export function completarCidade(c: Cidade, mes: number, rnd: Rnd = Math.random): void {
+  const nova = criarCidade(mes, rnd);
+  for (let i = c.bairros.length; i < nova.bairros.length; i++) {
+    const b = nova.bairros[i]; const novoId: Record<string, string> = {};
+    for (const id of new Set([...b.moradores, ...b.lojas.map(l => l.dono)])) { const m = nova.moradores[id]; if (!m) continue; m.id = `M${c.seq++}`; novoId[id] = m.id; c.moradores[m.id] = m; }
+    b.moradores = b.moradores.map(x => novoId[x] || x); b.lojas.forEach(l => { l.dono = novoId[l.dono] || l.dono; l.id = `J${c.seq++}`; }); c.bairros.push(b);
+  }
 }
 /** Guarda uma lembrança no bairro. */
 export function lembrar(b: Bairro, mes: number, t: string): void { b.mem.unshift({ m: mes, t }); if (b.mem.length > 20) b.mem.length = 20; }

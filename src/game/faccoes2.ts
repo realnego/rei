@@ -39,8 +39,17 @@ export function pessoa(rnd: Rnd, g?: 'm' | 'f'): { n: string; vulgo: string; g: 
   const gg = g || (rnd() < 0.8 ? 'm' : 'f'); const N = D.nomes;
   return { n: `${pick(gg === 'm' ? N.homens : N.mulheres, rnd)} ${pick(N.sobrenomes, rnd)}`, vulgo: pick(N.vulgos, rnd), g: gg };
 }
-function novoLider(m: Mundo, mes: number, rnd: Rnd, perfil?: string, idade?: number): Lider {
-  const p = pessoa(rnd); return { id: `L${m.seq++}`, ...p, idade: idade ?? 28 + Math.floor(rnd() * 22), saude: 60 + Math.floor(rnd() * 40), perfil: perfil || pick(Object.keys(PERFIS), rnd), desde: mes, status: 'ativo' };
+/** Vulgos de quem tá vivo e conhecido no mundo (chefes, candidatos e ex-chefes que não morreram). */
+function vulgosEmUso(m: Mundo, mes: number): Set<string> {
+  const u = new Set<string>();
+  for (const f of Object.values(m.faccoes)) { if (f.viva) u.add(f.lider.vulgo); for (const c of f.crise?.candidatos || []) u.add(c.vulgo); for (const x of f.ex) if (x.status === 'preso' || (x.status !== 'morto' && mes - (x.ate ?? mes) < 60)) u.add(x.vulgo); }
+  return u;
+}
+function novoLider(m: Mundo, mes: number, rnd: Rnd, perfil?: string, idade?: number, evitar: string[] = []): Lider {
+  const usados = vulgosEmUso(m, mes); for (const v of evitar) usados.add(v); let p = pessoa(rnd);
+  for (let k = 0; k < 40 && usados.has(p.vulgo); k++) p = pessoa(rnd);
+  if (usados.has(p.vulgo)) p = { ...p, vulgo: `${p.vulgo} ${p.n.split(' ').slice(-1)[0]}` };
+  return { id: `L${m.seq++}`, ...p, idade: idade ?? 28 + Math.floor(rnd() * 22), saude: 60 + Math.floor(rnd() * 40), perfil: perfil || pick(Object.keys(PERFIS), rnd), desde: mes, status: 'ativo' };
 }
 
 /** Monta o mundo a partir das facções do jogo (save novo ou antigo). */
@@ -86,7 +95,7 @@ export function vontadeGuerra(m: Mundo, g: string): number { const f = m.faccoes
 /** Pode atacar? Aliança, amizade e trégua seguram a guerra. */
 export function podeAtacar(m: Mundo, a: string, b: string, mes: number): boolean { const e = estado(m, a, b, mes).id; return !['alianca', 'amizade', 'tregua'].includes(e); }
 
-function lembrar(f: Faccao, mes: number, t: string) { f.tl.push({ ano: anoDe(mes), m: mes, t }); if (f.tl.length > 60) f.tl.splice(0, f.tl.length - 60); }
+export function lembrar(f: Faccao, mes: number, t: string) { f.tl.push({ ano: anoDe(mes), m: mes, t }); if (f.tl.length > 60) f.tl.splice(0, f.tl.length - 60); }
 function fase(f: Faccao, presencaAntes: number): string {
   if (!f.viva) return 'dissolvida'; if (f.uniao < 20) return 'fragmentada'; if (f.estab < 30 || f.crise) return 'crise';
   if (f.presenca > presencaAntes && f.estab > 55) return 'ascensao'; if (f.presenca < presencaAntes && f.influencia < 45) return 'declinio';
@@ -94,7 +103,7 @@ function fase(f: Faccao, presencaAntes: number): string {
 }
 
 /** O que o jogo informa sobre o mês. */
-export interface MesCtx { mes: number; territorios: Record<string, number>; guerras: { a: string; b: string; venceu?: string }[]; operacoes: number; jogadorFaccao?: string | null }
+export interface MesCtx { mes: number; territorios: Record<string, number>; guerras: { a: string; b: string; venceu?: string }[]; operacoes: number; jogadorFaccao?: string | null; /** facção que o jogador comanda: o destino do chefe é ele quem decide */ liderJogador?: string | null }
 
 /** Vira o mês do mundo das facções. Devolve as notícias. */
 export function mesMundo(m: Mundo, c: MesCtx, rnd: Rnd = Math.random): Noticia[] {
@@ -108,7 +117,7 @@ export function mesMundo(m: Mundo, c: MesCtx, rnd: Rnd = Math.random): Noticia[]
     const pMorte = L.morte_base + Math.max(0, ld.idade - 50) * L.morte_idade + (emGuerra ? L.morte_guerra : 0) + (ld.saude < 25 ? 0.01 : 0);
     const pPrisao = L.prisao + f.notoriedade * L.prisao_notoriedade + c.operacoes * 0.002;
     let cai: Lider['status'] | null = null, motivo = '';
-    if (!f.crise && ld.status !== 'provisorio') {
+    if (!f.crise && ld.status !== 'provisorio' && f.id !== c.liderJogador) {
       const r = rnd();
       if (r < pMorte) { cai = 'morto'; motivo = ld.idade > 65 ? 'morreu de causas naturais' : 'morreu'; }
       else if (r < pMorte + pPrisao) { cai = 'preso'; motivo = 'foi preso numa operação'; ld.presoAte = c.mes + 60 + Math.floor(rnd() * 120); }
@@ -122,8 +131,9 @@ export function mesMundo(m: Mundo, c: MesCtx, rnd: Rnd = Math.random): Noticia[]
     // indicadores andam com o chefe, a guerra e o território
     f.estab = cl(f.estab + ((f.base.estab - f.estab) * 0.05) + ((P.carisma as number) - 0.5) * 2 - (emGuerra ? 2 : 0) + (f.presenca > antes ? 1 : f.presenca < antes ? -3 : 0) - (f.crise ? 4 : 0));
     f.uniao = cl(f.uniao + ((f.base.uniao - f.uniao) * 0.04) + ((P.carisma as number) - 0.5) * 2 + ((P.tradicao as number) - 0.5) - (f.crise ? 3 : 0) - (f.presenca < antes ? 2 : 0));
-    f.influencia = cl(f.influencia * 0.97 + f.presenca * 2.2 + f.estab * 0.08);
-    f.notoriedade = cl(f.notoriedade * 0.96 + (emGuerra ? 6 : 0) + f.presenca * 0.8);
+    // influência e notoriedade buscam um alvo (território e estabilidade), sem encostar no teto à toa
+    f.influencia = cl(f.influencia + (Math.min(100, 12 + f.presenca * 9 + f.estab * 0.25) - f.influencia) * 0.06);
+    f.notoriedade = cl(f.notoriedade + (Math.min(100, 8 + f.presenca * 7 + (emGuerra ? 25 : 0)) - f.notoriedade) * 0.08);
     f.comunidade = cl(f.comunidade + ((f.base.comunidade - f.comunidade) * 0.05) - (emGuerra ? 3 : 0) + ((P.ganancia as number) < 0.5 ? 0.5 : -0.5));
     const fs = fase(f, antes); if (fs !== f.fase) { if (['crise', 'fragmentada', 'declinio', 'ascensao'].includes(fs)) { lembrar(f, c.mes, `Entra em ${(D.fases.find(x => x.id === fs) || { n: fs }).n.toLowerCase()}.`); out.push({ tipo: 'fase', g: f.id, t: `${f.n}: ${(D.fases.find(x => x.id === fs) || { n: fs }).n.toLowerCase()}.` }); } f.fase = fs; }
     // sem território por muito tempo, ou nanica e fraca: acaba ou é engolida por outra
@@ -157,8 +167,15 @@ export function mesMundo(m: Mundo, c: MesCtx, rnd: Rnd = Math.random): Noticia[]
   return out;
 }
 
+/** Tira o chefe (o jogador que largou o comando, por exemplo) e abre a crise de sucessão. */
+export function derrubarLider(m: Mundo, f: Faccao, mes: number, status: Lider['status'], motivo: string, rnd: Rnd = Math.random): Noticia[] {
+  const ld = f.lider; ld.status = status; ld.ate = mes; f.ex.unshift(ld); f.ex.length = Math.min(f.ex.length, 8); lembrar(f, mes, `${ld.vulgo} ${motivo}.`);
+  iniciarCrise(m, f, mes, rnd);
+  return [{ tipo: `lider_${status}`, g: f.id, t: `${ld.vulgo}, chefe ${artigo(f)}, ${motivo}.` }, { tipo: 'crise', g: f.id, t: `Crise de sucessão ${artigo(f).replace(/^do /, 'no ').replace(/^da /, 'na ')}: ninguém sabe quem manda agora.` }];
+}
 function iniciarCrise(m: Mundo, f: Faccao, mes: number, rnd: Rnd) {
-  const cands = [novoLider(m, mes, rnd, undefined, 30 + Math.floor(rnd() * 20)), novoLider(m, mes, rnd, undefined, 25 + Math.floor(rnd() * 25))];
+  const c1 = novoLider(m, mes, rnd, undefined, 30 + Math.floor(rnd() * 20)); const c2 = novoLider(m, mes, rnd, undefined, 25 + Math.floor(rnd() * 25), [c1.vulgo]);
+  const cands = [c1, c2];
   f.crise = { ate: mes + 2 + Math.floor(rnd() * 3), candidatos: cands, tipo: 'sucessao' };
   f.lider = { ...cands[0], status: 'provisorio', vulgo: cands[0].vulgo, desde: mes };
   f.estab = cl(f.estab - 15); f.uniao = cl(f.uniao - 8);

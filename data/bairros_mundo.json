@@ -20,7 +20,13 @@
     { "n": "Peixinhos", "pop": 30, "custo": 30, "infra": 30, "comercio": 40, "servicos": 30, "noite": 40, "cultura": "Nação Zumbi, maracatu e resistência", "sanit": 30, "confianca": 60, "tensao": 65 },
     { "n": "Paulista", "pop": 330, "custo": 45, "infra": 50, "comercio": 55, "servicos": 50, "noite": 50, "cultura": "praia, fábrica antiga e gente que vem e vai", "sanit": 50, "confianca": 50, "tensao": 45 },
     { "n": "Abreu e Lima", "pop": 100, "custo": 35, "infra": 40, "comercio": 45, "servicos": 40, "noite": 35, "cultura": "cidade pequena, todo mundo se conhece", "sanit": 40, "confianca": 65, "tensao": 40 },
-    { "n": "Igarassu", "pop": 120, "custo": 35, "infra": 40, "comercio": 45, "servicos": 40, "noite": 35, "cultura": "igreja histórica e sítio", "sanit": 40, "confianca": 65, "tensao": 35 }
+    { "n": "Igarassu", "pop": 120, "custo": 35, "infra": 40, "comercio": 45, "servicos": 40, "noite": 35, "cultura": "igreja histórica e sítio", "sanit": 40, "confianca": 65, "tensao": 35 },
+    { "n": "Coque", "pop": 12, "custo": 30, "infra": 30, "comercio": 40, "servicos": 30, "noite": 35, "cultura": "comunidade colada no centro, resistência e maracatu", "sanit": 30, "confianca": 60, "tensao": 70 },
+    { "n": "Cordeiro", "pop": 41, "custo": 50, "infra": 55, "comercio": 60, "servicos": 55, "noite": 45, "cultura": "bairro de classe média, praça e padaria antiga", "sanit": 55, "confianca": 50, "tensao": 45 },
+    { "n": "Imbiribeira", "pop": 48, "custo": 55, "infra": 55, "comercio": 65, "servicos": 55, "noite": 45, "cultura": "galpão, avenida movimentada e conjunto habitacional", "sanit": 50, "confianca": 45, "tensao": 50 },
+    { "n": "Candeias", "pop": 60, "custo": 65, "infra": 65, "comercio": 65, "servicos": 60, "noite": 70, "cultura": "praia de Jaboatão, barraca de coco e forró de fim de semana", "sanit": 60, "confianca": 45, "tensao": 40 },
+    { "n": "São Lourenço", "pop": 110, "custo": 35, "infra": 40, "comercio": 45, "servicos": 40, "noite": 35, "cultura": "cidade da mata, cana e festa de padroeiro", "sanit": 40, "confianca": 55, "tensao": 50 },
+    { "n": "Beberibe", "pop": 9, "custo": 35, "infra": 35, "comercio": 40, "servicos": 35, "noite": 40, "cultura": "beira de rio, divisa com Olinda e feira", "sanit": 35, "confianca": 55, "tensao": 60 }
   ],
   "calendario": [
     { "mes": 0, "n": "Janeiro", "e": "🎆", "clima": "sol forte", "festa": "pré-carnaval e réveillon de ressaca", "humor": 3, "comercio": 5, "d": "Prévias de carnaval todo fim de semana, bloco de rua ensaiando." },
