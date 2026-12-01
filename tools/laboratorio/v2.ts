@@ -52,6 +52,8 @@ function painel(): void {
     const sel = st.itens[slot] ?? '', cor = st.cores[sel] ?? '#7a2e3b';
     return `<div class="slot"><label>${slot} <small>(${ok.length})</small><select data-slot="${slot}"><option value="">—</option>${ok.map(id => `<option value="${id}" ${sel === id ? 'selected' : ''}>${id}${M.itens[id].estado && M.itens[id].estado !== 'ok' ? ' · ' + M.itens[id].estado : ''}</option>`).join('')}</select></label>${sel && M.itens[sel]?.partes.some(p => p.tinta?.some(t => t.canal === 'roupa')) ? `<input type="color" data-cor="${sel}" value="${cor}" title="cor da peça">` : '<span></span>'}<span></span></div>`;
   }).join('') + `<small>Slots sem peça pra esse corpo ficam escondidos: ${Object.keys(M.slots).filter(sl => !Object.keys(M.itens).some(id => M.itens[id].slot === sl && compativel(M, id, st.corpo, st.idade))).join(', ')}.</small>`;
+  const mc = Object.keys(M.corpos[st.corpo]?.mascaras ?? {}), marc = new Set([...document.querySelectorAll<HTMLInputElement>('#oclusao input:checked')].map(i => i.value));
+  $('oclusao').innerHTML = mc.length ? `<b>Testar oclusão (o que some do corpo):</b> ${mc.map(m => `<label class="lh"><input type="checkbox" value="${m}" ${marc.has(m) ? 'checked' : ''}> ${m}</label>`).join('')}` : 'Este corpo ainda não tem máscaras de oclusão.';
   const cams = [...new Set(M.ordem)]; $('soCam').innerHTML = `<option value="">todas</option>` + cams.map(c => `<option>${c}</option>`).join('');
   $('iSlot').innerHTML = Object.keys(M.slots).map(s => `<option>${s}</option>`).join(''); trocaSlot();
   $('iFeito').innerHTML = Object.keys(M.corpos).map(id => `<option>${id}</option>`).join('');
@@ -69,7 +71,8 @@ function desenhar(): void {
   const v = visual(), cv = $<HTMLCanvasElement>('cv'), x = cv.getContext('2d')!, z = +($('zoom') as HTMLSelectElement).value;
   const W = M.tela_mestre.largura / G, H = M.tela_mestre.altura / G; cv.width = W * z; cv.height = H * z; x.imageSmoothingEnabled = false;
   if (!v) { avisar('Importa um corpo-base pra começar (painel da direita).'); return; }
-  const so = ($('soCam') as HTMLSelectElement).value, F = motor.compor(v, { semMascaras: !($('vMasc') as HTMLInputElement).checked, soCamadas: so ? ['corpo', so] : undefined });
+  const esconder = [...document.querySelectorAll<HTMLInputElement>('#oclusao input:checked')].map(i => i.value);
+  const so = ($('soCam') as HTMLSelectElement).value, F = motor.compor(v, { semMascaras: !($('vMasc') as HTMLInputElement).checked, soCamadas: so ? ['corpo', so] : undefined, esconder });
   if (!F) { avisar('carregando imagens…'); return; }
   x.drawImage(F, 0, 0, W * z, H * z);
   if (($('vCebola') as HTMLInputElement).checked) { const C = motor.compor({ ...v, itens: {} }, { soCamadas: ['corpo'] }); if (C) { x.globalAlpha = 0.45; x.drawImage(C, 0, 0, W * z, H * z); x.globalAlpha = 1; } }
@@ -191,6 +194,6 @@ $('cv').addEventListener('click', e => {
   const x = Math.round(((e.clientX - r.left) * (cv.width / r.width)) / z * G), y = Math.round(((e.clientY - r.top) * (cv.height / r.height)) / z * G), n = ($('aNome') as HTMLSelectElement).value;
   c.ancoras[n] = { x, y }; if (n === 'topo_cabeca' || n === 'queixo') c.retrato = retratoDe(c.ancoras); sincCorpo(); avisar(`${n} = (${x}, ${y}) no mestre`); desenhar();
 });
-['vAnc', 'vRec', 'vRet', 'vGrade', 'vMasc', 'vCebola', 'soCam', 'zoom'].forEach(id => $(id).addEventListener('change', desenhar));
+['vAnc', 'vRec', 'vRet', 'vGrade', 'vMasc', 'vCebola', 'soCam', 'zoom', 'oclusao'].forEach(id => $(id).addEventListener('change', desenhar));
 painel(); void motor.precarregar().then(desenhar); desenhar(); comparar();
 (window as unknown as { lab2: unknown }).lab2 = { M, motor, st: () => st };

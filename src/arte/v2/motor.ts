@@ -17,7 +17,7 @@ export interface MotorV2 {
   /** Retrato quadrado (lado px) com o fundo do jogo, ou null se ainda carregando. */
   retratoURL(v: Visual, fundo: Fundo, chaveFundo: string, lado?: number): string | null;
   /** A composição inteira (tela do jogo), pro laboratório. */
-  compor(v: Visual, extra?: { semMascaras?: boolean; soCamadas?: string[] }): HTMLCanvasElement | null;
+  compor(v: Visual, extra?: { semMascaras?: boolean; soCamadas?: string[]; esconder?: string[] }): HTMLCanvasElement | null;
   plano(v: Visual): Plano;
   /** Pede todas as imagens do manifesto de uma vez (pra não piscar o motor antigo). */
   precarregar(): Promise<void>;
@@ -61,7 +61,7 @@ export function criarMotorV2(M: Manifesto, urlDe: (arquivo: string) => string | 
   }
   const nova = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d')!; x.imageSmoothingEnabled = false; return { c, x }; };
 
-  function compor(v: Visual, extra: { semMascaras?: boolean; soCamadas?: string[] } = {}): HTMLCanvasElement | null {
+  function compor(v: Visual, extra: { semMascaras?: boolean; soCamadas?: string[]; esconder?: string[] } = {}): HTMLCanvasElement | null {
     const P = planejar(M, v); if (!P.ops.length) return null;
     const camadas = new Map<string, ReturnType<typeof nova>>(); let espera = false;
     for (const o of P.ops) {
@@ -74,7 +74,9 @@ export function criarMotorV2(M: Manifesto, urlDe: (arquivo: string) => string | 
     }
     if (!extra.semMascaras) {
       const corpo = M.corpos[v.corpo], L = camadas.get('corpo');
-      for (const m of P.esconde) { const mi = img(corpo.mascaras![m]); if (mi === undefined) { espera = true; continue; } if (mi && L) { L.x.globalCompositeOperation = 'destination-out'; L.x.drawImage(mi, 0, 0); L.x.globalCompositeOperation = 'source-over'; } }
+      // o laboratório pode pedir máscaras do corpo direto (testar oclusão sem roupa)
+      const esc = [...new Set([...P.esconde, ...(extra.esconder ?? [])])].filter(m => corpo.mascaras?.[m]);
+      for (const m of esc) { const mi = img(corpo.mascaras![m]); if (mi === undefined) { espera = true; continue; } if (mi && L) { L.x.globalCompositeOperation = 'destination-out'; L.x.drawImage(mi, 0, 0); L.x.globalCompositeOperation = 'source-over'; } }
       for (const r of P.recortes) { const mi = img(r.mascara); if (mi === undefined) { espera = true; continue; } const L2 = camadas.get(r.camada); if (mi && L2) { L2.x.globalCompositeOperation = 'destination-out'; L2.x.drawImage(mi, Math.round(r.x / G), Math.round(r.y / G), Math.round(mi.naturalWidth * r.escala), Math.round(mi.naturalHeight * r.escala)); L2.x.globalCompositeOperation = 'source-over'; } }
     }
     if (espera) return null;

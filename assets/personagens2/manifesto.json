@@ -503,7 +503,16 @@
     "y": 128,
     "lado": 264
    },
-   "mascaras": {},
+   "mascaras": {
+    "bracos_longo": "corpos/masc_padrao_adulto/masc_padrao_adulto_bracos_longo.png",
+    "bracos_curto": "corpos/masc_padrao_adulto/masc_padrao_adulto_bracos_curto.png",
+    "tronco": "corpos/masc_padrao_adulto/masc_padrao_adulto_tronco.png",
+    "pernas_longo": "corpos/masc_padrao_adulto/masc_padrao_adulto_pernas_longo.png",
+    "pernas_curto": "corpos/masc_padrao_adulto/masc_padrao_adulto_pernas_curto.png",
+    "pes": "corpos/masc_padrao_adulto/masc_padrao_adulto_pes.png",
+    "orelhas": "corpos/masc_padrao_adulto/masc_padrao_adulto_orelhas.png",
+    "pescoco": "corpos/masc_padrao_adulto/masc_padrao_adulto_pescoco.png"
+   },
    "estado": "teste"
   },
   "fem_padrao_adulto": {
@@ -634,7 +643,16 @@
     "y": 128,
     "lado": 264
    },
-   "mascaras": {},
+   "mascaras": {
+    "bracos_longo": "corpos/fem_padrao_adulto/fem_padrao_adulto_bracos_longo.png",
+    "bracos_curto": "corpos/fem_padrao_adulto/fem_padrao_adulto_bracos_curto.png",
+    "tronco": "corpos/fem_padrao_adulto/fem_padrao_adulto_tronco.png",
+    "pernas_longo": "corpos/fem_padrao_adulto/fem_padrao_adulto_pernas_longo.png",
+    "pernas_curto": "corpos/fem_padrao_adulto/fem_padrao_adulto_pernas_curto.png",
+    "pes": "corpos/fem_padrao_adulto/fem_padrao_adulto_pes.png",
+    "orelhas": "corpos/fem_padrao_adulto/fem_padrao_adulto_orelhas.png",
+    "pescoco": "corpos/fem_padrao_adulto/fem_padrao_adulto_pescoco.png"
+   },
    "estado": "teste"
   }
  },
