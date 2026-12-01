@@ -48,6 +48,8 @@ export function criarSom(ctx: () => AudioContext | null) {
   let estilo: Estilo | null = null, timer: ReturnType<typeof setInterval> | null = null, prox = 0, passo = 0, comp = 0, seed = 1;
   let amb: { id: string; nos: AudioNode[]; t?: ReturnType<typeof setInterval> } | null = null, ruido: AudioBuffer | null = null;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  // o som tem a própria sorte: não pode gastar o Math.random do jogo (senão a mesma semente deixa de repetir a partida)
+  let sa = 99991; const acaso = () => { sa = (sa * 48271) % 2147483647; return (sa - 1) / 2147483646; };
   function prep(): boolean {
     if (A && mestre) return true; A = ctx(); if (!A) return false;
     mestre = A.createGain(); mestre.connect(A.destination);
@@ -61,9 +63,9 @@ export function criarSom(ctx: () => AudioContext | null) {
   }
   function chiado(c: Canal, t: number, dur: number, v: number, corte: number, tipo: BiquadFilterType = 'highpass') {
     const o = saida(c); if (!o || !A) return; const b = buf(), src = A.createBufferSource(), fl = A.createBiquadFilter(), g = A.createGain(); src.buffer = b; fl.type = tipo; fl.frequency.value = corte;
-    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur); src.connect(fl); fl.connect(g); g.connect(o); src.start(t, Math.random() * 1.5); src.stop(t + dur + 0.02);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur); src.connect(fl); fl.connect(g); g.connect(o); src.start(t, acaso() * 1.5); src.stop(t + dur + 0.02);
   }
-  function buf(): AudioBuffer { if (ruido) return ruido; const n = A!.sampleRate * 2; ruido = A!.createBuffer(1, n, A!.sampleRate); const d = ruido.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return ruido; }
+  function buf(): AudioBuffer { if (ruido) return ruido; const n = A!.sampleRate * 2; ruido = A!.createBuffer(1, n, A!.sampleRate); const d = ruido.getChannelData(0); for (let i = 0; i < n; i++) d[i] = acaso() * 2 - 1; return ruido; }
   // ---------- trilha ----------
   function tocarNota(N: Nota, t: number, E: typeof D.estilos[Estilo]) {
     if (N.inst === 'bumbo') tom('musica', 120, t, 0.28, 'sine', 0.55 * N.vol, 42);
@@ -89,10 +91,10 @@ export function criarSom(ctx: () => AudioContext | null) {
     src.buffer = buf(); src.loop = true; fl.type = 'lowpass'; fl.frequency.value = C.corte; g.gain.value = C.ruido; src.connect(fl); fl.connect(g); g.connect(canais.ambiente!); src.start();
     const nos: AudioNode[] = [src, fl, g]; let t: ReturnType<typeof setInterval> | undefined;
     if (C.onda) { const l = A.createOscillator(), lg = A.createGain(); l.frequency.value = 0.12; lg.gain.value = C.onda; l.connect(lg); lg.connect(g.gain); l.start(); nos.push(l, lg); }
-    if (C.grilo || C.buzina || C.eco) t = setInterval(() => { if (!A) return; const t0 = A.currentTime + Math.random() * 0.5;
-      if (C.grilo && Math.random() < 0.7) for (let k = 0; k < 3; k++) tom('ambiente', 4200 + Math.random() * 300, t0 + k * 0.07, 0.04, 'sine', 0.03 * C.grilo);
-      if (C.buzina && Math.random() < C.buzina * 4) tom('ambiente', 380 + Math.random() * 60, t0, 0.25, 'square', 0.02);
-      if (C.eco && Math.random() < 0.25) chiado('ambiente', t0, 0.5, C.eco, 300, 'bandpass'); }, 1400);
+    if (C.grilo || C.buzina || C.eco) t = setInterval(() => { if (!A) return; const t0 = A.currentTime + acaso() * 0.5;
+      if (C.grilo && acaso() < 0.7) for (let k = 0; k < 3; k++) tom('ambiente', 4200 + acaso() * 300, t0 + k * 0.07, 0.04, 'sine', 0.03 * C.grilo);
+      if (C.buzina && acaso() < C.buzina * 4) tom('ambiente', 380 + acaso() * 60, t0, 0.25, 'square', 0.02);
+      if (C.eco && acaso() < 0.25) chiado('ambiente', t0, 0.5, C.eco, 300, 'bandpass'); }, 1400);
     amb = { id, nos, t };
   }
   // ---------- efeitos da interface ----------

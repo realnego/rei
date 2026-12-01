@@ -118,3 +118,13 @@ describe('emblemas fictícios das organizações', () => {
     expect(v.size).toBeGreaterThan(3);
   });
 });
+
+import MANIFESTO from '../../data/arte_manifesto.json';
+describe('manifesto de arte', () => {
+  it('lista todos os cenários do catálogo, cada um com o id da arte pendente', () => {
+    const ids = (MANIFESTO.cenarios as { id: string; pendente: string }[]).map(c => c.id);
+    expect(new Set(ids)).toEqual(new Set(Object.keys(CENAS.cenas)));
+    for (const c of MANIFESTO.cenarios as { id: string; pendente: string }[]) expect(c.pendente).toBe('arte_cenario_' + c.id);
+  });
+  it('as 11 expressões do manifesto são as do desenhista', () => { expect(MANIFESTO.expressoes.ids).toEqual([...EXPRESSOES]); });
+});

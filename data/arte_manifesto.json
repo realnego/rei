@@ -1,0 +1,610 @@
+{
+ "LEIA": "Manifesto da arte e do som do jogo (Visual 2.0). 'estado': procedural = gerado por código (placeholder de qualidade, funciona offline); existente = arte que já está no jogo; pendente = precisa ser desenhado à mão. Os pendentes estão detalhados em docs/arte/recursos-pendentes.md, com tamanho, estilo, formato e uso. Pastas sugeridas pra quando a arte chegar: assets/<categoria>/<id>.png.",
+ "pastas": {
+  "personagens": "assets/personagens/",
+  "roupas": "assets/roupas/",
+  "rostos": "assets/rostos/",
+  "expressoes": "assets/expressoes/",
+  "cenarios": "assets/cenarios/",
+  "clima": "assets/clima/",
+  "icones": "assets/icones/",
+  "veiculos": "assets/veiculos/",
+  "moveis": "assets/moveis/",
+  "interface": "assets/interface/",
+  "efeitos": "assets/efeitos/",
+  "audio": "assets/audio/",
+  "musica": "assets/musica/"
+ },
+ "personagens": {
+  "estado": "existente",
+  "fonte": "src/arte/desenho/pessoa.ts (96×224 em camadas, âncoras e máscaras)",
+  "notas": "corpo, cabelo, barba, roupa em camadas; identidade pela semente; arte à mão opcional via 'art' (src/arte/desenho/jogo.ts)"
+ },
+ "expressoes": {
+  "estado": "procedural",
+  "ids": [
+   "neutro",
+   "feliz",
+   "sorridente",
+   "triste",
+   "irritado",
+   "surpreso",
+   "preocupado",
+   "cansado",
+   "envergonhado",
+   "desconfiado",
+   "emocionado"
+  ],
+  "fonte": "src/arte/desenho/pessoa.ts → detalhar()"
+ },
+ "envelhecimento": {
+  "estado": "procedural",
+  "fonte": "src/arte/desenho/aparencia.ts (grisalho a partir de 40, rugas 45/55/60+)"
+ },
+ "cenarios": [
+  {
+   "id": "quarto",
+   "n": "Quarto simples",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_quarto"
+  },
+  {
+   "id": "sala",
+   "n": "Sala",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_sala"
+  },
+  {
+   "id": "cozinha",
+   "n": "Cozinha",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_cozinha"
+  },
+  {
+   "id": "apto",
+   "n": "Apartamento pequeno",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_apto"
+  },
+  {
+   "id": "casa_popular",
+   "n": "Casa popular",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_casa_popular"
+  },
+  {
+   "id": "confortavel",
+   "n": "Casa confortável",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_confortavel"
+  },
+  {
+   "id": "alto_padrao",
+   "n": "Apartamento de alto padrão",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_alto_padrao"
+  },
+  {
+   "id": "mansao",
+   "n": "Mansão",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_mansao"
+  },
+  {
+   "id": "varanda",
+   "n": "Varanda",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_varanda"
+  },
+  {
+   "id": "quintal",
+   "n": "Quintal",
+   "grupo": "casa",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_quintal"
+  },
+  {
+   "id": "rua",
+   "n": "Rua residencial",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_rua"
+  },
+  {
+   "id": "beco",
+   "n": "Beco",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_beco"
+  },
+  {
+   "id": "praca",
+   "n": "Praça",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_praca"
+  },
+  {
+   "id": "feira",
+   "n": "Feira livre",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_feira"
+  },
+  {
+   "id": "avenida",
+   "n": "Avenida",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_avenida"
+  },
+  {
+   "id": "comercio",
+   "n": "Comércio popular",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_comercio"
+  },
+  {
+   "id": "terminal",
+   "n": "Terminal de ônibus",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_terminal"
+  },
+  {
+   "id": "estacao",
+   "n": "Estação de metrô",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_estacao"
+  },
+  {
+   "id": "ponte",
+   "n": "Ponte",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_ponte"
+  },
+  {
+   "id": "orla",
+   "n": "Orla",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_orla"
+  },
+  {
+   "id": "recife_antigo",
+   "n": "Recife Antigo",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_recife_antigo"
+  },
+  {
+   "id": "capibaribe",
+   "n": "Vista do Capibaribe",
+   "grupo": "cidade",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_capibaribe"
+  },
+  {
+   "id": "bar",
+   "n": "Bar",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_bar"
+  },
+  {
+   "id": "restaurante",
+   "n": "Restaurante",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_restaurante"
+  },
+  {
+   "id": "paredao",
+   "n": "Paredão",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_paredao"
+  },
+  {
+   "id": "balada",
+   "n": "Balada",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_balada"
+  },
+  {
+   "id": "academia",
+   "n": "Academia",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_academia"
+  },
+  {
+   "id": "igreja",
+   "n": "Igreja",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_igreja"
+  },
+  {
+   "id": "barbearia",
+   "n": "Barbearia",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_barbearia"
+  },
+  {
+   "id": "oficina",
+   "n": "Oficina",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_oficina"
+  },
+  {
+   "id": "shopping",
+   "n": "Shopping",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_shopping"
+  },
+  {
+   "id": "praia",
+   "n": "Praia",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_praia"
+  },
+  {
+   "id": "parque",
+   "n": "Parque",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_parque"
+  },
+  {
+   "id": "cinema",
+   "n": "Cinema",
+   "grupo": "social",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_cinema"
+  },
+  {
+   "id": "delegacia",
+   "n": "Delegacia",
+   "grupo": "instituicao",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_delegacia"
+  },
+  {
+   "id": "forum",
+   "n": "Fórum",
+   "grupo": "instituicao",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_forum"
+  },
+  {
+   "id": "hospital",
+   "n": "Hospital",
+   "grupo": "instituicao",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_hospital"
+  },
+  {
+   "id": "consultorio",
+   "n": "Consultório",
+   "grupo": "instituicao",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_consultorio"
+  },
+  {
+   "id": "sala_aula",
+   "n": "Sala de aula",
+   "grupo": "instituicao",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_sala_aula"
+  },
+  {
+   "id": "faculdade",
+   "n": "Faculdade",
+   "grupo": "instituicao",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_faculdade"
+  },
+  {
+   "id": "escritorio",
+   "n": "Escritório",
+   "grupo": "trabalho",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_escritorio"
+  },
+  {
+   "id": "obra",
+   "n": "Construção civil",
+   "grupo": "trabalho",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_obra"
+  },
+  {
+   "id": "fabrica",
+   "n": "Fábrica",
+   "grupo": "trabalho",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_fabrica"
+  },
+  {
+   "id": "loja",
+   "n": "Comércio por dentro",
+   "grupo": "trabalho",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_loja"
+  },
+  {
+   "id": "estudio_tv",
+   "n": "Estúdio da TV Capibaribe",
+   "grupo": "trabalho",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_estudio_tv"
+  },
+  {
+   "id": "cela",
+   "n": "Cela",
+   "grupo": "cadeia",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_cela"
+  },
+  {
+   "id": "corredor",
+   "n": "Corredor",
+   "grupo": "cadeia",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_corredor"
+  },
+  {
+   "id": "pavilhao",
+   "n": "Pavilhão",
+   "grupo": "cadeia",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_pavilhao"
+  },
+  {
+   "id": "patio",
+   "n": "Pátio",
+   "grupo": "cadeia",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_patio"
+  },
+  {
+   "id": "refeitorio",
+   "n": "Refeitório",
+   "grupo": "cadeia",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_refeitorio"
+  },
+  {
+   "id": "oficina_cadeia",
+   "n": "Oficina da cadeia",
+   "grupo": "cadeia",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_oficina_cadeia"
+  },
+  {
+   "id": "aula_cadeia",
+   "n": "Sala de aula da cadeia",
+   "grupo": "cadeia",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_aula_cadeia"
+  },
+  {
+   "id": "visitas",
+   "n": "Área de visitas",
+   "grupo": "cadeia",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_visitas"
+  },
+  {
+   "id": "enfermaria",
+   "n": "Enfermaria",
+   "grupo": "cadeia",
+   "estado": "procedural",
+   "fonte": "src/ui/cenas.ts",
+   "pendente": "arte_cenario_enfermaria"
+  }
+ ],
+ "clima": {
+  "estado": "procedural",
+  "ids": [
+   "limpo",
+   "nublado",
+   "chuva",
+   "temporal"
+  ],
+  "periodos": [
+   "amanhecer",
+   "manha",
+   "tarde",
+   "por_do_sol",
+   "noite",
+   "madrugada"
+  ],
+  "festas": [
+   "carnaval",
+   "sao_joao",
+   "natal"
+  ],
+  "fonte": "src/ui/cenas.ts + CSS (.chuva)"
+ },
+ "mapa_vivo": {
+  "estado": "procedural",
+  "camadas": [
+   "brilho do mar",
+   "barcos",
+   "carros e ônibus",
+   "gente",
+   "nuvens",
+   "chuva",
+   "luz da noite",
+   "janelas acesas",
+   "festas"
+  ],
+  "fonte": "src/main.ts → mapaVivo()"
+ },
+ "icones": {
+  "estado": "procedural",
+  "fonte": "src/arte/icones2.ts + data/arte_pixel.json (PXI)",
+  "formato": "grade 12×12, contorno preto, ampliado 2×"
+ },
+ "emblemas": {
+  "estado": "procedural",
+  "fonte": "src/ui/emblema.ts",
+  "notas": "só símbolos fictícios: estrela, raio, onda, sol, lua, caranguejo, losango"
+ },
+ "veiculos": {
+  "estado": "procedural",
+  "ids": [
+   "onibus",
+   "carro",
+   "moto"
+  ],
+  "fonte": "src/ui/cenas.ts → veiculoURL()"
+ },
+ "moveis": {
+  "estado": "procedural",
+  "ids": [
+   "cama",
+   "sofa",
+   "tv",
+   "rack",
+   "ventilador",
+   "geladeira",
+   "fogao",
+   "pia",
+   "mesa",
+   "cadeira_plastico",
+   "quadro",
+   "planta",
+   "estante",
+   "balcao",
+   "beliche",
+   "carteiras",
+   "espelho",
+   "lustre",
+   "maca",
+   "monitor",
+   "prateleira"
+  ],
+  "fonte": "src/ui/cenas.ts"
+ },
+ "interface": {
+  "estado": "existente+procedural",
+  "fonte": "index.html (CSS v20 + v30), fonte CorrePx"
+ },
+ "efeitos": {
+  "estado": "procedural",
+  "ids": [
+   "confete",
+   "passagem_do_tempo",
+   "viagem",
+   "capitulo",
+   "combate (tremida, clarão)"
+  ],
+  "fonte": "index.html CSS + src/main.ts"
+ },
+ "audio": {
+  "estado": "procedural",
+  "ids": [
+   "clique",
+   "abrir",
+   "fechar",
+   "moeda",
+   "alerta",
+   "tempo",
+   "conquista",
+   "perda",
+   "tiros por arma"
+  ],
+  "ambientes": [
+   "cidade",
+   "chuva",
+   "mar",
+   "noite",
+   "cadeia"
+  ],
+  "fonte": "src/audio/musica.ts, src/audio/tiros.ts"
+ },
+ "musica": {
+  "estado": "procedural",
+  "ids": [
+   "rap",
+   "brega",
+   "frevo",
+   "forro",
+   "maracatu"
+  ],
+  "fonte": "src/audio/musica.ts + data/som.json"
+ }
+}
