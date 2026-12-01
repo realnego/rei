@@ -141,3 +141,15 @@ describe('tradução do rosto antigo pro visual novo', () => {
     const v = visualDe(M, { g: 'm', sk: 2, acc: ['doc'] })!; expect(v.itens.uniforme).toBe('jaleco');
   });
 });
+
+describe('estado arquivado', () => {
+  it('corpo arquivado sai do sorteio do jogo mas continua no manifesto', () => {
+    const M = structuredClone(manifestoTeste()); M.corpos.masc_forte_adulto.estado = 'arquivado';
+    for (let i = 0; i < 30; i++) expect(corpoPara(M, 'm', 30, 'p' + i)).toBe('masc_padrao_adulto');
+    expect(M.corpos.masc_forte_adulto).toBeDefined();
+  });
+  it('peça arquivada não é escolhida pra ninguém', () => {
+    const M = structuredClone(manifestoTeste()); M.corpos.masc_forte_adulto.estado = 'arquivado'; M.itens.cabelo_black.estado = 'arquivado';
+    expect(visualDe(M, { g: 'm', sk: 2, hs: 2 })!.itens.cabelo).not.toBe('cabelo_black');
+  });
+});

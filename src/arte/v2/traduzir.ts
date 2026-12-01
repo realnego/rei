@@ -20,7 +20,7 @@ export function idadeDe(f: RostoDoJogo, a: Aparencia): number {
 
 /** Os itens do slot que servem nesse corpo e idade. */
 function servem(M: Manifesto, slot: string, corpo: string, idade: number): string[] {
-  return Object.keys(M.itens).filter(id => M.itens[id].slot === slot && compativel(M, id, corpo, idade)).sort();
+  return Object.keys(M.itens).filter(id => M.itens[id].slot === slot && M.itens[id].estado !== 'arquivado' && compativel(M, id, corpo, idade)).sort();
 }
 /** Escolhe a peça que representa o valor antigo; sem equivalente, cai em qualquer peça do slot (ou em nada). */
 function peca(M: Manifesto, sem: string, slots: string[], tag: string | null, corpo: string, idade: number, qualquer = true): [string, string] | null {

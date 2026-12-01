@@ -2,6 +2,7 @@
 //
 //   node tools/personagens2/importar-lote.ts <pasta-do-lote>            confere e mostra o relatório (não muda nada)
 //   node tools/personagens2/importar-lote.ts <pasta-do-lote> --aplicar  copia, otimiza e registra no manifesto
+//   ... --aplicar --estado=teste                                        idem, marcando o lote como de teste
 //
 // A pasta tem lote.json e os PNGs mestres (1024×1536). Para cada imagem: tira o fundo verde, deixa o
 // alfa binário, mede (transparência, borda, cinza, grade), reduz por bloco pra resolução do jogo e
@@ -17,6 +18,8 @@ const RAIZ = resolve(import.meta.dirname, '../..'), P2 = join(RAIZ, 'assets/pers
 const [pasta, ...flags] = process.argv.slice(2);
 if (!pasta) { console.log('uso: node tools/personagens2/importar-lote.ts <pasta-do-lote> [--aplicar]'); process.exit(1); }
 const aplicar = flags.includes('--aplicar');
+// --estado=teste marca tudo o que entrar neste lote (corpo e peça) com esse estado
+const estadoLote = flags.find(f => f.startsWith('--estado='))?.slice(9) as Corpo['estado'] | undefined;
 const L = JSON.parse(readFileSync(join(pasta, 'lote.json'), 'utf8')) as { lote: string; autor?: string; corpos?: (Corpo & { id: string })[]; itens?: (Item & { id: string })[] };
 const M = JSON.parse(readFileSync(MAN, 'utf8')) as Manifesto;
 const G = M.grade, TW = M.tela_mestre.largura, TH = M.tela_mestre.altura;
@@ -60,10 +63,10 @@ for (const [arq, { dest, tinge }] of destinos) {
 // reescreve os caminhos do lote pros caminhos do jogo e junta no manifesto
 const caminho = (a?: string) => (a ? destinos.get(a)!.dest : a);
 const novo = structuredClone(M);
-for (const c of L.corpos ?? []) { const { id, ...resto } = c; novo.corpos[id] = { ...resto, arquivo: caminho(c.arquivo)!, tinta: c.tinta?.map(t => ({ ...t, mascara: caminho(t.mascara) })), mascaras: Object.fromEntries(Object.entries(c.mascaras ?? {}).map(([k, v]) => [k, caminho(v)!])) }; }
+for (const c of L.corpos ?? []) { const { id, ...resto } = c; novo.corpos[id] = { ...resto, ...(estadoLote ? { estado: estadoLote } : {}), arquivo: caminho(c.arquivo)!, tinta: c.tinta?.map(t => ({ ...t, mascara: caminho(t.mascara) })), mascaras: Object.fromEntries(Object.entries(c.mascaras ?? {}).map(([k, v]) => [k, caminho(v)!])) }; }
 for (const it of L.itens ?? []) {
   const { id, ...resto } = it;
-  novo.itens[id] = { ...resto, partes: it.partes.map(p => ({ ...p, arquivos: Object.fromEntries(Object.entries(p.arquivos).map(([k, v]) => [k, caminho(v)!])), tinta: p.tinta?.map(t => ({ ...t, mascara: caminho(t.mascara) })),
+  novo.itens[id] = { ...resto, ...(estadoLote ? { estado: estadoLote } : {}), partes: it.partes.map(p => ({ ...p, arquivos: Object.fromEntries(Object.entries(p.arquivos).map(([k, v]) => [k, caminho(v)!])), tinta: p.tinta?.map(t => ({ ...t, mascara: caminho(t.mascara) })),
     expr: p.expr ? Object.fromEntries(Object.entries(p.expr).map(([e, m]) => [e, Object.fromEntries(Object.entries(m).map(([k, v]) => [k, caminho(v)!]))])) : undefined })),
     recorta: it.recorta?.map(r => ({ ...r, mascara: caminho(r.mascara)! })) };
 }

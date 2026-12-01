@@ -34,7 +34,7 @@ export interface Item {
   substitui?: string[];
   /** Valores do visual antigo que esta peça representa (cabelo:black, topo:camiseta, acc:cap...). */
   equivale?: string[];
-  peso?: number; estado?: 'ok' | 'provisorio' | 'teste'; nota?: string;
+  peso?: number; estado?: 'ok' | 'provisorio' | 'teste' | 'arquivado'; nota?: string;
 }
 /** Um corpo-base. */
 export interface Corpo {
@@ -43,7 +43,7 @@ export interface Corpo {
   retrato: { x: number; y: number; lado: number };
   /** Máscaras do próprio corpo (bracos, pes, orelhas...): arquivo em jogo/. */
   mascaras?: Record<string, string>;
-  estado?: 'ok' | 'provisorio' | 'teste'; nota?: string;
+  estado?: 'ok' | 'provisorio' | 'teste' | 'arquivado'; nota?: string;
 }
 /** O manifesto central (assets/personagens2/manifesto.json). */
 export interface Manifesto {
@@ -102,7 +102,8 @@ export function posicionar(M: Manifesto, itemId: string, corpoId: string): { x: 
 
 /** Escolhe o corpo pela pessoa: sexo, idade e estrutura (com sorteio estável entre as que servem). */
 export function corpoPara(M: Manifesto, sexo: Sexo, idade: number, semente: string, preferida?: string | null): string | null {
-  const ok = Object.keys(M.corpos).filter(id => { const c = M.corpos[id]; return c.sexo === sexo && idade >= c.idade[0] && idade <= c.idade[1]; });
+  // corpo arquivado fica no manifesto (o laboratório ainda mostra), mas o jogo não sorteia mais
+  const ok = Object.keys(M.corpos).filter(id => { const c = M.corpos[id]; return c.estado !== 'arquivado' && c.sexo === sexo && idade >= c.idade[0] && idade <= c.idade[1]; });
   if (!ok.length) return null;
   if (preferida) { const p = ok.filter(id => M.corpos[id].estrutura === preferida); if (p.length) return escolherEstavel(semente + 'corpo', p); }
   return escolherEstavel(semente + 'corpo', ok, id => M.estruturas[M.corpos[id].estrutura] ?? 1);
