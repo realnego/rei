@@ -1,0 +1,142 @@
+{
+ "corpo": "masc_adulto",
+ "tela": {
+  "largura": 1024,
+  "altura": 1536
+ },
+ "linha_do_chao_y": 1440,
+ "centro_x": 512,
+ "caixa_do_corpo": {
+  "x": 344,
+  "y": 118,
+  "largura": 357,
+  "altura": 1322
+ },
+ "ancoras": {
+  "centro_x": 512,
+  "topo": 118,
+  "olhos": 226,
+  "nariz": 268,
+  "boca": 288,
+  "queixo": 318,
+  "pescoco": 333,
+  "ombros": 373,
+  "peito": 448,
+  "cintura": 638,
+  "quadril": 712,
+  "virilha": 833,
+  "pulsos": 818,
+  "joelhos": 1016,
+  "tornozelos": 1334,
+  "pes": 1440,
+  "cos": 699,
+  "roupa_baixo_fim": 847
+ },
+ "medidas_px": {
+  "cabeca": 160,
+  "pescoco": 87,
+  "tronco": 188,
+  "quadril": 200,
+  "cos": 200
+ },
+ "regioes_bbox": {
+  "cabeca_topo": {
+   "x": 433,
+   "y": 118,
+   "largura": 160,
+   "altura": 108
+  },
+  "cabeca": {
+   "x": 431,
+   "y": 118,
+   "largura": 163,
+   "altura": 200
+  },
+  "pescoco": {
+   "x": 397,
+   "y": 318,
+   "largura": 233,
+   "altura": 55
+  },
+  "tronco": {
+   "x": 348,
+   "y": 333,
+   "largura": 330,
+   "altura": 366
+  },
+  "bracos_curto": {
+   "x": 346,
+   "y": 373,
+   "largura": 332,
+   "altura": 187
+  },
+  "bracos_longo": {
+   "x": 344,
+   "y": 373,
+   "largura": 354,
+   "altura": 439
+  },
+  "maos": {
+   "x": 344,
+   "y": 812,
+   "largura": 357,
+   "altura": 98
+  },
+  "quadril_short": {
+   "x": 398,
+   "y": 699,
+   "largura": 229,
+   "altura": 148
+  },
+  "pernas": {
+   "x": 387,
+   "y": 699,
+   "largura": 250,
+   "altura": 635
+  },
+  "pes": {
+   "x": 368,
+   "y": 1334,
+   "largura": 289,
+   "altura": 106
+  }
+ },
+ "exemplo": [
+  {
+   "id": "bib-05-02",
+   "categoria": "tenis",
+   "x": 354,
+   "y": 1371,
+   "largura": 124,
+   "altura": 69,
+   "espelhado": false
+  },
+  {
+   "id": "bib-05-02",
+   "categoria": "tenis",
+   "x": 546,
+   "y": 1371,
+   "largura": 124,
+   "altura": 69,
+   "espelhado": true
+  },
+  {
+   "id": "bib-03-03",
+   "categoria": "calca",
+   "x": 321,
+   "y": 691,
+   "largura": 383,
+   "altura": 675,
+   "espelhado": false
+  },
+  {
+   "id": "gdr-03-05",
+   "categoria": "camiseta",
+   "x": 320,
+   "y": 328,
+   "largura": 384,
+   "altura": 400,
+   "espelhado": false
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "corpo": "fem_adulto",
+ "tela": {
+  "largura": 1024,
+  "altura": 1536
+ },
+ "linha_do_chao_y": 1440,
+ "centro_x": 512,
+ "caixa_do_corpo": {
+  "x": 326,
+  "y": 187,
+  "largura": 373,
+  "altura": 1253
+ },
+ "ancoras": {
+  "centro_x": 512,
+  "topo": 187,
+  "olhos": 289,
+  "nariz": 327,
+  "boca": 349,
+  "queixo": 377,
+  "pescoco": 397,
+  "ombros": 432,
+  "peito": 517,
+  "cintura": 688,
+  "quadril": 767,
+  "virilha": 827,
+  "pulsos": 877,
+  "joelhos": 1039,
+  "tornozelos": 1339,
+  "pes": 1440,
+  "cos": 728,
+  "roupa_baixo_fim": 799
+ },
+ "medidas_px": {
+  "cabeca": 158,
+  "pescoco": 65,
+  "tronco": 142,
+  "quadril": 239,
+  "cos": 217
+ },
+ "regioes_bbox": {
+  "cabeca_topo": {
+   "x": 433,
+   "y": 187,
+   "largura": 157,
+   "altura": 102
+  },
+  "cabeca": {
+   "x": 433,
+   "y": 187,
+   "largura": 158,
+   "altura": 190
+  },
+  "pescoco": {
+   "x": 409,
+   "y": 377,
+   "largura": 207,
+   "altura": 55
+  },
+  "tronco": {
+   "x": 374,
+   "y": 397,
+   "largura": 277,
+   "altura": 331
+  },
+  "bracos_curto": {
+   "x": 367,
+   "y": 432,
+   "largura": 289,
+   "altura": 187
+  },
+  "bracos_longo": {
+   "x": 326,
+   "y": 432,
+   "largura": 373,
+   "altura": 439
+  },
+  "maos": {
+   "x": 326,
+   "y": 871,
+   "largura": 372,
+   "altura": 64
+  },
+  "quadril_short": {
+   "x": 388,
+   "y": 728,
+   "largura": 250,
+   "altura": 71
+  },
+  "pernas": {
+   "x": 384,
+   "y": 728,
+   "largura": 257,
+   "altura": 611
+  },
+  "pes": {
+   "x": 400,
+   "y": 1339,
+   "largura": 222,
+   "altura": 101
+  }
+ },
+ "exemplo": [
+  {
+   "id": "bib-05-02",
+   "categoria": "tenis",
+   "x": 323,
+   "y": 1357,
+   "largura": 148,
+   "altura": 83,
+   "espelhado": false
+  },
+  {
+   "id": "bib-05-02",
+   "categoria": "tenis",
+   "x": 553,
+   "y": 1357,
+   "largura": 148,
+   "altura": 83,
+   "espelhado": true
+  },
+  {
+   "id": "bib-03-09",
+   "categoria": "calca",
+   "x": 332,
+   "y": 720,
+   "largura": 359,
+   "altura": 649,
+   "espelhado": false
+  },
+  {
+   "id": "spr-03-02",
+   "categoria": "regata",
+   "x": 399,
+   "y": 400,
+   "largura": 226,
+   "altura": 341,
+   "espelhado": false
+  }
+ ]
+}
