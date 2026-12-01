@@ -10,6 +10,8 @@ import EF from '../../data/eventos_faccao.json';
 import ER from '../../data/eventos_rua.json';
 import EC from '../../data/eventos_cadeias.json';
 import EI from '../../data/eventos_reintegracao.json';
+import ESF from '../../data/eventos_familia.json';
+import ESA from '../../data/eventos_afeto.json';
 import { mexer, type Membro } from './integrantes';
 import type { Morador } from './bairros2';
 
@@ -49,7 +51,7 @@ export interface Instancia { ev: Evento; p?: Membro; p2?: Membro; m?: Morador; x
 /** O que sobrou pro jogo aplicar depois da escolha. */
 export interface Resultado { fx: Record<string, unknown>; msg?: string; sucesso?: boolean; log: string[] }
 
-const TODOS: Evento[] = [...(EF.eventos as Evento[]), ...(ER.eventos as Evento[]), ...(EC.eventos as Evento[]), ...(EI.eventos as Evento[])];
+const TODOS: Evento[] = [...(EF.eventos as Evento[]), ...(ER.eventos as Evento[]), ...(EC.eventos as Evento[]), ...(EI.eventos as Evento[]), ...(ESF.eventos as Evento[]), ...(ESA.eventos as Evento[])];
 /** Todos os eventos carregados (por id). */
 export const EVENTOS: Record<string, Evento> = Object.fromEntries(TODOS.map(e => [e.id, e]));
 const PESO: Record<string, number> = EF.pesos;

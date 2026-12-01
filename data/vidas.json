@@ -9,7 +9,7 @@
   "fertil": { "mae_min": 19, "mae_max": 43 },
   "uniao_mesmo_genero": 0.08,
   "profissoes": {
-    "fundamental": ["pedreiro", "diarista", "vendedor(a) ambulante", "motoboy", "auxiliar de serviços gerais", "feirante", "ajudante de cozinha"],
+    "fundamental": ["pedreiro(a)", "diarista", "vendedor(a) ambulante", "motoboy", "auxiliar de serviços gerais", "feirante", "ajudante de cozinha"],
     "medio": ["vendedor(a)", "caixa de mercado", "motorista de app", "técnico(a) de enfermagem", "auxiliar administrativo", "atendente", "cabeleireiro(a)", "segurança", "eletricista", "mecânico(a)"],
     "superior": ["professor(a)", "enfermeiro(a)", "advogado(a)", "engenheiro(a)", "médico(a)", "contador(a)", "programador(a)", "psicólogo(a)", "administrador(a)", "assistente social"]
   },

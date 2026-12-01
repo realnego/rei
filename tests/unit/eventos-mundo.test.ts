@@ -37,6 +37,16 @@ describe('Conteúdo dos eventos do mundo', () => {
     const t = JSON.stringify(lista).toLowerCase();
     for (const p of ['adolescente', 'menor de idade', '15 anos', '16 anos', '17 anos', 'como fabricar', 'receita de']) expect(t).not.toContain(p);
   });
+  it('evento com criança ou adolescente é só família, escola, lazer ou proteção', () => {
+    const menores = lista.filter(e => ['x', 'y'].some(k => { const f = (e.req as Record<string, { idade_max?: number }>)[k]; return f && f.idade_max != null && f.idade_max < 18; }));
+    expect(menores.length).toBeGreaterThan(5);
+    for (const e of menores) { expect(['filhos', 'familia']).toContain(e.cat); expect(JSON.stringify(e).toLowerCase(), e.id).not.toMatch(/crime|corre\b|facç|olheiro|droga|arma|boca de|tráfico|intim/); }
+  });
+  it('tem os eventos sociais pedidos: família, filhos, romance, amizade, velhice, legado e conflitos', () => {
+    const c = (k: string) => lista.filter(e => e.cat === k && !e.so_futuro).length;
+    expect(c('familia') + c('filhos') + c('romance') + c('amizade') + c('velhice') + c('legado') + c('conflito')).toBeGreaterThanOrEqual(130);
+    for (const id of ['foto_antiga', 'filho_criou_asas', 'pai_voltou', 'ami_velha_resenha', 'almoco_domingo', 'o_sobrenome', 'ultima_conversa', 'promessa_liberdade', 'leg_conheci_avo', 'vida_diferente']) expect(EVENTOS[id], id).toBeTruthy();
+  });
   it('tem pelo menos 200 falas, e as falas saem pelo jeito de cada um', () => {
     expect(totalFalas()).toBeGreaterThanOrEqual(200); const rnd = semente(9); const ms = membros(rnd);
     expect(falaMembro(ms[0], rnd)).toBeTruthy(); expect(falaLider('autoritario', () => 0)).toMatch(/decide/); expect(falaMorador(Object.values(criarCidade(0, rnd).moradores)[0], rnd)).toBeTruthy();

@@ -21,6 +21,8 @@ const gen = (p: Pessoa, t: string) => t.replace(/\[o\]/g, p.g === 'f' ? 'a' : 'o
 const daFamilia = (G: Gente, ids: string[]) => ids.some(id => id === G.eu || !!parentesco(G, G.eu, id));
 const fato = (tipo: string, p: Pessoa, x = '', ids: string[] = [], imp = 1): Fato => ({ tipo, t: gen(p, ((D.noticias as Record<string, string>)[tipo] || '{n}').replace('{n}', p.n).replace('{x}', x)), ids: [p.id, ...ids], imp });
 
+/** Profissão no gênero da pessoa: "professor(a)" vira "professora" ou "professor". */
+export function genero(prof: string, g: 'm' | 'f'): string { return g === 'f' ? prof.replace(/o\(a\)/g, 'a').replace(/or\(a\)/g, 'ora').replace(/\(a\)/g, '') : prof.replace(/\(a\)/g, ''); }
 /** Um nome novo de pessoa (sobrenome dado). */
 export function nome(g: 'm' | 'f', rnd: Rnd): string { const L = g === 'm' ? [...N.MN, ...(N.MNX || [])] : [...N.FN, ...(N.FNX || [])]; return pick(L, rnd); }
 export const sobrenome = (rnd: Rnd) => pick(N.SNX, rnd);
@@ -58,7 +60,7 @@ export function novoParceiro(G: Gente, p: Pessoa, mes: number, rnd: Rnd): Pessoa
   const g: 'm' | 'f' = rnd() < D.uniao_mesmo_genero ? p.g : p.g === 'm' ? 'f' : 'm';
   const a = Math.max(18, idade(p, mes) + Math.round((rnd() - 0.5) * 10));
   const q = novaPessoa(G, { n: nome(g, rnd), sn: sobrenome(rnd), g, nasc: mes - a * 12 - Math.floor(rnd() * 12), cidade: p.cidade, esc: pick(['fundamental', 'medio', 'medio', 'superior'], rnd), mora: 'propria', grana: Math.round(rnd() * 8000) }, rnd);
-  q.prof = pick((D.profissoes as Record<string, string[]>)[escolaridade(q)], rnd); return q;
+  q.prof = genero(pick((D.profissoes as Record<string, string[]>)[escolaridade(q)], rnd), q.g); return q;
 }
 
 /**
@@ -86,8 +88,8 @@ export function vidaMes(G: Gente, mes: number, rnd: Rnd = Math.random, protegido
     // estudo e trabalho
     if (a === 18 && !p.esc) p.esc = 'medio';
     if (a >= 18 && a <= 24 && p.esc === 'medio' && !(p as { fac?: number }).fac && r() < C.faculdade / 60 * (p.psy.b.O + p.psy.b.C) / 100) { (p as { fac?: number }).fac = mes; (p as { curso?: string }).curso = pick(D.cursos, rnd); out.push(fato('faculdade', p, (p as { curso?: string }).curso, [], 2)); }
-    const fac = (p as { fac?: number }).fac; if (fac && mes - fac >= C.formatura_meses && p.esc !== 'superior') { p.esc = 'superior'; p.prof = (p as { curso?: string }).curso ? profDoCurso((p as { curso?: string }).curso!) : pick(D.profissoes.superior, rnd); out.push(fato('formatura', p, (p as { curso?: string }).curso || '', [], 3)); if (daFamilia(G, [p.id])) cronica(G, mes, `Formatura de ${p.n} em ${(p as { curso?: string }).curso}`, 'formatura', [p.id]); lembrar(p, mes, `a formatura em ${(p as { curso?: string }).curso}`, 'conquista', 80); continue; }
-    if (!p.prof && a < 62 && r() < C.emprego) { p.prof = pick((D.profissoes as Record<string, string[]>)[escolaridade(p)], rnd); out.push(fato('emprego', p, p.prof)); continue; }
+    const fac = (p as { fac?: number }).fac; if (fac && mes - fac >= C.formatura_meses && p.esc !== 'superior') { p.esc = 'superior'; p.prof = genero((p as { curso?: string }).curso ? profDoCurso((p as { curso?: string }).curso!) : pick(D.profissoes.superior, rnd), p.g); out.push(fato('formatura', p, (p as { curso?: string }).curso || '', [], 3)); if (daFamilia(G, [p.id])) cronica(G, mes, `Formatura de ${p.n} em ${(p as { curso?: string }).curso}`, 'formatura', [p.id]); lembrar(p, mes, `a formatura em ${(p as { curso?: string }).curso}`, 'conquista', 80); continue; }
+    if (!p.prof && a < 62 && r() < C.emprego) { p.prof = genero(pick((D.profissoes as Record<string, string[]>)[escolaridade(p)], rnd), p.g); out.push(fato('emprego', p, p.prof)); continue; }
     if (p.prof && a < 62 && r() < C.desemprego) { const j = p.prof; p.prof = undefined; evoluir(p, 'desemprego', mes, rnd); lembrar(p, mes, `quando perdeu o trampo de ${j}`, 'negativa', -50); out.push(fato('desemprego', p, j, [], 2)); continue; }
     if (p.prof && r() < C.sucesso) { evoluir(p, 'sucesso', mes, rnd); p.grana += 3000; out.push(fato('sucesso', p)); continue; }
     if (a === D.chances.aposenta_idade && p.prof && jan) { out.push(fato('aposenta', p, '', [], 2)); lembrar(p, mes, 'a aposentadoria', 'marcante', 50); }
