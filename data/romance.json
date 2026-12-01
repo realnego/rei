@@ -1,0 +1,36 @@
+{
+  "LEIA": "Romance com várias dimensões (src/game/romance.ts). Cada ação tem efeito-base por dimensão; vale 50% mais se bate com a linguagem do amor da pessoa e rende menos se repetida. Ofensa grave (traição, agressão, mentira grande, sumir anos) deixa um ressentimento que presente não apaga: só cai com tempo e reparação sincera. 'amor' (o número antigo do jogo) é calculado das dimensões.",
+  "dims": ["compat", "admir", "atracao", "intimEmoc", "conf", "satisf", "ress", "compan", "seguranca", "projetos"],
+  "acoes": {
+    "conversa": { "amor": "palavras", "intimEmoc": 3, "conf": 1, "satisf": 1 },
+    "carinho": { "amor": "toque", "atracao": 2, "intimEmoc": 2, "satisf": 2 },
+    "jantar": { "amor": "tempo", "satisf": 3, "compan": 2 }, "cinema": { "amor": "tempo", "satisf": 2, "compan": 2 }, "role": { "amor": "tempo", "satisf": 2, "atracao": 1 },
+    "familia": { "amor": "tempo", "compan": 3, "seguranca": 2 }, "presente": { "amor": "presentes", "satisf": 3 }, "viagem": { "amor": "tempo", "satisf": 5, "compan": 3, "intimEmoc": 2 },
+    "ajuda": { "amor": "ajuda", "compan": 4, "seguranca": 2, "admir": 2 }, "dr": { "amor": "palavras", "intimEmoc": 2, "ress": -4, "satisf": -1 }, "desculpa": { "amor": "palavras", "ress": -6, "conf": 2 },
+    "terapia": { "amor": "palavras", "ress": -8, "intimEmoc": 4, "conf": 3 }, "planos": { "amor": "palavras", "projetos": 5, "seguranca": 3 },
+    "xingar": { "ress": 12, "satisf": -8, "admir": -6, "seguranca": -6 }, "ignorar": { "satisf": -6, "intimEmoc": -4, "ress": 4 }, "ciume": { "conf": -4, "seguranca": -5, "ress": 4 }, "proibir": { "ress": 8, "admir": -4, "seguranca": -3 }
+  },
+  "ofensas": { "LEIA": "piso de ressentimento que fica e o quanto cai por ano", "traicao": [45, 6], "agressao": [60, 4], "mentira": [25, 8], "ausencia": [30, 5], "prisao": [15, 8], "crime_escondido": [20, 8] },
+  "fases": [
+    { "id": "interesse", "n": "Interesse inicial" }, { "id": "paquera", "n": "Paquera" }, { "id": "paixao", "n": "Apaixonamento" }, { "id": "conhecimento", "n": "Conhecimento mútuo" }, { "id": "estabilidade", "n": "Estabilidade" },
+    { "id": "rotina", "n": "Rotina" }, { "id": "crise", "n": "Crise" }, { "id": "reconciliacao", "n": "Reconciliação" }, { "id": "maturidade", "n": "Amadurecimento" }, { "id": "afastamento", "n": "Afastamento" }, { "id": "separacao", "n": "Separação" }
+  ],
+  "necessidades": { "LEIA": "o que pesa pra cada um no mês (pela linguagem do amor e pelos valores)", "tempo": "precisa de tempo junto", "palavras": "precisa ouvir e conversar", "presentes": "gosta de ser lembrad[o]", "ajuda": "valoriza quem divide o peso", "toque": "precisa de carinho", "estabilidade": "precisa de vida estável (trampo, casa, longe de confusão)", "familia": "quer a família perto", "fe": "quer alguém que respeite a fé", "liberdade": "precisa de espaço" },
+  "convivencia": {
+    "LEIA": "Eventos de casal casado/morando junto (sorteados pelo jogo).",
+    "eventos": [
+      { "id": "despesas", "t": "💸 As contas da casa", "txt": "{n} quer conversar sobre como dividir as despesas. Diz que tá pesando só pro lado del{e}.", "op": [["⚖️ Dividir de forma justa", { "compan": 6, "seguranca": 3 }, -300], ["💵 Assumir as contas sozinh[o]", { "seguranca": 5, "admir": 2 }, -800], ["🙄 'Depois a gente vê'", { "ress": 6, "satisf": -4 }, 0]] },
+      { "id": "tarefas", "t": "🧹 A louça de novo", "txt": "{n} chegou cansad{a} e encontrou a pia cheia. Diz que tá cansad{a} de fazer tudo sozinh{a}.", "op": [["🧽 Lavar agora e pedir desculpa", { "compan": 5, "ress": -3 }, 0], ["📋 Combinar uma divisão das tarefas", { "compan": 6, "projetos": 2 }, 0], ["😤 'Eu trabalho o dia todo'", { "ress": 8, "admir": -4 }, 0]] },
+      { "id": "aniversario_casamento", "t": "💍 Aniversário de casamento", "txt": "Hoje faz mais um ano de casamento com {n}.", "op": [["🍽️ Jantar especial", { "satisf": 8, "intimEmoc": 4 }, -400], ["📸 Relembrar as fotos do casamento em casa", { "intimEmoc": 6, "satisf": 4 }, 0], ["😬 Esquecer", { "ress": 10, "satisf": -8 }, 0]] },
+      { "id": "carreira", "t": "📈 A carreira de {n}", "txt": "{n} recebeu uma proposta de trampo melhor, mas em outro horário. Vocês vão se ver menos.", "op": [["👏 Apoiar sem pensar duas vezes", { "admir": 6, "seguranca": 3, "compan": -2 }, 0], ["🗣️ Conversar sobre como fica a rotina", { "projetos": 5, "compan": 3 }, 0], ["🙅 Pedir pra recusar", { "ress": 10, "admir": -5 }, 0]] },
+      { "id": "objetivos", "t": "🧭 Planos diferentes", "txt": "{n} quer {sonho}. Tu nunca pensou nisso direito.", "op": [["🤝 Abraçar o plano junto", { "projetos": 8, "satisf": 4 }, 0], ["🧮 Fazer as contas antes", { "projetos": 4, "conf": 2 }, 0], ["😒 'Isso é bobagem'", { "ress": 8, "admir": -3, "projetos": -5 }, 0]] },
+      { "id": "mudanca", "t": "🏠 Mudar de casa?", "txt": "{n} acha que tá na hora de procurar um lugar maior e mais seguro.", "op": [["🔍 Começar a procurar juntos", { "projetos": 6, "seguranca": 4 }, 0], ["⏳ 'Ainda não dá'", { "satisf": -2 }, 0]] },
+      { "id": "tempo_junto", "t": "⏰ Pouco tempo junto", "txt": "{n} diz que vocês viraram dois colegas de quarto: cada um no seu celular.", "op": [["📵 Marcar uma noite sem celular toda semana", { "intimEmoc": 6, "satisf": 5 }, 0], ["🙄 'É a vida, ué'", { "satisf": -6, "ress": 4 }, 0]] },
+      { "id": "aperto", "t": "📉 Mês apertado", "txt": "Faltou dinheiro pro mercado. {n} tá preocupad{a} e quer cortar gastos.", "op": [["📋 Sentar e montar um orçamento juntos", { "compan": 6, "seguranca": 2 }, 0], ["💳 'Passa no cartão'", { "seguranca": -4 }, 0]] },
+      { "id": "terapia_casal", "t": "🛋️ Terapia de casal", "txt": "{n} sugeriu fazer terapia de casal. Tem um serviço gratuito na universidade federal.", "op": [["🛋️ Topar", { "ress": -12, "intimEmoc": 6, "conf": 4 }, 0], ["🙅 'Não preciso disso'", { "ress": 5, "satisf": -3 }, 0]], "req": "crise" },
+      { "id": "velhice", "t": "👴 Plano pra velhice", "txt": "{n} quer conversar sobre onde vocês vão morar quando ficarem velhos.", "op": [["🏡 Sonhar junto com uma casinha no interior", { "projetos": 8, "intimEmoc": 4 }, 0], ["🤷 'Até lá a gente vê'", { "projetos": -2 }, 0]], "idade_min": 50 },
+      { "id": "aposentadoria", "t": "🧓 {n} se aposentou", "txt": "{n} se aposentou e agora tá o dia todo em casa. A rotina mudou.", "op": [["🚶 Fazer caminhada juntos na orla", { "compan": 6, "satisf": 4 }, 0], ["📺 Cada um no seu canto", { "satisf": -2 }, 0]], "idade_min": 60 },
+      { "id": "viagem", "t": "🧳 Uma viagem só nós dois", "txt": "{n} achou uma promoção pra Porto de Galinhas.", "op": [["🏝️ Ir", { "satisf": 8, "intimEmoc": 5 }, -1500], ["💸 'Tá caro'", { "satisf": -2 }, 0]] }
+    ]
+  }
+}
