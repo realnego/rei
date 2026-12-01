@@ -1,0 +1,37 @@
+{
+  "LEIA": "Falas da Rua 2.0 (src/game/falas.ts). Integrantes falam pelo grupo, pela relação contigo e pela idade; chefes pelo perfil; moradores pela opinião que têm de ti (os arquétipos têm falas próprias em bairros_mundo.json). Fala do Recife: 'visse', 'oxe', 'boy', 'arretado', 'macho', 'bora', 'avia', 'mainha'.",
+  "grupo": {
+    "leais": ["Comigo é assim: o que o comando decidir, eu tô junto.", "Tu pode não gostar das regras, mas sem regra isso aqui vira bagunça, visse?", "Eu não fico de conversinha pelas costas de ninguém.", "Lealdade não se compra, boy. Se ganha com o tempo.", "Já vi muito cara esperto cair por querer pular etapa.", "Se o comando chamar, eu vou. Simples assim."],
+    "veteranos": ["No meu tempo a palavra valia mais que dinheiro.", "Essa molecada de hoje não respeita nada, oxe.", "Já enterrei mais parceiro do que tu conheceu na vida.", "O fundador não ia aceitar metade do que acontece hoje.", "Eu tô cansado, mas não sei fazer outra coisa.", "Escuta mais e fala menos, que tu vai longe."],
+    "ambiciosos": ["Ficar parado é coisa de quem já desistiu.", "Uma hora a cadeira lá de cima fica vazia. E aí?", "O comando tá velho, boy. Todo mundo vê, ninguém fala.", "Eu não entrei nisso pra ser pequeno.", "Quem tem visão vê as oportunidades antes dos outros.", "Tu é dos meus. Quando chegar a hora, eu lembro de ti."],
+    "velhos_amigos": ["Lembra quando a gente dividia um pastel em três? Hoje tá todo mundo diferente.", "Tu é meu irmão desde a escola, macho. Isso não muda.", "Bora sair daqui um dia desses e só conversar besteira.", "Não importa o cargo, comigo tu é o mesmo de sempre.", "A gente prometeu que um ia cuidar do outro. Eu lembro.", "Saudade do tempo que a maior treta era o futebol de domingo."],
+    "arrependidos": ["Mainha chora toda vez que eu saio de casa.", "Às vezes eu penso em largar tudo e ir pro interior.", "Tu já parou pra pensar onde isso vai dar?", "Não durmo direito faz tempo, visse?", "Se eu tivesse estudado... deixa pra lá.", "Tem dia que eu não me reconheço no espelho."],
+    "criticos": ["Do jeito que tá, não dá pra continuar.", "O comando decide e quem paga é a gente.", "Eu falo na cara: essa decisão foi um erro.", "Ninguém aqui tem coragem de dizer o que pensa.", "Quando der ruim, não diz que eu não avisei.", "Respeito não é obedecer calado."]
+  },
+  "relacao": {
+    "alta": ["Contigo eu vou até o fim.", "Se precisar de qualquer coisa, é só chamar.", "Tu é dos poucos em quem eu confio de olho fechado.", "Pode contar comigo, parceiro.", "Tu já fez muito por mim. Não esqueço."],
+    "media": ["Fala, parceiro. Tudo na paz?", "Tu é firmeza, mas ainda tô te conhecendo.", "Bora ver como as coisas andam.", "Tranquilo por aqui. E contigo?", "Cada um no seu corre, né?"],
+    "baixa": ["Tô de olho em tu.", "Não tenho nada pra falar contigo.", "Fica na tua que eu fico na minha.", "Tu sabe o que fez.", "Passa longe, visse?"]
+  },
+  "idade": {
+    "jovem": ["Oxe, tu ainda usa esse celular?", "Bora pro baile sexta?", "Quero juntar dinheiro e comprar uma moto.", "Os coroas acham que sabem tudo.", "Um dia eu vou ser grande aqui.", "Arretado demais esse corte novo, né?"],
+    "velho": ["Meu joelho já não aguenta essa ladeira.", "Tenho neto pra criar, não dá pra ficar inventando.", "Já vi três comandos passar por aqui.", "A juventude tem pressa. Eu tenho memória.", "Quero morrer velho, na minha cama.", "Aqui era tudo mato quando eu cheguei."]
+  },
+  "lider": {
+    "carismatico": ["Aqui ninguém fica pra trás.", "Eu conheço cada um de vocês pelo nome.", "A força da gente é estar junto."],
+    "autoritario": ["Quem decide sou eu. Ponto.", "Ordem dada é ordem cumprida.", "Não quero discussão, quero resultado."],
+    "orgulhoso": ["Ninguém desrespeita o nome dessa organização.", "Eu não peço desculpa pra ninguém.", "O que é nosso, é nosso."],
+    "impulsivo": ["Pensar demais é perder tempo.", "Se for pra fazer, faz agora.", "Depois a gente vê as consequências."],
+    "desconfiado": ["Eu não confio nem na minha sombra.", "Quem pergunta demais tem motivo.", "Todo mundo aqui pode ser o próximo a trair."],
+    "ganancioso": ["Tudo é negócio.", "Lealdade boa é lealdade que dá lucro.", "Se não dá dinheiro, não me interessa."],
+    "tradicionalista": ["O código existe por um motivo.", "Do jeito que o fundador fazia, é que se faz.", "Mudança demais derruba qualquer casa."],
+    "ambicioso": ["Essa cidade ainda vai conhecer nosso nome.", "Parado a gente não fica.", "O que é pequeno hoje, amanhã é grande."],
+    "temperamental": ["Hoje não é um bom dia pra me contrariar.", "Ontem eu tava calmo. Hoje não.", "Me deixa pensar antes que eu faça besteira."],
+    "conciliador": ["Briga só dá prejuízo.", "Antes de qualquer coisa, a gente conversa.", "Melhor um acordo ruim que um enterro bom."]
+  },
+  "morador": {
+    "gosta": ["Ô, meu filho! Toma um café aqui.", "Tu é gente boa, o povo é que fala demais.", "Quando precisar, a porta tá aberta.", "Lembrei de tu ontem, visse? Tava passando a novela e falaram de um rapaz igualzinho.", "Tu cresceu, hein? Parece que foi ontem.", "Fica com Deus, menino."],
+    "nao_gosta": ["Bom dia. Só bom dia.", "Eu não quero confusão na minha porta.", "Tem gente que muda o bairro pra pior.", "Minha neta não sai mais de noite, sabe por quê?", "Eu conhecia tua família. Gente direita.", "Passa ligeiro, que eu tô ocupada."]
+  },
+  "egresso": ["Tu voltou! Pensei que nunca mais ia te ver.", "Tá mais magro, hein? Lá dentro não tinha comida não?", "Agora é vida nova, né? Tô torcendo por ti.", "Muita coisa mudou enquanto tu tava fora, visse?", "Tem vaga lá na firma, se tu quiser tentar.", "Ninguém aqui esqueceu de tu."]
+}
