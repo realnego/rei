@@ -31,7 +31,7 @@ Todas estão na grade de 4 px. Conferidas contra a silhueta:
 | topo, queixo, orelhas, olhos (linha das orelhas, meio do rosto), ombros, ombro_e/d, cintura, quadril, joelhos, tornozelos, pés | batem |
 | `pes` (512, 1472) e `virilha` (masc) | ficam no vão, fora da silhueta. É o esperado: ponto do chão entre os pés e ponto entre as pernas. |
 | `pulso_e/d` masc (y=788) | batem: o braço é mais fino em y≈776–788 |
-| `pulso_e/d` fem (y=788) | ~6 px do jogo abaixo do ponto mais fino do braço (y≈752–776). Sugestão: y=764. Não foi alterado. |
+| `pulso_e/d` fem | era y=788 (~6 px do jogo abaixo do ponto mais fino do braço, y≈752–776). **Ajustado pra y=764 em 01/12/2026, com autorização do dono** (só a âncora; o desenho não mudou). |
 
 ## Proporções e enquadramento
 - **Altura:** 1296 px, com a cabeça de 156 px. Dá **8,3 cabeças**, um corpo atlético/heroico (o gabarito
