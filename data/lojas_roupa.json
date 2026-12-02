@@ -1,15 +1,242 @@
 {
- "LEIA": "Lojas de roupa e acessórios dentro da loja do jogo (src/game/lojas.ts). Cada loja filtra o catálogo (data/equipamentos.json + data/catalogo_v2.json) por lugar do corpo (slots), marca, estilo e material, e tem um estoque que muda todo mês (sorteio fixo por loja e mês). mult = preço em relação ao catálogo. brecho = peças usadas: preço × mult e estado entre estado_min e estado_max. qualidade = faixa de qualidade da loja (1–5), só informativa. Estilos: basico, esportivo, streetwear, casual, social, praiano, alternativo, discreto, elegante.",
+ "LEIA": "Lojas de roupa e acessórios dentro da loja do jogo (src/game/lojas.ts). Cada loja filtra o catálogo (data/equipamentos.json + data/catalogo_v2.json) por lugar do corpo (slots), marca, estilo e material, e tem um estoque que muda todo mês (sorteio fixo por loja e mês). mult = preço em relação ao catálogo. brecho = peças usadas: preço × mult e estado entre estado_min e estado_max. qualidade = faixa de qualidade da loja (1–5), só informativa. Estilos: basico, esportivo, streetwear, casual, social, praiano, alternativo, discreto, elegante. conjuntos = nomes prontos dos conjuntos de roupa que o jogador pode salvar.",
  "lojas": [
-  {"id": "popular", "nome": "Loja Popular do Centro", "desc": "Básico barato, sem marca, pra todo dia.", "slots": ["camisa", "calca", "tenis", "cabeca", "lado"], "marcas": ["sem"], "estilos": ["basico", "casual", "praiano", "discreto"], "mult": 0.9, "qualidade": [1, 3], "estoque": 16},
-  {"id": "esportiva", "nome": "Esporte Total", "desc": "Regata, bermuda, tênis e boné. Tem Mike.", "slots": ["camisa", "calca", "tenis", "cabeca", "jaqueta", "relogio"], "marcas": ["sem", "mike"], "estilos": ["esportivo"], "mult": 1.0, "qualidade": [2, 4], "estoque": 14},
-  {"id": "streetwear", "nome": "Quebrada Streetwear", "desc": "Ciclone, SemWay, Kebrada e Mike. Chama atenção.", "slots": ["camisa", "calca", "tenis", "cabeca", "jaqueta", "lado"], "estilos": ["streetwear", "alternativo"], "mult": 1.1, "qualidade": [3, 5], "estoque": 16},
-  {"id": "social", "nome": "Alfaiataria Boa Vista", "desc": "Camisa de botão, polo, linho e sarja.", "slots": ["camisa", "calca", "jaqueta", "tenis"], "estilos": ["social", "elegante", "discreto"], "mult": 1.15, "qualidade": [3, 5], "estoque": 12},
-  {"id": "praia", "nome": "Loja de Praia da Orla", "desc": "Floral, short, chinelo e Mangue Wear.", "slots": ["camisa", "calca", "tenis", "cabeca", "oculos"], "marcas": ["sem", "mangue"], "estilos": ["praiano"], "mult": 1.0, "qualidade": [1, 4], "estoque": 12},
-  {"id": "sapataria", "nome": "Sapataria do Mercado", "desc": "Tênis, chinelo e sapato.", "slots": ["tenis"], "mult": 1.0, "qualidade": [2, 4], "estoque": 12},
-  {"id": "relojoaria", "nome": "Relojoaria São José", "desc": "Relógio de pulso, do digital ao de ouro.", "slots": ["relogio"], "mult": 1.05, "qualidade": [2, 5], "estoque": 10},
-  {"id": "joalheria", "nome": "Joalheria Rua Nova", "desc": "Ouro 18k e prata 925, com garantia.", "slots": ["pescoco", "anel", "brinco", "pulseira", "tornozeleira", "relogio"], "materiais": ["ouro", "prata"], "mult": 1.1, "qualidade": [3, 5], "estoque": 12},
-  {"id": "acessorios", "nome": "Bijuteria e Acessórios", "desc": "Bijuteria, aço, óculos, bolsa e boné.", "slots": ["pescoco", "relogio", "anel", "brinco", "pulseira", "tornozeleira", "oculos", "lado", "cabeca"], "materiais": ["bijuteria", "aco", "resina", "tecido"], "mult": 0.95, "qualidade": [1, 3], "estoque": 16},
-  {"id": "brecho", "nome": "Brechó da Boa Vista", "desc": "Peça usada de tudo que é marca, bem mais barata.", "slots": ["camisa", "calca", "jaqueta", "tenis", "cabeca", "lado", "relogio", "pescoco", "oculos"], "mult": 0.45, "brecho": true, "estado_min": 45, "estado_max": 85, "qualidade": [1, 4], "estoque": 12}
+  {
+   "id": "popular",
+   "nome": "Loja Popular do Centro",
+   "desc": "Básico barato, sem marca, pra todo dia.",
+   "slots": [
+    "camisa",
+    "calca",
+    "tenis",
+    "cabeca",
+    "lado"
+   ],
+   "marcas": [
+    "sem"
+   ],
+   "estilos": [
+    "basico",
+    "casual",
+    "praiano",
+    "discreto"
+   ],
+   "mult": 0.9,
+   "qualidade": [
+    1,
+    3
+   ],
+   "estoque": 16
+  },
+  {
+   "id": "esportiva",
+   "nome": "Esporte Total",
+   "desc": "Regata, bermuda, tênis e boné. Tem Mike.",
+   "slots": [
+    "camisa",
+    "calca",
+    "tenis",
+    "cabeca",
+    "jaqueta",
+    "relogio"
+   ],
+   "marcas": [
+    "sem",
+    "mike"
+   ],
+   "estilos": [
+    "esportivo"
+   ],
+   "mult": 1.0,
+   "qualidade": [
+    2,
+    4
+   ],
+   "estoque": 14
+  },
+  {
+   "id": "streetwear",
+   "nome": "Quebrada Streetwear",
+   "desc": "Ciclone, SemWay, Kebrada e Mike. Chama atenção.",
+   "slots": [
+    "camisa",
+    "calca",
+    "tenis",
+    "cabeca",
+    "jaqueta",
+    "lado"
+   ],
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "mult": 1.1,
+   "qualidade": [
+    3,
+    5
+   ],
+   "estoque": 16
+  },
+  {
+   "id": "social",
+   "nome": "Alfaiataria Boa Vista",
+   "desc": "Camisa de botão, polo, linho e sarja.",
+   "slots": [
+    "camisa",
+    "calca",
+    "jaqueta",
+    "tenis"
+   ],
+   "estilos": [
+    "social",
+    "elegante",
+    "discreto"
+   ],
+   "mult": 1.15,
+   "qualidade": [
+    3,
+    5
+   ],
+   "estoque": 12
+  },
+  {
+   "id": "praia",
+   "nome": "Loja de Praia da Orla",
+   "desc": "Floral, short, chinelo e Mangue Wear.",
+   "slots": [
+    "camisa",
+    "calca",
+    "tenis",
+    "cabeca",
+    "oculos"
+   ],
+   "marcas": [
+    "sem",
+    "mangue"
+   ],
+   "estilos": [
+    "praiano"
+   ],
+   "mult": 1.0,
+   "qualidade": [
+    1,
+    4
+   ],
+   "estoque": 12
+  },
+  {
+   "id": "sapataria",
+   "nome": "Sapataria do Mercado",
+   "desc": "Tênis, chinelo e sapato.",
+   "slots": [
+    "tenis"
+   ],
+   "mult": 1.0,
+   "qualidade": [
+    2,
+    4
+   ],
+   "estoque": 12
+  },
+  {
+   "id": "relojoaria",
+   "nome": "Relojoaria São José",
+   "desc": "Relógio de pulso, do digital ao de ouro.",
+   "slots": [
+    "relogio"
+   ],
+   "mult": 1.05,
+   "qualidade": [
+    2,
+    5
+   ],
+   "estoque": 10
+  },
+  {
+   "id": "joalheria",
+   "nome": "Joalheria Rua Nova",
+   "desc": "Ouro 18k e prata 925, com garantia.",
+   "slots": [
+    "pescoco",
+    "anel",
+    "brinco",
+    "pulseira",
+    "tornozeleira",
+    "relogio"
+   ],
+   "materiais": [
+    "ouro",
+    "prata"
+   ],
+   "mult": 1.1,
+   "qualidade": [
+    3,
+    5
+   ],
+   "estoque": 12
+  },
+  {
+   "id": "acessorios",
+   "nome": "Bijuteria e Acessórios",
+   "desc": "Bijuteria, aço, óculos, bolsa e boné.",
+   "slots": [
+    "pescoco",
+    "relogio",
+    "anel",
+    "brinco",
+    "pulseira",
+    "tornozeleira",
+    "oculos",
+    "lado",
+    "cabeca"
+   ],
+   "materiais": [
+    "bijuteria",
+    "aco",
+    "resina",
+    "tecido"
+   ],
+   "mult": 0.95,
+   "qualidade": [
+    1,
+    3
+   ],
+   "estoque": 16
+  },
+  {
+   "id": "brecho",
+   "nome": "Brechó da Boa Vista",
+   "desc": "Peça usada de tudo que é marca, bem mais barata.",
+   "slots": [
+    "camisa",
+    "calca",
+    "jaqueta",
+    "tenis",
+    "cabeca",
+    "lado",
+    "relogio",
+    "pescoco",
+    "oculos"
+   ],
+   "mult": 0.45,
+   "brecho": true,
+   "estado_min": 45,
+   "estado_max": 85,
+   "qualidade": [
+    1,
+    4
+   ],
+   "estoque": 12
+  }
+ ],
+ "conjuntos": [
+  "Dia a dia",
+  "Sair",
+  "Trabalho",
+  "Academia",
+  "Praia",
+  "Social",
+  "Festa",
+  "Casa"
  ]
 }

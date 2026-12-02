@@ -1,0 +1,17 @@
+{
+ "LEIA": "Estilo pessoal de vestir dos NPCs (src/game/estilo.ts). Cada estilo soma pontos pela personalidade (Big Five 0–100, centrado em 50), idade, profissão e renda; o sorteio é ponderado e fixo por pessoa, então dois NPCs parecidos podem se vestir diferente. Renda e profissão puxam, não decidem: nenhum estilo é proibido pra ninguém. A cada década de vida o estilo pode mudar (chance mudar_por_decada); a maioria mantém.",
+ "mudar_por_decada": 0.35,
+ "estilos": {
+  "basico":      {"nome": "Básico",      "base": 3, "big5": {"O": -0.02, "E": -0.01}, "idade": [0, 120], "renda": -0.4},
+  "esportivo":   {"nome": "Esportivo",   "base": 2, "big5": {"E": 0.03, "C": 0.01}, "idade": [12, 50], "prof": ["educador", "personal", "atleta", "jogador", "treinador", "academia"]},
+  "streetwear":  {"nome": "Streetwear",  "base": 2, "big5": {"E": 0.03, "O": 0.02, "A": -0.01}, "idade": [14, 40], "prof": ["dj", "mc", "tatuador", "barbeiro", "entregador", "motoboy"]},
+  "casual":      {"nome": "Casual",      "base": 3, "big5": {"A": 0.01}, "idade": [0, 120]},
+  "social":      {"nome": "Social",      "base": 1, "big5": {"C": 0.04}, "idade": [20, 120], "prof": ["advogad", "gerente", "bancári", "delegad", "contad", "vendedor", "corretor", "secretári", "pastor", "professor"], "renda": 0.5},
+  "praiano":     {"nome": "Praiano",     "base": 1.5, "big5": {"E": 0.01, "C": -0.02}, "idade": [0, 120], "prof": ["pescador", "ambulante", "salva-vidas", "surf", "barraqueir", "garçom"]},
+  "alternativo": {"nome": "Alternativo", "base": 1, "big5": {"O": 0.05, "A": -0.01}, "idade": [14, 60], "prof": ["artista", "músic", "fotógraf", "tatuador", "designer", "estudante"]},
+  "discreto":    {"nome": "Discreto",    "base": 2, "big5": {"E": -0.04, "N": 0.01}, "idade": [0, 120]},
+  "elegante":    {"nome": "Elegante",    "base": 1, "big5": {"C": 0.02, "O": 0.01, "E": 0.01}, "idade": [25, 120], "prof": ["médic", "advogad", "empresári", "dentista", "arquitet", "juiz"], "renda": 0.8}
+ },
+ "peso_profissao": 3,
+ "renda_ref": 5000
+}

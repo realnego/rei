@@ -22,12 +22,18 @@ export function idadeDe(f: RostoDoJogo, a: Aparencia): number {
 function servem(M: Manifesto, slot: string, corpo: string, idade: number): string[] {
   return Object.keys(M.itens).filter(id => M.itens[id].slot === slot && M.itens[id].estado !== 'arquivado' && compativel(M, id, corpo, idade)).sort();
 }
-/** Escolhe a peça que representa o valor antigo; sem equivalente, cai em qualquer peça do slot (ou em nada). */
-function peca(M: Manifesto, sem: string, slots: string[], tag: string | null, corpo: string, idade: number, qualquer = true): [string, string] | null {
+/** Preferências de quem chama (o jogo): o estilo de cada peça e as peças que NPC não usa (ex.: marca com identidade pendente). */
+export interface OpcoesTraducao { estilos?: Record<string, string[]>; evitar?: Set<string> }
+type Ctx = { M: Manifesto; sem: string; corpo: string; idade: number; est?: string; o: OpcoesTraducao };
+/** Escolhe a peça que representa o valor antigo; sem equivalente, cai em qualquer peça do slot (ou em nada).
+ * Entre as candidatas, prefere as do estilo da pessoa (f.est) e deixa de fora as que o jogo pediu pra evitar. */
+function peca(c: Ctx, slots: string[], tag: string | null, qualquer = true): [string, string] | null {
+  const { M, sem, corpo, idade } = c;
   for (const slot of slots) {
-    const ok = servem(M, slot, corpo, idade); if (!ok.length) continue;
+    const ok0 = servem(M, slot, corpo, idade), livres = c.o.evitar ? ok0.filter(id => !c.o.evitar!.has(id)) : ok0, ok = livres.length ? livres : ok0; if (!ok.length) continue;
     const eq = tag ? ok.filter(id => (M.itens[id].equivale ?? []).includes(tag)) : [];
-    const ids = eq.length ? eq : (qualquer && slot === slots[slots.length - 1] ? ok.filter(id => !(M.itens[id].equivale ?? []).some(e => e.startsWith('uniforme') || e.startsWith('acc:'))) : []);
+    let ids = eq.length ? eq : (qualquer && slot === slots[slots.length - 1] ? ok.filter(id => !(M.itens[id].equivale ?? []).some(e => e.startsWith('uniforme') || e.startsWith('acc:'))) : []);
+    if (c.est && c.o.estilos) { const p = ids.filter(id => c.o.estilos![id]?.includes(c.est!)); if (p.length) ids = p; }
     const id = escolherEstavel(sem + slot, ids, i => M.itens[i].peso ?? 1); if (id) return [slot, id];
   }
   return null;
@@ -40,7 +46,7 @@ function pecaGenetica(M: Manifesto, slot: string, corpo: string, idade: number, 
 }
 
 /** O visual novo de uma pessoa do jogo, ou null se o manifesto ainda não tem corpo pra ela (aí o jogo usa o motor antigo). */
-export function visualDe(M: Manifesto, f: RostoDoJogo): Visual | null {
+export function visualDe(M: Manifesto, f: RostoDoJogo, o: OpcoesTraducao = {}): Visual | null {
   const a = aparenciaDe(f), sem = a.semente, idade = idadeDe(f, a);
   const corpo = corpoPara(M, a.sexo, idade, sem, a.barriga ? 'gordo' : null);
   if (!corpo) return null;
@@ -50,26 +56,39 @@ export function visualDe(M: Manifesto, f: RostoDoJogo): Visual | null {
   rampas.cabelo = rampaDeCor(a.cabelo.cor); rampas.olhos = rampaDeCor(a.olhos);
   if (M.rampas.metal_ouro) rampas.ouro = M.rampas.metal_ouro as string[];
   if (M.rampas.metal_prata) rampas.prata = M.rampas.metal_prata as string[];
+  const est = typeof (f as { est?: unknown }).est === 'string' ? (f as { est: string }).est : undefined, c: Ctx = { M, sem, corpo, idade, est, o };
   const por = (r: [string, string] | null, cor?: string, cor2?: string) => { if (!r) return; itens[r[0]] = r[1]; if (cor) rampas[`${r[1]}:roupa`] = rampaDeCor(cor); if (cor2) rampas[`${r[1]}:roupa2`] = rampaDeCor(cor2); };
   // rosto (genética)
   for (const [slot, ind] of [['cabeca', f.sh], ['olhos', f.ey], ['sobrancelha', f.brow], ['nariz', undefined], ['boca', f.mo]] as [string, number | undefined][]) {
     const id = pecaGenetica(M, slot, corpo, idade, slot === 'cabeca' ? undefined : ind, sem); if (id) itens[slot] = id;
   }
-  if (a.cabelo.estilo !== 'careca') por(peca(M, sem, ['cabelo'], 'cabelo:' + a.cabelo.estilo, corpo, idade));
-  if (a.barba > 0) por(peca(M, sem, ['barba'], 'barba:' + BARBA[a.barba], corpo, idade));
-  if (a.rugas) por(peca(M, sem, ['idade_rosto'], 'rugas:' + a.rugas, corpo, idade, false));
-  if (a.cicatriz) por(peca(M, sem, ['marca'], 'rosto:cicatriz', corpo, idade, false));
+  if (a.cabelo.estilo !== 'careca') por(peca(c, ['cabelo'], 'cabelo:' + a.cabelo.estilo));
+  if (a.barba > 0) por(peca(c, ['barba'], 'barba:' + BARBA[a.barba]));
+  if (a.rugas) por(peca(c, ['idade_rosto'], 'rugas:' + a.rugas, false));
+  if (a.cicatriz) por(peca(c, ['marca'], 'rosto:cicatriz', false));
   // roupa (a do visual antigo, que já inclui o que a pessoa equipou e os uniformes)
-  if (a.topo.tipo !== 'nenhum') por(peca(M, sem, ['uniforme', 'roupa_cima'], 'topo:' + a.topo.tipo, corpo, idade), a.topo.cor, a.topo.cor2);
-  if (a.jaqueta) por(peca(M, sem, ['jaqueta'], 'jaqueta:' + a.jaqueta.tipo, corpo, idade), a.jaqueta.cor, a.jaqueta.cor2);
-  por(peca(M, sem, ['roupa_baixo'], 'baixo:' + a.baixo.tipo, corpo, idade), a.baixo.cor, a.baixo.cor2);
-  if (a.calcado.tipo !== 'descalco') por(peca(M, sem, ['calcado'], 'calcado:' + a.calcado.tipo, corpo, idade), a.calcado.cor, a.calcado.sola);
-  if (a.chapeu) por(peca(M, sem, ['chapeu'], 'chapeu:' + a.chapeu.tipo, corpo, idade, false), a.chapeu.cor, a.chapeu.cor2);
-  if (a.oculos) por(peca(M, sem, ['oculos'], 'oculos:' + a.oculos, corpo, idade, false));
-  if (a.brinco) por(peca(M, sem, ['brinco'], 'acc:brinco', corpo, idade, false));
-  if (a.corrente) por(peca(M, sem, ['corrente'], 'corrente:' + a.corrente, corpo, idade, false));
-  if (a.relogio) por(peca(M, sem, ['relogio'], 'acc:relogio', corpo, idade, false));
-  if (a.bolsa) por(peca(M, sem, ['bolsa'], 'bolsa:' + a.bolsa.tipo, corpo, idade, false), a.bolsa.cor);
-  if (a.gravata) por(peca(M, sem, ['gravata'], 'acc:gravata', corpo, idade, false), a.gravata);
+  if (a.topo.tipo !== 'nenhum') por(peca(c, ['uniforme', 'roupa_cima'], 'topo:' + a.topo.tipo), a.topo.cor, a.topo.cor2);
+  if (a.jaqueta) por(peca(c, ['jaqueta'], 'jaqueta:' + a.jaqueta.tipo), a.jaqueta.cor, a.jaqueta.cor2);
+  por(peca(c, ['roupa_baixo'], 'baixo:' + a.baixo.tipo), a.baixo.cor, a.baixo.cor2);
+  if (a.calcado.tipo !== 'descalco') por(peca(c, ['calcado'], 'calcado:' + a.calcado.tipo), a.calcado.cor, a.calcado.sola);
+  if (a.chapeu) por(peca(c, ['chapeu'], 'chapeu:' + a.chapeu.tipo, false), a.chapeu.cor, a.chapeu.cor2);
+  if (a.oculos) por(peca(c, ['oculos'], 'oculos:' + a.oculos, false));
+  if (a.brinco) por(peca(c, ['brinco'], 'acc:brinco', false));
+  if (a.corrente) por(peca(c, ['corrente'], 'corrente:' + a.corrente, false));
+  if (a.relogio) por(peca(c, ['relogio'], 'acc:relogio', false));
+  if (a.bolsa) por(peca(c, ['bolsa'], 'bolsa:' + a.bolsa.tipo, false), a.bolsa.cor);
+  if (a.gravata) por(peca(c, ['gravata'], 'acc:gravata', false), a.gravata);
+  // peças do catálogo novo que a pessoa equipou (f.roupa.v2_<lugar>, de src/game/equipamento.ts): vão exatamente
+  // como escolhidas, com a cor da paleta se a peça é tingível. Na cadeia vale o uniforme.
+  const r = f.roupa as Record<string, unknown> | undefined;
+  if (r && typeof r === 'object' && !(f.acc ?? []).includes('stripes')) {
+    const sx = M.corpos[corpo].sexo === 'f' ? 'fem' : 'masc';
+    for (const [k, val] of Object.entries(r)) {
+      if (!k.startsWith('v2_') || !val || typeof val !== 'object') continue;
+      const e = val as Record<string, string | null>, id = e[sx] ?? e['*'];
+      if (!id || !M.itens[id] || M.itens[id].estado === 'arquivado' || !compativel(M, id, corpo, idade)) continue;
+      itens[M.itens[id].slot] = id; if (e.cor) rampas[`${id}:roupa`] = rampaDeCor(e.cor);
+    }
+  }
   return { corpo, idade, expr: a.expr && a.expr !== 'neutro' ? a.expr : undefined, itens, rampas };
 }

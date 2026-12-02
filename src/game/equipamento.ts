@@ -153,21 +153,34 @@ export function visualDe(g: GuardaRoupa): Record<string, unknown> {
 
 
 // ---------- joias, revenda, desgaste e conjuntos ----------
+const LUGAR_JOIA = new Set<Slot>(['pescoco', 'relogio', 'anel', 'brinco', 'pulseira', 'tornozeleira']);
+/** É joia ou relógio (entra no patrimônio)? As do catálogo antigo não têm a marca: vale o lugar do corpo. */
+export const ehJoia = (i: Item): boolean => !!i.joia || LUGAR_JOIA.has(i.slot);
+/** O material da peça (as do catálogo antigo não têm: vem pelo nome). */
+export function materialDe(i: Item): string {
+  if (i.material) return i.material;
+  if (!LUGAR_JOIA.has(i.slot)) return 'tecido';
+  const t = (i.id + ' ' + i.nome).toLowerCase();
+  if (/ouro|dourad/.test(t)) return /bijuteria|folhead/.test(t) ? 'bijuteria' : 'ouro';
+  if (/prata/.test(t)) return 'prata';
+  if (/digital|plástic|resina/.test(t)) return 'resina';
+  return 'aco';
+}
 /** Estado de conservação de uma peça (100 = nova). */
 export const estadoDe = (g: GuardaRoupa, id: string): number => g.estado?.[id] ?? 100;
 /** Quanto a peça vale na revenda: preço × fração do material × estado. `preco` converte o preço base (inflação). */
 export function valorRevenda(i: Item, estado = 100, preco: (v: number) => number = v => v): number {
-  const f = (MATERIAIS[i.material ?? 'tecido'] ?? MATERIAIS.tecido).revenda;
+  const f = (MATERIAIS[materialDe(i)] ?? MATERIAIS.tecido).revenda;
   return Math.round(preco(i.preco) * f * (0.3 + 0.7 * Math.max(0, Math.min(100, estado)) / 100));
 }
 /** O que as joias guardadas valem (entra no patrimônio). Bijuteria quase não conta. */
 export function patrimonioJoias(g: GuardaRoupa, preco: (v: number) => number = v => v): number {
-  return g.tem.map(item).filter((i): i is Item => !!i?.joia).reduce((s, i) => s + valorRevenda(i, estadoDe(g, i.id), preco), 0);
+  return g.tem.map(item).filter((i): i is Item => !!i && ehJoia(i)).reduce((s, i) => s + valorRevenda(i, estadoDe(g, i.id), preco), 0);
 }
 /** Um mês de uso: o que está vestido perde um pouco de estado (joia gasta bem menos que roupa). */
 export function desgastar(g: GuardaRoupa): GuardaRoupa {
   const estado = { ...(g.estado ?? {}) };
-  for (const i of vestidos(g)) estado[i.id] = Math.max(DESGASTE.minimo, Math.round((estadoDe(g, i.id) - (i.joia ? DESGASTE.joia : DESGASTE.roupa)) * 100) / 100);
+  for (const i of vestidos(g)) estado[i.id] = Math.max(DESGASTE.minimo, Math.round((estadoDe(g, i.id) - (ehJoia(i) ? DESGASTE.joia : DESGASTE.roupa)) * 100) / 100);
   return { ...g, estado };
 }
 /** Salva o que está vestido como um conjunto (sobrescreve o de mesmo nome). */
@@ -184,4 +197,16 @@ export function aplicarConjunto(g: GuardaRoupa, nome: string): { g: GuardaRoupa;
 }
 export function apagarConjunto(g: GuardaRoupa, nome: string): GuardaRoupa {
   if (!g.conjuntos?.[nome]) return g; const c = { ...g.conjuntos }; delete c[nome]; return { ...g, conjuntos: c };
+}
+
+/** Uma peça no provador: o que se está provando, de que loja e em que cor. */
+export interface Prova { id: string; loja?: string; cor?: string }
+/**
+ * O guarda-roupa como ficaria com as peças do provador vestidas (só pra ver: não é gravado). As peças
+ * que a pessoa já tem e o resto do que veste continuam como estão.
+ */
+export function provar(g: GuardaRoupa, pecas: Prova[]): GuardaRoupa {
+  let t: GuardaRoupa = { ...g, tem: [...g.tem], veste: { ...g.veste }, cores: { ...(g.cores ?? {}) } };
+  for (const p of pecas) { const i = item(p.id); if (!i) continue; if (!t.tem.includes(i.id)) t.tem.push(i.id); if (p.cor && i.tintavel) t.cores![i.id] = p.cor; t = vestir(t, i.id); }
+  return t;
 }

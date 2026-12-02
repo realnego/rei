@@ -7,8 +7,10 @@
 import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogador, REGISTRO as REGISTRO_ARTE } from './arte/personagens';
 import { pessoaURL } from './arte/desenho/jogo';
 import { liso, escama, glossarioParaRoteiro } from './game/girias';
-import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, naEscama, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA } from './game/equipamento';
-import { telaEquipamento, lojaRoupas, selecionar, abrirLoja } from './ui/equipamento';
+import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, naEscama, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA, ITENS as ITENS_ROUPA, estadoDe, valorRevenda, patrimonioJoias, desgastar, salvarConjunto, aplicarConjunto, apagarConjunto, provar } from './game/equipamento';
+import { lojaPorId, estoqueDoMes as estoqueLoja, precoNaLoja, estadoNaLoja } from './game/lojas';
+import { estiloAtualizado } from './game/estilo';
+import { telaEquipamento, lojaRoupas, selecionar, abrirLoja, escolherLoja, filtrarLoja, provaPor, provaCor, provaTirar, provaLimpar, prova as PROVA, telaProvador, escolherConjunto } from './ui/equipamento';
 import { REGRAS as REGRAS_B, MORADORES, ZECA, CONVITES, INDICACOES, completar as completarB, repDe, nivelDe as nivelB, ganharRep as ganharRepB, comDesconto, atividadesDe, moradoresDe, atividadesRestantes, contarAtividade, conversaRende, ajudaDisponivel, saudacao as saudacaoB, historiaLiberada, esquecer as esquecerB, marcarVisita, eventoDoMes, zecaAparece, resolverEscolha, resolverAtividade } from './game/bairros';
 import { telaBairro, telaConversa } from './ui/bairro';
 import { NIVEIS as NIVEIS_A, ARMAS as ARMAS_M, COLETES as COLETES_M, GRANADA as GRANADA_M, REGRAS as REGRAS_A, liberado, estoqueDoMes, armasDoNivel, nivelDaArma } from './game/arsenal';
@@ -5233,6 +5235,9 @@ function syncAges(){if(typeof s==='undefined'||!s||s.month==null)return;const al
 {const _tv2=travel;travel=function(){const r=_tv2.apply(this,arguments);try{syncAges()}catch(e){}return r}}
 {const _pa=prisonAct;prisonAct=function(){const r=_pa.apply(this,arguments);try{syncAges();relDedupe()}catch(e){}return r}}
 {const _py=passYear;passYear=function(){const r=_py.apply(this,arguments);try{syncAges()}catch(e){}return r}}
+// estilo pessoal de vestir dos NPCs (src/game/estilo.ts): ganha um, e a cada década de vida pode mudar ou continuar
+{const _sa=syncAges;syncAges=function(){const r=_sa.apply(this,arguments);try{if(!s||s.month==null)return r;const all=[...(s.fam||[]),s.partner,s.amante];['crushes','friends','exes'].forEach(k=>(s[k]||[]).forEach(p=>all.push(p)));if(s.npcs)Object.values(s.npcs).forEach(p=>all.push(p));if(s.job&&s.job.mates)s.job.mates.forEach(p=>all.push(p));
+ for(const p of all){if(!p||!p.face||p.dead||p.age==null||p.age<15)continue;const d=Math.floor(p.age/10);if(p.estD===d&&p.face.est)continue;p.face.est=estiloAtualizado(p.face.est,{semente:String(p.id||p.n||''),idade:p.age,big5:p.psy&&p.psy.b,prof:p.job||p.prof||'',renda:p.renda||p.sal});p.estD=d}}catch(e){}return r}}
 {const _rd=render;render=function(){try{syncAges()}catch(e){}return _rd.apply(this,arguments)}}
 // ---------- arte de personagens em imagem ----------
 // Quem tem imagem (data/arte_personagens.json) passa a usar ela: os contatos fixos e os chefes pelo id,
@@ -5261,8 +5266,33 @@ function garantirRoupa(){if(!s)return;if(!s.roupa){s.roupa=guardaRoupaInicial();
 {const _dr=doRole;doRole=function(){const r=_dr.apply(this,arguments);try{const b=s.roupa?bonusRole(estiloTotal(s.roupa)):0;if(b&&s.roleNow&&s.roleNow.m===s.month)s.roleNow.ppl.forEach(p=>{if(!p._eb){p._eb=1;p.int=(p.int||0)+b}})}catch(e){}return r}}
 function vestirPeca(id){if(!s.roupa)return;const antes=s.roupa.veste,era=!!s.naEscama;s.roupa=vestir(s.roupa,id);entrouEscama=false;if(s.roupa.veste!==antes){roupaVisual();entrouEscama=!era&&s.naEscama;if(entrouEscama)log('💎 Tá andando na escama: chique e no óleo.');save();render();drawEvent();if(entrouEscama)toast(escama())}}
 function tirarPeca(slot){if(!s.roupa)return;s.roupa=tirar(s.roupa,slot);roupaVisual();save();render();drawEvent()}
-function comprarPeca(id){const i=itemRoupa(id);if(!i||!s.roupa)return;if(s.roupa.tem.includes(id))return toast('Tu já tem essa');const v=P(i.preco);if(avail()<v)return toast(liso());payAny(v);s.roupa=guardar(s.roupa,id);log(`🛍️ Comprou: ${i.nome}${MARCAS_ROUPA[i.marca]&&i.marca!=='sem'?' ('+MARCAS_ROUPA[i.marca].nome+')':''}.`);vestirPeca(id);if(!entrouEscama)toast('🛍️ Comprou e já tá vestindo')}
-function venderPeca(id){const i=itemRoupa(id);if(!i||!s.roupa||!s.roupa.tem.includes(id))return;const v=Math.round(P(i.preco)*.35);s.cash+=v;s.roupa=desfazer(s.roupa,id);roupaVisual();log(`💸 Vendeu ${i.nome} por ${fmt(v)}.`);save();render();drawEvent()}
+// comprar numa loja (src/game/lojas.ts): só o que ela tem no estoque do mês, pelo preço dela; no brechó a peça vem usada.
+// Sem loja (chamada antiga), vale o preço do catálogo. A cor é a escolhida no provador (peça tingível).
+const sexoEu=()=>s.face&&s.face.g==='f'?'f':'m';
+function comprarPeca(id,loja,cor){const i=itemRoupa(id);if(!i||!s.roupa)return;if(s.roupa.tem.includes(id))return toast('Tu já tem essa');
+ const L=loja?lojaPorId(loja):null;if(loja&&(!L||!estoqueLoja(L,ITENS_ROUPA,s.month,sexoEu()).some(x=>x.id===id)))return toast('Essa loja não tem essa peça esse mês');
+ const v=P(L?precoNaLoja(L,i):i.preco);if(avail()<v)return toast(liso());payAny(v);
+ s.roupa=guardar(s.roupa,id,{cor:cor&&i.tintavel?cor:undefined,estado:L?estadoNaLoja(L,i,s.month):undefined});provaTirar(id);
+ log(`🛍️ Comprou: ${i.nome}${MARCAS_ROUPA[i.marca]&&i.marca!=='sem'?' ('+MARCAS_ROUPA[i.marca].nome+')':''}${L?' na '+L.nome:''}.`);vestirPeca(id);if(sheetFn===provSheet)drawEvent();if(!entrouEscama)toast('🛍️ Comprou e já tá vestindo')}
+// revenda: pelo material (ouro vale, bijuteria quase nada) e pelo estado de conservação
+function venderPeca(id){const i=itemRoupa(id);if(!i||!s.roupa||!s.roupa.tem.includes(id))return;const v=valorRevenda(i,estadoDe(s.roupa,id),P);s.cash+=v;s.roupa=desfazer(s.roupa,id);roupaVisual();log(`💸 Vendeu ${i.nome} por ${fmt(v)}.`);save();render();drawEvent()}
+// provador: vê o corpo inteiro com as peças provadas, sem comprar nada
+function provSheet(){garantirRoupa();const d=dadosEquip(),t=provar(s.roupa,PROVA);d.provaURL=pxURL({...myFace(),roupa:visualDe(t)},'b');return telaProvador(d)}
+function provarPeca(id,loja){provaPor(id,loja);openSheet(provSheet)}
+function provarCor(id,c){provaCor(id,c);drawEvent()}
+function provarTirar(id){provaTirar(id);if(sheetFn===provSheet)drawEvent();render()}
+function provarLimpar(){provaLimpar();if(sheetFn===provSheet)drawEvent();render()}
+// conjuntos: salva o que veste; vestir um conjunto só usa as peças que ainda são tuas (nada é criado nem some)
+function conjEscolher(n){escolherConjunto(n);drawEvent()}
+function conjSalvar(n){if(!s.roupa)return;s.roupa=salvarConjunto(s.roupa,n);toast(`💾 Conjunto "${n}" salvo`);save();drawEvent()}
+function conjVestir(n){if(!s.roupa)return;const r=aplicarConjunto(s.roupa,n);s.roupa=r.g;roupaVisual();if(r.faltando.length)toast(`${r.faltando.length} peça(s) desse conjunto tu não tem mais`);save();render();drawEvent()}
+function conjApagar(n){if(!s.roupa)return;s.roupa=apagarConjunto(s.roupa,n);save();drawEvent()}
+function lojaEscolher(id){escolherLoja(id);render()}
+function lojaFiltro(k){filtrarLoja(k);render()}
+// joia é patrimônio; o que se veste gasta um pouco por mês
+{const _nw=netWorth;netWorth=function(){let v=_nw.apply(this,arguments);try{if(s&&s.roupa)v+=patrimonioJoias(s.roupa,P)}catch(e){}return v}}
+{const _mo2=monthTick;monthTick=function(prison){const r=_mo2.apply(this,arguments);try{if(s&&s.roupa&&!prison)s.roupa=desgastar(s.roupa)}catch(e){}return r}}
+Object.assign(window,{provSheet,provarPeca,provarCor,provarTirar,provarLimpar,conjEscolher,conjSalvar,conjVestir,conjApagar,lojaEscolher,lojaFiltro});
 // a tela de equipamento e mochila (src/ui/equipamento.ts)
 function dadosEquip(){const f=myFace(),wc={},vc={};s.arsenal.forEach(i=>wc[i]=(wc[i]||0)+1);s.vestInv.forEach(l=>vc[l]=(vc[l]||0)+1);const b=s.bag||0;
  return{nome:`${s.name} ${s.sn||''}`.trim(),idade:s.age,ano:2026+Math.floor(s.month/12),classe:rankRua(),cidade:s.prison?s.prison.place:pl().n,
@@ -5274,7 +5304,7 @@ function dadosEquip(){const f=myFace(),wc={},vc={};s.arsenal.forEach(i=>wc[i]=(w
   coletes:Object.keys(vc).map(l=>({i:+l,nome:VESTS[l].n,r:VESTS[l].r,n:vc[l]})),
   mochila:{i:b,nome:BAGS[b].n,cap:BAGS[b].cap},
   mochilas:BAGS.map((g,k)=>({i:k,nome:g.n,cap:g.cap,preco:P(g.c),rep:g.rep,tem:b>=k,pode:s.cash>=P(g.c)&&s.rep>=g.rep})).slice(1),
-  kits:s.items.kit||0,granadas:s.items.gran||0,carga:`${invCount()}/${cap()}`,preco:P,fmt}}
+  kits:s.items.kit||0,granadas:s.items.gran||0,carga:`${invCount()}/${cap()}`,preco:P,fmt,sexo:sexoEu(),mes:s.month}}
 function eqSheet(){garantirRoupa();return telaEquipamento(dadosEquip())}
 function eqxSel(v){selecionar(v);drawEvent()}
 // equipar, comprar mochila e colete com a tela aberta: ela se redesenha
@@ -6911,7 +6941,9 @@ let _motorParam=null;try{if(typeof location!=='undefined'){const q=new URLSearch
 /** O motor novo está ligado (Ajustes → Personagens, ou ?motor=novo no endereço pra teste). */
 function motorNovo(){return(_motorParam||(typeof s!=='undefined'&&s&&s.ui&&s.ui.motor))==='novo'}
 const _vis2=new Map();
-function visualV2(f){const k=JSON.stringify(f);if(_vis2.has(k))return _vis2.get(k);const v=visualDeV2(MAN_V2,f);if(_vis2.size>500)_vis2.delete(_vis2.keys().next().value);_vis2.set(k,v);return v}
+// estilo de cada peça do motor novo (pelo catálogo) e as que NPC não usa: variante de marca com identidade ainda pendente
+const OPC_V2=(()=>{const estilos={},evitar=new Set();for(const i of ITENS_ROUPA){if(!i.v2)continue;for(const m of Object.values(i.v2)){estilos[m]=[...new Set([...(estilos[m]||[]),...(i.estilos||[])])];if(i.identidade_pendente)evitar.add(m)}}return{estilos,evitar}})();
+function visualV2(f){const k=JSON.stringify(f);if(_vis2.has(k))return _vis2.get(k);const v=visualDeV2(MAN_V2,f,OPC_V2);if(_vis2.size>500)_vis2.delete(_vis2.keys().next().value);_vis2.set(k,v);return v}
 {const _px2=pxURL;pxURL=function(f,mode){if(motorNovo()&&f&&typeof f==='object'&&!temArte(f.art)){try{const v=visualV2(f);if(v){const bg=BGC[f.bg]||BGC[0];const u=mode==='p'||mode==='pb'?MOTOR2.retratoURL(v,pxFundo(bg),bg):MOTOR2.corpoURL(v);if(u)return u}}catch(e){console.error(e)}}return _px2.apply(this,arguments)}}
 let _pre2=false;function v2Precarregar(){if(_pre2||typeof document==='undefined')return;_pre2=true;MOTOR2.precarregar().then(()=>{try{if(s&&s.alive)render()}catch(e){}})}
 {const _r3=render;render=function(){if(motorNovo())v2Precarregar();try{document.body.classList.toggle('motor2',motorNovo())}catch(e){}return _r3.apply(this,arguments)}}

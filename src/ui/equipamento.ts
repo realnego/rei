@@ -3,7 +3,8 @@
 // inventário em grade. Só equipa: comprar roupa é na loja (aba Grana → Bens, lojaRoupas) e arma e
 // colete no Arsenal da Rua. Gera HTML; os botões chamam funções do jogo expostas no window.
 import { iconeURL, type Icone } from '../arte/icones';
-import { ITENS, MARCAS, SLOTS, estiloTotal, item, naEscama, oleoFixo, oleoDaPeca, type GuardaRoupa, type Item, type Slot } from '../game/equipamento';
+import { ITENS, MARCAS, MATERIAIS, PALETA, SLOTS, estadoDe, estiloTotal, item, materialDe, naEscama, oleoFixo, oleoDaPeca, valorRevenda, ehJoia, type GuardaRoupa, type Item, type Prova, type Slot } from '../game/equipamento';
+import { CONJUNTOS, LOJAS, estadoNaLoja, estoqueDoMes, lojaPorId, precoNaLoja } from '../game/lojas';
 
 /** O que a tela precisa ler do jogo. */
 export interface Jogo {
@@ -19,15 +20,37 @@ export interface Jogo {
   mochilas: { i: number; nome: string; cap: number; preco: number; rep: number; tem: boolean; pode: boolean }[];
   kits: number; granadas: number; carga: string;
   preco: (v: number) => number; fmt: (v: number) => string;
+  /** Corpo de quem compra (peça feita só pra um corpo não aparece pro outro) e o mês (estoque das lojas). */
+  sexo?: 'm' | 'f'; mes?: number;
+  /** O corpo com as peças do provador vestidas. */
+  provaURL?: string;
 }
 
 type Lugar = Slot | 'mochila' | 'colete' | 'arma';
 let sel: string | null = null;
-let lojaSlot: Slot | 'mochila' = 'camisa';
+let lojaSel = 'popular', lojaFiltro: string | null = null, conjSel = CONJUNTOS[0];
+/** As peças no provador (só pra ver; nada é comprado até confirmar). */
+export const prova: Prova[] = [];
 
 export function selecionar(v: string | null): void { sel = sel === v ? null : v; }
-/** Abre a loja (na aba Bens) num lugar do corpo, ou nas mochilas. */
-export function abrirLoja(slot: string): void { lojaSlot = slot as Slot | 'mochila'; sel = null; }
+/** Abre a loja (na aba Bens) num lugar do corpo, ou nas mochilas: vai pra primeira loja que vende esse lugar. */
+export function abrirLoja(slot?: string): void {
+  sel = null; if (!slot) return;
+  if (slot === 'mochila') { lojaSel = 'mochila'; return; }
+  const l = LOJAS.find(x => x.id === lojaSel && x.slots.includes(slot)) ?? LOJAS.find(x => x.slots.includes(slot)); if (l) { lojaSel = l.id; lojaFiltro = slot; }
+}
+/** Troca de loja (ou 'mochila') e de filtro por lugar do corpo (null = tudo). */
+export function escolherLoja(id: string): void { lojaSel = id; lojaFiltro = null; }
+export function filtrarLoja(slot: string | null): void { lojaFiltro = slot || null; }
+/** Provador: põe a peça (no lugar dela, tirando a que estava sendo provada ali), muda a cor, tira, limpa. */
+export function provaPor(id: string, loja?: string): void {
+  const i = item(id); if (!i) return; const k = prova.findIndex(p => item(p.id)?.slot === i.slot); const p: Prova = { id, loja, cor: i.tintavel ? (i.cor ?? PALETA[0]) : undefined };
+  if (k >= 0) prova.splice(k, 1, p); else prova.push(p);
+}
+export function provaCor(id: string, cor: string): void { const p = prova.find(x => x.id === id); if (p && PALETA.includes(cor)) p.cor = cor; }
+export function provaTirar(id: string): void { const k = prova.findIndex(x => x.id === id); if (k >= 0) prova.splice(k, 1); }
+export function provaLimpar(): void { prova.length = 0; }
+export function escolherConjunto(n: string): void { if (CONJUNTOS.includes(n)) conjSel = n; }
 
 const esc = (t: string) => t.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const ic = (i: Icone, marca?: string) => `<img src="${iconeURL(i, marca)}" alt="">`;
@@ -96,9 +119,10 @@ function detalhe(j: Jogo): string {
   if (t === 's' || t === 'r') {
     const id = t === 's' ? j.roupa.veste[v as Slot] : v, it = item(id);
     if (!it) return ficha('<span class="eqx-vazio">·</span>', SLOTS.find(s => s.id === v)?.nome ?? '', 'Nada aqui', bt('🛍️ Comprar na loja', `irLoja('${v}')`, true));
-    const vestido = j.roupa.veste[it.slot] === it.id;
-    const venda = j.fmt(Math.round(j.preco(it.preco) * 0.35));
-    return ficha(ic(it.icone, it.marca), esc(it.nome), `${tagMarca(it)}<span class="eqx-est">✨ estilo +${estiloDe(it)}</span>`,
+    const vestido = j.roupa.veste[it.slot] === it.id, est = estadoDe(j.roupa, it.id);
+    const venda = j.fmt(valorRevenda(it, est, j.preco)), mat = MATERIAIS[materialDe(it)]?.nome ?? '';
+    const extra = `<span class="eqx-est">${ehJoia(it) ? '💍 ' + esc(mat) + ' · ' : ''}🧵 ${Math.round(est)}%${j.roupa.cores?.[it.id] ? ` · <i class="eqx-cor" style="background:${j.roupa.cores[it.id]}"></i>` : ''}</span>`;
+    return ficha(ic(it.icone, it.marca), esc(it.nome), `${tagMarca(it)}<span class="eqx-est">✨ estilo +${estiloDe(it)}</span>${extra}`,
       (vestido ? bt('Tirar', `tirarPeca('${it.slot}')`, true) : bt('Vestir', `vestirPeca('${it.id}')`)) + bt(`💸 Vender ${venda}`, `venderPeca('${it.id}')`, true));
   }
   if (t === 'a') { const a = j.armas.find(x => x.i === +v); return a ? ficha(a.icone, esc(a.nome), `Guardada (×${a.n})`, bt('🔫 Equipar', `equipWeapon(${a.i})`)) : ''; }
@@ -124,6 +148,17 @@ function inventario(j: Jogo): string {
   return `<div class="eqx-inv"><div class="eqx-h">Inventário</div><div class="eqx-grade">${cels.join('')}</div></div>`;
 }
 
+/** Conjuntos salvos: cada nome guarda o que vai em cada lugar; vestir só usa o que a pessoa ainda tem. */
+function conjuntos(j: Jogo): string {
+  const C = j.roupa.conjuntos ?? {}, c = C[conjSel], pecas = c ? Object.values(c).map(item).filter((i): i is Item => !!i) : [];
+  const falta = pecas.filter(i => !j.roupa.tem.includes(i.id)).length;
+  return `<div class="eqx-inv eqx-conj"><div class="eqx-h">Conjuntos</div>
+    <div class="eqx-abas">${CONJUNTOS.map(n => `<button class="${conjSel === n ? '' : 'alt'}" onclick="conjEscolher('${n}')">${C[n] ? '✓ ' : ''}${esc(n)}</button>`).join('')}</div>
+    <div class="eqx-conj-pecas">${pecas.length ? pecas.map(i => ic(i.icone, i.marca)).join('') : '<small>Nada salvo aqui ainda.</small>'}</div>
+    ${falta ? `<small>${falta} peça(s) desse conjunto tu não tem mais.</small>` : ''}
+    <div class="eqx-bts">${c ? `<button onclick="conjVestir('${conjSel}')">👕 Vestir</button>` : ''}<button class="alt" onclick="conjSalvar('${conjSel}')">💾 Salvar o que tô vestindo</button>${c ? `<button class="alt" onclick="conjApagar('${conjSel}')">🗑️ Apagar</button>` : ''}</div></div>`;
+}
+
 function telaEquip(j: Jogo): string {
   const lugares: Lugar[] = [...SLOTS.map(s => s.id), 'mochila', 'colete', 'arma'];
   const linhas = lugares.map(l => {
@@ -145,30 +180,62 @@ function telaEquip(j: Jogo): string {
     ${lugares.map(l => caixa(l, j)).join('')}
   </div>
   ${detalhe(j)}
+  ${conjuntos(j)}
   ${inventario(j)}
   <div class="eqx-rodape"><button onclick="irLoja()">🛍️ Comprar roupas (Grana → Bens)</button><button class="alt" onclick="closeSheet()">Fechar</button></div>`;
 }
 
-/** A loja de roupas e mochilas, como cartão da aba Bens. */
+const estrelas = (n: number) => '★'.repeat(Math.max(1, Math.min(5, Math.round(n)))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Math.round(n))));
+/** Qualidade da peça (1–5): a do catálogo, ou a do meio da faixa da loja. */
+const qualidadeDe = (i: Item, q: [number, number]) => i.qualidade ?? Math.round((q[0] + q[1]) / 2);
+
+/** A loja de roupas, calçados, relógios, joias e mochilas, como cartão da aba Bens. */
 export function lojaRoupas(j: Jogo): string {
   estilo();
-  const abas: [string, string][] = [...SLOTS.map(s => [s.id, s.nome] as [string, string]), ['mochila', 'Mochila']];
-  let cards = '';
-  if (lojaSlot === 'mochila') {
+  const chips = [...LOJAS.map(l => [l.id, l.nome] as [string, string]), ['mochila', 'Mochilas']];
+  let cards = '', topo = '';
+  const L = lojaPorId(lojaSel);
+  if (!L) {
     cards = j.mochilas.map(m => `<div class="eqx-prod">${ic(iconeMochila(m.i))}<b>${esc(m.nome)}</b><small>Cabe ${m.cap}${m.rep ? ` · resp. ${m.rep}+` : ''}</small>
       ${m.tem ? '<span class="eqx-tem">✅ Tem</span>' : `<button onclick="buyBag(${m.i})" ${m.pode ? '' : 'disabled'}>${j.fmt(m.preco)}</button>`}</div>`).join('');
+    topo = '<small class="eqx-loja-txt">Mochila maior carrega mais mercadoria.</small>';
   } else {
-    cards = ITENS.filter(i => i.slot === lojaSlot).sort((a, b) => a.preco - b.preco).map(i => {
-      const tem = j.roupa.tem.includes(i.id), vestido = j.roupa.veste[i.slot] === i.id, preco = j.preco(i.preco);
-      return `<div class="eqx-prod">${ic(i.icone, i.marca)}<b>${esc(i.nome)}</b><small>${tagMarca(i)}<span class="eqx-est">✨ +${estiloDe(i)}</span></small>
-        ${vestido ? '<span class="eqx-tem">✅ Vestindo</span>' : tem ? `<button class="alt" onclick="vestirPeca('${i.id}')">Vestir</button>` : `<button onclick="comprarPeca('${i.id}')" ${j.dinheiro < preco ? 'disabled' : ''}>${j.fmt(preco)}</button>`}</div>`;
-    }).join('');
+    const est = estoqueDoMes(L, ITENS, j.mes ?? 0, j.sexo), lugares = [...new Set(est.map(i => i.slot))];
+    const ver = lojaFiltro && lugares.includes(lojaFiltro as Slot) ? est.filter(i => i.slot === lojaFiltro) : est;
+    topo = `<small class="eqx-loja-txt"><b>${esc(L.nome)}</b> · ${esc(L.desc)} · qualidade ${estrelas(L.qualidade[1])}${L.brecho ? ' · peça usada' : ''} · o estoque muda todo mês.</small>
+      <div class="eqx-abas eqx-filtro"><button class="${lojaFiltro ? 'alt' : ''}" onclick="lojaFiltro('')">Tudo</button>${lugares.map(k => `<button class="${lojaFiltro === k ? '' : 'alt'}" onclick="lojaFiltro('${k}')">${esc(SLOTS.find(x => x.id === k)?.nome ?? k)}</button>`).join('')}</div>`;
+    cards = ver.map(i => {
+      const tem = j.roupa.tem.includes(i.id), vestido = j.roupa.veste[i.slot] === i.id, preco = j.preco(precoNaLoja(L, i)), es = estadoNaLoja(L, i, j.mes ?? 0);
+      const mat = ehJoia(i) ? ` · ${esc(MATERIAIS[materialDe(i)]?.nome ?? '')}` : '', provando = prova.some(p => p.id === i.id);
+      return `<div class="eqx-prod">${ic(i.icone, i.marca)}<b>${esc(i.nome)}</b><small>${tagMarca(i)}<span class="eqx-est">${estrelas(qualidadeDe(i, L.qualidade))}${mat}${es < 100 ? ` · usada ${es}%` : ''}${i.tintavel ? ' · 🎨 escolhe a cor' : ''}</span></small>
+        ${vestido ? '<span class="eqx-tem">✅ Vestindo</span>' : tem ? `<button class="alt" onclick="vestirPeca('${i.id}')">Vestir</button>` : `<button class="alt" onclick="provarPeca('${i.id}','${L.id}')">${provando ? '👀 No provador' : '👕 Provar'}</button><button onclick="comprarPeca('${i.id}','${L.id}')" ${j.dinheiro < preco ? 'disabled' : ''}>${j.fmt(preco)}</button>`}</div>`;
+    }).join('') || '<small>Nada pra tu nessa loja esse mês.</small>';
   }
-  return `<div class="eqx eqx-loja"><div class="eqx-card eqx-loja-topo"><div class="eqx-tag">Loja de roupas</div>
-    <small class="eqx-loja-txt">Comprou, já veste. Roupa de marca dá estilo. <b>Ciclone</b> e <b>SemWay</b> são conhecidas da polícia, e corrente grossa chama atenção: somam óleo enquanto tu veste.</small>
-    <div class="eqx-abas">${abas.map(([k, n]) => `<button class="${lojaSlot === k ? '' : 'alt'}" onclick="lojaAba('${k}')">${n}</button>`).join('')}</div></div>
+  return `<div class="eqx eqx-loja"><div class="eqx-card eqx-loja-topo"><div class="eqx-tag">Lojas de roupa</div>
+    <small class="eqx-loja-txt">Prova antes de comprar. Roupa de marca dá estilo; <b>Ciclone</b> e <b>SemWay</b> são conhecidas da polícia, e corrente grossa chama atenção: somam óleo enquanto tu veste. Joia é patrimônio: ouro revende bem, bijuteria quase nada.</small>
+    <div class="eqx-abas">${chips.map(([k, n]) => `<button class="${lojaSel === k ? '' : 'alt'}" onclick="lojaEscolher('${k}')">${esc(n)}</button>`).join('')}</div>${topo}</div>
   <div class="eqx-vitrine">${cards}</div>
-  <div class="eqx-rodape"><button class="alt" onclick="openSheet(eqSheet)">🎒 Ver o que tô vestindo</button></div></div>`;
+  <div class="eqx-rodape">${prova.length ? `<button onclick="openSheet(provSheet)">👕 Provador (${prova.length})</button>` : ''}<button class="alt" onclick="openSheet(eqSheet)">🎒 Ver o que tô vestindo</button></div></div>`;
+}
+
+/** O provador: o corpo inteiro com o que já veste e as peças provadas, cor, marca, preço, material e acessórios. Só compra ao confirmar. */
+export function telaProvador(j: Jogo): string {
+  estilo();
+  const linhas = prova.map(p => {
+    const i = item(p.id); if (!i) return ''; const L = lojaPorId(p.loja), preco = j.preco(L ? precoNaLoja(L, i) : i.preco), es = L ? estadoNaLoja(L, i, j.mes ?? 0) : 100;
+    const tem = j.roupa.tem.includes(i.id), mat = MATERIAIS[materialDe(i)]?.nome ?? '';
+    const cores = i.tintavel ? `<div class="eqx-paleta">${PALETA.map(c => `<button class="eqx-sw${p.cor === c ? ' sel' : ''}" style="background:${c}" aria-label="cor ${c}" onclick="provarCor('${i.id}','${c}')"></button>`).join('')}</div>` : '<small>Cor e acabamento originais.</small>';
+    return `<div class="eqx-det">${ic(i.icone, i.marca)}<div><b>${esc(i.nome)}</b><small>${tagMarca(i)}<span class="eqx-est">${L ? esc(L.nome) + ' · ' : ''}${esc(mat)} · ${estrelas(i.qualidade ?? (L ? qualidadeDe(i, L.qualidade) : 3))}${es < 100 ? ` · usada ${es}%` : ''}</span></small>${cores}
+      <div class="eqx-bts">${tem ? '<span class="eqx-tem">✅ Já é tua</span>' : `<button onclick="comprarPeca('${i.id}','${p.loja ?? ''}','${p.cor ?? ''}')" ${j.dinheiro < preco ? 'disabled' : ''}>Comprar ${j.fmt(preco)}</button>`}<button class="alt" onclick="provarTirar('${i.id}')">Tirar</button></div></div></div>`;
+  }).join('');
+  const total = prova.filter(p => !j.roupa.tem.includes(p.id)).reduce((a, p) => { const i = item(p.id), L = lojaPorId(p.loja); return a + (i ? j.preco(L ? precoNaLoja(L, i) : i.preco) : 0); }, 0);
+  const veste = (Object.values(j.roupa.veste) as string[]).map(item).filter((i): i is Item => !!i && !prova.some(p => item(p.id)?.slot === i.slot));
+  return `<div class="eqx"><div class="eqx-card"><div class="eqx-tag">Provador</div>
+    <div class="eqx-prov"><div class="eqx-prov-corpo">${j.provaURL ? `<img src="${j.provaURL}" alt="Como fica">` : ''}</div>
+      <div class="eqx-prov-lado"><div class="eqx-h">Continua vestindo</div><div class="eqx-conj-pecas">${veste.map(i => `<span title="${esc(i.nome)}">${ic(i.icone, i.marca)}</span>`).join('') || '<small>Nada</small>'}</div>
+      <small>Acessórios: ${veste.filter(ehJoia).map(i => esc(i.nome)).join(', ') || 'nenhum'}</small></div></div></div>
+    ${linhas || '<div class="eqx-dica">Nada no provador. Escolhe uma peça na loja e toca em Provar.</div>'}
+    <div class="eqx-rodape">${total ? `<small>Falta pagar ${j.fmt(total)} pelo que tá provando.</small>` : ''}<button class="alt" onclick="provarLimpar()">Limpar provador</button><button class="alt" onclick="closeSheet()">Voltar pra loja</button></div></div>`;
 }
 
 /** O HTML da folha de equipamento. */
@@ -188,6 +255,17 @@ function estilo(): void {
 .eqx-slot:focus-visible,.eqx-cel:focus-visible{outline:3px solid #3b2bb5;outline-offset:2px}
 .eqx{--tinta:#241d20;--papel:#e9dcbf;--papel2:#dccdab;--quadro:#c9c7c1;--etiqueta:#f2cf3a;color:var(--tinta);display:flex;flex-direction:column;gap:10px}
 .eqx button{font-family:inherit}
+.eqx-prov{display:flex;gap:10px;align-items:flex-start}
+.eqx-prov-corpo{flex:none;width:42%;max-width:180px;aspect-ratio:164/384;background:var(--quadro);border:3px solid var(--tinta);border-radius:10px;overflow:hidden}
+.eqx-prov-corpo img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;display:block}
+.eqx-prov-lado{min-width:0;display:flex;flex-direction:column;gap:6px}
+.eqx-conj-pecas{display:flex;flex-wrap:wrap;gap:4px}
+.eqx-conj-pecas img{width:34px;height:34px;image-rendering:pixelated}
+.eqx-paleta{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:4px;margin-top:6px}
+.eqx-sw{width:100%;aspect-ratio:1;min-height:26px;border:2px solid var(--tinta);border-radius:5px;padding:0}
+.eqx-sw.sel{outline:3px solid #3b2bb5;outline-offset:1px}
+.eqx-cor{display:inline-block;width:10px;height:10px;border:1px solid var(--tinta);vertical-align:middle}
+.eqx-filtro{margin-top:6px}
 .eqx-card{background:var(--papel);border:3px solid var(--tinta);border-radius:14px;padding:12px;box-shadow:0 4px 0 var(--tinta);position:relative}
 .eqx-tag{display:block;width:max-content;max-width:90%;margin:0 auto 10px;background:var(--etiqueta);border:3px solid var(--tinta);border-radius:6px;padding:3px 14px;font-family:CorrePx,monospace;font-size:15px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 3px 0 var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .eqx-cab{display:flex;gap:12px;align-items:center}

@@ -4,24 +4,16 @@
  * usadas do brechó. Dados em data/lojas_roupa.json.
  */
 import L from '../../data/lojas_roupa.json';
-import type { Item } from './equipamento';
+import { materialDe, type Item } from './equipamento';
+export { materialDe };
 
 export interface Loja { id: string; nome: string; desc: string; slots: string[]; marcas?: string[]; estilos?: string[]; materiais?: string[]; mult: number; qualidade: [number, number]; estoque: number; brecho?: boolean; estado_min?: number; estado_max?: number }
 export const LOJAS = (L as unknown as { lojas: Loja[] }).lojas;
+export const CONJUNTOS = (L as unknown as { conjuntos: string[] }).conjuntos;
 export const lojaPorId = (id: string | null | undefined) => LOJAS.find(l => l.id === id);
 
 const h = (t: string) => { let x = 2166136261; for (let i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0) / 4294967296; };
 
-/** O material da peça (as do catálogo antigo não têm: vem pelo nome). */
-export function materialDe(i: Item): string {
-  if (i.material) return i.material;
-  if (!['pescoco', 'relogio', 'anel', 'brinco', 'pulseira', 'tornozeleira'].includes(i.slot)) return 'tecido';
-  const t = (i.id + ' ' + i.nome).toLowerCase();
-  if (/ouro|dourad/.test(t)) return /bijuteria|folhead/.test(t) ? 'bijuteria' : 'ouro';
-  if (/prata/.test(t)) return 'prata';
-  if (/digital|plástic|resina/.test(t)) return 'resina';
-  return 'aco';
-}
 /** Os estilos de pessoa que usam a peça (as do catálogo antigo: pela marca e pelo tipo). */
 export function estilosDe(i: Item): string[] {
   if (i.estilos?.length) return i.estilos;
