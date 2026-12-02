@@ -1,0 +1,2329 @@
+{
+ "LEIA": "Peças do motor novo de personagens como itens do guarda-roupa (gerado por tools/personagens2/catalogo.py). v2 = id da peça no manifesto por sexo (masc/fem) ou * (um item com arquivo por molde). tintavel = o jogador escolhe a cor (paleta do provador); peças de cor fixa/estampa mantêm a arte. visual = reserva pro desenho antigo. estilos = estilos de pessoa que usam a peça (NPCs escolhem por isso). identidade_pendente = símbolo de marca do lote diferente do símbolo oficial do jogo: o jogo não sorteia essas peças pra NPC até a aprovação. Joias: material (ouro, prata, aco, bijuteria, resina), qualidade 1–5, raridade; a revenda depende do material e do estado.",
+ "paleta": [
+  "#ecebe6",
+  "#1d1d22",
+  "#3b3b3b",
+  "#6b6e78",
+  "#c9c7c1",
+  "#2d3a5c",
+  "#1d2547",
+  "#2b5fa8",
+  "#1f6f8b",
+  "#2f6b4f",
+  "#3d5a3a",
+  "#6b7a3a",
+  "#c47a1c",
+  "#d8a23a",
+  "#c0392b",
+  "#7a2e3b",
+  "#9c2f6e",
+  "#5b3d8a",
+  "#e890a0",
+  "#8a5a3a",
+  "#c9a26c",
+  "#f2e6c8"
+ ],
+ "itens": [
+  {
+   "id": "u_camiseta_larga",
+   "nome": "Camiseta larga",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 45,
+   "estilo": 2,
+   "estilos": [
+    "basico",
+    "streetwear",
+    "casual",
+    "discreto"
+   ],
+   "v2": {
+    "*": "camiseta_larga"
+   },
+   "tintavel": true,
+   "cor": "#ecebe6",
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#ecebe6"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#ecebe6"
+   }
+  },
+  {
+   "id": "u_moletom_capuz",
+   "nome": "Moletom com capuz",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 140,
+   "estilo": 4,
+   "estilos": [
+    "streetwear",
+    "casual",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "moletom_capuz"
+   },
+   "tintavel": true,
+   "cor": "#3b3b3b",
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "moletom",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_polo_piquet",
+   "nome": "Polo piquê",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 4,
+   "estilos": [
+    "casual",
+    "social",
+    "discreto",
+    "elegante"
+   ],
+   "v2": {
+    "*": "polo_piquet"
+   },
+   "tintavel": true,
+   "cor": "#2d3a5c",
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#2d3a5c"
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#2d3a5c"
+   }
+  },
+  {
+   "id": "u_regata_esportiva_mesh",
+   "nome": "Regata esportiva de tela",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 70,
+   "estilo": 3,
+   "estilos": [
+    "esportivo",
+    "praiano"
+   ],
+   "v2": {
+    "*": "regata_esportiva_mesh"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_regata_basquete",
+   "nome": "Regata de basquete",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 80,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "regata_basquete"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_camisa_floral_tropical",
+   "nome": "Camisa floral tropical",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 95,
+   "estilo": 5,
+   "estilos": [
+    "praiano",
+    "casual",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "camisa_floral_tropical"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_camisa_social_manga_longa",
+   "nome": "Camisa social manga longa",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 6,
+   "estilos": [
+    "social",
+    "elegante",
+    "discreto"
+   ],
+   "v2": {
+    "*": "camisa_social_manga_longa"
+   },
+   "tintavel": true,
+   "cor": "#e9e9e9",
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#e9e9e9"
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#e9e9e9"
+   }
+  },
+  {
+   "id": "u_camisa_linho_botao",
+   "nome": "Camisa de linho de botão",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 130,
+   "estilo": 6,
+   "estilos": [
+    "elegante",
+    "casual",
+    "praiano"
+   ],
+   "v2": {
+    "*": "camisa_linho_botao"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_camiseta_raglan",
+   "nome": "Camiseta raglan",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 60,
+   "estilo": 3,
+   "estilos": [
+    "casual",
+    "esportivo",
+    "basico"
+   ],
+   "v2": {
+    "*": "camiseta_raglan"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_camisa_futebol_geometrica",
+   "nome": "Camisa de futebol geométrica",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 110,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "camisa_futebol_geometrica"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "camisa_time",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_cropped_basico",
+   "nome": "Cropped básico",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 50,
+   "estilo": 3,
+   "estilos": [
+    "streetwear",
+    "casual",
+    "praiano"
+   ],
+   "v2": {
+    "*": "cropped_basico"
+   },
+   "tintavel": true,
+   "cor": "#1d1d1d",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#1d1d1d"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#1d1d1d"
+   }
+  },
+  {
+   "id": "u_blusa_canelada_gola_alta",
+   "nome": "Blusa canelada gola alta",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 80,
+   "estilo": 5,
+   "estilos": [
+    "elegante",
+    "alternativo",
+    "discreto"
+   ],
+   "v2": {
+    "*": "blusa_canelada_gola_alta"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_camisa_flanelada_xadrez",
+   "nome": "Camisa flanelada xadrez",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 4,
+   "estilos": [
+    "alternativo",
+    "casual"
+   ],
+   "v2": {
+    "*": "camisa_flanelada_xadrez"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_camiseta_manga_longa_faixas",
+   "nome": "Camiseta manga longa com faixas",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "camiseta_manga_longa_faixas"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "topo": {
+     "tipo": "moletom",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_jaqueta_moletom_zip",
+   "nome": "Jaqueta de moletom com zíper",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 170,
+   "estilo": 4,
+   "estilos": [
+    "casual",
+    "streetwear",
+    "esportivo"
+   ],
+   "v2": {
+    "*": "jaqueta_moletom_zip"
+   },
+   "tintavel": true,
+   "cor": "#2b2f36",
+   "sexo": "*",
+   "visual": {
+    "jaqueta": {
+     "tipo": "moletom",
+     "cor": "#2b2f36"
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#2b2f36"
+   }
+  },
+  {
+   "id": "u_corta_vento_bicolor",
+   "nome": "Corta-vento bicolor",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 220,
+   "estilo": 6,
+   "estilos": [
+    "streetwear",
+    "esportivo"
+   ],
+   "v2": {
+    "*": "corta_vento_bicolor"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "jaqueta": {
+     "tipo": "cortavento",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_colete_puffer",
+   "nome": "Colete puffer",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 200,
+   "estilo": 6,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "v2": {
+    "*": "colete_puffer"
+   },
+   "tintavel": true,
+   "cor": "#1d2547",
+   "sexo": "*",
+   "visual": {
+    "jaqueta": {
+     "tipo": "puffer",
+     "cor": "#1d2547"
+    }
+   },
+   "icone": {
+    "forma": "puffer",
+    "cor": "#1d2547"
+   }
+  },
+  {
+   "id": "u_jaqueta_college",
+   "nome": "Jaqueta college",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 260,
+   "estilo": 7,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "jaqueta_college"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "jaqueta": {
+     "tipo": "college",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_jaqueta_jeans",
+   "nome": "Jaqueta jeans",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 230,
+   "estilo": 6,
+   "estilos": [
+    "casual",
+    "alternativo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "jaqueta_jeans"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "jaqueta": {
+     "tipo": "bomber",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_jaqueta_sarja",
+   "nome": "Jaqueta de sarja",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 210,
+   "estilo": 6,
+   "estilos": [
+    "casual",
+    "elegante",
+    "discreto"
+   ],
+   "v2": {
+    "*": "jaqueta_sarja"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "jaqueta": {
+     "tipo": "bomber",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_bermuda_tactel",
+   "nome": "Bermuda tactel",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 55,
+   "estilo": 2,
+   "estilos": [
+    "esportivo",
+    "praiano",
+    "basico"
+   ],
+   "v2": {
+    "*": "bermuda_tactel"
+   },
+   "tintavel": true,
+   "cor": "#2b2f36",
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#2b2f36"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#2b2f36"
+   }
+  },
+  {
+   "id": "u_calca_cargo",
+   "nome": "Calça cargo",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 130,
+   "estilo": 4,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "calca_cargo"
+   },
+   "tintavel": true,
+   "cor": "#3d5a3a",
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "cargo",
+     "cor": "#3d5a3a"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#3d5a3a"
+   }
+  },
+  {
+   "id": "u_calca_jogger",
+   "nome": "Calça jogger",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 110,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear",
+    "casual"
+   ],
+   "v2": {
+    "*": "calca_jogger"
+   },
+   "tintavel": true,
+   "cor": "#1d2547",
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "moletom",
+     "cor": "#1d2547"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#1d2547"
+   }
+  },
+  {
+   "id": "u_calca_tactel_faixa",
+   "nome": "Calça tactel com faixa",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "calca_tactel_faixa"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "moletom",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_calca_jeans_reta",
+   "nome": "Calça jeans reta",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 140,
+   "estilo": 4,
+   "estilos": [
+    "casual",
+    "basico",
+    "discreto",
+    "social"
+   ],
+   "v2": {
+    "*": "calca_jeans_reta"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_calca_jeans_rasgada",
+   "nome": "Calça jeans rasgada",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 160,
+   "estilo": 5,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "calca_jeans_rasgada"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_calca_moletom",
+   "nome": "Calça de moletom",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 2,
+   "estilos": [
+    "basico",
+    "casual",
+    "esportivo"
+   ],
+   "v2": {
+    "*": "calca_moletom"
+   },
+   "tintavel": true,
+   "cor": "#6b6e78",
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "moletom",
+     "cor": "#6b6e78"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#6b6e78"
+   }
+  },
+  {
+   "id": "u_calca_carpinteiro_jeans",
+   "nome": "Calça carpinteiro jeans",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 170,
+   "estilo": 5,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "calca_carpinteiro_jeans"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "cargo",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_bermuda_jeans",
+   "nome": "Bermuda jeans",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 3,
+   "estilos": [
+    "casual",
+    "basico"
+   ],
+   "v2": {
+    "*": "bermuda_jeans"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_bermuda_cargo",
+   "nome": "Bermuda cargo",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 100,
+   "estilo": 4,
+   "estilos": [
+    "casual",
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "bermuda_cargo"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_short_praia_floral",
+   "nome": "Short de praia floral",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 60,
+   "estilo": 3,
+   "estilos": [
+    "praiano"
+   ],
+   "v2": {
+    "*": "short_praia_floral"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_short_jeans_desfiado",
+   "nome": "Short jeans desfiado",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 70,
+   "estilo": 4,
+   "estilos": [
+    "praiano",
+    "casual",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "short_jeans_desfiado"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_bermuda_esportiva_bolsos",
+   "nome": "Bermuda esportiva com bolsos",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 75,
+   "estilo": 3,
+   "estilos": [
+    "esportivo",
+    "basico"
+   ],
+   "v2": {
+    "*": "bermuda_esportiva_bolsos"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_bermuda_esportiva_recorte_lateral",
+   "nome": "Bermuda esportiva recorte lateral",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 80,
+   "estilo": 3,
+   "estilos": [
+    "esportivo"
+   ],
+   "v2": {
+    "*": "bermuda_esportiva_recorte_lateral"
+   },
+   "tintavel": true,
+   "cor": "#e9e9e9",
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#e9e9e9"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#e9e9e9"
+   }
+  },
+  {
+   "id": "u_tenis_cano_baixo",
+   "nome": "Tênis cano baixo",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 160,
+   "estilo": 4,
+   "estilos": [
+    "basico",
+    "casual",
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "masc": "tenis_cano_baixo_masc",
+    "fem": "tenis_cano_baixo_fem"
+   },
+   "tintavel": true,
+   "cor": "#ecebe6",
+   "sexo": "*",
+   "visual": {
+    "calcado": {
+     "tipo": "tenis",
+     "cor": "#ecebe6",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#ecebe6"
+   }
+  },
+  {
+   "id": "u_tenis_preto_branco",
+   "nome": "Tênis preto e branco",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 220,
+   "estilo": 5,
+   "estilos": [
+    "streetwear",
+    "esportivo"
+   ],
+   "v2": {
+    "masc": "tenis_preto_branco_masc",
+    "fem": "tenis_preto_branco_fem"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "calcado": {
+     "tipo": "tenis",
+     "cor": "#7e7e7e",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_tenis_marinho_gelo",
+   "nome": "Tênis marinho e gelo",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 220,
+   "estilo": 5,
+   "estilos": [
+    "casual",
+    "esportivo"
+   ],
+   "v2": {
+    "masc": "tenis_marinho_gelo_masc",
+    "fem": "tenis_marinho_gelo_fem"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "calcado": {
+     "tipo": "tenis",
+     "cor": "#7e7e7e",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_tenis_vinho_creme",
+   "nome": "Tênis vinho e creme",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 240,
+   "estilo": 5,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "masc": "tenis_vinho_creme_masc",
+    "fem": "tenis_vinho_creme_fem"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "calcado": {
+     "tipo": "tenis",
+     "cor": "#7e7e7e",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_bone_aba_curva",
+   "nome": "Boné aba curva",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 50,
+   "estilo": 2,
+   "estilos": [
+    "esportivo",
+    "casual",
+    "streetwear",
+    "basico"
+   ],
+   "v2": {
+    "masc": "bone_aba_curva_masc",
+    "fem": "bone_aba_curva_fem"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "*",
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_camiseta_larga_mike",
+   "nome": "Camiseta Mike",
+   "slot": "camisa",
+   "marca": "mike",
+   "preco": 160,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "camiseta_larga_mike"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_camiseta_larga_ciclone",
+   "nome": "Camiseta Ciclone",
+   "slot": "camisa",
+   "marca": "ciclone",
+   "preco": 220,
+   "estilo": 4,
+   "estilos": [
+    "streetwear"
+   ],
+   "v2": {
+    "*": "camiseta_larga_ciclone"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_camiseta_larga_semway",
+   "nome": "Camiseta SemWay",
+   "slot": "camisa",
+   "marca": "semway",
+   "preco": 190,
+   "estilo": 4,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "v2": {
+    "*": "camiseta_larga_semway"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_camiseta_larga_kebrada",
+   "nome": "Camiseta Kebrada",
+   "slot": "camisa",
+   "marca": "kebrada",
+   "preco": 130,
+   "estilo": 4,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "camiseta_larga_kebrada"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_camiseta_larga_mangue",
+   "nome": "Camiseta Mangue Wear",
+   "slot": "camisa",
+   "marca": "mangue",
+   "preco": 110,
+   "estilo": 4,
+   "estilos": [
+    "praiano",
+    "alternativo",
+    "casual"
+   ],
+   "v2": {
+    "*": "camiseta_larga_mangue"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_moletom_capuz_mike",
+   "nome": "Moletom Mike",
+   "slot": "camisa",
+   "marca": "mike",
+   "preco": 280,
+   "estilo": 6,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "moletom_capuz_mike"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "moletom",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_moletom_capuz_kebrada",
+   "nome": "Moletom Kebrada",
+   "slot": "camisa",
+   "marca": "kebrada",
+   "preco": 220,
+   "estilo": 6,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "moletom_capuz_kebrada"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "moletom",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_moletom_capuz_mangue",
+   "nome": "Moletom Mangue Wear",
+   "slot": "camisa",
+   "marca": "mangue",
+   "preco": 200,
+   "estilo": 6,
+   "estilos": [
+    "praiano",
+    "alternativo",
+    "casual"
+   ],
+   "v2": {
+    "*": "moletom_capuz_mangue"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "moletom",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_bermuda_tactel_mike",
+   "nome": "Bermuda tactel Mike",
+   "slot": "calca",
+   "marca": "mike",
+   "preco": 140,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "bermuda_tactel_mike"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_bermuda_tactel_ciclone",
+   "nome": "Bermuda tactel Ciclone",
+   "slot": "calca",
+   "marca": "ciclone",
+   "preco": 190,
+   "estilo": 4,
+   "estilos": [
+    "streetwear"
+   ],
+   "v2": {
+    "*": "bermuda_tactel_ciclone"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_bermuda_tactel_semway",
+   "nome": "Bermuda tactel SemWay",
+   "slot": "calca",
+   "marca": "semway",
+   "preco": 170,
+   "estilo": 4,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "v2": {
+    "*": "bermuda_tactel_semway"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_calca_cargo_kebrada",
+   "nome": "Calça cargo Kebrada",
+   "slot": "calca",
+   "marca": "kebrada",
+   "preco": 230,
+   "estilo": 6,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "calca_cargo_kebrada"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "baixo": {
+     "tipo": "cargo",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_calca_cargo_mangue",
+   "nome": "Calça cargo Mangue Wear",
+   "slot": "calca",
+   "marca": "mangue",
+   "preco": 200,
+   "estilo": 6,
+   "estilos": [
+    "praiano",
+    "alternativo",
+    "casual"
+   ],
+   "v2": {
+    "*": "calca_cargo_mangue"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "baixo": {
+     "tipo": "cargo",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_bone_aba_curva_mike",
+   "nome": "Boné Mike",
+   "slot": "cabeca",
+   "marca": "mike",
+   "preco": 120,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "masc": "bone_aba_curva_mike_masc",
+    "fem": "bone_aba_curva_mike_fem"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_bone_aba_curva_ciclone",
+   "nome": "Boné Ciclone",
+   "slot": "cabeca",
+   "marca": "ciclone",
+   "preco": 160,
+   "estilo": 4,
+   "estilos": [
+    "streetwear"
+   ],
+   "v2": {
+    "masc": "bone_aba_curva_ciclone_masc",
+    "fem": "bone_aba_curva_ciclone_fem"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_bone_aba_curva_semway",
+   "nome": "Boné SemWay",
+   "slot": "cabeca",
+   "marca": "semway",
+   "preco": 140,
+   "estilo": 4,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "v2": {
+    "masc": "bone_aba_curva_semway_masc",
+    "fem": "bone_aba_curva_semway_fem"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_bone_aba_curva_kebrada",
+   "nome": "Boné Kebrada",
+   "slot": "cabeca",
+   "marca": "kebrada",
+   "preco": 100,
+   "estilo": 4,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "masc": "bone_aba_curva_kebrada_masc",
+    "fem": "bone_aba_curva_kebrada_fem"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_bone_aba_curva_mangue",
+   "nome": "Boné Mangue Wear",
+   "slot": "cabeca",
+   "marca": "mangue",
+   "preco": 90,
+   "estilo": 4,
+   "estilos": [
+    "praiano",
+    "alternativo",
+    "casual"
+   ],
+   "v2": {
+    "masc": "bone_aba_curva_mangue_masc",
+    "fem": "bone_aba_curva_mangue_fem"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_regata_esportiva_mesh_mike",
+   "nome": "Regata Mike de tela",
+   "slot": "camisa",
+   "marca": "mike",
+   "preco": 180,
+   "estilo": 5,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "regata_esportiva_mesh_mike"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_regata_basquete_ciclone",
+   "nome": "Regata de basquete Ciclone",
+   "slot": "camisa",
+   "marca": "ciclone",
+   "preco": 240,
+   "estilo": 6,
+   "estilos": [
+    "streetwear"
+   ],
+   "v2": {
+    "*": "regata_basquete_ciclone"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_camisa_linho_botao_semway",
+   "nome": "Camisa de linho SemWay",
+   "slot": "camisa",
+   "marca": "semway",
+   "preco": 260,
+   "estilo": 8,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "v2": {
+    "*": "camisa_linho_botao_semway"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#3b3b3b",
+     "padrao": "logo",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0e8d0"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#3b3b3b",
+    "logo": "#f0e8d0"
+   }
+  },
+  {
+   "id": "u_jaqueta_college_kebrada",
+   "nome": "Jaqueta college Kebrada",
+   "slot": "jaqueta",
+   "marca": "kebrada",
+   "preco": 320,
+   "estilo": 9,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "jaqueta_college_kebrada"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "jaqueta": {
+     "tipo": "college",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_camisa_floral_tropical_mangue",
+   "nome": "Camisa floral Mangue Wear",
+   "slot": "camisa",
+   "marca": "mangue",
+   "preco": 170,
+   "estilo": 7,
+   "estilos": [
+    "praiano",
+    "alternativo",
+    "casual"
+   ],
+   "v2": {
+    "*": "camisa_floral_tropical_mangue"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "identidade_pendente": true,
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#3b3b3b"
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#3b3b3b"
+   }
+  },
+  {
+   "id": "u_corrente_fina_ouro",
+   "nome": "Corrente fina de ouro 18k",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 1800,
+   "estilo": 4,
+   "oleo": 0,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "joia": true,
+   "material": "ouro",
+   "qualidade": 3,
+   "raridade": "incomum",
+   "v2": {
+    "*": "corrente_fina_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "corrente": "ouro",
+    "espessura": "fina",
+    "pingente": false
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#e2b64a",
+    "espessura": "fina"
+   }
+  },
+  {
+   "id": "u_corrente_fina_prata",
+   "nome": "Corrente fina de prata 925",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 220,
+   "estilo": 4,
+   "oleo": 0,
+   "estilos": [
+    "streetwear",
+    "casual",
+    "alternativo"
+   ],
+   "joia": true,
+   "material": "prata",
+   "qualidade": 3,
+   "raridade": "comum",
+   "v2": {
+    "*": "corrente_fina_prata"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "corrente": "prata",
+    "espessura": "fina",
+    "pingente": false
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#c9ccd4",
+    "espessura": "fina"
+   }
+  },
+  {
+   "id": "u_corrente_grumet_ouro",
+   "nome": "Corrente grumet de ouro 18k",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 6500,
+   "estilo": 7,
+   "oleo": 2,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "joia": true,
+   "material": "ouro",
+   "qualidade": 4,
+   "raridade": "rara",
+   "v2": {
+    "*": "corrente_grumet_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "corrente": "ouro",
+    "espessura": "grossa",
+    "pingente": false
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#e2b64a",
+    "espessura": "grossa"
+   }
+  },
+  {
+   "id": "u_corrente_grumet_prata",
+   "nome": "Corrente grumet de prata 925",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 650,
+   "estilo": 4,
+   "oleo": 0,
+   "estilos": [
+    "streetwear",
+    "casual",
+    "alternativo"
+   ],
+   "joia": true,
+   "material": "prata",
+   "qualidade": 3,
+   "raridade": "incomum",
+   "v2": {
+    "*": "corrente_grumet_prata"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "corrente": "prata",
+    "espessura": "grossa",
+    "pingente": false
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#c9ccd4",
+    "espessura": "grossa"
+   }
+  },
+  {
+   "id": "u_corrente_pingente_ouro",
+   "nome": "Corrente com pingente de ouro",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 3200,
+   "estilo": 7,
+   "oleo": 0,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "joia": true,
+   "material": "ouro",
+   "qualidade": 4,
+   "raridade": "rara",
+   "v2": {
+    "*": "corrente_pingente_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "corrente": "ouro",
+    "espessura": "media",
+    "pingente": true
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#e2b64a",
+    "espessura": "media"
+   }
+  },
+  {
+   "id": "u_corrente_pingente_prata",
+   "nome": "Corrente com pingente de prata",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 420,
+   "estilo": 4,
+   "oleo": 0,
+   "estilos": [
+    "streetwear",
+    "casual",
+    "alternativo"
+   ],
+   "joia": true,
+   "material": "prata",
+   "qualidade": 3,
+   "raridade": "comum",
+   "v2": {
+    "*": "corrente_pingente_prata"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "corrente": "prata",
+    "espessura": "media",
+    "pingente": true
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#c9ccd4",
+    "espessura": "media"
+   }
+  },
+  {
+   "id": "u_corrente_grumet_aco",
+   "nome": "Corrente grumet de aço",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 3,
+   "oleo": 0,
+   "estilos": [
+    "casual",
+    "esportivo",
+    "discreto"
+   ],
+   "joia": true,
+   "material": "aco",
+   "qualidade": 2,
+   "raridade": "comum",
+   "v2": {
+    "*": "corrente_grumet_prata"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "corrente": "prata",
+    "espessura": "grossa",
+    "pingente": false
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#9aa0a8",
+    "espessura": "grossa"
+   }
+  },
+  {
+   "id": "u_corrente_fina_dourada_bijuteria",
+   "nome": "Corrente fina dourada (bijuteria)",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 40,
+   "estilo": 2,
+   "oleo": 0,
+   "estilos": [
+    "basico",
+    "streetwear",
+    "casual"
+   ],
+   "joia": true,
+   "material": "bijuteria",
+   "qualidade": 1,
+   "raridade": "comum",
+   "v2": {
+    "*": "corrente_fina_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "corrente": "ouro",
+    "espessura": "fina",
+    "pingente": false
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#d8b24a",
+    "espessura": "fina"
+   }
+  },
+  {
+   "id": "u_corrente_grumet_dourada_bijuteria",
+   "nome": "Corrente grumet dourada (bijuteria)",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 2,
+   "oleo": 0,
+   "estilos": [
+    "basico",
+    "streetwear",
+    "casual"
+   ],
+   "joia": true,
+   "material": "bijuteria",
+   "qualidade": 1,
+   "raridade": "comum",
+   "v2": {
+    "*": "corrente_grumet_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "corrente": "ouro",
+    "espessura": "grossa",
+    "pingente": false
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#d8b24a",
+    "espessura": "grossa"
+   }
+  },
+  {
+   "id": "u_relogio_analogico_ouro",
+   "nome": "Relógio analógico de ouro",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 4200,
+   "estilo": 7,
+   "oleo": 0,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "joia": true,
+   "material": "ouro",
+   "qualidade": 4,
+   "raridade": "rara",
+   "v2": {
+    "*": "relogio_analogico_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "relogio": "#e2b64a"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#e2b64a"
+   }
+  },
+  {
+   "id": "u_relogio_analogico_aco",
+   "nome": "Relógio analógico de aço",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 600,
+   "estilo": 4,
+   "oleo": 0,
+   "estilos": [
+    "casual",
+    "esportivo",
+    "discreto"
+   ],
+   "joia": true,
+   "material": "aco",
+   "qualidade": 3,
+   "raridade": "incomum",
+   "v2": {
+    "*": "relogio_analogico_aco"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "relogio": "#c9ccd4"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#9aa0a8"
+   }
+  },
+  {
+   "id": "u_relogio_digital_esportivo",
+   "nome": "Relógio digital esportivo",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 180,
+   "estilo": 3,
+   "oleo": 0,
+   "estilos": [
+    "esportivo",
+    "basico"
+   ],
+   "joia": true,
+   "material": "resina",
+   "qualidade": 2,
+   "raridade": "comum",
+   "v2": {
+    "*": "relogio_digital_esportivo"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "relogio": "#26272d"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#26272d"
+   }
+  },
+  {
+   "id": "u_relogio_dourado_bijuteria",
+   "nome": "Relógio dourado (bijuteria)",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 2,
+   "oleo": 0,
+   "estilos": [
+    "basico",
+    "streetwear",
+    "casual"
+   ],
+   "joia": true,
+   "material": "bijuteria",
+   "qualidade": 1,
+   "raridade": "comum",
+   "v2": {
+    "*": "relogio_analogico_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "relogio": "#e2b64a"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#d8b24a"
+   }
+  }
+ ]
+}

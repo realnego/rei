@@ -196,4 +196,4 @@ $('cv').addEventListener('click', e => {
 });
 ['vAnc', 'vRec', 'vRet', 'vGrade', 'vMasc', 'vCebola', 'soCam', 'zoom', 'oclusao'].forEach(id => $(id).addEventListener('change', desenhar));
 painel(); void motor.precarregar().then(desenhar); desenhar(); comparar();
-(window as unknown as { lab2: unknown }).lab2 = { M, motor, st: () => st };
+(window as unknown as { lab2: unknown }).lab2 = { M, motor, st: () => st, compat: (id: string, c: string) => compativel(M, id, c, 25) };

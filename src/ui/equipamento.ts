@@ -39,7 +39,7 @@ const toque = (cmd: string) => `onclick="${cmd}" onkeydown="if(event.key==='Ente
 const POS: Record<Lugar, [number, number]> = {
   cabeca: [2, 3], oculos: [2, 21], pescoco: [2, 39], relogio: [2, 57], anel: [2, 75],
   camisa: [82, 3], jaqueta: [82, 21], lado: [82, 39], mochila: [82, 57], colete: [82, 75],
-  calca: [24, 101], tenis: [42, 101], arma: [60, 101],
+  brinco: [2, 101], calca: [18.4, 101], tenis: [34.8, 101], pulseira: [51.2, 101], tornozeleira: [67.6, 101], arma: [84, 101],
 };
 const ANCORA_EXTRA: Record<'mochila' | 'colete' | 'arma', [number, number]> = { mochila: [0.68, 0.27], colete: [0.5, 0.33], arma: [0.2, 0.55] };
 const NOME_EXTRA: Record<'mochila' | 'colete' | 'arma', string> = { mochila: 'Mochila', colete: 'Colete', arma: 'Arma' };

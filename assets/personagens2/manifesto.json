@@ -1100,6 +1100,1942 @@
    ],
    "estado": "teste",
    "nota": "Revisao de contraste e legibilidade; preservar IDs e validar no motor atualizado."
+  },
+  "camiseta_larga": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camiseta_larga/camiseta_larga_masc.png",
+      "fem_padrao": "itens/roupa_cima/camiseta_larga/camiseta_larga_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_curto"
+   ],
+   "equivale": [
+    "topo:camiseta"
+   ],
+   "estado": "teste"
+  },
+  "moletom_capuz": {
+   "slot": "roupa_cima",
+   "categoria": "moletom",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/moletom_capuz/moletom_capuz_masc.png",
+      "fem_padrao": "itens/roupa_cima/moletom_capuz/moletom_capuz_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_longo"
+   ],
+   "equivale": [
+    "topo:moletom"
+   ],
+   "estado": "teste"
+  },
+  "bermuda_tactel": {
+   "slot": "roupa_baixo",
+   "categoria": "bermuda",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/bermuda_tactel/bermuda_tactel_masc.png",
+      "fem_padrao": "itens/roupa_baixo/bermuda_tactel/bermuda_tactel_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "esconde_corpo": [
+    "pernas_curto"
+   ],
+   "equivale": [
+    "baixo:bermuda"
+   ],
+   "estado": "teste"
+  },
+  "calca_cargo": {
+   "slot": "roupa_baixo",
+   "categoria": "cargo",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/calca_cargo/calca_cargo_masc.png",
+      "fem_padrao": "itens/roupa_baixo/calca_cargo/calca_cargo_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "esconde_corpo": [
+    "pernas_longo"
+   ],
+   "equivale": [
+    "baixo:cargo"
+   ],
+   "estado": "teste"
+  },
+  "tenis_cano_baixo_masc": {
+   "slot": "calcado",
+   "categoria": "tenis",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/tenis_cano_baixo_masc/tenis_cano_baixo_masc.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      },
+      {
+       "canal": "roupa2",
+       "mascara": "itens/calcado/tenis_cano_baixo_masc/tenis_cano_baixo_sola_masc.png"
+      }
+     ]
+    }
+   ],
+   "esconde_corpo": [
+    "pes"
+   ],
+   "equivale": [
+    "calcado:tenis"
+   ],
+   "estado": "teste"
+  },
+  "bone_aba_curva_masc": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_masc/bone_aba_curva_masc.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_masc/bone_aba_curva_recorte_masc.png"
+    }
+   ],
+   "equivale": [
+    "chapeu:bone"
+   ],
+   "estado": "teste"
+  },
+  "tenis_cano_baixo_fem": {
+   "slot": "calcado",
+   "categoria": "tenis",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/tenis_cano_baixo_fem/tenis_cano_baixo_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      },
+      {
+       "canal": "roupa2",
+       "mascara": "itens/calcado/tenis_cano_baixo_fem/tenis_cano_baixo_sola_fem.png"
+      }
+     ]
+    }
+   ],
+   "esconde_corpo": [
+    "pes"
+   ],
+   "equivale": [
+    "calcado:tenis"
+   ],
+   "estado": "teste"
+  },
+  "bone_aba_curva_fem": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_fem/bone_aba_curva_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_fem/bone_aba_curva_recorte_fem.png"
+    }
+   ],
+   "equivale": [
+    "chapeu:bone"
+   ],
+   "estado": "teste"
+  },
+  "camiseta_larga_mike": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camiseta_larga_mike/camiseta_larga_mike_masc.png",
+      "fem_padrao": "itens/roupa_cima/camiseta_larga_mike/camiseta_larga_mike_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_curto"
+   ],
+   "estado": "teste",
+   "nota": "Mike — variante de cor fixa, marca fictícia original."
+  },
+  "bermuda_tactel_mike": {
+   "slot": "roupa_baixo",
+   "categoria": "bermuda",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/bermuda_tactel_mike/bermuda_tactel_mike_masc.png",
+      "fem_padrao": "itens/roupa_baixo/bermuda_tactel_mike/bermuda_tactel_mike_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pernas_curto"
+   ],
+   "estado": "teste",
+   "nota": "Mike — variante de cor fixa, marca fictícia original."
+  },
+  "moletom_capuz_mike": {
+   "slot": "roupa_cima",
+   "categoria": "moletom",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/moletom_capuz_mike/moletom_capuz_mike_masc.png",
+      "fem_padrao": "itens/roupa_cima/moletom_capuz_mike/moletom_capuz_mike_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_longo"
+   ],
+   "estado": "teste",
+   "nota": "Mike — variante de cor fixa, marca fictícia original."
+  },
+  "bone_aba_curva_mike_masc": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_mike_masc/bone_aba_curva_mike_masc.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_masc/bone_aba_curva_recorte_masc.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Mike — cor fixa"
+  },
+  "bone_aba_curva_mike_fem": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_mike_fem/bone_aba_curva_mike_fem.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_fem/bone_aba_curva_recorte_fem.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Mike — cor fixa"
+  },
+  "camiseta_larga_ciclone": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camiseta_larga_ciclone/camiseta_larga_ciclone_masc.png",
+      "fem_padrao": "itens/roupa_cima/camiseta_larga_ciclone/camiseta_larga_ciclone_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_curto"
+   ],
+   "estado": "teste",
+   "nota": "Ciclone — variante de cor fixa, marca fictícia original."
+  },
+  "bermuda_tactel_ciclone": {
+   "slot": "roupa_baixo",
+   "categoria": "bermuda",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/bermuda_tactel_ciclone/bermuda_tactel_ciclone_masc.png",
+      "fem_padrao": "itens/roupa_baixo/bermuda_tactel_ciclone/bermuda_tactel_ciclone_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pernas_curto"
+   ],
+   "estado": "teste",
+   "nota": "Ciclone — variante de cor fixa, marca fictícia original."
+  },
+  "bone_aba_curva_ciclone_masc": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_ciclone_masc/bone_aba_curva_ciclone_masc.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_masc/bone_aba_curva_recorte_masc.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Ciclone — cor fixa"
+  },
+  "bone_aba_curva_ciclone_fem": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_ciclone_fem/bone_aba_curva_ciclone_fem.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_fem/bone_aba_curva_recorte_fem.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Ciclone — cor fixa"
+  },
+  "camiseta_larga_semway": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camiseta_larga_semway/camiseta_larga_semway_masc.png",
+      "fem_padrao": "itens/roupa_cima/camiseta_larga_semway/camiseta_larga_semway_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_curto"
+   ],
+   "estado": "teste",
+   "nota": "Semway — variante de cor fixa, marca fictícia original."
+  },
+  "bermuda_tactel_semway": {
+   "slot": "roupa_baixo",
+   "categoria": "bermuda",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/bermuda_tactel_semway/bermuda_tactel_semway_masc.png",
+      "fem_padrao": "itens/roupa_baixo/bermuda_tactel_semway/bermuda_tactel_semway_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pernas_curto"
+   ],
+   "estado": "teste",
+   "nota": "Semway — variante de cor fixa, marca fictícia original."
+  },
+  "bone_aba_curva_semway_masc": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_semway_masc/bone_aba_curva_semway_masc.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_masc/bone_aba_curva_recorte_masc.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Semway — cor fixa"
+  },
+  "bone_aba_curva_semway_fem": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_semway_fem/bone_aba_curva_semway_fem.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_fem/bone_aba_curva_recorte_fem.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Semway — cor fixa"
+  },
+  "camiseta_larga_kebrada": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camiseta_larga_kebrada/camiseta_larga_kebrada_masc.png",
+      "fem_padrao": "itens/roupa_cima/camiseta_larga_kebrada/camiseta_larga_kebrada_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_curto"
+   ],
+   "estado": "teste",
+   "nota": "Kebrada — variante de cor fixa, marca fictícia original."
+  },
+  "calca_cargo_kebrada": {
+   "slot": "roupa_baixo",
+   "categoria": "cargo",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/calca_cargo_kebrada/calca_cargo_kebrada_masc.png",
+      "fem_padrao": "itens/roupa_baixo/calca_cargo_kebrada/calca_cargo_kebrada_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pernas_longo"
+   ],
+   "estado": "teste",
+   "nota": "Kebrada — variante de cor fixa, marca fictícia original."
+  },
+  "moletom_capuz_kebrada": {
+   "slot": "roupa_cima",
+   "categoria": "moletom",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/moletom_capuz_kebrada/moletom_capuz_kebrada_masc.png",
+      "fem_padrao": "itens/roupa_cima/moletom_capuz_kebrada/moletom_capuz_kebrada_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_longo"
+   ],
+   "estado": "teste",
+   "nota": "Kebrada — variante de cor fixa, marca fictícia original."
+  },
+  "bone_aba_curva_kebrada_masc": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_kebrada_masc/bone_aba_curva_kebrada_masc.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_masc/bone_aba_curva_recorte_masc.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Kebrada — cor fixa"
+  },
+  "bone_aba_curva_kebrada_fem": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_kebrada_fem/bone_aba_curva_kebrada_fem.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_fem/bone_aba_curva_recorte_fem.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Kebrada — cor fixa"
+  },
+  "camiseta_larga_mangue": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camiseta_larga_mangue/camiseta_larga_mangue_masc.png",
+      "fem_padrao": "itens/roupa_cima/camiseta_larga_mangue/camiseta_larga_mangue_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_curto"
+   ],
+   "estado": "teste",
+   "nota": "Mangue — variante de cor fixa, marca fictícia original."
+  },
+  "calca_cargo_mangue": {
+   "slot": "roupa_baixo",
+   "categoria": "cargo",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/calca_cargo_mangue/calca_cargo_mangue_masc.png",
+      "fem_padrao": "itens/roupa_baixo/calca_cargo_mangue/calca_cargo_mangue_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pernas_longo"
+   ],
+   "estado": "teste",
+   "nota": "Mangue — variante de cor fixa, marca fictícia original."
+  },
+  "moletom_capuz_mangue": {
+   "slot": "roupa_cima",
+   "categoria": "moletom",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/moletom_capuz_mangue/moletom_capuz_mangue_masc.png",
+      "fem_padrao": "itens/roupa_cima/moletom_capuz_mangue/moletom_capuz_mangue_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "tronco",
+    "bracos_longo"
+   ],
+   "estado": "teste",
+   "nota": "Mangue — variante de cor fixa, marca fictícia original."
+  },
+  "bone_aba_curva_mangue_masc": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "m",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_mangue_masc/bone_aba_curva_mangue_masc.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_masc/bone_aba_curva_recorte_masc.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Mangue — cor fixa"
+  },
+  "bone_aba_curva_mangue_fem": {
+   "slot": "chapeu",
+   "categoria": "bone",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/bone_aba_curva_mangue_fem/bone_aba_curva_mangue_fem.png"
+     }
+    }
+   ],
+   "recorta": [
+    {
+     "camada": "cabelo_frente",
+     "mascara": "itens/chapeu/bone_aba_curva_mangue_fem/bone_aba_curva_recorte_fem.png"
+    }
+   ],
+   "estado": "teste",
+   "nota": "Mangue — cor fixa"
+  },
+  "tenis_preto_branco_masc": {
+   "slot": "calcado",
+   "categoria": "tenis",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/tenis_preto_branco_masc/tenis_preto_branco_masc.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pes"
+   ],
+   "estado": "teste",
+   "nota": "Cor fixa; sola contrastante."
+  },
+  "tenis_marinho_gelo_masc": {
+   "slot": "calcado",
+   "categoria": "tenis",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/tenis_marinho_gelo_masc/tenis_marinho_gelo_masc.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pes"
+   ],
+   "estado": "teste",
+   "nota": "Cor fixa; sola contrastante."
+  },
+  "tenis_vinho_creme_masc": {
+   "slot": "calcado",
+   "categoria": "tenis",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/tenis_vinho_creme_masc/tenis_vinho_creme_masc.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pes"
+   ],
+   "estado": "teste",
+   "nota": "Cor fixa; sola contrastante."
+  },
+  "tenis_preto_branco_fem": {
+   "slot": "calcado",
+   "categoria": "tenis",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/tenis_preto_branco_fem/tenis_preto_branco_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pes"
+   ],
+   "estado": "teste",
+   "nota": "Cor fixa; sola contrastante."
+  },
+  "tenis_marinho_gelo_fem": {
+   "slot": "calcado",
+   "categoria": "tenis",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/tenis_marinho_gelo_fem/tenis_marinho_gelo_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pes"
+   ],
+   "estado": "teste",
+   "nota": "Cor fixa; sola contrastante."
+  },
+  "tenis_vinho_creme_fem": {
+   "slot": "calcado",
+   "categoria": "tenis",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "*": "itens/calcado/tenis_vinho_creme_fem/tenis_vinho_creme_fem.png"
+     }
+    }
+   ],
+   "esconde_corpo": [
+    "pes"
+   ],
+   "estado": "teste",
+   "nota": "Cor fixa; sola contrastante."
+  },
+  "polo_piquet": {
+   "slot": "roupa_cima",
+   "categoria": "polo_piquet",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/polo_piquet/polo_piquet_masc.png",
+      "fem_padrao": "itens/roupa_cima/polo_piquet/polo_piquet_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante tingível.",
+   "esconde_corpo": [
+    "bracos_curto",
+    "tronco"
+   ]
+  },
+  "regata_esportiva_mesh": {
+   "slot": "roupa_cima",
+   "categoria": "regata_esportiva_mesh",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/regata_esportiva_mesh/regata_esportiva_mesh_masc.png",
+      "fem_padrao": "itens/roupa_cima/regata_esportiva_mesh/regata_esportiva_mesh_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa."
+  },
+  "regata_basquete": {
+   "slot": "roupa_cima",
+   "categoria": "regata_basquete",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/regata_basquete/regata_basquete_masc.png",
+      "fem_padrao": "itens/roupa_cima/regata_basquete/regata_basquete_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa."
+  },
+  "camisa_floral_tropical": {
+   "slot": "roupa_cima",
+   "categoria": "camisa_floral_tropical",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camisa_floral_tropical/camisa_floral_tropical_masc.png",
+      "fem_padrao": "itens/roupa_cima/camisa_floral_tropical/camisa_floral_tropical_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_curto",
+    "tronco"
+   ]
+  },
+  "camisa_social_manga_longa": {
+   "slot": "roupa_cima",
+   "categoria": "camisa_social_manga_longa",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camisa_social_manga_longa/camisa_social_manga_longa_masc.png",
+      "fem_padrao": "itens/roupa_cima/camisa_social_manga_longa/camisa_social_manga_longa_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante tingível.",
+   "esconde_corpo": [
+    "bracos_longo",
+    "tronco"
+   ]
+  },
+  "camisa_linho_botao": {
+   "slot": "roupa_cima",
+   "categoria": "camisa_linho_botao",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camisa_linho_botao/camisa_linho_botao_masc.png",
+      "fem_padrao": "itens/roupa_cima/camisa_linho_botao/camisa_linho_botao_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_curto",
+    "tronco"
+   ]
+  },
+  "camiseta_raglan": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta_raglan",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camiseta_raglan/camiseta_raglan_masc.png",
+      "fem_padrao": "itens/roupa_cima/camiseta_raglan/camiseta_raglan_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_curto",
+    "tronco"
+   ]
+  },
+  "camisa_futebol_geometrica": {
+   "slot": "roupa_cima",
+   "categoria": "camisa_futebol_geometrica",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camisa_futebol_geometrica/camisa_futebol_geometrica_masc.png",
+      "fem_padrao": "itens/roupa_cima/camisa_futebol_geometrica/camisa_futebol_geometrica_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_curto",
+    "tronco"
+   ]
+  },
+  "cropped_basico": {
+   "slot": "roupa_cima",
+   "categoria": "cropped_basico",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/cropped_basico/cropped_basico_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante tingível."
+  },
+  "blusa_canelada_gola_alta": {
+   "slot": "roupa_cima",
+   "categoria": "blusa_canelada_gola_alta",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/blusa_canelada_gola_alta/blusa_canelada_gola_alta_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa."
+  },
+  "camisa_flanelada_xadrez": {
+   "slot": "roupa_cima",
+   "categoria": "camisa_flanelada_xadrez",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camisa_flanelada_xadrez/camisa_flanelada_xadrez_masc.png",
+      "fem_padrao": "itens/roupa_cima/camisa_flanelada_xadrez/camisa_flanelada_xadrez_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_longo",
+    "tronco"
+   ]
+  },
+  "camiseta_manga_longa_faixas": {
+   "slot": "roupa_cima",
+   "categoria": "camiseta_manga_longa_faixas",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camiseta_manga_longa_faixas/camiseta_manga_longa_faixas_masc.png",
+      "fem_padrao": "itens/roupa_cima/camiseta_manga_longa_faixas/camiseta_manga_longa_faixas_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_longo",
+    "tronco"
+   ]
+  },
+  "jaqueta_moletom_zip": {
+   "slot": "jaqueta",
+   "categoria": "jaqueta_moletom_zip",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "masc_padrao": "itens/jaqueta/jaqueta_moletom_zip/jaqueta_moletom_zip_masc.png",
+      "fem_padrao": "itens/jaqueta/jaqueta_moletom_zip/jaqueta_moletom_zip_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante tingível.",
+   "esconde_corpo": [
+    "bracos_longo",
+    "tronco"
+   ]
+  },
+  "corta_vento_bicolor": {
+   "slot": "jaqueta",
+   "categoria": "corta_vento_bicolor",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "masc_padrao": "itens/jaqueta/corta_vento_bicolor/corta_vento_bicolor_masc.png",
+      "fem_padrao": "itens/jaqueta/corta_vento_bicolor/corta_vento_bicolor_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_longo",
+    "tronco"
+   ]
+  },
+  "colete_puffer": {
+   "slot": "jaqueta",
+   "categoria": "colete_puffer",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "masc_padrao": "itens/jaqueta/colete_puffer/colete_puffer_masc.png",
+      "fem_padrao": "itens/jaqueta/colete_puffer/colete_puffer_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante tingível."
+  },
+  "jaqueta_college": {
+   "slot": "jaqueta",
+   "categoria": "jaqueta_college",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "masc_padrao": "itens/jaqueta/jaqueta_college/jaqueta_college_masc.png",
+      "fem_padrao": "itens/jaqueta/jaqueta_college/jaqueta_college_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_longo",
+    "tronco"
+   ]
+  },
+  "jaqueta_jeans": {
+   "slot": "jaqueta",
+   "categoria": "jaqueta_jeans",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "masc_padrao": "itens/jaqueta/jaqueta_jeans/jaqueta_jeans_masc.png",
+      "fem_padrao": "itens/jaqueta/jaqueta_jeans/jaqueta_jeans_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_longo",
+    "tronco"
+   ]
+  },
+  "jaqueta_sarja": {
+   "slot": "jaqueta",
+   "categoria": "jaqueta_sarja",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "masc_padrao": "itens/jaqueta/jaqueta_sarja/jaqueta_sarja_masc.png",
+      "fem_padrao": "itens/jaqueta/jaqueta_sarja/jaqueta_sarja_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "bracos_longo",
+    "tronco"
+   ]
+  },
+  "calca_jogger": {
+   "slot": "roupa_baixo",
+   "categoria": "calca_jogger",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/calca_jogger/calca_jogger_masc.png",
+      "fem_padrao": "itens/roupa_baixo/calca_jogger/calca_jogger_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante tingível.",
+   "esconde_corpo": [
+    "pernas_longo"
+   ]
+  },
+  "calca_tactel_faixa": {
+   "slot": "roupa_baixo",
+   "categoria": "calca_tactel_faixa",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/calca_tactel_faixa/calca_tactel_faixa_masc.png",
+      "fem_padrao": "itens/roupa_baixo/calca_tactel_faixa/calca_tactel_faixa_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "pernas_longo"
+   ]
+  },
+  "calca_jeans_reta": {
+   "slot": "roupa_baixo",
+   "categoria": "calca_jeans_reta",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/calca_jeans_reta/calca_jeans_reta_masc.png",
+      "fem_padrao": "itens/roupa_baixo/calca_jeans_reta/calca_jeans_reta_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "pernas_longo"
+   ]
+  },
+  "calca_jeans_rasgada": {
+   "slot": "roupa_baixo",
+   "categoria": "calca_jeans_rasgada",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/calca_jeans_rasgada/calca_jeans_rasgada_masc.png",
+      "fem_padrao": "itens/roupa_baixo/calca_jeans_rasgada/calca_jeans_rasgada_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "pernas_longo"
+   ]
+  },
+  "calca_moletom": {
+   "slot": "roupa_baixo",
+   "categoria": "calca_moletom",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/calca_moletom/calca_moletom_masc.png",
+      "fem_padrao": "itens/roupa_baixo/calca_moletom/calca_moletom_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante tingível.",
+   "esconde_corpo": [
+    "pernas_longo"
+   ]
+  },
+  "calca_carpinteiro_jeans": {
+   "slot": "roupa_baixo",
+   "categoria": "calca_carpinteiro_jeans",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/calca_carpinteiro_jeans/calca_carpinteiro_jeans_masc.png",
+      "fem_padrao": "itens/roupa_baixo/calca_carpinteiro_jeans/calca_carpinteiro_jeans_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa.",
+   "esconde_corpo": [
+    "pernas_longo"
+   ]
+  },
+  "bermuda_jeans": {
+   "slot": "roupa_baixo",
+   "categoria": "bermuda_jeans",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/bermuda_jeans/bermuda_jeans_masc.png",
+      "fem_padrao": "itens/roupa_baixo/bermuda_jeans/bermuda_jeans_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa."
+  },
+  "bermuda_cargo": {
+   "slot": "roupa_baixo",
+   "categoria": "bermuda_cargo",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/bermuda_cargo/bermuda_cargo_masc.png",
+      "fem_padrao": "itens/roupa_baixo/bermuda_cargo/bermuda_cargo_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa."
+  },
+  "short_praia_floral": {
+   "slot": "roupa_baixo",
+   "categoria": "short_praia_floral",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/short_praia_floral/short_praia_floral_masc.png",
+      "fem_padrao": "itens/roupa_baixo/short_praia_floral/short_praia_floral_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa."
+  },
+  "short_jeans_desfiado": {
+   "slot": "roupa_baixo",
+   "categoria": "short_jeans_desfiado",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/short_jeans_desfiado/short_jeans_desfiado_masc.png",
+      "fem_padrao": "itens/roupa_baixo/short_jeans_desfiado/short_jeans_desfiado_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante de cor fixa."
+  },
+  "bermuda_esportiva_bolsos": {
+   "slot": "roupa_baixo",
+   "categoria": "bermuda_esportiva_bolsos",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/bermuda_esportiva_bolsos/bermuda_esportiva_bolsos_masc.png",
+      "fem_padrao": "itens/roupa_baixo/bermuda_esportiva_bolsos/bermuda_esportiva_bolsos_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante tingível."
+  },
+  "bermuda_esportiva_recorte_lateral": {
+   "slot": "roupa_baixo",
+   "categoria": "bermuda_esportiva_recorte_lateral",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_baixo/bermuda_esportiva_recorte_lateral/bermuda_esportiva_recorte_lateral_masc.png",
+      "fem_padrao": "itens/roupa_baixo/bermuda_esportiva_recorte_lateral/bermuda_esportiva_recorte_lateral_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo novo; variante tingível."
+  },
+  "corrente_fina_ouro": {
+   "slot": "corrente",
+   "categoria": "corrente",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "corrente",
+     "arquivos": {
+      "masc_padrao": "itens/corrente/corrente_fina_ouro/corrente_fina_ouro_masc.png",
+      "fem_padrao": "itens/corrente/corrente_fina_ouro/corrente_fina_ouro_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Joia/acessório de cor fixa. Testar oclusão com mangas e gola."
+  },
+  "corrente_fina_prata": {
+   "slot": "corrente",
+   "categoria": "corrente",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "corrente",
+     "arquivos": {
+      "masc_padrao": "itens/corrente/corrente_fina_prata/corrente_fina_prata_masc.png",
+      "fem_padrao": "itens/corrente/corrente_fina_prata/corrente_fina_prata_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Joia/acessório de cor fixa. Testar oclusão com mangas e gola."
+  },
+  "corrente_grumet_ouro": {
+   "slot": "corrente",
+   "categoria": "corrente",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "corrente",
+     "arquivos": {
+      "masc_padrao": "itens/corrente/corrente_grumet_ouro/corrente_grumet_ouro_masc.png",
+      "fem_padrao": "itens/corrente/corrente_grumet_ouro/corrente_grumet_ouro_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Joia/acessório de cor fixa. Testar oclusão com mangas e gola."
+  },
+  "corrente_grumet_prata": {
+   "slot": "corrente",
+   "categoria": "corrente",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "corrente",
+     "arquivos": {
+      "masc_padrao": "itens/corrente/corrente_grumet_prata/corrente_grumet_prata_masc.png",
+      "fem_padrao": "itens/corrente/corrente_grumet_prata/corrente_grumet_prata_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Joia/acessório de cor fixa. Testar oclusão com mangas e gola."
+  },
+  "corrente_pingente_ouro": {
+   "slot": "corrente",
+   "categoria": "corrente",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "corrente",
+     "arquivos": {
+      "masc_padrao": "itens/corrente/corrente_pingente_ouro/corrente_pingente_ouro_masc.png",
+      "fem_padrao": "itens/corrente/corrente_pingente_ouro/corrente_pingente_ouro_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Joia/acessório de cor fixa. Testar oclusão com mangas e gola."
+  },
+  "corrente_pingente_prata": {
+   "slot": "corrente",
+   "categoria": "corrente",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "corrente",
+     "arquivos": {
+      "masc_padrao": "itens/corrente/corrente_pingente_prata/corrente_pingente_prata_masc.png",
+      "fem_padrao": "itens/corrente/corrente_pingente_prata/corrente_pingente_prata_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Joia/acessório de cor fixa. Testar oclusão com mangas e gola."
+  },
+  "relogio_analogico_ouro": {
+   "slot": "relogio",
+   "categoria": "relogio",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "relogio",
+     "arquivos": {
+      "masc_padrao": "itens/relogio/relogio_analogico_ouro/relogio_analogico_ouro_masc.png",
+      "fem_padrao": "itens/relogio/relogio_analogico_ouro/relogio_analogico_ouro_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Joia/acessório de cor fixa. Testar oclusão com mangas e gola."
+  },
+  "relogio_analogico_aco": {
+   "slot": "relogio",
+   "categoria": "relogio",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "relogio",
+     "arquivos": {
+      "masc_padrao": "itens/relogio/relogio_analogico_aco/relogio_analogico_aco_masc.png",
+      "fem_padrao": "itens/relogio/relogio_analogico_aco/relogio_analogico_aco_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Joia/acessório de cor fixa. Testar oclusão com mangas e gola."
+  },
+  "relogio_digital_esportivo": {
+   "slot": "relogio",
+   "categoria": "relogio",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "relogio",
+     "arquivos": {
+      "masc_padrao": "itens/relogio/relogio_digital_esportivo/relogio_digital_esportivo_masc.png",
+      "fem_padrao": "itens/relogio/relogio_digital_esportivo/relogio_digital_esportivo_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Joia/acessório de cor fixa. Testar oclusão com mangas e gola."
+  },
+  "regata_esportiva_mesh_mike": {
+   "slot": "roupa_cima",
+   "categoria": "regata_esportiva_mesh",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/regata_esportiva_mesh_mike/regata_esportiva_mesh_mike_masc.png",
+      "fem_padrao": "itens/roupa_cima/regata_esportiva_mesh_mike/regata_esportiva_mesh_mike_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Mike — estampa original, cor fixa; variante adicional, não contada como novo corte."
+  },
+  "regata_basquete_ciclone": {
+   "slot": "roupa_cima",
+   "categoria": "regata_basquete",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/regata_basquete_ciclone/regata_basquete_ciclone_masc.png",
+      "fem_padrao": "itens/roupa_cima/regata_basquete_ciclone/regata_basquete_ciclone_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Ciclone — estampa original, cor fixa; variante adicional, não contada como novo corte."
+  },
+  "camisa_linho_botao_semway": {
+   "slot": "roupa_cima",
+   "categoria": "camisa_linho_botao",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camisa_linho_botao_semway/camisa_linho_botao_semway_masc.png",
+      "fem_padrao": "itens/roupa_cima/camisa_linho_botao_semway/camisa_linho_botao_semway_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Semway — estampa original, cor fixa; variante adicional, não contada como novo corte.",
+   "esconde_corpo": [
+    "bracos_curto",
+    "tronco"
+   ]
+  },
+  "jaqueta_college_kebrada": {
+   "slot": "jaqueta",
+   "categoria": "jaqueta_college",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "masc_padrao": "itens/jaqueta/jaqueta_college_kebrada/jaqueta_college_kebrada_masc.png",
+      "fem_padrao": "itens/jaqueta/jaqueta_college_kebrada/jaqueta_college_kebrada_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Kebrada — estampa original, cor fixa; variante adicional, não contada como novo corte.",
+   "esconde_corpo": [
+    "bracos_longo",
+    "tronco"
+   ]
+  },
+  "camisa_floral_tropical_mangue": {
+   "slot": "roupa_cima",
+   "categoria": "camisa_floral_tropical",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "masc_padrao": "itens/roupa_cima/camisa_floral_tropical_mangue/camisa_floral_tropical_mangue_masc.png",
+      "fem_padrao": "itens/roupa_cima/camisa_floral_tropical_mangue/camisa_floral_tropical_mangue_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Mangue — estampa original, cor fixa; variante adicional, não contada como novo corte.",
+   "esconde_corpo": [
+    "bracos_curto",
+    "tronco"
+   ]
   }
  }
 }

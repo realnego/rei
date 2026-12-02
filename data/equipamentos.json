@@ -1,155 +1,2804 @@
 {
-  "slots": [
-    {"id": "cabeca", "nome": "Cabeça", "ancora": [0.5, 0.06]},
-    {"id": "oculos", "nome": "Óculos", "ancora": [0.5, 0.11]},
-    {"id": "pescoco", "nome": "Pescoço", "ancora": [0.5, 0.21]},
-    {"id": "camisa", "nome": "Camisa", "ancora": [0.5, 0.32]},
-    {"id": "jaqueta", "nome": "Jaqueta", "ancora": [0.66, 0.3]},
-    {"id": "relogio", "nome": "Relógio", "ancora": [0.2, 0.52]},
-    {"id": "anel", "nome": "Anel", "ancora": [0.8, 0.56]},
-    {"id": "lado", "nome": "Bolsa", "ancora": [0.68, 0.46]},
-    {"id": "calca", "nome": "Calça", "ancora": [0.5, 0.66]},
-    {"id": "tenis", "nome": "Tênis", "ancora": [0.5, 0.96]}
-  ],
-  "marcas": {
-    "sem": {"nome": "Sem marca", "estilo_extra": 0, "oleo": 0},
-    "ciclone": {"nome": "Ciclone", "estilo_extra": 7, "oleo": 3, "logo": "ciclone"},
-    "semway": {"nome": "SemWay", "estilo_extra": 5, "oleo": 2, "logo": "semway"},
-    "mike": {"nome": "Mike", "estilo_extra": 4, "oleo": 0, "logo": "mike"},
-    "mangue": {"nome": "Mangue Wear", "estilo_extra": 3, "oleo": 0, "logo": "caranguejo"},
-    "kebrada": {"nome": "Kebrada", "estilo_extra": 4, "oleo": 0, "logo": "k"}
+ "slots": [
+  {
+   "id": "cabeca",
+   "nome": "Cabeça",
+   "ancora": [
+    0.5,
+    0.06
+   ]
   },
-  "itens": [
-    {"id": "bone_preto", "nome": "Boné aba reta preto", "slot": "cabeca", "marca": "sem", "preco": 60, "estilo": 3, "visual": {"chapeu": {"tipo": "bone", "cor": "#1b1b20"}}, "icone": {"forma": "bone", "cor": "#1b1b20"}},
-    {"id": "bone_ciclone", "nome": "Boné Ciclone branco", "slot": "cabeca", "marca": "ciclone", "preco": 480, "estilo": 7, "visual": {"chapeu": {"tipo": "bone", "cor": "#f0eee6", "logo": {"marca": "ciclone", "cor": "#2b5fa8"}}}, "icone": {"forma": "bone", "cor": "#f0eee6", "logo": "#2b5fa8"}},
-    {"id": "bone_ciclone_amarelo", "nome": "Boné Ciclone amarelo", "slot": "cabeca", "marca": "ciclone", "preco": 520, "estilo": 7, "visual": {"chapeu": {"tipo": "bone", "cor": "#f0c419", "logo": {"marca": "ciclone", "cor": "#1d1d22"}}}, "icone": {"forma": "bone", "cor": "#f0c419", "logo": "#1d1d22"}},
-    {"id": "bone_senway", "nome": "Boné SemWay caramelo", "slot": "cabeca", "marca": "semway", "preco": 360, "estilo": 6, "visual": {"chapeu": {"tipo": "bone", "cor": "#c8813a", "logo": {"marca": "semway", "cor": "#2f8a4f"}}}, "icone": {"forma": "bone", "cor": "#c8813a", "logo": "#2f8a4f"}},
-    {"id": "bone_semway_preto", "nome": "Boné SemWay preto", "slot": "cabeca", "marca": "semway", "preco": 380, "estilo": 6, "visual": {"chapeu": {"tipo": "bone", "cor": "#1d1d22", "logo": {"marca": "semway", "cor": "#e8762c"}}}, "icone": {"forma": "bone", "cor": "#1d1d22", "logo": "#e8762c"}},
-    {"id": "bone_mike_branco", "nome": "Boné Mike branco", "slot": "cabeca", "marca": "mike", "preco": 240, "estilo": 5, "visual": {"chapeu": {"tipo": "bone", "cor": "#f0eee6", "logo": {"marca": "mike", "cor": "#1d1d22"}}}, "icone": {"forma": "bone", "cor": "#f0eee6", "logo": "#1d1d22"}},
-    {"id": "bone_mike_vermelho", "nome": "Boné Mike vermelho", "slot": "cabeca", "marca": "mike", "preco": 240, "estilo": 5, "visual": {"chapeu": {"tipo": "bone", "cor": "#c42a33", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "bone", "cor": "#c42a33", "logo": "#f0eee6"}},
-    {"id": "bucket_azul", "nome": "Bucket azul", "slot": "cabeca", "marca": "mangue", "preco": 140, "estilo": 5, "visual": {"chapeu": {"tipo": "bucket", "cor": "#2b4fa8"}}, "icone": {"forma": "bucket", "cor": "#2b4fa8"}},
-    {"id": "bucket_semway", "nome": "Bucket SemWay bege", "slot": "cabeca", "marca": "semway", "preco": 420, "estilo": 7, "visual": {"chapeu": {"tipo": "bucket", "cor": "#d9c49a", "logo": {"marca": "semway", "cor": "#c42a33"}}}, "icone": {"forma": "bucket", "cor": "#d9c49a", "logo": "#c42a33"}},
-    {"id": "touca_listrada", "nome": "Touca listrada", "slot": "cabeca", "marca": "sem", "preco": 50, "estilo": 4, "visual": {"chapeu": {"tipo": "touca_listrada", "cor": "#ecebe6", "cor2": "#1d1d22"}}, "icone": {"forma": "touca", "cor": "#ecebe6", "cor2": "#1d1d22"}},
-    {"id": "touca_preta", "nome": "Touca preta", "slot": "cabeca", "marca": "sem", "preco": 45, "estilo": 3, "visual": {"chapeu": {"tipo": "touca_listrada", "cor": "#1d1d22", "cor2": "#1d1d22"}}, "icone": {"forma": "touca", "cor": "#1d1d22"}},
-    {"id": "touca_mike", "nome": "Touca Mike cinza", "slot": "cabeca", "marca": "mike", "preco": 180, "estilo": 4, "visual": {"chapeu": {"tipo": "touca_listrada", "cor": "#7d7f88", "cor2": "#7d7f88", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "touca", "cor": "#7d7f88", "logo": "#f0eee6"}},
-    {"id": "bandana_vermelha", "nome": "Bandana vermelha", "slot": "cabeca", "marca": "sem", "preco": 30, "estilo": 3, "visual": {"chapeu": {"tipo": "bandana", "cor": "#c93a3a"}}, "icone": {"forma": "bandana", "cor": "#c93a3a"}},
-    {"id": "bandana_azul", "nome": "Bandana azul", "slot": "cabeca", "marca": "sem", "preco": 30, "estilo": 3, "visual": {"chapeu": {"tipo": "bandana", "cor": "#2b4fa8"}}, "icone": {"forma": "bandana", "cor": "#2b4fa8"}},
-    {"id": "oculos_quadrado", "nome": "Óculos quadrado", "slot": "oculos", "marca": "sem", "preco": 120, "estilo": 3, "visual": {"oculos": "grau"}, "icone": {"forma": "oculos", "cor": "#1b1b20"}},
-    {"id": "oculos_redondo", "nome": "Óculos redondo dourado", "slot": "oculos", "marca": "sem", "preco": 140, "estilo": 3, "visual": {"oculos": "grau"}, "icone": {"forma": "oculos", "cor": "#d9a93a"}},
-    {"id": "oculos_escuro", "nome": "Óculos escuro retangular", "slot": "oculos", "marca": "sem", "preco": 180, "estilo": 5, "visual": {"oculos": "escuro"}, "icone": {"forma": "oculos_escuro", "cor": "#1b1b20"}},
-    {"id": "oculos_mike", "nome": "Óculos esportivo Mike", "slot": "oculos", "marca": "mike", "preco": 420, "estilo": 6, "visual": {"oculos": "escuro"}, "icone": {"forma": "oculos_escuro", "cor": "#c42a33", "cor2": "#e8762c"}},
-    {"id": "oculos_semway", "nome": "Óculos SemWay marrom", "slot": "oculos", "marca": "semway", "preco": 650, "estilo": 7, "visual": {"oculos": "escuro"}, "icone": {"forma": "oculos_escuro", "cor": "#6b3f22", "cor2": "#4a2c18"}},
-    {"id": "oculos_juliet", "nome": "Óculos Juliet Ciclone", "slot": "oculos", "marca": "ciclone", "preco": 900, "estilo": 9, "visual": {"oculos": "escuro"}, "icone": {"forma": "oculos_escuro", "cor": "#c9ccd4", "cor2": "#3a6fd0"}},
-    {"id": "corrente_prata_fina", "nome": "Corrente de prata fina", "slot": "pescoco", "marca": "sem", "preco": 180, "estilo": 3, "visual": {"corrente": "prata", "espessura": "fina"}, "icone": {"forma": "corrente", "cor": "#c9ccd4", "espessura": "fina"}},
-    {"id": "corrente_prata", "nome": "Corrente de prata", "slot": "pescoco", "marca": "sem", "preco": 250, "estilo": 4, "oleo": 1, "visual": {"corrente": "prata", "espessura": "media"}, "icone": {"forma": "corrente", "cor": "#c9ccd4", "espessura": "media"}},
-    {"id": "corrente_prata_grossa", "nome": "Corrente de prata grossa", "slot": "pescoco", "marca": "sem", "preco": 1600, "estilo": 8, "oleo": 3, "visual": {"corrente": "prata", "espessura": "grossa"}, "icone": {"forma": "corrente", "cor": "#c9ccd4", "espessura": "grossa"}},
-    {"id": "corrente_ouro_fina", "nome": "Corrente de ouro fina", "slot": "pescoco", "marca": "sem", "preco": 900, "estilo": 5, "visual": {"corrente": "ouro", "espessura": "fina"}, "icone": {"forma": "corrente", "cor": "#d9a93a", "espessura": "fina"}},
-    {"id": "corrente_ouro_cruz", "nome": "Corrente de ouro com cruz", "slot": "pescoco", "marca": "sem", "preco": 1800, "estilo": 10, "oleo": 2, "visual": {"corrente": "ouro", "espessura": "media", "pingente": true}, "icone": {"forma": "corrente_cruz", "cor": "#d9a93a", "espessura": "media"}},
-    {"id": "corrente_ouro_grossa", "nome": "Corrente de ouro grossa", "slot": "pescoco", "marca": "sem", "preco": 6500, "estilo": 14, "oleo": 4, "visual": {"corrente": "ouro", "espessura": "grossa"}, "icone": {"forma": "corrente", "cor": "#d9a93a", "espessura": "grossa"}},
-    {"id": "corrente_ouro_pesada", "nome": "Cordão de ouro pesadão", "slot": "pescoco", "marca": "sem", "preco": 18000, "estilo": 18, "oleo": 6, "visual": {"corrente": "ouro", "espessura": "pesada", "pingente": true}, "icone": {"forma": "corrente_cruz", "cor": "#d9a93a", "espessura": "pesada"}},
-    {"id": "colar_contas", "nome": "Colar de contas", "slot": "pescoco", "marca": "sem", "preco": 40, "estilo": 2, "visual": {"corrente": "contas"}, "icone": {"forma": "colar", "cor": "#6b3f22"}},
-    {"id": "camiseta_branca", "nome": "Camiseta branca", "slot": "camisa", "marca": "sem", "preco": 30, "estilo": 1, "visual": {"topo": {"tipo": "camiseta", "cor": "#ecebe6"}}, "icone": {"forma": "camiseta", "cor": "#ecebe6"}},
-    {"id": "camiseta_preta", "nome": "Camiseta oversized preta", "slot": "camisa", "marca": "sem", "preco": 50, "estilo": 2, "visual": {"topo": {"tipo": "camiseta", "cor": "#1d1d22"}}, "icone": {"forma": "camiseta", "cor": "#1d1d22"}},
-    {"id": "camiseta_cinza", "nome": "Camiseta cinza", "slot": "camisa", "marca": "sem", "preco": 40, "estilo": 1, "visual": {"topo": {"tipo": "camiseta", "cor": "#8a8c94"}}, "icone": {"forma": "camiseta", "cor": "#8a8c94"}},
-    {"id": "regata_branca", "nome": "Regata branca", "slot": "camisa", "marca": "sem", "preco": 35, "estilo": 1, "visual": {"topo": {"tipo": "regata", "cor": "#ecebe6"}}, "icone": {"forma": "regata", "cor": "#ecebe6"}},
-    {"id": "camiseta_listrada", "nome": "Camiseta listrada limão", "slot": "camisa", "marca": "mangue", "preco": 120, "estilo": 5, "visual": {"topo": {"tipo": "camiseta", "cor": "#b6e23a", "cor2": "#5a8a1c", "padrao": "listras"}}, "icone": {"forma": "camiseta", "cor": "#b6e23a", "cor2": "#5a8a1c", "padrao": "listras"}},
-    {"id": "camiseta_tiedye", "nome": "Camiseta tie-dye", "slot": "camisa", "marca": "mangue", "preco": 150, "estilo": 5, "visual": {"topo": {"tipo": "camiseta", "cor": "#e8762c", "cor2": "#2b5fa8", "padrao": "patchwork"}}, "icone": {"forma": "camiseta", "cor": "#e8762c", "cor2": "#2b5fa8", "padrao": "patchwork"}},
-    {"id": "camisa_social", "nome": "Camisa social branca", "slot": "camisa", "marca": "sem", "preco": 140, "estilo": 3, "visual": {"topo": {"tipo": "camisa", "cor": "#eef0f2"}}, "icone": {"forma": "camisa", "cor": "#eef0f2"}},
-    {"id": "polo_kebrada", "nome": "Camisa polo Kebrada", "slot": "camisa", "marca": "kebrada", "preco": 180, "estilo": 4, "visual": {"topo": {"tipo": "camiseta", "cor": "#2f6b4f", "cor2": "#f0eee6", "padrao": "gola"}}, "icone": {"forma": "camisa_time", "cor": "#2f6b4f", "cor2": "#f0eee6", "padrao": "gola"}},
-    {"id": "camisa_rubro_negra", "nome": "Camisa de time rubro-negra", "slot": "camisa", "marca": "sem", "preco": 150, "estilo": 6, "visual": {"topo": {"tipo": "camiseta", "cor": "#b0222c", "cor2": "#141418", "padrao": "listras_largas"}}, "icone": {"forma": "camisa_time", "cor": "#b0222c", "cor2": "#141418", "padrao": "listras_largas"}},
-    {"id": "camisa_tricolor", "nome": "Camisa de time tricolor", "slot": "camisa", "marca": "sem", "preco": 160, "estilo": 6, "visual": {"topo": {"tipo": "camiseta", "cor": "#c42a33", "cor2": "#ecebe6", "padrao": "listras_largas"}}, "icone": {"forma": "camisa_time", "cor": "#c42a33", "cor2": "#ecebe6", "padrao": "listras_largas"}},
-    {"id": "camisa_amarelinha", "nome": "Camisa amarelinha", "slot": "camisa", "marca": "sem", "preco": 180, "estilo": 6, "visual": {"topo": {"tipo": "camiseta", "cor": "#f2d03a", "cor2": "#2f8a4f", "padrao": "gola"}}, "icone": {"forma": "camisa_time", "cor": "#f2d03a", "cor2": "#2f8a4f", "padrao": "gola"}},
-    {"id": "camisa_inglesa", "nome": "Camisa de time branca", "slot": "camisa", "marca": "sem", "preco": 150, "estilo": 5, "visual": {"topo": {"tipo": "camiseta", "cor": "#f0eee6", "cor2": "#2b3f8a", "padrao": "gola"}}, "icone": {"forma": "camisa_time", "cor": "#f0eee6", "cor2": "#2b3f8a", "padrao": "gola"}},
-    {"id": "regata_basquete", "nome": "Regata de basquete Mike", "slot": "camisa", "marca": "mike", "preco": 260, "estilo": 7, "visual": {"topo": {"tipo": "regata", "cor": "#c93a3a", "cor2": "#f0eee6", "padrao": "numero", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "regata", "cor": "#c93a3a", "cor2": "#f0eee6", "padrao": "numero", "logo": "#f0eee6"}},
-    {"id": "regata_mike", "nome": "Regata Mike azul", "slot": "camisa", "marca": "mike", "preco": 200, "estilo": 5, "visual": {"topo": {"tipo": "regata", "cor": "#2b5fa8", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "regata", "cor": "#2b5fa8", "logo": "#f0eee6"}},
-    {"id": "camiseta_mike_preta", "nome": "Camiseta Mike preta", "slot": "camisa", "marca": "mike", "preco": 220, "estilo": 5, "visual": {"topo": {"tipo": "camiseta", "cor": "#1d1d22", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "camiseta", "cor": "#1d1d22", "logo": "#f0eee6"}},
-    {"id": "camiseta_mike_branca", "nome": "Camiseta Mike branca", "slot": "camisa", "marca": "mike", "preco": 220, "estilo": 5, "visual": {"topo": {"tipo": "camiseta", "cor": "#f0eee6", "logo": {"marca": "mike", "cor": "#1d1d22"}}}, "icone": {"forma": "camiseta", "cor": "#f0eee6", "logo": "#1d1d22"}},
-    {"id": "camiseta_mike_vermelha", "nome": "Camiseta Mike vermelha", "slot": "camisa", "marca": "mike", "preco": 230, "estilo": 5, "visual": {"topo": {"tipo": "camiseta", "cor": "#c42a33", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "camiseta", "cor": "#c42a33", "logo": "#f0eee6"}},
-    {"id": "camiseta_senway", "nome": "Camiseta SemWay preta", "slot": "camisa", "marca": "semway", "preco": 380, "estilo": 8, "visual": {"topo": {"tipo": "camiseta", "cor": "#1d1d22", "logo": {"marca": "semway", "cor": "#e6c04a"}}}, "icone": {"forma": "camiseta", "cor": "#1d1d22", "logo": "#e6c04a"}},
-    {"id": "camiseta_semway_verde", "nome": "Camiseta SemWay verde", "slot": "camisa", "marca": "semway", "preco": 360, "estilo": 7, "visual": {"topo": {"tipo": "camiseta", "cor": "#2f8a4f", "logo": {"marca": "semway", "cor": "#e8762c"}}}, "icone": {"forma": "camiseta", "cor": "#2f8a4f", "logo": "#e8762c"}},
-    {"id": "camiseta_semway_branca", "nome": "Camiseta SemWay branca", "slot": "camisa", "marca": "semway", "preco": 360, "estilo": 7, "visual": {"topo": {"tipo": "camiseta", "cor": "#f0eee6", "logo": {"marca": "semway", "cor": "#c42a33"}}}, "icone": {"forma": "camiseta", "cor": "#f0eee6", "logo": "#c42a33"}},
-    {"id": "camiseta_semway_azul", "nome": "Camiseta SemWay azul", "slot": "camisa", "marca": "semway", "preco": 380, "estilo": 7, "visual": {"topo": {"tipo": "camiseta", "cor": "#2b4fa8", "logo": {"marca": "semway", "cor": "#f0c419"}}}, "icone": {"forma": "camiseta", "cor": "#2b4fa8", "logo": "#f0c419"}},
-    {"id": "camiseta_ciclone", "nome": "Camiseta Ciclone branca", "slot": "camisa", "marca": "ciclone", "preco": 520, "estilo": 9, "visual": {"topo": {"tipo": "camiseta", "cor": "#f0eee6", "logo": {"marca": "ciclone", "cor": "#2b5fa8"}}}, "icone": {"forma": "camiseta", "cor": "#f0eee6", "logo": "#2b5fa8"}},
-    {"id": "camiseta_ciclone_azul", "nome": "Camiseta Ciclone azul", "slot": "camisa", "marca": "ciclone", "preco": 540, "estilo": 9, "visual": {"topo": {"tipo": "camiseta", "cor": "#2b5fa8", "logo": {"marca": "ciclone", "cor": "#f0eee6"}}}, "icone": {"forma": "camiseta", "cor": "#2b5fa8", "logo": "#f0eee6"}},
-    {"id": "camiseta_ciclone_amarela", "nome": "Camiseta Ciclone amarela", "slot": "camisa", "marca": "ciclone", "preco": 560, "estilo": 9, "visual": {"topo": {"tipo": "camiseta", "cor": "#f0c419", "logo": {"marca": "ciclone", "cor": "#1d1d22"}}}, "icone": {"forma": "camiseta", "cor": "#f0c419", "logo": "#1d1d22"}},
-    {"id": "regata_ciclone", "nome": "Regata Ciclone", "slot": "camisa", "marca": "ciclone", "preco": 480, "estilo": 8, "visual": {"topo": {"tipo": "regata", "cor": "#f0eee6", "logo": {"marca": "ciclone", "cor": "#2b5fa8"}}}, "icone": {"forma": "regata", "cor": "#f0eee6", "logo": "#2b5fa8"}},
-    {"id": "moletom_capuz", "nome": "Moletom com capuz cinza", "slot": "jaqueta", "marca": "sem", "preco": 160, "estilo": 4, "visual": {"jaqueta": {"tipo": "moletom", "cor": "#6b6e78"}}, "icone": {"forma": "moletom", "cor": "#6b6e78"}},
-    {"id": "moletom_azul", "nome": "Moletom azul Kebrada", "slot": "jaqueta", "marca": "kebrada", "preco": 260, "estilo": 6, "visual": {"jaqueta": {"tipo": "moletom", "cor": "#2c3a8f", "cor2": "#d9d9d9"}}, "icone": {"forma": "moletom", "cor": "#2c3a8f", "cor2": "#d9d9d9"}},
-    {"id": "moletom_mike", "nome": "Moletom Mike preto", "slot": "jaqueta", "marca": "mike", "preco": 380, "estilo": 6, "visual": {"jaqueta": {"tipo": "moletom", "cor": "#1d1d22", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "moletom", "cor": "#1d1d22", "logo": "#f0eee6"}},
-    {"id": "moletom_semway", "nome": "Moletom SemWay verde", "slot": "jaqueta", "marca": "semway", "preco": 620, "estilo": 8, "visual": {"jaqueta": {"tipo": "moletom", "cor": "#2f6b4f", "logo": {"marca": "semway", "cor": "#f0c419"}}}, "icone": {"forma": "moletom", "cor": "#2f6b4f", "logo": "#f0c419"}},
-    {"id": "moletom_ciclone", "nome": "Moletom Ciclone cinza", "slot": "jaqueta", "marca": "ciclone", "preco": 950, "estilo": 10, "visual": {"jaqueta": {"tipo": "moletom", "cor": "#8a8c94", "logo": {"marca": "ciclone", "cor": "#2b5fa8"}}}, "icone": {"forma": "moletom", "cor": "#8a8c94", "logo": "#2b5fa8"}},
-    {"id": "bomber_preta", "nome": "Jaqueta bomber preta", "slot": "jaqueta", "marca": "kebrada", "preco": 380, "estilo": 8, "visual": {"jaqueta": {"tipo": "bomber", "cor": "#22232a"}}, "icone": {"forma": "jaqueta", "cor": "#22232a"}},
-    {"id": "bomber_verde", "nome": "Jaqueta bomber verde militar", "slot": "jaqueta", "marca": "kebrada", "preco": 400, "estilo": 8, "visual": {"jaqueta": {"tipo": "bomber", "cor": "#4b5a33"}}, "icone": {"forma": "jaqueta", "cor": "#4b5a33"}},
-    {"id": "jaqueta_jeans", "nome": "Jaqueta jeans", "slot": "jaqueta", "marca": "sem", "preco": 260, "estilo": 6, "visual": {"jaqueta": {"tipo": "bomber", "cor": "#3a5a9a"}}, "icone": {"forma": "jaqueta", "cor": "#3a5a9a"}},
-    {"id": "cortavento_azul", "nome": "Corta-vento SemWay azul e branco", "slot": "jaqueta", "marca": "semway", "preco": 900, "estilo": 10, "visual": {"jaqueta": {"tipo": "cortavento", "cor": "#2b5fd0", "cor2": "#f0eee6", "logo": {"marca": "semway", "cor": "#2f8a4f"}}}, "icone": {"forma": "jaqueta", "cor": "#2b5fd0", "cor2": "#f0eee6", "padrao": "blocos", "logo": "#2f8a4f"}},
-    {"id": "cortavento_mike", "nome": "Corta-vento Mike vermelho e preto", "slot": "jaqueta", "marca": "mike", "preco": 450, "estilo": 7, "visual": {"jaqueta": {"tipo": "cortavento", "cor": "#c42a33", "cor2": "#1d1d22", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "jaqueta", "cor": "#c42a33", "cor2": "#1d1d22", "padrao": "blocos", "logo": "#f0eee6"}},
-    {"id": "cortavento_amarelo", "nome": "Corta-vento Ciclone amarelo", "slot": "jaqueta", "marca": "ciclone", "preco": 1100, "estilo": 11, "visual": {"jaqueta": {"tipo": "cortavento", "cor": "#f0c419", "cor2": "#f0c419", "logo": {"marca": "ciclone", "cor": "#1d1d22"}}}, "icone": {"forma": "jaqueta", "cor": "#f0c419", "cor2": "#f0c419", "logo": "#1d1d22"}},
-    {"id": "puffer_preta", "nome": "Puffer Ciclone preta", "slot": "jaqueta", "marca": "ciclone", "preco": 1800, "estilo": 13, "visual": {"jaqueta": {"tipo": "puffer", "cor": "#1d1e24", "logo": {"marca": "ciclone", "cor": "#f0eee6"}}}, "icone": {"forma": "puffer", "cor": "#1d1e24", "logo": "#f0eee6"}},
-    {"id": "puffer_vermelha", "nome": "Puffer Ciclone vermelha", "slot": "jaqueta", "marca": "ciclone", "preco": 1900, "estilo": 14, "visual": {"jaqueta": {"tipo": "puffer", "cor": "#b0222c", "logo": {"marca": "ciclone", "cor": "#f0eee6"}}}, "icone": {"forma": "puffer", "cor": "#b0222c", "logo": "#f0eee6"}},
-    {"id": "puffer_branca", "nome": "Puffer SemWay branca e cinza", "slot": "jaqueta", "marca": "semway", "preco": 1300, "estilo": 12, "visual": {"jaqueta": {"tipo": "puffer", "cor": "#eeece6", "cor2": "#7d7f88", "logo": {"marca": "semway", "cor": "#c42a33"}}}, "icone": {"forma": "puffer", "cor": "#eeece6", "cor2": "#7d7f88", "logo": "#c42a33"}},
-    {"id": "college_vermelha", "nome": "Jaqueta college vermelha", "slot": "jaqueta", "marca": "kebrada", "preco": 520, "estilo": 10, "visual": {"jaqueta": {"tipo": "college", "cor": "#b0222c", "cor2": "#1d1d22"}}, "icone": {"forma": "jaqueta", "cor": "#b0222c", "cor2": "#1d1d22", "padrao": "mangas"}},
-    {"id": "college_azul", "nome": "Jaqueta college azul", "slot": "jaqueta", "marca": "mangue", "preco": 480, "estilo": 9, "visual": {"jaqueta": {"tipo": "college", "cor": "#2b3f8a", "cor2": "#f0eee6"}}, "icone": {"forma": "jaqueta", "cor": "#2b3f8a", "cor2": "#f0eee6", "padrao": "mangas"}},
-    {"id": "couro_preta", "nome": "Jaqueta de couro preta", "slot": "jaqueta", "marca": "sem", "preco": 700, "estilo": 9, "visual": {"jaqueta": {"tipo": "couro", "cor": "#1b1b20"}}, "icone": {"forma": "jaqueta", "cor": "#1b1b20", "padrao": "couro"}},
-    {"id": "couro_marrom", "nome": "Jaqueta de couro marrom", "slot": "jaqueta", "marca": "sem", "preco": 750, "estilo": 9, "visual": {"jaqueta": {"tipo": "couro", "cor": "#5a3420"}}, "icone": {"forma": "jaqueta", "cor": "#5a3420", "padrao": "couro"}},
-    {"id": "jeans_largo", "nome": "Calça jeans larga", "slot": "calca", "marca": "sem", "preco": 120, "estilo": 2, "visual": {"baixo": {"tipo": "calca", "cor": "#2b3a66"}}, "icone": {"forma": "calca", "cor": "#2b3a66"}},
-    {"id": "jeans_claro", "nome": "Calça jeans clara", "slot": "calca", "marca": "sem", "preco": 130, "estilo": 3, "visual": {"baixo": {"tipo": "calca", "cor": "#7d9cc8"}}, "icone": {"forma": "calca", "cor": "#7d9cc8"}},
-    {"id": "jeans_preto_liso", "nome": "Calça jeans preta", "slot": "calca", "marca": "sem", "preco": 140, "estilo": 3, "visual": {"baixo": {"tipo": "calca", "cor": "#1d1d22"}}, "icone": {"forma": "calca", "cor": "#1d1d22"}},
-    {"id": "jeans_preto", "nome": "Calça preta estampada", "slot": "calca", "marca": "kebrada", "preco": 240, "estilo": 6, "visual": {"baixo": {"tipo": "calca", "cor": "#1d1d22", "cor2": "#6a6a72", "padrao": "tribal"}}, "icone": {"forma": "calca", "cor": "#1d1d22", "cor2": "#6a6a72", "padrao": "tribal"}},
-    {"id": "calca_tactel_preta", "nome": "Calça de tactel preta", "slot": "calca", "marca": "sem", "preco": 120, "estilo": 3, "visual": {"baixo": {"tipo": "moletom", "cor": "#1d1d22"}}, "icone": {"forma": "calca", "cor": "#1d1d22"}},
-    {"id": "moletom_faixa", "nome": "Calça de moletom SemWay cinza", "slot": "calca", "marca": "semway", "preco": 520, "estilo": 7, "visual": {"baixo": {"tipo": "moletom", "cor": "#6b6e78", "cor2": "#eeece6", "padrao": "faixa", "logo": {"marca": "semway", "cor": "#2f8a4f"}}}, "icone": {"forma": "calca", "cor": "#6b6e78", "cor2": "#eeece6", "padrao": "faixa", "logo": "#2f8a4f"}},
-    {"id": "moletom_semway_verde", "nome": "Calça de moletom SemWay verde", "slot": "calca", "marca": "semway", "preco": 540, "estilo": 7, "visual": {"baixo": {"tipo": "moletom", "cor": "#2f6b4f", "cor2": "#eeece6", "padrao": "faixa", "logo": {"marca": "semway", "cor": "#f0c419"}}}, "icone": {"forma": "calca", "cor": "#2f6b4f", "cor2": "#eeece6", "padrao": "faixa", "logo": "#f0c419"}},
-    {"id": "calca_moletom_mike", "nome": "Calça de moletom Mike preta", "slot": "calca", "marca": "mike", "preco": 320, "estilo": 6, "visual": {"baixo": {"tipo": "moletom", "cor": "#1d1d22", "cor2": "#eeece6", "padrao": "faixa", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "calca", "cor": "#1d1d22", "cor2": "#eeece6", "padrao": "faixa", "logo": "#f0eee6"}},
-    {"id": "calca_ciclone", "nome": "Calça de moletom Ciclone vermelha", "slot": "calca", "marca": "ciclone", "preco": 850, "estilo": 10, "visual": {"baixo": {"tipo": "moletom", "cor": "#c42a33", "cor2": "#f0eee6", "padrao": "faixa", "logo": {"marca": "ciclone", "cor": "#f0eee6"}}}, "icone": {"forma": "calca", "cor": "#c42a33", "cor2": "#f0eee6", "padrao": "faixa", "logo": "#f0eee6"}},
-    {"id": "cargo_bege", "nome": "Calça cargo bege", "slot": "calca", "marca": "kebrada", "preco": 220, "estilo": 5, "visual": {"baixo": {"tipo": "cargo", "cor": "#c8a26c"}}, "icone": {"forma": "calca", "cor": "#c8a26c", "padrao": "cargo"}},
-    {"id": "cargo_preta", "nome": "Calça cargo preta", "slot": "calca", "marca": "kebrada", "preco": 240, "estilo": 5, "visual": {"baixo": {"tipo": "cargo", "cor": "#26272d"}}, "icone": {"forma": "calca", "cor": "#26272d", "padrao": "cargo"}},
-    {"id": "cargo_verde", "nome": "Calça cargo verde", "slot": "calca", "marca": "kebrada", "preco": 240, "estilo": 5, "visual": {"baixo": {"tipo": "cargo", "cor": "#4b5a33"}}, "icone": {"forma": "calca", "cor": "#4b5a33", "padrao": "cargo"}},
-    {"id": "jardineira", "nome": "Jardineira jeans", "slot": "calca", "marca": "kebrada", "preco": 300, "estilo": 7, "visual": {"baixo": {"tipo": "jardineira", "cor": "#3a5a9a"}}, "icone": {"forma": "jardineira", "cor": "#3a5a9a"}},
-    {"id": "bermuda_tactel", "nome": "Bermuda tactel azul", "slot": "calca", "marca": "sem", "preco": 60, "estilo": 2, "visual": {"baixo": {"tipo": "bermuda", "cor": "#2f6b9a"}}, "icone": {"forma": "bermuda", "cor": "#2f6b9a"}},
-    {"id": "bermuda_bege", "nome": "Bermuda bege", "slot": "calca", "marca": "sem", "preco": 80, "estilo": 2, "visual": {"baixo": {"tipo": "bermuda", "cor": "#c8a26c"}}, "icone": {"forma": "bermuda", "cor": "#c8a26c"}},
-    {"id": "bermuda_jeans", "nome": "Bermuda jeans", "slot": "calca", "marca": "sem", "preco": 90, "estilo": 2, "visual": {"baixo": {"tipo": "bermuda", "cor": "#3a5a9a"}}, "icone": {"forma": "bermuda", "cor": "#3a5a9a"}},
-    {"id": "bermuda_estampada", "nome": "Bermuda estampada", "slot": "calca", "marca": "mangue", "preco": 140, "estilo": 5, "visual": {"baixo": {"tipo": "bermuda", "cor": "#c8402c", "cor2": "#e0b23a", "padrao": "patchwork"}}, "icone": {"forma": "bermuda", "cor": "#c8402c", "cor2": "#e0b23a", "padrao": "patchwork"}},
-    {"id": "bermuda_semway", "nome": "Bermuda SemWay estampada", "slot": "calca", "marca": "semway", "preco": 380, "estilo": 6, "visual": {"baixo": {"tipo": "bermuda", "cor": "#2f8a4f", "cor2": "#e8762c", "padrao": "patchwork", "logo": {"marca": "semway", "cor": "#f0c419"}}}, "icone": {"forma": "bermuda", "cor": "#2f8a4f", "cor2": "#e8762c", "padrao": "patchwork", "logo": "#f0c419"}},
-    {"id": "short_basquete", "nome": "Short de basquete Mike", "slot": "calca", "marca": "mike", "preco": 220, "estilo": 4, "visual": {"baixo": {"tipo": "bermuda", "cor": "#c42a33", "cor2": "#f0eee6", "padrao": "faixa", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "bermuda", "cor": "#c42a33", "cor2": "#f0eee6", "padrao": "faixa", "logo": "#f0eee6"}},
-    {"id": "bermuda_mike", "nome": "Bermuda Mike preta", "slot": "calca", "marca": "mike", "preco": 200, "estilo": 4, "visual": {"baixo": {"tipo": "bermuda", "cor": "#1d1d22", "cor2": "#f0eee6", "padrao": "faixa", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "bermuda", "cor": "#1d1d22", "cor2": "#f0eee6", "padrao": "faixa", "logo": "#f0eee6"}},
-    {"id": "bermuda_ciclone", "nome": "Bermuda Ciclone azul", "slot": "calca", "marca": "ciclone", "preco": 480, "estilo": 7, "visual": {"baixo": {"tipo": "bermuda", "cor": "#2b5fa8", "cor2": "#f0eee6", "padrao": "faixa", "logo": {"marca": "ciclone", "cor": "#f0eee6"}}}, "icone": {"forma": "bermuda", "cor": "#2b5fa8", "cor2": "#f0eee6", "padrao": "faixa", "logo": "#f0eee6"}},
-    {"id": "tactel_ciclone", "nome": "Bermuda tactel Ciclone amarela", "slot": "calca", "marca": "ciclone", "preco": 420, "estilo": 7, "visual": {"baixo": {"tipo": "bermuda", "cor": "#f0c419", "cor2": "#1d1d22", "padrao": "faixa", "logo": {"marca": "ciclone", "cor": "#1d1d22"}}}, "icone": {"forma": "bermuda", "cor": "#f0c419", "cor2": "#1d1d22", "padrao": "faixa", "logo": "#1d1d22"}},
-    {"id": "chinelo", "nome": "Chinelo de dedo", "slot": "tenis", "marca": "sem", "preco": 25, "estilo": 0, "visual": {"calcado": {"tipo": "chinelo", "cor": "#2b5fa8", "sola": "#eeeae2"}}, "icone": {"forma": "chinelo", "cor": "#2b5fa8"}},
-    {"id": "chinelo_mike", "nome": "Slide Mike", "slot": "tenis", "marca": "mike", "preco": 180, "estilo": 4, "visual": {"calcado": {"tipo": "chinelo", "cor": "#1d1d22", "sola": "#1d1d22", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "chinelo", "cor": "#1d1d22", "logo": "#f0eee6"}},
-    {"id": "chinelo_ciclone", "nome": "Slide Ciclone", "slot": "tenis", "marca": "ciclone", "preco": 380, "estilo": 5, "visual": {"calcado": {"tipo": "chinelo", "cor": "#2b5fa8", "sola": "#eeeae2", "logo": {"marca": "ciclone", "cor": "#f0eee6"}}}, "icone": {"forma": "chinelo", "cor": "#2b5fa8", "logo": "#f0eee6"}},
-    {"id": "tenis_branco", "nome": "Tênis branco básico", "slot": "tenis", "marca": "sem", "preco": 120, "estilo": 2, "visual": {"calcado": {"tipo": "tenis", "cor": "#f0efe9", "sola": "#eeeae2"}}, "icone": {"forma": "tenis", "cor": "#f0efe9"}},
-    {"id": "tenis_preto", "nome": "Tênis preto básico", "slot": "tenis", "marca": "sem", "preco": 130, "estilo": 2, "visual": {"calcado": {"tipo": "tenis", "cor": "#1d1d22", "sola": "#eeeae2"}}, "icone": {"forma": "tenis", "cor": "#1d1d22"}},
-    {"id": "coturno", "nome": "Coturno preto", "slot": "tenis", "marca": "sem", "preco": 280, "estilo": 4, "visual": {"calcado": {"tipo": "coturno", "cor": "#18171b", "sola": "#7a5532", "cor2": "#7a5532"}}, "icone": {"forma": "coturno", "cor": "#18171b", "cor2": "#7a5532"}},
-    {"id": "coturno_marrom", "nome": "Coturno marrom", "slot": "tenis", "marca": "sem", "preco": 300, "estilo": 4, "visual": {"calcado": {"tipo": "coturno", "cor": "#5a3420", "sola": "#3a2a1a", "cor2": "#3a2a1a"}}, "icone": {"forma": "coturno", "cor": "#5a3420", "cor2": "#3a2a1a"}},
-    {"id": "cano_alto_branco", "nome": "Cano alto Mike branco e vermelho", "slot": "tenis", "marca": "mike", "preco": 900, "estilo": 9, "visual": {"calcado": {"tipo": "cano", "cor": "#f0efe9", "sola": "#eeeae2", "cor2": "#c42a33", "logo": {"marca": "mike", "cor": "#1d1d22"}}}, "icone": {"forma": "cano", "cor": "#f0efe9", "cor2": "#c42a33", "logo": "#1d1d22"}},
-    {"id": "cano_alto_preto", "nome": "Cano alto Kebrada preto e vermelho", "slot": "tenis", "marca": "kebrada", "preco": 950, "estilo": 10, "visual": {"calcado": {"tipo": "cano", "cor": "#1d1d22", "sola": "#c42a33", "cor2": "#c42a33"}}, "icone": {"forma": "cano", "cor": "#1d1d22", "cor2": "#c42a33"}},
-    {"id": "cano_semway", "nome": "Cano alto SemWay bege", "slot": "tenis", "marca": "semway", "preco": 1100, "estilo": 10, "visual": {"calcado": {"tipo": "cano", "cor": "#d9c49a", "sola": "#eeeae2", "cor2": "#2f8a4f", "logo": {"marca": "semway", "cor": "#2f8a4f"}}}, "icone": {"forma": "cano", "cor": "#d9c49a", "cor2": "#2f8a4f", "logo": "#2f8a4f"}},
-    {"id": "runner_mike", "nome": "Tênis de bolha Mike", "slot": "tenis", "marca": "mike", "preco": 950, "estilo": 10, "visual": {"calcado": {"tipo": "runner", "cor": "#f0efe9", "sola": "#eeeae2", "cor2": "#1d1d22", "logo": {"marca": "mike", "cor": "#1d1d22"}}}, "icone": {"forma": "runner", "cor": "#f0efe9", "cor2": "#1d1d22", "logo": "#1d1d22"}},
-    {"id": "runner_bolha", "nome": "Tênis de bolha SemWay cinza", "slot": "tenis", "marca": "semway", "preco": 1400, "estilo": 11, "visual": {"calcado": {"tipo": "runner", "cor": "#b9bcc4", "sola": "#eeeae2", "cor2": "#c42a33", "logo": {"marca": "semway", "cor": "#c42a33"}}}, "icone": {"forma": "runner", "cor": "#b9bcc4", "cor2": "#c42a33", "logo": "#c42a33"}},
-    {"id": "runner_ciclone", "nome": "Tênis de corrida Ciclone", "slot": "tenis", "marca": "ciclone", "preco": 1600, "estilo": 12, "visual": {"calcado": {"tipo": "runner", "cor": "#f0c419", "sola": "#1d1d22", "cor2": "#1d1d22", "logo": {"marca": "ciclone", "cor": "#1d1d22"}}}, "icone": {"forma": "runner", "cor": "#f0c419", "cor2": "#1d1d22", "logo": "#1d1d22"}},
-    {"id": "molinha_azul", "nome": "Molinha Mike azul", "slot": "tenis", "marca": "mike", "preco": 1200, "estilo": 11, "visual": {"calcado": {"tipo": "molinha", "cor": "#2b4fa8", "sola": "#1d1d22", "cor2": "#9ad0f0", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "molinha", "cor": "#2b4fa8", "cor2": "#9ad0f0", "logo": "#f0eee6"}},
-    {"id": "molinha", "nome": "Molinha Ciclone preta e amarela", "slot": "tenis", "marca": "ciclone", "preco": 2200, "estilo": 14, "oleo": 1, "visual": {"calcado": {"tipo": "molinha", "cor": "#1d1d22", "sola": "#1d1d22", "cor2": "#f0c419", "logo": {"marca": "ciclone", "cor": "#f0c419"}}}, "icone": {"forma": "molinha", "cor": "#1d1d22", "cor2": "#f0c419", "logo": "#f0c419"}},
-    {"id": "relogio_digital_preto", "nome": "Relógio digital preto", "slot": "relogio", "marca": "sem", "preco": 100, "estilo": 2, "visual": {"relogio": "#26272d"}, "icone": {"forma": "relogio", "cor": "#26272d"}},
-    {"id": "relogio_digital", "nome": "Relógio digital verde", "slot": "relogio", "marca": "sem", "preco": 120, "estilo": 3, "visual": {"relogio": "#2f8a4f"}, "icone": {"forma": "relogio", "cor": "#2f8a4f"}},
-    {"id": "relogio_couro", "nome": "Relógio de couro", "slot": "relogio", "marca": "sem", "preco": 450, "estilo": 4, "visual": {"relogio": "#6b3f22"}, "icone": {"forma": "relogio", "cor": "#6b3f22"}},
-    {"id": "relogio_mike", "nome": "Relógio esportivo Mike", "slot": "relogio", "marca": "mike", "preco": 380, "estilo": 4, "visual": {"relogio": "#c42a33"}, "icone": {"forma": "relogio", "cor": "#c42a33"}},
-    {"id": "relogio_prata", "nome": "Relógio de prata", "slot": "relogio", "marca": "sem", "preco": 900, "estilo": 6, "visual": {"relogio": "#c9ccd4"}, "icone": {"forma": "relogio", "cor": "#c9ccd4"}},
-    {"id": "relogio_ciclone", "nome": "Relógio Ciclone", "slot": "relogio", "marca": "ciclone", "preco": 1500, "estilo": 8, "visual": {"relogio": "#2b5fa8"}, "icone": {"forma": "relogio", "cor": "#2b5fa8"}},
-    {"id": "relogio_ouro", "nome": "Relógio dourado", "slot": "relogio", "marca": "sem", "preco": 2500, "estilo": 9, "visual": {"relogio": "#d9a93a"}, "icone": {"forma": "relogio", "cor": "#d9a93a"}},
-    {"id": "relogio_cravejado", "nome": "Relógio cravejado (gelado)", "slot": "relogio", "marca": "sem", "preco": 12000, "estilo": 14, "oleo": 3, "visual": {"relogio": "#e6f2ff"}, "icone": {"forma": "relogio", "cor": "#e6f2ff"}},
-    {"id": "anel_prata", "nome": "Anel de prata", "slot": "anel", "marca": "sem", "preco": 150, "estilo": 2, "visual": {"anel": "#c9ccd4"}, "icone": {"forma": "anel", "cor": "#c9ccd4"}},
-    {"id": "anel_prata_grosso", "nome": "Anel de prata grosso", "slot": "anel", "marca": "sem", "preco": 500, "estilo": 4, "visual": {"anel": "#c9ccd4"}, "icone": {"forma": "anel", "cor": "#c9ccd4"}},
-    {"id": "anel_ouro", "nome": "Anel de ouro", "slot": "anel", "marca": "sem", "preco": 1200, "estilo": 6, "visual": {"anel": "#d9a93a"}, "icone": {"forma": "anel", "cor": "#d9a93a"}},
-    {"id": "anel_cravejado", "nome": "Anel cravejado", "slot": "anel", "marca": "sem", "preco": 7000, "estilo": 10, "oleo": 2, "visual": {"anel": "#e6f2ff"}, "icone": {"forma": "anel", "cor": "#e6f2ff"}},
-    {"id": "bolsa_preta", "nome": "Bolsa transversal preta", "slot": "lado", "marca": "sem", "preco": 90, "estilo": 3, "visual": {"bolsa": {"tipo": "transversal", "cor": "#1d1d22"}}, "icone": {"forma": "bolsa", "cor": "#1d1d22"}},
-    {"id": "bolsa_kebrada", "nome": "Bolsa transversal Kebrada", "slot": "lado", "marca": "kebrada", "preco": 180, "estilo": 4, "visual": {"bolsa": {"tipo": "transversal", "cor": "#c42a33"}}, "icone": {"forma": "bolsa", "cor": "#c42a33"}},
-    {"id": "pochete_mike", "nome": "Pochete Mike", "slot": "lado", "marca": "mike", "preco": 220, "estilo": 4, "visual": {"bolsa": {"tipo": "pochete", "cor": "#1d1d22", "logo": {"marca": "mike", "cor": "#f0eee6"}}}, "icone": {"forma": "pochete", "cor": "#1d1d22", "logo": "#f0eee6"}},
-    {"id": "pochete_senway", "nome": "Pochete SemWay", "slot": "lado", "marca": "semway", "preco": 380, "estilo": 5, "visual": {"bolsa": {"tipo": "pochete", "cor": "#2b5fa8", "logo": {"marca": "semway", "cor": "#f0c419"}}}, "icone": {"forma": "pochete", "cor": "#2b5fa8", "logo": "#f0c419"}},
-    {"id": "bolsa_semway", "nome": "Bolsa transversal SemWay", "slot": "lado", "marca": "semway", "preco": 520, "estilo": 6, "visual": {"bolsa": {"tipo": "transversal", "cor": "#2f6b4f", "logo": {"marca": "semway", "cor": "#f0c419"}}}, "icone": {"forma": "bolsa", "cor": "#2f6b4f", "logo": "#f0c419"}},
-    {"id": "bolsa_ciclone", "nome": "Bolsa transversal Ciclone", "slot": "lado", "marca": "ciclone", "preco": 650, "estilo": 7, "visual": {"bolsa": {"tipo": "transversal", "cor": "#f0c419", "logo": {"marca": "ciclone", "cor": "#1d1d22"}}}, "icone": {"forma": "bolsa", "cor": "#f0c419", "logo": "#1d1d22"}}
-  ],
-  "inicial": ["camiseta_branca", "jeans_largo", "chinelo"],
-  "estilo_respeito_divisor": 300,
-  "estilo_role_divisor": 6,
-  "escama_estilo_min": 50,
-  "escama_oleo_min": 8
+  {
+   "id": "oculos",
+   "nome": "Óculos",
+   "ancora": [
+    0.5,
+    0.11
+   ]
+  },
+  {
+   "id": "pescoco",
+   "nome": "Pescoço",
+   "ancora": [
+    0.5,
+    0.21
+   ]
+  },
+  {
+   "id": "camisa",
+   "nome": "Camisa",
+   "ancora": [
+    0.5,
+    0.32
+   ]
+  },
+  {
+   "id": "jaqueta",
+   "nome": "Jaqueta",
+   "ancora": [
+    0.66,
+    0.3
+   ]
+  },
+  {
+   "id": "relogio",
+   "nome": "Relógio",
+   "ancora": [
+    0.2,
+    0.52
+   ]
+  },
+  {
+   "id": "anel",
+   "nome": "Anel",
+   "ancora": [
+    0.8,
+    0.56
+   ]
+  },
+  {
+   "id": "lado",
+   "nome": "Bolsa",
+   "ancora": [
+    0.68,
+    0.46
+   ]
+  },
+  {
+   "id": "calca",
+   "nome": "Calça",
+   "ancora": [
+    0.5,
+    0.66
+   ]
+  },
+  {
+   "id": "tenis",
+   "nome": "Tênis",
+   "ancora": [
+    0.5,
+    0.96
+   ]
+  },
+  {
+   "id": "brinco",
+   "nome": "Brinco",
+   "ancora": [
+    0.6,
+    0.1
+   ]
+  },
+  {
+   "id": "pulseira",
+   "nome": "Pulseira",
+   "ancora": [
+    0.82,
+    0.5
+   ]
+  },
+  {
+   "id": "tornozeleira",
+   "nome": "Tornozeleira",
+   "ancora": [
+    0.42,
+    0.92
+   ]
+  }
+ ],
+ "marcas": {
+  "sem": {
+   "nome": "Sem marca",
+   "estilo_extra": 0,
+   "oleo": 0
+  },
+  "ciclone": {
+   "nome": "Ciclone",
+   "estilo_extra": 7,
+   "oleo": 3,
+   "logo": "ciclone"
+  },
+  "semway": {
+   "nome": "SemWay",
+   "estilo_extra": 5,
+   "oleo": 2,
+   "logo": "semway"
+  },
+  "mike": {
+   "nome": "Mike",
+   "estilo_extra": 4,
+   "oleo": 0,
+   "logo": "mike"
+  },
+  "mangue": {
+   "nome": "Mangue Wear",
+   "estilo_extra": 3,
+   "oleo": 0,
+   "logo": "caranguejo"
+  },
+  "kebrada": {
+   "nome": "Kebrada",
+   "estilo_extra": 4,
+   "oleo": 0,
+   "logo": "k"
+  }
+ },
+ "itens": [
+  {
+   "id": "bone_preto",
+   "nome": "Boné aba reta preto",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 60,
+   "estilo": 3,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#1b1b20"
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#1b1b20"
+   }
+  },
+  {
+   "id": "bone_ciclone",
+   "nome": "Boné Ciclone branco",
+   "slot": "cabeca",
+   "marca": "ciclone",
+   "preco": 480,
+   "estilo": 7,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#f0eee6",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#2b5fa8"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#f0eee6",
+    "logo": "#2b5fa8"
+   }
+  },
+  {
+   "id": "bone_ciclone_amarelo",
+   "nome": "Boné Ciclone amarelo",
+   "slot": "cabeca",
+   "marca": "ciclone",
+   "preco": 520,
+   "estilo": 7,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#f0c419",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#f0c419",
+    "logo": "#1d1d22"
+   }
+  },
+  {
+   "id": "bone_senway",
+   "nome": "Boné SemWay caramelo",
+   "slot": "cabeca",
+   "marca": "semway",
+   "preco": 360,
+   "estilo": 6,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#c8813a",
+     "logo": {
+      "marca": "semway",
+      "cor": "#2f8a4f"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#c8813a",
+    "logo": "#2f8a4f"
+   }
+  },
+  {
+   "id": "bone_semway_preto",
+   "nome": "Boné SemWay preto",
+   "slot": "cabeca",
+   "marca": "semway",
+   "preco": 380,
+   "estilo": 6,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#1d1d22",
+     "logo": {
+      "marca": "semway",
+      "cor": "#e8762c"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#1d1d22",
+    "logo": "#e8762c"
+   }
+  },
+  {
+   "id": "bone_mike_branco",
+   "nome": "Boné Mike branco",
+   "slot": "cabeca",
+   "marca": "mike",
+   "preco": 240,
+   "estilo": 5,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#f0eee6",
+     "logo": {
+      "marca": "mike",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#f0eee6",
+    "logo": "#1d1d22"
+   }
+  },
+  {
+   "id": "bone_mike_vermelho",
+   "nome": "Boné Mike vermelho",
+   "slot": "cabeca",
+   "marca": "mike",
+   "preco": 240,
+   "estilo": 5,
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#c42a33",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#c42a33",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "bucket_azul",
+   "nome": "Bucket azul",
+   "slot": "cabeca",
+   "marca": "mangue",
+   "preco": 140,
+   "estilo": 5,
+   "visual": {
+    "chapeu": {
+     "tipo": "bucket",
+     "cor": "#2b4fa8"
+    }
+   },
+   "icone": {
+    "forma": "bucket",
+    "cor": "#2b4fa8"
+   }
+  },
+  {
+   "id": "bucket_semway",
+   "nome": "Bucket SemWay bege",
+   "slot": "cabeca",
+   "marca": "semway",
+   "preco": 420,
+   "estilo": 7,
+   "visual": {
+    "chapeu": {
+     "tipo": "bucket",
+     "cor": "#d9c49a",
+     "logo": {
+      "marca": "semway",
+      "cor": "#c42a33"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bucket",
+    "cor": "#d9c49a",
+    "logo": "#c42a33"
+   }
+  },
+  {
+   "id": "touca_listrada",
+   "nome": "Touca listrada",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 50,
+   "estilo": 4,
+   "visual": {
+    "chapeu": {
+     "tipo": "touca_listrada",
+     "cor": "#ecebe6",
+     "cor2": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "touca",
+    "cor": "#ecebe6",
+    "cor2": "#1d1d22"
+   }
+  },
+  {
+   "id": "touca_preta",
+   "nome": "Touca preta",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 45,
+   "estilo": 3,
+   "visual": {
+    "chapeu": {
+     "tipo": "touca_listrada",
+     "cor": "#1d1d22",
+     "cor2": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "touca",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "touca_mike",
+   "nome": "Touca Mike cinza",
+   "slot": "cabeca",
+   "marca": "mike",
+   "preco": 180,
+   "estilo": 4,
+   "visual": {
+    "chapeu": {
+     "tipo": "touca_listrada",
+     "cor": "#7d7f88",
+     "cor2": "#7d7f88",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "touca",
+    "cor": "#7d7f88",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "bandana_vermelha",
+   "nome": "Bandana vermelha",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 30,
+   "estilo": 3,
+   "visual": {
+    "chapeu": {
+     "tipo": "bandana",
+     "cor": "#c93a3a"
+    }
+   },
+   "icone": {
+    "forma": "bandana",
+    "cor": "#c93a3a"
+   }
+  },
+  {
+   "id": "bandana_azul",
+   "nome": "Bandana azul",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 30,
+   "estilo": 3,
+   "visual": {
+    "chapeu": {
+     "tipo": "bandana",
+     "cor": "#2b4fa8"
+    }
+   },
+   "icone": {
+    "forma": "bandana",
+    "cor": "#2b4fa8"
+   }
+  },
+  {
+   "id": "oculos_quadrado",
+   "nome": "Óculos quadrado",
+   "slot": "oculos",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 3,
+   "visual": {
+    "oculos": "grau"
+   },
+   "icone": {
+    "forma": "oculos",
+    "cor": "#1b1b20"
+   }
+  },
+  {
+   "id": "oculos_redondo",
+   "nome": "Óculos redondo dourado",
+   "slot": "oculos",
+   "marca": "sem",
+   "preco": 140,
+   "estilo": 3,
+   "visual": {
+    "oculos": "grau"
+   },
+   "icone": {
+    "forma": "oculos",
+    "cor": "#d9a93a"
+   }
+  },
+  {
+   "id": "oculos_escuro",
+   "nome": "Óculos escuro retangular",
+   "slot": "oculos",
+   "marca": "sem",
+   "preco": 180,
+   "estilo": 5,
+   "visual": {
+    "oculos": "escuro"
+   },
+   "icone": {
+    "forma": "oculos_escuro",
+    "cor": "#1b1b20"
+   }
+  },
+  {
+   "id": "oculos_mike",
+   "nome": "Óculos esportivo Mike",
+   "slot": "oculos",
+   "marca": "mike",
+   "preco": 420,
+   "estilo": 6,
+   "visual": {
+    "oculos": "escuro"
+   },
+   "icone": {
+    "forma": "oculos_escuro",
+    "cor": "#c42a33",
+    "cor2": "#e8762c"
+   }
+  },
+  {
+   "id": "oculos_semway",
+   "nome": "Óculos SemWay marrom",
+   "slot": "oculos",
+   "marca": "semway",
+   "preco": 650,
+   "estilo": 7,
+   "visual": {
+    "oculos": "escuro"
+   },
+   "icone": {
+    "forma": "oculos_escuro",
+    "cor": "#6b3f22",
+    "cor2": "#4a2c18"
+   }
+  },
+  {
+   "id": "oculos_juliet",
+   "nome": "Óculos Juliet Ciclone",
+   "slot": "oculos",
+   "marca": "ciclone",
+   "preco": 900,
+   "estilo": 9,
+   "visual": {
+    "oculos": "escuro"
+   },
+   "icone": {
+    "forma": "oculos_escuro",
+    "cor": "#c9ccd4",
+    "cor2": "#3a6fd0"
+   }
+  },
+  {
+   "id": "corrente_prata_fina",
+   "nome": "Corrente de prata fina",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 180,
+   "estilo": 3,
+   "visual": {
+    "corrente": "prata",
+    "espessura": "fina"
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#c9ccd4",
+    "espessura": "fina"
+   }
+  },
+  {
+   "id": "corrente_prata",
+   "nome": "Corrente de prata",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 250,
+   "estilo": 4,
+   "oleo": 1,
+   "visual": {
+    "corrente": "prata",
+    "espessura": "media"
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#c9ccd4",
+    "espessura": "media"
+   }
+  },
+  {
+   "id": "corrente_prata_grossa",
+   "nome": "Corrente de prata grossa",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 1600,
+   "estilo": 8,
+   "oleo": 3,
+   "visual": {
+    "corrente": "prata",
+    "espessura": "grossa"
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#c9ccd4",
+    "espessura": "grossa"
+   }
+  },
+  {
+   "id": "corrente_ouro_fina",
+   "nome": "Corrente de ouro fina",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 900,
+   "estilo": 5,
+   "visual": {
+    "corrente": "ouro",
+    "espessura": "fina"
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#d9a93a",
+    "espessura": "fina"
+   }
+  },
+  {
+   "id": "corrente_ouro_cruz",
+   "nome": "Corrente de ouro com cruz",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 1800,
+   "estilo": 10,
+   "oleo": 2,
+   "visual": {
+    "corrente": "ouro",
+    "espessura": "media",
+    "pingente": true
+   },
+   "icone": {
+    "forma": "corrente_cruz",
+    "cor": "#d9a93a",
+    "espessura": "media"
+   }
+  },
+  {
+   "id": "corrente_ouro_grossa",
+   "nome": "Corrente de ouro grossa",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 6500,
+   "estilo": 14,
+   "oleo": 4,
+   "visual": {
+    "corrente": "ouro",
+    "espessura": "grossa"
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#d9a93a",
+    "espessura": "grossa"
+   }
+  },
+  {
+   "id": "corrente_ouro_pesada",
+   "nome": "Cordão de ouro pesadão",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 18000,
+   "estilo": 18,
+   "oleo": 6,
+   "visual": {
+    "corrente": "ouro",
+    "espessura": "pesada",
+    "pingente": true
+   },
+   "icone": {
+    "forma": "corrente_cruz",
+    "cor": "#d9a93a",
+    "espessura": "pesada"
+   }
+  },
+  {
+   "id": "colar_contas",
+   "nome": "Colar de contas",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 40,
+   "estilo": 2,
+   "visual": {
+    "corrente": "contas"
+   },
+   "icone": {
+    "forma": "colar",
+    "cor": "#6b3f22"
+   }
+  },
+  {
+   "id": "camiseta_branca",
+   "nome": "Camiseta branca",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 30,
+   "estilo": 1,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#ecebe6"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#ecebe6"
+   }
+  },
+  {
+   "id": "camiseta_preta",
+   "nome": "Camiseta oversized preta",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 50,
+   "estilo": 2,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "camiseta_cinza",
+   "nome": "Camiseta cinza",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 40,
+   "estilo": 1,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#8a8c94"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#8a8c94"
+   }
+  },
+  {
+   "id": "regata_branca",
+   "nome": "Regata branca",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 35,
+   "estilo": 1,
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#ecebe6"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#ecebe6"
+   }
+  },
+  {
+   "id": "camiseta_listrada",
+   "nome": "Camiseta listrada limão",
+   "slot": "camisa",
+   "marca": "mangue",
+   "preco": 120,
+   "estilo": 5,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#b6e23a",
+     "cor2": "#5a8a1c",
+     "padrao": "listras"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#b6e23a",
+    "cor2": "#5a8a1c",
+    "padrao": "listras"
+   }
+  },
+  {
+   "id": "camiseta_tiedye",
+   "nome": "Camiseta tie-dye",
+   "slot": "camisa",
+   "marca": "mangue",
+   "preco": 150,
+   "estilo": 5,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#e8762c",
+     "cor2": "#2b5fa8",
+     "padrao": "patchwork"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#e8762c",
+    "cor2": "#2b5fa8",
+    "padrao": "patchwork"
+   }
+  },
+  {
+   "id": "camisa_social",
+   "nome": "Camisa social branca",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 140,
+   "estilo": 3,
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#eef0f2"
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#eef0f2"
+   }
+  },
+  {
+   "id": "polo_kebrada",
+   "nome": "Camisa polo Kebrada",
+   "slot": "camisa",
+   "marca": "kebrada",
+   "preco": 180,
+   "estilo": 4,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#2f6b4f",
+     "cor2": "#f0eee6",
+     "padrao": "gola"
+    }
+   },
+   "icone": {
+    "forma": "camisa_time",
+    "cor": "#2f6b4f",
+    "cor2": "#f0eee6",
+    "padrao": "gola"
+   }
+  },
+  {
+   "id": "camisa_rubro_negra",
+   "nome": "Camisa de time rubro-negra",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 6,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#b0222c",
+     "cor2": "#141418",
+     "padrao": "listras_largas"
+    }
+   },
+   "icone": {
+    "forma": "camisa_time",
+    "cor": "#b0222c",
+    "cor2": "#141418",
+    "padrao": "listras_largas"
+   }
+  },
+  {
+   "id": "camisa_tricolor",
+   "nome": "Camisa de time tricolor",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 160,
+   "estilo": 6,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#c42a33",
+     "cor2": "#ecebe6",
+     "padrao": "listras_largas"
+    }
+   },
+   "icone": {
+    "forma": "camisa_time",
+    "cor": "#c42a33",
+    "cor2": "#ecebe6",
+    "padrao": "listras_largas"
+   }
+  },
+  {
+   "id": "camisa_amarelinha",
+   "nome": "Camisa amarelinha",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 180,
+   "estilo": 6,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#f2d03a",
+     "cor2": "#2f8a4f",
+     "padrao": "gola"
+    }
+   },
+   "icone": {
+    "forma": "camisa_time",
+    "cor": "#f2d03a",
+    "cor2": "#2f8a4f",
+    "padrao": "gola"
+   }
+  },
+  {
+   "id": "camisa_inglesa",
+   "nome": "Camisa de time branca",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 5,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#f0eee6",
+     "cor2": "#2b3f8a",
+     "padrao": "gola"
+    }
+   },
+   "icone": {
+    "forma": "camisa_time",
+    "cor": "#f0eee6",
+    "cor2": "#2b3f8a",
+    "padrao": "gola"
+   }
+  },
+  {
+   "id": "regata_basquete",
+   "nome": "Regata de basquete Mike",
+   "slot": "camisa",
+   "marca": "mike",
+   "preco": 260,
+   "estilo": 7,
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#c93a3a",
+     "cor2": "#f0eee6",
+     "padrao": "numero",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#c93a3a",
+    "cor2": "#f0eee6",
+    "padrao": "numero",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "regata_mike",
+   "nome": "Regata Mike azul",
+   "slot": "camisa",
+   "marca": "mike",
+   "preco": 200,
+   "estilo": 5,
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#2b5fa8",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#2b5fa8",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "camiseta_mike_preta",
+   "nome": "Camiseta Mike preta",
+   "slot": "camisa",
+   "marca": "mike",
+   "preco": 220,
+   "estilo": 5,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#1d1d22",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#1d1d22",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "camiseta_mike_branca",
+   "nome": "Camiseta Mike branca",
+   "slot": "camisa",
+   "marca": "mike",
+   "preco": 220,
+   "estilo": 5,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#f0eee6",
+     "logo": {
+      "marca": "mike",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#f0eee6",
+    "logo": "#1d1d22"
+   }
+  },
+  {
+   "id": "camiseta_mike_vermelha",
+   "nome": "Camiseta Mike vermelha",
+   "slot": "camisa",
+   "marca": "mike",
+   "preco": 230,
+   "estilo": 5,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#c42a33",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#c42a33",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "camiseta_senway",
+   "nome": "Camiseta SemWay preta",
+   "slot": "camisa",
+   "marca": "semway",
+   "preco": 380,
+   "estilo": 8,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#1d1d22",
+     "logo": {
+      "marca": "semway",
+      "cor": "#e6c04a"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#1d1d22",
+    "logo": "#e6c04a"
+   }
+  },
+  {
+   "id": "camiseta_semway_verde",
+   "nome": "Camiseta SemWay verde",
+   "slot": "camisa",
+   "marca": "semway",
+   "preco": 360,
+   "estilo": 7,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#2f8a4f",
+     "logo": {
+      "marca": "semway",
+      "cor": "#e8762c"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#2f8a4f",
+    "logo": "#e8762c"
+   }
+  },
+  {
+   "id": "camiseta_semway_branca",
+   "nome": "Camiseta SemWay branca",
+   "slot": "camisa",
+   "marca": "semway",
+   "preco": 360,
+   "estilo": 7,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#f0eee6",
+     "logo": {
+      "marca": "semway",
+      "cor": "#c42a33"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#f0eee6",
+    "logo": "#c42a33"
+   }
+  },
+  {
+   "id": "camiseta_semway_azul",
+   "nome": "Camiseta SemWay azul",
+   "slot": "camisa",
+   "marca": "semway",
+   "preco": 380,
+   "estilo": 7,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#2b4fa8",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0c419"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#2b4fa8",
+    "logo": "#f0c419"
+   }
+  },
+  {
+   "id": "camiseta_ciclone",
+   "nome": "Camiseta Ciclone branca",
+   "slot": "camisa",
+   "marca": "ciclone",
+   "preco": 520,
+   "estilo": 9,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#f0eee6",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#2b5fa8"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#f0eee6",
+    "logo": "#2b5fa8"
+   }
+  },
+  {
+   "id": "camiseta_ciclone_azul",
+   "nome": "Camiseta Ciclone azul",
+   "slot": "camisa",
+   "marca": "ciclone",
+   "preco": 540,
+   "estilo": 9,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#2b5fa8",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#2b5fa8",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "camiseta_ciclone_amarela",
+   "nome": "Camiseta Ciclone amarela",
+   "slot": "camisa",
+   "marca": "ciclone",
+   "preco": 560,
+   "estilo": 9,
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#f0c419",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#f0c419",
+    "logo": "#1d1d22"
+   }
+  },
+  {
+   "id": "regata_ciclone",
+   "nome": "Regata Ciclone",
+   "slot": "camisa",
+   "marca": "ciclone",
+   "preco": 480,
+   "estilo": 8,
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#f0eee6",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#2b5fa8"
+     }
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#f0eee6",
+    "logo": "#2b5fa8"
+   }
+  },
+  {
+   "id": "moletom_capuz",
+   "nome": "Moletom com capuz cinza",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 160,
+   "estilo": 4,
+   "visual": {
+    "jaqueta": {
+     "tipo": "moletom",
+     "cor": "#6b6e78"
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#6b6e78"
+   }
+  },
+  {
+   "id": "moletom_azul",
+   "nome": "Moletom azul Kebrada",
+   "slot": "jaqueta",
+   "marca": "kebrada",
+   "preco": 260,
+   "estilo": 6,
+   "visual": {
+    "jaqueta": {
+     "tipo": "moletom",
+     "cor": "#2c3a8f",
+     "cor2": "#d9d9d9"
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#2c3a8f",
+    "cor2": "#d9d9d9"
+   }
+  },
+  {
+   "id": "moletom_mike",
+   "nome": "Moletom Mike preto",
+   "slot": "jaqueta",
+   "marca": "mike",
+   "preco": 380,
+   "estilo": 6,
+   "visual": {
+    "jaqueta": {
+     "tipo": "moletom",
+     "cor": "#1d1d22",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#1d1d22",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "moletom_semway",
+   "nome": "Moletom SemWay verde",
+   "slot": "jaqueta",
+   "marca": "semway",
+   "preco": 620,
+   "estilo": 8,
+   "visual": {
+    "jaqueta": {
+     "tipo": "moletom",
+     "cor": "#2f6b4f",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0c419"
+     }
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#2f6b4f",
+    "logo": "#f0c419"
+   }
+  },
+  {
+   "id": "moletom_ciclone",
+   "nome": "Moletom Ciclone cinza",
+   "slot": "jaqueta",
+   "marca": "ciclone",
+   "preco": 950,
+   "estilo": 10,
+   "visual": {
+    "jaqueta": {
+     "tipo": "moletom",
+     "cor": "#8a8c94",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#2b5fa8"
+     }
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#8a8c94",
+    "logo": "#2b5fa8"
+   }
+  },
+  {
+   "id": "bomber_preta",
+   "nome": "Jaqueta bomber preta",
+   "slot": "jaqueta",
+   "marca": "kebrada",
+   "preco": 380,
+   "estilo": 8,
+   "visual": {
+    "jaqueta": {
+     "tipo": "bomber",
+     "cor": "#22232a"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#22232a"
+   }
+  },
+  {
+   "id": "bomber_verde",
+   "nome": "Jaqueta bomber verde militar",
+   "slot": "jaqueta",
+   "marca": "kebrada",
+   "preco": 400,
+   "estilo": 8,
+   "visual": {
+    "jaqueta": {
+     "tipo": "bomber",
+     "cor": "#4b5a33"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#4b5a33"
+   }
+  },
+  {
+   "id": "jaqueta_jeans",
+   "nome": "Jaqueta jeans",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 260,
+   "estilo": 6,
+   "visual": {
+    "jaqueta": {
+     "tipo": "bomber",
+     "cor": "#3a5a9a"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#3a5a9a"
+   }
+  },
+  {
+   "id": "cortavento_azul",
+   "nome": "Corta-vento SemWay azul e branco",
+   "slot": "jaqueta",
+   "marca": "semway",
+   "preco": 900,
+   "estilo": 10,
+   "visual": {
+    "jaqueta": {
+     "tipo": "cortavento",
+     "cor": "#2b5fd0",
+     "cor2": "#f0eee6",
+     "logo": {
+      "marca": "semway",
+      "cor": "#2f8a4f"
+     }
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#2b5fd0",
+    "cor2": "#f0eee6",
+    "padrao": "blocos",
+    "logo": "#2f8a4f"
+   }
+  },
+  {
+   "id": "cortavento_mike",
+   "nome": "Corta-vento Mike vermelho e preto",
+   "slot": "jaqueta",
+   "marca": "mike",
+   "preco": 450,
+   "estilo": 7,
+   "visual": {
+    "jaqueta": {
+     "tipo": "cortavento",
+     "cor": "#c42a33",
+     "cor2": "#1d1d22",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#c42a33",
+    "cor2": "#1d1d22",
+    "padrao": "blocos",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "cortavento_amarelo",
+   "nome": "Corta-vento Ciclone amarelo",
+   "slot": "jaqueta",
+   "marca": "ciclone",
+   "preco": 1100,
+   "estilo": 11,
+   "visual": {
+    "jaqueta": {
+     "tipo": "cortavento",
+     "cor": "#f0c419",
+     "cor2": "#f0c419",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#f0c419",
+    "cor2": "#f0c419",
+    "logo": "#1d1d22"
+   }
+  },
+  {
+   "id": "puffer_preta",
+   "nome": "Puffer Ciclone preta",
+   "slot": "jaqueta",
+   "marca": "ciclone",
+   "preco": 1800,
+   "estilo": 13,
+   "visual": {
+    "jaqueta": {
+     "tipo": "puffer",
+     "cor": "#1d1e24",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "puffer",
+    "cor": "#1d1e24",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "puffer_vermelha",
+   "nome": "Puffer Ciclone vermelha",
+   "slot": "jaqueta",
+   "marca": "ciclone",
+   "preco": 1900,
+   "estilo": 14,
+   "visual": {
+    "jaqueta": {
+     "tipo": "puffer",
+     "cor": "#b0222c",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "puffer",
+    "cor": "#b0222c",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "puffer_branca",
+   "nome": "Puffer SemWay branca e cinza",
+   "slot": "jaqueta",
+   "marca": "semway",
+   "preco": 1300,
+   "estilo": 12,
+   "visual": {
+    "jaqueta": {
+     "tipo": "puffer",
+     "cor": "#eeece6",
+     "cor2": "#7d7f88",
+     "logo": {
+      "marca": "semway",
+      "cor": "#c42a33"
+     }
+    }
+   },
+   "icone": {
+    "forma": "puffer",
+    "cor": "#eeece6",
+    "cor2": "#7d7f88",
+    "logo": "#c42a33"
+   }
+  },
+  {
+   "id": "college_vermelha",
+   "nome": "Jaqueta college vermelha",
+   "slot": "jaqueta",
+   "marca": "kebrada",
+   "preco": 520,
+   "estilo": 10,
+   "visual": {
+    "jaqueta": {
+     "tipo": "college",
+     "cor": "#b0222c",
+     "cor2": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#b0222c",
+    "cor2": "#1d1d22",
+    "padrao": "mangas"
+   }
+  },
+  {
+   "id": "college_azul",
+   "nome": "Jaqueta college azul",
+   "slot": "jaqueta",
+   "marca": "mangue",
+   "preco": 480,
+   "estilo": 9,
+   "visual": {
+    "jaqueta": {
+     "tipo": "college",
+     "cor": "#2b3f8a",
+     "cor2": "#f0eee6"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#2b3f8a",
+    "cor2": "#f0eee6",
+    "padrao": "mangas"
+   }
+  },
+  {
+   "id": "couro_preta",
+   "nome": "Jaqueta de couro preta",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 700,
+   "estilo": 9,
+   "visual": {
+    "jaqueta": {
+     "tipo": "couro",
+     "cor": "#1b1b20"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#1b1b20",
+    "padrao": "couro"
+   }
+  },
+  {
+   "id": "couro_marrom",
+   "nome": "Jaqueta de couro marrom",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 750,
+   "estilo": 9,
+   "visual": {
+    "jaqueta": {
+     "tipo": "couro",
+     "cor": "#5a3420"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#5a3420",
+    "padrao": "couro"
+   }
+  },
+  {
+   "id": "jeans_largo",
+   "nome": "Calça jeans larga",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 2,
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#2b3a66"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#2b3a66"
+   }
+  },
+  {
+   "id": "jeans_claro",
+   "nome": "Calça jeans clara",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 130,
+   "estilo": 3,
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#7d9cc8"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#7d9cc8"
+   }
+  },
+  {
+   "id": "jeans_preto_liso",
+   "nome": "Calça jeans preta",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 140,
+   "estilo": 3,
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "jeans_preto",
+   "nome": "Calça preta estampada",
+   "slot": "calca",
+   "marca": "kebrada",
+   "preco": 240,
+   "estilo": 6,
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#1d1d22",
+     "cor2": "#6a6a72",
+     "padrao": "tribal"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#1d1d22",
+    "cor2": "#6a6a72",
+    "padrao": "tribal"
+   }
+  },
+  {
+   "id": "calca_tactel_preta",
+   "nome": "Calça de tactel preta",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 3,
+   "visual": {
+    "baixo": {
+     "tipo": "moletom",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "moletom_faixa",
+   "nome": "Calça de moletom SemWay cinza",
+   "slot": "calca",
+   "marca": "semway",
+   "preco": 520,
+   "estilo": 7,
+   "visual": {
+    "baixo": {
+     "tipo": "moletom",
+     "cor": "#6b6e78",
+     "cor2": "#eeece6",
+     "padrao": "faixa",
+     "logo": {
+      "marca": "semway",
+      "cor": "#2f8a4f"
+     }
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#6b6e78",
+    "cor2": "#eeece6",
+    "padrao": "faixa",
+    "logo": "#2f8a4f"
+   }
+  },
+  {
+   "id": "moletom_semway_verde",
+   "nome": "Calça de moletom SemWay verde",
+   "slot": "calca",
+   "marca": "semway",
+   "preco": 540,
+   "estilo": 7,
+   "visual": {
+    "baixo": {
+     "tipo": "moletom",
+     "cor": "#2f6b4f",
+     "cor2": "#eeece6",
+     "padrao": "faixa",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0c419"
+     }
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#2f6b4f",
+    "cor2": "#eeece6",
+    "padrao": "faixa",
+    "logo": "#f0c419"
+   }
+  },
+  {
+   "id": "calca_moletom_mike",
+   "nome": "Calça de moletom Mike preta",
+   "slot": "calca",
+   "marca": "mike",
+   "preco": 320,
+   "estilo": 6,
+   "visual": {
+    "baixo": {
+     "tipo": "moletom",
+     "cor": "#1d1d22",
+     "cor2": "#eeece6",
+     "padrao": "faixa",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#1d1d22",
+    "cor2": "#eeece6",
+    "padrao": "faixa",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "calca_ciclone",
+   "nome": "Calça de moletom Ciclone vermelha",
+   "slot": "calca",
+   "marca": "ciclone",
+   "preco": 850,
+   "estilo": 10,
+   "visual": {
+    "baixo": {
+     "tipo": "moletom",
+     "cor": "#c42a33",
+     "cor2": "#f0eee6",
+     "padrao": "faixa",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#c42a33",
+    "cor2": "#f0eee6",
+    "padrao": "faixa",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "cargo_bege",
+   "nome": "Calça cargo bege",
+   "slot": "calca",
+   "marca": "kebrada",
+   "preco": 220,
+   "estilo": 5,
+   "visual": {
+    "baixo": {
+     "tipo": "cargo",
+     "cor": "#c8a26c"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#c8a26c",
+    "padrao": "cargo"
+   }
+  },
+  {
+   "id": "cargo_preta",
+   "nome": "Calça cargo preta",
+   "slot": "calca",
+   "marca": "kebrada",
+   "preco": 240,
+   "estilo": 5,
+   "visual": {
+    "baixo": {
+     "tipo": "cargo",
+     "cor": "#26272d"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#26272d",
+    "padrao": "cargo"
+   }
+  },
+  {
+   "id": "cargo_verde",
+   "nome": "Calça cargo verde",
+   "slot": "calca",
+   "marca": "kebrada",
+   "preco": 240,
+   "estilo": 5,
+   "visual": {
+    "baixo": {
+     "tipo": "cargo",
+     "cor": "#4b5a33"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#4b5a33",
+    "padrao": "cargo"
+   }
+  },
+  {
+   "id": "jardineira",
+   "nome": "Jardineira jeans",
+   "slot": "calca",
+   "marca": "kebrada",
+   "preco": 300,
+   "estilo": 7,
+   "visual": {
+    "baixo": {
+     "tipo": "jardineira",
+     "cor": "#3a5a9a"
+    }
+   },
+   "icone": {
+    "forma": "jardineira",
+    "cor": "#3a5a9a"
+   }
+  },
+  {
+   "id": "bermuda_tactel",
+   "nome": "Bermuda tactel azul",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 60,
+   "estilo": 2,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#2f6b9a"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#2f6b9a"
+   }
+  },
+  {
+   "id": "bermuda_bege",
+   "nome": "Bermuda bege",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 80,
+   "estilo": 2,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#c8a26c"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#c8a26c"
+   }
+  },
+  {
+   "id": "bermuda_jeans",
+   "nome": "Bermuda jeans",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 2,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#3a5a9a"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#3a5a9a"
+   }
+  },
+  {
+   "id": "bermuda_estampada",
+   "nome": "Bermuda estampada",
+   "slot": "calca",
+   "marca": "mangue",
+   "preco": 140,
+   "estilo": 5,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#c8402c",
+     "cor2": "#e0b23a",
+     "padrao": "patchwork"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#c8402c",
+    "cor2": "#e0b23a",
+    "padrao": "patchwork"
+   }
+  },
+  {
+   "id": "bermuda_semway",
+   "nome": "Bermuda SemWay estampada",
+   "slot": "calca",
+   "marca": "semway",
+   "preco": 380,
+   "estilo": 6,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#2f8a4f",
+     "cor2": "#e8762c",
+     "padrao": "patchwork",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0c419"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#2f8a4f",
+    "cor2": "#e8762c",
+    "padrao": "patchwork",
+    "logo": "#f0c419"
+   }
+  },
+  {
+   "id": "short_basquete",
+   "nome": "Short de basquete Mike",
+   "slot": "calca",
+   "marca": "mike",
+   "preco": 220,
+   "estilo": 4,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#c42a33",
+     "cor2": "#f0eee6",
+     "padrao": "faixa",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#c42a33",
+    "cor2": "#f0eee6",
+    "padrao": "faixa",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "bermuda_mike",
+   "nome": "Bermuda Mike preta",
+   "slot": "calca",
+   "marca": "mike",
+   "preco": 200,
+   "estilo": 4,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#1d1d22",
+     "cor2": "#f0eee6",
+     "padrao": "faixa",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#1d1d22",
+    "cor2": "#f0eee6",
+    "padrao": "faixa",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "bermuda_ciclone",
+   "nome": "Bermuda Ciclone azul",
+   "slot": "calca",
+   "marca": "ciclone",
+   "preco": 480,
+   "estilo": 7,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#2b5fa8",
+     "cor2": "#f0eee6",
+     "padrao": "faixa",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#2b5fa8",
+    "cor2": "#f0eee6",
+    "padrao": "faixa",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "tactel_ciclone",
+   "nome": "Bermuda tactel Ciclone amarela",
+   "slot": "calca",
+   "marca": "ciclone",
+   "preco": 420,
+   "estilo": 7,
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#f0c419",
+     "cor2": "#1d1d22",
+     "padrao": "faixa",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#f0c419",
+    "cor2": "#1d1d22",
+    "padrao": "faixa",
+    "logo": "#1d1d22"
+   }
+  },
+  {
+   "id": "chinelo",
+   "nome": "Chinelo de dedo",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 25,
+   "estilo": 0,
+   "visual": {
+    "calcado": {
+     "tipo": "chinelo",
+     "cor": "#2b5fa8",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "chinelo",
+    "cor": "#2b5fa8"
+   }
+  },
+  {
+   "id": "chinelo_mike",
+   "nome": "Slide Mike",
+   "slot": "tenis",
+   "marca": "mike",
+   "preco": 180,
+   "estilo": 4,
+   "visual": {
+    "calcado": {
+     "tipo": "chinelo",
+     "cor": "#1d1d22",
+     "sola": "#1d1d22",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "chinelo",
+    "cor": "#1d1d22",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "chinelo_ciclone",
+   "nome": "Slide Ciclone",
+   "slot": "tenis",
+   "marca": "ciclone",
+   "preco": 380,
+   "estilo": 5,
+   "visual": {
+    "calcado": {
+     "tipo": "chinelo",
+     "cor": "#2b5fa8",
+     "sola": "#eeeae2",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "chinelo",
+    "cor": "#2b5fa8",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "tenis_branco",
+   "nome": "Tênis branco básico",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 2,
+   "visual": {
+    "calcado": {
+     "tipo": "tenis",
+     "cor": "#f0efe9",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#f0efe9"
+   }
+  },
+  {
+   "id": "tenis_preto",
+   "nome": "Tênis preto básico",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 130,
+   "estilo": 2,
+   "visual": {
+    "calcado": {
+     "tipo": "tenis",
+     "cor": "#1d1d22",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "coturno",
+   "nome": "Coturno preto",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 280,
+   "estilo": 4,
+   "visual": {
+    "calcado": {
+     "tipo": "coturno",
+     "cor": "#18171b",
+     "sola": "#7a5532",
+     "cor2": "#7a5532"
+    }
+   },
+   "icone": {
+    "forma": "coturno",
+    "cor": "#18171b",
+    "cor2": "#7a5532"
+   }
+  },
+  {
+   "id": "coturno_marrom",
+   "nome": "Coturno marrom",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 300,
+   "estilo": 4,
+   "visual": {
+    "calcado": {
+     "tipo": "coturno",
+     "cor": "#5a3420",
+     "sola": "#3a2a1a",
+     "cor2": "#3a2a1a"
+    }
+   },
+   "icone": {
+    "forma": "coturno",
+    "cor": "#5a3420",
+    "cor2": "#3a2a1a"
+   }
+  },
+  {
+   "id": "cano_alto_branco",
+   "nome": "Cano alto Mike branco e vermelho",
+   "slot": "tenis",
+   "marca": "mike",
+   "preco": 900,
+   "estilo": 9,
+   "visual": {
+    "calcado": {
+     "tipo": "cano",
+     "cor": "#f0efe9",
+     "sola": "#eeeae2",
+     "cor2": "#c42a33",
+     "logo": {
+      "marca": "mike",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "cano",
+    "cor": "#f0efe9",
+    "cor2": "#c42a33",
+    "logo": "#1d1d22"
+   }
+  },
+  {
+   "id": "cano_alto_preto",
+   "nome": "Cano alto Kebrada preto e vermelho",
+   "slot": "tenis",
+   "marca": "kebrada",
+   "preco": 950,
+   "estilo": 10,
+   "visual": {
+    "calcado": {
+     "tipo": "cano",
+     "cor": "#1d1d22",
+     "sola": "#c42a33",
+     "cor2": "#c42a33"
+    }
+   },
+   "icone": {
+    "forma": "cano",
+    "cor": "#1d1d22",
+    "cor2": "#c42a33"
+   }
+  },
+  {
+   "id": "cano_semway",
+   "nome": "Cano alto SemWay bege",
+   "slot": "tenis",
+   "marca": "semway",
+   "preco": 1100,
+   "estilo": 10,
+   "visual": {
+    "calcado": {
+     "tipo": "cano",
+     "cor": "#d9c49a",
+     "sola": "#eeeae2",
+     "cor2": "#2f8a4f",
+     "logo": {
+      "marca": "semway",
+      "cor": "#2f8a4f"
+     }
+    }
+   },
+   "icone": {
+    "forma": "cano",
+    "cor": "#d9c49a",
+    "cor2": "#2f8a4f",
+    "logo": "#2f8a4f"
+   }
+  },
+  {
+   "id": "runner_mike",
+   "nome": "Tênis de bolha Mike",
+   "slot": "tenis",
+   "marca": "mike",
+   "preco": 950,
+   "estilo": 10,
+   "visual": {
+    "calcado": {
+     "tipo": "runner",
+     "cor": "#f0efe9",
+     "sola": "#eeeae2",
+     "cor2": "#1d1d22",
+     "logo": {
+      "marca": "mike",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "runner",
+    "cor": "#f0efe9",
+    "cor2": "#1d1d22",
+    "logo": "#1d1d22"
+   }
+  },
+  {
+   "id": "runner_bolha",
+   "nome": "Tênis de bolha SemWay cinza",
+   "slot": "tenis",
+   "marca": "semway",
+   "preco": 1400,
+   "estilo": 11,
+   "visual": {
+    "calcado": {
+     "tipo": "runner",
+     "cor": "#b9bcc4",
+     "sola": "#eeeae2",
+     "cor2": "#c42a33",
+     "logo": {
+      "marca": "semway",
+      "cor": "#c42a33"
+     }
+    }
+   },
+   "icone": {
+    "forma": "runner",
+    "cor": "#b9bcc4",
+    "cor2": "#c42a33",
+    "logo": "#c42a33"
+   }
+  },
+  {
+   "id": "runner_ciclone",
+   "nome": "Tênis de corrida Ciclone",
+   "slot": "tenis",
+   "marca": "ciclone",
+   "preco": 1600,
+   "estilo": 12,
+   "visual": {
+    "calcado": {
+     "tipo": "runner",
+     "cor": "#f0c419",
+     "sola": "#1d1d22",
+     "cor2": "#1d1d22",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "runner",
+    "cor": "#f0c419",
+    "cor2": "#1d1d22",
+    "logo": "#1d1d22"
+   }
+  },
+  {
+   "id": "molinha_azul",
+   "nome": "Molinha Mike azul",
+   "slot": "tenis",
+   "marca": "mike",
+   "preco": 1200,
+   "estilo": 11,
+   "visual": {
+    "calcado": {
+     "tipo": "molinha",
+     "cor": "#2b4fa8",
+     "sola": "#1d1d22",
+     "cor2": "#9ad0f0",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "molinha",
+    "cor": "#2b4fa8",
+    "cor2": "#9ad0f0",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "molinha",
+   "nome": "Molinha Ciclone preta e amarela",
+   "slot": "tenis",
+   "marca": "ciclone",
+   "preco": 2200,
+   "estilo": 14,
+   "oleo": 1,
+   "visual": {
+    "calcado": {
+     "tipo": "molinha",
+     "cor": "#1d1d22",
+     "sola": "#1d1d22",
+     "cor2": "#f0c419",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#f0c419"
+     }
+    }
+   },
+   "icone": {
+    "forma": "molinha",
+    "cor": "#1d1d22",
+    "cor2": "#f0c419",
+    "logo": "#f0c419"
+   }
+  },
+  {
+   "id": "relogio_digital_preto",
+   "nome": "Relógio digital preto",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 100,
+   "estilo": 2,
+   "visual": {
+    "relogio": "#26272d"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#26272d"
+   }
+  },
+  {
+   "id": "relogio_digital",
+   "nome": "Relógio digital verde",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 3,
+   "visual": {
+    "relogio": "#2f8a4f"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#2f8a4f"
+   }
+  },
+  {
+   "id": "relogio_couro",
+   "nome": "Relógio de couro",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 450,
+   "estilo": 4,
+   "visual": {
+    "relogio": "#6b3f22"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#6b3f22"
+   }
+  },
+  {
+   "id": "relogio_mike",
+   "nome": "Relógio esportivo Mike",
+   "slot": "relogio",
+   "marca": "mike",
+   "preco": 380,
+   "estilo": 4,
+   "visual": {
+    "relogio": "#c42a33"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#c42a33"
+   }
+  },
+  {
+   "id": "relogio_prata",
+   "nome": "Relógio de prata",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 900,
+   "estilo": 6,
+   "visual": {
+    "relogio": "#c9ccd4"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#c9ccd4"
+   }
+  },
+  {
+   "id": "relogio_ciclone",
+   "nome": "Relógio Ciclone",
+   "slot": "relogio",
+   "marca": "ciclone",
+   "preco": 1500,
+   "estilo": 8,
+   "visual": {
+    "relogio": "#2b5fa8"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#2b5fa8"
+   }
+  },
+  {
+   "id": "relogio_ouro",
+   "nome": "Relógio dourado",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 2500,
+   "estilo": 9,
+   "visual": {
+    "relogio": "#d9a93a"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#d9a93a"
+   }
+  },
+  {
+   "id": "relogio_cravejado",
+   "nome": "Relógio cravejado (gelado)",
+   "slot": "relogio",
+   "marca": "sem",
+   "preco": 12000,
+   "estilo": 14,
+   "oleo": 3,
+   "visual": {
+    "relogio": "#e6f2ff"
+   },
+   "icone": {
+    "forma": "relogio",
+    "cor": "#e6f2ff"
+   }
+  },
+  {
+   "id": "anel_prata",
+   "nome": "Anel de prata",
+   "slot": "anel",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 2,
+   "visual": {
+    "anel": "#c9ccd4"
+   },
+   "icone": {
+    "forma": "anel",
+    "cor": "#c9ccd4"
+   }
+  },
+  {
+   "id": "anel_prata_grosso",
+   "nome": "Anel de prata grosso",
+   "slot": "anel",
+   "marca": "sem",
+   "preco": 500,
+   "estilo": 4,
+   "visual": {
+    "anel": "#c9ccd4"
+   },
+   "icone": {
+    "forma": "anel",
+    "cor": "#c9ccd4"
+   }
+  },
+  {
+   "id": "anel_ouro",
+   "nome": "Anel de ouro",
+   "slot": "anel",
+   "marca": "sem",
+   "preco": 1200,
+   "estilo": 6,
+   "visual": {
+    "anel": "#d9a93a"
+   },
+   "icone": {
+    "forma": "anel",
+    "cor": "#d9a93a"
+   }
+  },
+  {
+   "id": "anel_cravejado",
+   "nome": "Anel cravejado",
+   "slot": "anel",
+   "marca": "sem",
+   "preco": 7000,
+   "estilo": 10,
+   "oleo": 2,
+   "visual": {
+    "anel": "#e6f2ff"
+   },
+   "icone": {
+    "forma": "anel",
+    "cor": "#e6f2ff"
+   }
+  },
+  {
+   "id": "bolsa_preta",
+   "nome": "Bolsa transversal preta",
+   "slot": "lado",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 3,
+   "visual": {
+    "bolsa": {
+     "tipo": "transversal",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "bolsa",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "bolsa_kebrada",
+   "nome": "Bolsa transversal Kebrada",
+   "slot": "lado",
+   "marca": "kebrada",
+   "preco": 180,
+   "estilo": 4,
+   "visual": {
+    "bolsa": {
+     "tipo": "transversal",
+     "cor": "#c42a33"
+    }
+   },
+   "icone": {
+    "forma": "bolsa",
+    "cor": "#c42a33"
+   }
+  },
+  {
+   "id": "pochete_mike",
+   "nome": "Pochete Mike",
+   "slot": "lado",
+   "marca": "mike",
+   "preco": 220,
+   "estilo": 4,
+   "visual": {
+    "bolsa": {
+     "tipo": "pochete",
+     "cor": "#1d1d22",
+     "logo": {
+      "marca": "mike",
+      "cor": "#f0eee6"
+     }
+    }
+   },
+   "icone": {
+    "forma": "pochete",
+    "cor": "#1d1d22",
+    "logo": "#f0eee6"
+   }
+  },
+  {
+   "id": "pochete_senway",
+   "nome": "Pochete SemWay",
+   "slot": "lado",
+   "marca": "semway",
+   "preco": 380,
+   "estilo": 5,
+   "visual": {
+    "bolsa": {
+     "tipo": "pochete",
+     "cor": "#2b5fa8",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0c419"
+     }
+    }
+   },
+   "icone": {
+    "forma": "pochete",
+    "cor": "#2b5fa8",
+    "logo": "#f0c419"
+   }
+  },
+  {
+   "id": "bolsa_semway",
+   "nome": "Bolsa transversal SemWay",
+   "slot": "lado",
+   "marca": "semway",
+   "preco": 520,
+   "estilo": 6,
+   "visual": {
+    "bolsa": {
+     "tipo": "transversal",
+     "cor": "#2f6b4f",
+     "logo": {
+      "marca": "semway",
+      "cor": "#f0c419"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bolsa",
+    "cor": "#2f6b4f",
+    "logo": "#f0c419"
+   }
+  },
+  {
+   "id": "bolsa_ciclone",
+   "nome": "Bolsa transversal Ciclone",
+   "slot": "lado",
+   "marca": "ciclone",
+   "preco": 650,
+   "estilo": 7,
+   "visual": {
+    "bolsa": {
+     "tipo": "transversal",
+     "cor": "#f0c419",
+     "logo": {
+      "marca": "ciclone",
+      "cor": "#1d1d22"
+     }
+    }
+   },
+   "icone": {
+    "forma": "bolsa",
+    "cor": "#f0c419",
+    "logo": "#1d1d22"
+   }
+  }
+ ],
+ "inicial": [
+  "camiseta_branca",
+  "jeans_largo",
+  "chinelo"
+ ],
+ "estilo_respeito_divisor": 300,
+ "estilo_role_divisor": 6,
+ "escama_estilo_min": 50,
+ "escama_oleo_min": 8,
+ "materiais": {
+  "LEIA": "Quanto da compra volta na revenda (fração do preço, antes do estado de conservação) e o nome no jogo. Roupa sem material = tecido.",
+  "ouro": {
+   "nome": "Ouro 18k",
+   "revenda": 0.75
+  },
+  "prata": {
+   "nome": "Prata 925",
+   "revenda": 0.5
+  },
+  "aco": {
+   "nome": "Aço",
+   "revenda": 0.3
+  },
+  "resina": {
+   "nome": "Resina",
+   "revenda": 0.15
+  },
+  "bijuteria": {
+   "nome": "Bijuteria",
+   "revenda": 0.08
+  },
+  "tecido": {
+   "nome": "Tecido",
+   "revenda": 0.35
+  }
+ },
+ "desgaste": {
+  "LEIA": "Pontos de estado (0–100) que a peça perde por mês vestida. O estado mexe na revenda: valor = preço × revenda do material × (0,3 + 0,7 × estado/100).",
+  "roupa": 1.2,
+  "joia": 0.25,
+  "minimo": 15
+ }
 }
