@@ -9,7 +9,8 @@ export type Sexo = 'm' | 'f';
 /** Ponto no mestre (pixels do 1024×1536). */
 export interface Ponto { x: number; y: number }
 /** Tinta de uma parte: canal (pele, cabelo, olhos, roupa, roupa2, metal...) e máscara opcional. */
-export interface Tinta { canal: string; mascara?: string; /** Teto de luminância (0–255): mais claro que isso não é pintado (dente, brilho). */ ate?: number }
+export interface Tinta { canal: string; mascara?: string; /** Teto de luminância (0–255): mais claro que isso não é pintado (dente, brilho). */ ate?: number;
+  /** Centra o tom mais comum da peça na cor escolhida (padrão nos canais de roupa: as artes vêm em cinzas de claridades diferentes). */ meio?: boolean }
 /** Uma parte desenhada de um item, numa camada. */
 export interface Parte {
   camada: string;
@@ -62,7 +63,7 @@ export interface Visual {
   rampas: Record<string, string[]>;
 }
 /** Um passo do desenho. Coordenadas no mestre. */
-export interface Op { camada: string; arquivo: string; x: number; y: number; escala: number; tinta: { rampa: string[]; mascara?: string; ate?: number }[]; item: string }
+export interface Op { camada: string; arquivo: string; x: number; y: number; escala: number; tinta: { rampa: string[]; mascara?: string; ate?: number; meio?: boolean }[]; item: string }
 /** O plano completo de um personagem. */
 export interface Plano { corpo: string; ops: Op[]; esconde: string[]; recortes: { camada: string; mascara: string; x: number; y: number; escala: number }[]; faltando: string[] }
 
@@ -125,7 +126,7 @@ export function planejar(M: Manifesto, v: Visual): Plano {
     for (const p of it.partes) {
       let arq = arquivoPara(p, v.corpo, c); if (!arq) { faltando.push(id + ':' + p.camada); continue; }
       if (v.expr && p.expr?.[v.expr]) arq = p.expr[v.expr][v.corpo] ?? p.expr[v.expr][c.molde] ?? p.expr[v.expr]['*'] ?? arq;
-      ops.push({ camada: p.camada, arquivo: arq, x: pos.x, y: pos.y, escala: pos.escala, item: id, tinta: (p.tinta ?? []).flatMap(t => { const r = rampa(t.canal, id); return r ? [{ rampa: r, mascara: t.mascara, ate: t.ate }] : []; }) });
+      ops.push({ camada: p.camada, arquivo: arq, x: pos.x, y: pos.y, escala: pos.escala, item: id, tinta: (p.tinta ?? []).flatMap(t => { const r = rampa(t.canal, id); return r ? [{ rampa: r, mascara: t.mascara, ate: t.ate, meio: t.meio ?? t.canal.startsWith('roupa') }] : []; }) });
     }
     (it.esconde_corpo ?? []).forEach(m => esconde.add(m));
     (it.recorta ?? []).forEach(r => recortes.push({ ...r, ...pos }));

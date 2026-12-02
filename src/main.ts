@@ -5292,7 +5292,7 @@ function lojaFiltro(k){filtrarLoja(k);render()}
 // joia é patrimônio; o que se veste gasta um pouco por mês
 {const _nw=netWorth;netWorth=function(){let v=_nw.apply(this,arguments);try{if(s&&s.roupa)v+=patrimonioJoias(s.roupa,P)}catch(e){}return v}}
 {const _mo2=monthTick;monthTick=function(prison){const r=_mo2.apply(this,arguments);try{if(s&&s.roupa&&!prison)s.roupa=desgastar(s.roupa)}catch(e){}return r}}
-Object.assign(window,{provSheet,provarPeca,provarCor,provarTirar,provarLimpar,conjEscolher,conjSalvar,conjVestir,conjApagar,lojaEscolher,lojaFiltro});
+Object.assign(window,{netWorth:()=>netWorth(),provSheet,provarPeca,provarCor,provarTirar,provarLimpar,conjEscolher,conjSalvar,conjVestir,conjApagar,lojaEscolher,lojaFiltro});
 // a tela de equipamento e mochila (src/ui/equipamento.ts)
 function dadosEquip(){const f=myFace(),wc={},vc={};s.arsenal.forEach(i=>wc[i]=(wc[i]||0)+1);s.vestInv.forEach(l=>vc[l]=(vc[l]||0)+1);const b=s.bag||0;
  return{nome:`${s.name} ${s.sn||''}`.trim(),idade:s.age,ano:2026+Math.floor(s.month/12),classe:rankRua(),cidade:s.prison?s.prison.place:pl().n,

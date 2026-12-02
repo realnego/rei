@@ -32,15 +32,18 @@ export function corNaRampa(r: Rampa, lum: number): [number, number, number] {
 }
 /**
  * Tinge uma camada: cada pixel visível (dentro da máscara, se houver) vira a cor da rampa na luminância dele.
- * Pixels mais claros que `ate` ficam como vieram (dente, brilho). A camada vem em cinza; o alfa nunca muda. Devolve uma cópia.
+ * Pixels mais claros que `ate` ficam como vieram (dente, brilho). Com `meio`, a luminância mais comum da peça
+ * (a mediana) cai no meio da rampa, que é a cor escolhida: peça desenhada em cinza escuro ou claro sai na
+ * mesma cor, com a sombra e o brilho dela. A camada vem em cinza; o alfa nunca muda. Devolve uma cópia.
  */
-export function tingir(img: Raw, rampa: Rampa, mascara?: Raw | null, ate = 255): Raw {
-  const d = new Uint8ClampedArray(img.d);
+export function tingir(img: Raw, rampa: Rampa, mascara?: Raw | null, ate = 255, meio = false): Raw {
+  const d = new Uint8ClampedArray(img.d), pode = (i: number) => d[i + 3] !== 0 && !(mascara && mascara.d[i + 3] < 128) && luminancia(d[i], d[i + 1], d[i + 2]) <= ate;
+  let med = 127.5;
+  if (meio) { const h = new Uint32Array(256); let n = 0; for (let i = 0; i < d.length; i += 4) if (pode(i)) { h[Math.round(luminancia(d[i], d[i + 1], d[i + 2]))]++; n++; } let a = 0; for (let k = 0; k < 256; k++) { a += h[k]; if (a * 2 >= n) { med = Math.max(8, Math.min(247, k)); break; } } }
+  const ajuste = (L: number) => !meio ? L : L <= med ? L / med * 127.5 : 127.5 + (L - med) / (255 - med) * 127.5;
   for (let i = 0; i < d.length; i += 4) {
-    if (d[i + 3] === 0) continue;
-    if (mascara && mascara.d[i + 3] < 128) continue;
-    const L = luminancia(d[i], d[i + 1], d[i + 2]); if (L > ate) continue; // acima do teto fica como veio (ex.: dente branco na boca)
-    const [r, g, b] = corNaRampa(rampa, L);
+    if (!pode(i)) continue; // acima do teto fica como veio (ex.: dente branco na boca)
+    const [r, g, b] = corNaRampa(rampa, ajuste(luminancia(d[i], d[i + 1], d[i + 2])));
     d[i] = r; d[i + 1] = g; d[i + 2] = b;
   }
   return { w: img.w, h: img.h, d };

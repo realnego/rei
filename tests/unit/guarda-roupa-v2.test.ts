@@ -8,7 +8,8 @@ import { LOJAS, estoqueDoMes, vende, precoNaLoja, estadoNaLoja, lojaPorId, CONJU
 import { ESTILOS, estiloDe, estiloAtualizado, pesosEstilo } from '../../src/game/estilo';
 import { visualDe } from '../../src/arte/v2/traduzir';
 import MANIFESTO from '../../assets/personagens2/manifesto.json';
-import type { Manifesto } from '../../src/arte/v2/regras';
+import { planejar, type Manifesto } from '../../src/arte/v2/regras';
+import { tingir, rampaDeCor, type Raw } from '../../src/arte/v2/imagem';
 
 const M = MANIFESTO as unknown as Manifesto;
 const vazio = (): GuardaRoupa => ({ tem: [], veste: {} });
@@ -136,5 +137,22 @@ describe('estilo pessoal dos NPCs', () => {
   it('a maioria mantém o estilo na década seguinte', () => {
     let fica = 0; for (let k = 0; k < 300; k++) { const a = estiloDe({ semente: 'p' + k, idade: 25 }); if (estiloAtualizado(a, { semente: 'p' + k, idade: 35 }) === a) fica++; }
     expect(fica / 300).toBeGreaterThan(0.55);
+  });
+});
+
+describe('tinta de roupa centrada na cor escolhida', () => {
+  const cinza = (v: number[]): Raw => ({ w: v.length, h: 1, d: new Uint8ClampedArray(v.flatMap(x => [x, x, x, 255])) });
+  it('peça desenhada em cinza escuro ou claro sai com o tom mais comum na cor escolhida', () => {
+    const R = rampaDeCor('#c0392b'), meio = R[3];
+    for (const base of [30, 126, 196]) { const t = tingir(cinza([base - 10, base, base, base, base + 10]), R, null, 255, true); const hex = '#' + [...t.d.slice(4, 7)].map(x => x.toString(16).padStart(2, '0')).join(''); expect(hex).toBe(meio); }
+  });
+  it('sombra continua mais escura e brilho mais claro', () => {
+    const t = tingir(cinza([10, 30, 30, 30, 120]), rampaDeCor('#2b5fa8'), null, 255, true), L = (k: number) => t.d[k * 4] + t.d[k * 4 + 1] + t.d[k * 4 + 2];
+    expect(L(0)).toBeLessThan(L(1)); expect(L(4)).toBeGreaterThan(L(1));
+  });
+  it('o plano liga a centralização só nos canais de roupa', () => {
+    const v = visualDe(M, { g: 'm', sk: 2, roupa: roupaVisual(ter('u_polo_piquet')) })!, P = planejar(M, v);
+    const roupa = P.ops.find(o => o.item === 'polo_piquet')!, boca = P.ops.find(o => o.item === v.itens.boca)!;
+    expect(roupa.tinta[0].meio).toBe(true); expect(boca.tinta[0]?.meio ?? false).toBe(false);
   });
 });
