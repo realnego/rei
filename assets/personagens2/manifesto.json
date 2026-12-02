@@ -1285,7 +1285,11 @@
    "equivale": [
     "chapeu:bone"
    ],
-   "estado": "teste"
+   "estado": "teste",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "tenis_cano_baixo_fem": {
    "slot": "calcado",
@@ -1349,7 +1353,11 @@
    "equivale": [
     "chapeu:bone"
    ],
-   "estado": "teste"
+   "estado": "teste",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "camiseta_larga_mike": {
    "slot": "roupa_cima",
@@ -1445,7 +1453,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Mike — cor fixa"
+   "nota": "Mike — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "bone_aba_curva_mike_fem": {
    "slot": "chapeu",
@@ -1470,7 +1482,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Mike — cor fixa"
+   "nota": "Mike — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "camiseta_larga_ciclone": {
    "slot": "roupa_cima",
@@ -1542,7 +1558,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Ciclone — cor fixa"
+   "nota": "Ciclone — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "bone_aba_curva_ciclone_fem": {
    "slot": "chapeu",
@@ -1567,7 +1587,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Ciclone — cor fixa"
+   "nota": "Ciclone — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "camiseta_larga_semway": {
    "slot": "roupa_cima",
@@ -1639,7 +1663,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Semway — cor fixa"
+   "nota": "Semway — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "bone_aba_curva_semway_fem": {
    "slot": "chapeu",
@@ -1664,7 +1692,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Semway — cor fixa"
+   "nota": "Semway — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "camiseta_larga_kebrada": {
    "slot": "roupa_cima",
@@ -1760,7 +1792,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Kebrada — cor fixa"
+   "nota": "Kebrada — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "bone_aba_curva_kebrada_fem": {
    "slot": "chapeu",
@@ -1785,7 +1821,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Kebrada — cor fixa"
+   "nota": "Kebrada — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "camiseta_larga_mangue": {
    "slot": "roupa_cima",
@@ -1881,7 +1921,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Mangue — cor fixa"
+   "nota": "Mangue — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "bone_aba_curva_mangue_fem": {
    "slot": "chapeu",
@@ -1906,7 +1950,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Mangue — cor fixa"
+   "nota": "Mangue — cor fixa",
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ]
   },
   "tenis_preto_branco_masc": {
    "slot": "calcado",

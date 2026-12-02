@@ -36,7 +36,7 @@ export function telaSalao(j: JogoSalao): string {
   const S = SALOES.find(x => x.id === salao)!, ops = opcoesServico(serv, j.genes, j.estilo, j.disponiveis);
   const preco = j.preco(precoServico(S, serv, j.genes, alvo ?? undefined, j.estilo));
   let escolha = '';
-  if (serv === 'pintar') escolha = `<div class="sal-cores">${ops.map(k => `<button class="sal-cor${alvo === k ? ' sel' : ''}" style="background:${CORES_CABELO[k].tons[3]}" title="${esc(CORES_CABELO[k].nome)}" aria-label="${esc(CORES_CABELO[k].nome)}" onclick="salaoAlvo('${k}')"></button>`).join('')}</div>
+  if (serv === 'pintar') escolha = `<div class="sal-cores">${ops.map(k => `<button class="sal-cor${alvo === k ? ' sel' : ''}" style="background:${CORES_CABELO[k].tons[3]} !important" title="${esc(CORES_CABELO[k].nome)}" aria-label="${esc(CORES_CABELO[k].nome)}" onclick="salaoAlvo('${k}')"></button>`).join('')}</div>
     ${alvo ? `<small>${esc(nomeCor(alvo))}${precisaDescolorir(j.genes, alvo) && !j.estilo.desc ? ' · precisa descolorir antes (já tá no preço)' : ''}</small>` : '<small>Escolhe a cor.</small>'}`;
   else if (ops.length) escolha = `<div class="chips">${ops.map(id => `<button class="${alvo === id ? '' : 'alt'}" style="padding:6px 9px;font-size:11px" onclick="salaoAlvo('${id}')">${esc(CORTES[id].nome)}</button>`).join('')}</div>`;
   else if (['corte', 'degrade', 'penteado'].includes(serv)) escolha = '<small>Nenhum corte desse tipo serve no teu cabelo agora.</small>';

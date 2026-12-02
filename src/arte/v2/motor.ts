@@ -79,6 +79,12 @@ export function criarMotorV2(M: Manifesto, urlDe: (arquivo: string) => string | 
       for (const m of esc) { const mi = img(corpo.mascaras![m]); if (mi === undefined) { espera = true; continue; } if (mi && L) { L.x.globalCompositeOperation = 'destination-out'; L.x.drawImage(mi, 0, 0); L.x.globalCompositeOperation = 'source-over'; } }
       for (const r of P.recortes) { const mi = img(r.mascara); if (mi === undefined) { espera = true; continue; } const L2 = camadas.get(r.camada); if (mi && L2) { L2.x.globalCompositeOperation = 'destination-out'; L2.x.drawImage(mi, Math.round(r.x / G), Math.round(r.y / G), Math.round(mi.naturalWidth * r.escala), Math.round(mi.naturalHeight * r.escala)); L2.x.globalCompositeOperation = 'source-over'; } }
     }
+    // boné e afins: o que das camadas-alvo passa acima da borda de cima da peça some (cabelo volumoso não fura o boné)
+    if (!extra.semMascaras) for (const r of P.cortaAcima ?? []) {
+      const L = camadas.get(r.camada); if (!L) continue; const d = L.x.getImageData(0, 0, W, H).data; let topo = -1;
+      for (let y = 0; y < H && topo < 0; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 0) { topo = y; break; }
+      if (topo > 0) for (const a of r.alvos) camadas.get(a)?.x.clearRect(0, 0, W, topo);
+    }
     if (espera) return null;
     const F = nova(); const ord = [...camadas.keys()].sort((a, b) => M.ordem.indexOf(a) - M.ordem.indexOf(b));
     for (const k of ord) F.x.drawImage(camadas.get(k)!.c, 0, 0);

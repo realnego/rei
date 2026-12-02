@@ -224,7 +224,7 @@ export function telaProvador(j: Jogo): string {
   const linhas = prova.map(p => {
     const i = item(p.id); if (!i) return ''; const L = lojaPorId(p.loja), preco = j.preco(L ? precoNaLoja(L, i) : i.preco), es = L ? estadoNaLoja(L, i, j.mes ?? 0) : 100;
     const tem = j.roupa.tem.includes(i.id), mat = MATERIAIS[materialDe(i)]?.nome ?? '';
-    const cores = i.tintavel ? `<div class="eqx-paleta">${PALETA.map(c => `<button class="eqx-sw${p.cor === c ? ' sel' : ''}" style="background:${c}" aria-label="cor ${c}" onclick="provarCor('${i.id}','${c}')"></button>`).join('')}</div>` : '<small>Cor e acabamento originais.</small>';
+    const cores = i.tintavel ? `<div class="eqx-paleta">${PALETA.map(c => `<button class="eqx-sw${p.cor === c ? ' sel' : ''}" style="background:${c} !important" aria-label="cor ${c}" onclick="provarCor('${i.id}','${c}')"></button>`).join('')}</div>` : '<small>Cor e acabamento originais.</small>';
     return `<div class="eqx-det">${ic(i.icone, i.marca)}<div><b>${esc(i.nome)}</b><small>${tagMarca(i)}<span class="eqx-est">${L ? esc(L.nome) + ' · ' : ''}${esc(mat)} · ${estrelas(i.qualidade ?? (L ? qualidadeDe(i, L.qualidade) : 3))}${es < 100 ? ` · usada ${es}%` : ''}</span></small>${cores}
       <div class="eqx-bts">${tem ? '<span class="eqx-tem">✅ Já é tua</span>' : `<button onclick="comprarPeca('${i.id}','${p.loja ?? ''}','${p.cor ?? ''}')" ${j.dinheiro < preco ? 'disabled' : ''}>Comprar ${j.fmt(preco)}</button>`}<button class="alt" onclick="provarTirar('${i.id}')">Tirar</button></div></div></div>`;
   }).join('');

@@ -30,6 +30,8 @@ export interface Item {
   sexo?: Sexo | '*'; idade?: [number, number];
   /** Partes do corpo escondidas quando a peça está vestida (máscaras do corpo). */
   esconde_corpo?: string[];
+  /** Apaga as camadas listadas acima da borda de cima da peça (boné por cima de cabelo volumoso), sem precisar de máscara. */
+  corta_acima?: string[];
   /** Recorta pixels de outras camadas (ex.: o boné corta o cabelo de cima). */
   recorta?: { camada: string; mascara: string }[];
   /** Slots que a peça substitui (ex.: uniforme substitui roupa de cima e de baixo). */
@@ -66,7 +68,9 @@ export interface Visual {
 /** Um passo do desenho. Coordenadas no mestre. */
 export interface Op { camada: string; arquivo: string; x: number; y: number; escala: number; tinta: { rampa: string[]; mascara?: string; ate?: number; meio?: boolean; degraus?: number[] }[]; item: string }
 /** O plano completo de um personagem. */
-export interface Plano { corpo: string; ops: Op[]; esconde: string[]; recortes: { camada: string; mascara: string; x: number; y: number; escala: number }[]; faltando: string[] }
+export interface Plano { corpo: string; ops: Op[]; esconde: string[]; recortes: { camada: string; mascara: string; x: number; y: number; escala: number }[]; faltando: string[];
+  /** Peças que apagam camadas acima da própria borda de cima: a camada da peça e as camadas apagadas. */
+  cortaAcima?: { camada: string; alvos: string[] }[] }
 
 /** Hash estável (FNV-1a) → 0..1. */
 export function hash01(t: string): number { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
@@ -117,7 +121,7 @@ export function planejar(M: Manifesto, v: Visual): Plano {
   if (!c) return { corpo: v.corpo, ops: [], esconde: [], recortes: [], faltando: ['corpo:' + v.corpo] };
   const rampa = (canal: string, item: string) => v.rampas[`${item}:${canal}`] ?? v.rampas[canal] ?? null;
   const ops: Op[] = [{ camada: 'corpo', arquivo: c.arquivo, x: 0, y: 0, escala: 1, item: v.corpo, tinta: (c.tinta ?? []).flatMap(t => { const r = rampa(t.canal, v.corpo); return r ? [{ rampa: r, mascara: t.mascara, ate: t.ate }] : []; }) }];
-  const esconde = new Set<string>(), recortes: Plano['recortes'] = [];
+  const esconde = new Set<string>(), recortes: Plano['recortes'] = [], cortaAcima: NonNullable<Plano['cortaAcima']> = [];
   const subst = new Set(Object.values(v.itens).flatMap(id => M.itens[id]?.substitui ?? []));
   for (const [slot, id] of Object.entries(v.itens)) {
     if (subst.has(slot)) continue;
@@ -131,10 +135,11 @@ export function planejar(M: Manifesto, v: Visual): Plano {
     }
     (it.esconde_corpo ?? []).forEach(m => esconde.add(m));
     (it.recorta ?? []).forEach(r => recortes.push({ ...r, ...pos }));
+    if (it.corta_acima?.length) for (const p of it.partes) cortaAcima.push({ camada: p.camada, alvos: it.corta_acima });
   }
   const ord = (k: string) => { const i = M.ordem.indexOf(k); return i < 0 ? 999 : i; };
   ops.sort((a, b) => ord(a.camada) - ord(b.camada));
-  return { corpo: v.corpo, ops, esconde: [...esconde].filter(m => c.mascaras?.[m]), recortes, faltando };
+  return { corpo: v.corpo, ops, esconde: [...esconde].filter(m => c.mascaras?.[m]), recortes, faltando, cortaAcima };
 }
 
 /** Problemas do manifesto (arquivo faltando, camada desconhecida, âncora inexistente...). Só observa. */

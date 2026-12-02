@@ -22,7 +22,7 @@ const R = D as unknown as {
   cinzas: number[]; cores: Record<string, Cor>; hc_antigo: string[]; naturais_por_pele: Record<string, Pesos>; texturas_por_pele: Record<string, Pesos>;
   texturas: Record<Textura, string>; cortes: Record<string, Corte>; comprimentos: Comprimento[]; meses_para_crescer: Record<string, number>; pref_outro: number;
   genetica: { mutacao_cor: number; mutacao_textura: number; variacao: number };
-  velhice: { brancos_min: number; brancos_max: number; anos_ate_branco: number; calvicie_m: number; calvicie_f: number; inicio_calvicie: number; anos_calvicie: number };
+  velhice: { brancos_min: number; brancos_max: number; anos_ate_branco: number; calvicie_m: number; calvicie_f: number; inicio_calvicie: number; anos_calvicie: number; estagios: [number, number, number] };
   servicos: Record<string, { nome: string; icone: string; preco: number }>; saloes: Salao[]; manutencao_mensal: number;
   chegada: { fantasia: number; loiro: number; jovem_ate: number; fator_velho: number; tranca: number };
 };
@@ -104,10 +104,12 @@ export function comprimentoAtual(e: EstiloCabelo): Comprimento | null {
  */
 export function corteVisivel(g: Genes, e: EstiloCabelo, sexo: 'm' | 'f', sem: string, disponiveis: string[] = Object.keys(CORTES)): string | null {
   if (!e.corte) return null; const c = CORTES[e.corte], comp = comprimentoAtual(e); if (!c || !comp || comp === c.comp) return e.corte;
-  const ok = disponiveis.filter(id => CORTES[id] && CORTES[id].comp === comp && !CORTES[id].trancado && !CORTES[id].penteado && corteServe(id, g, e) && CORTES[id].tex.some(t => c.tex.includes(t)));
+  // o comprimento alcançado, ou o mais longo abaixo dele que tem arte pra essa textura
+  let ok: string[] = [];
+  for (let i = R.comprimentos.indexOf(comp); i > R.comprimentos.indexOf(c.comp) && !ok.length; i--) { const k = R.comprimentos[i]; ok = disponiveis.filter(id => CORTES[id] && CORTES[id].comp === k && !CORTES[id].trancado && !CORTES[id].penteado && corteServe(id, g, e) && CORTES[id].tex.some(t => c.tex.includes(t))); }
   if (!ok.length) return e.corte;
   const p: Pesos = {}; for (const id of ok) p[id] = (CORTES[id].pref === '*' || CORTES[id].pref === sexo ? 1 : R.pref_outro) * (CORTES[id].volume === c.volume ? 1.5 : 1);
-  return sortear(sem + '|cresce|' + e.corte + '|' + comp, p);
+  return sortear(sem + '|cresce|' + e.corte + '|' + CORTES[ok[0]].comp, p);
 }
 
 /** Idade dos primeiros fios brancos (fixa por pessoa). */
@@ -121,7 +123,7 @@ export const fracaoBranca = (sem: string, idade: number) => Math.max(0, Math.min
 export function calvicie(g: Genes, sexo: 'm' | 'f', idade: number): 0 | 1 | 2 | 3 {
   const lim = 1 - (sexo === 'f' ? R.velhice.calvicie_f : R.velhice.calvicie_m); if (g.calv < lim) return 0;
   const forca = (g.calv - lim) / (1 - lim), t = (idade - R.velhice.inicio_calvicie) / R.velhice.anos_calvicie; if (t <= 0) return 0;
-  const n = t * (0.6 + forca * 1.4); return n >= 1.5 ? 3 : n >= 0.8 ? 2 : n >= 0.25 ? 1 : 0;
+  const n = t * (0.6 + forca * 1.4), [e1, e2, e3] = R.velhice.estagios; return n >= e3 ? 3 : n >= e2 ? 2 : n >= e1 ? 1 : 0;
 }
 
 /** O que o motor desenha: o corte (ou nada), os tons do cabelo e os da sobrancelha. */

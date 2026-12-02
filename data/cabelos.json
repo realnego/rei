@@ -670,7 +670,12 @@
   "calvicie_m": 0.32,
   "calvicie_f": 0.06,
   "inicio_calvicie": 28,
-  "anos_calvicie": 30
+  "anos_calvicie": 40,
+  "estagios": [
+   0.3,
+   1.0,
+   2.0
+  ]
  },
  "servicos": {
   "corte": {
