@@ -487,3 +487,25 @@ lote-01/
 
 Os corpos do lote `demo-kit-antigo` que estão hoje no manifesto (`masc_demo_adulto`, `fem_demo_adulto`) são
 **provisórios**, só pra testar o motor. Saem quando chegarem os corpos novos.
+
+---
+
+## 16. Novidades do motor (do lote 03 em diante)
+
+- **`corta_acima`** (peça): lista de camadas que somem acima da borda de cima da peça, sem precisar de máscara.
+  Todo boné usa `"corta_acima": ["cabelo_frente", "cabelo_tras"]` — cabelo volumoso não fura o boné. Use em
+  qualquer chapéu, touca, capacete ou bucket novo.
+- **Tinta de cabelo por degraus**: no canal `cabelo`, cada um dos 7 cinzas vira exatamente o tom correspondente
+  da cor (`"degraus": [30, 60, 90, 126, 160, 196, 230]` na tinta do cabelo). Por isso o cabelo tem que usar **só**
+  esses 7 cinzas: o mais escuro é a sombra e o contorno, os claros são as mechas e o brilho.
+- **Tinta de roupa centrada**: nos canais `roupa`/`roupa2`, o tom mais comum da peça vira a cor escolhida. Mesmo
+  assim, desenhe o tecido principal no cinza 126 (`#7e7e7e`).
+- **Lugares novos**: `pulseira` (camada `pulseira`, depois do relógio), `anel` (camada `anel`) e `tornozeleira`
+  (camada `tornozeleira`, logo acima do calçado). Encaixe por âncora (`pulso_e`/`pulso_d`, `tornozelo_e`/`tornozelo_d`).
+- **Cabelo e rosto servem em qualquer corpo** (encaixe por âncora com `medida: "largura_cabeca"`). Roupa e calçado
+  são por molde: corpo com contorno novo precisa da roupa desenhada nele.
+- **Equivalências novas aceitas**: `topo:regata`, `topo:camisa`, `topo:puffer`, `topo:listrado`, `topo:jaleco`,
+  `topo:farda`, `baixo:moletom`, `baixo:jardineira`, `calcado:chinelo`, `calcado:coturno`, `chapeu:touca`,
+  `chapeu:bucket`, `chapeu:bandana`, `chapeu:capacete`, `jaqueta:couro`, `jaqueta:bomber`, `jaqueta:college`,
+  `jaqueta:cortavento`, `jaqueta:moletom`, `jaqueta:puffer`, `oculos:grau`, `oculos:escuro`, `acc:gravata`,
+  `rugas:1`, `rugas:2`, `rugas:3`.

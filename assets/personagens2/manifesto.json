@@ -20,6 +20,7 @@
   "idade_corpo",
   "roupa_intima",
   "calcado",
+  "tornozeleira",
   "roupa_baixo",
   "roupa_cima",
   "uniforme",
@@ -28,6 +29,8 @@
   "gravata",
   "corrente",
   "relogio",
+  "pulseira",
+  "anel",
   "cabeca",
   "orelha",
   "idade_rosto",
@@ -122,6 +125,15 @@
   "acessorio": [
    "acessorio_frente",
    "acessorio_tras"
+  ],
+  "pulseira": [
+   "pulseira"
+  ],
+  "anel": [
+   "anel"
+  ],
+  "tornozeleira": [
+   "tornozeleira"
   ]
  },
  "estruturas": {
@@ -1975,7 +1987,10 @@
     "pes"
    ],
    "estado": "teste",
-   "nota": "Cor fixa; sola contrastante."
+   "nota": "Cor fixa; sola contrastante.",
+   "equivale": [
+    "calcado:tenis"
+   ]
   },
   "tenis_marinho_gelo_masc": {
    "slot": "calcado",
@@ -1996,7 +2011,10 @@
     "pes"
    ],
    "estado": "teste",
-   "nota": "Cor fixa; sola contrastante."
+   "nota": "Cor fixa; sola contrastante.",
+   "equivale": [
+    "calcado:tenis"
+   ]
   },
   "tenis_vinho_creme_masc": {
    "slot": "calcado",
@@ -2017,7 +2035,10 @@
     "pes"
    ],
    "estado": "teste",
-   "nota": "Cor fixa; sola contrastante."
+   "nota": "Cor fixa; sola contrastante.",
+   "equivale": [
+    "calcado:tenis"
+   ]
   },
   "tenis_preto_branco_fem": {
    "slot": "calcado",
@@ -2038,7 +2059,10 @@
     "pes"
    ],
    "estado": "teste",
-   "nota": "Cor fixa; sola contrastante."
+   "nota": "Cor fixa; sola contrastante.",
+   "equivale": [
+    "calcado:tenis"
+   ]
   },
   "tenis_marinho_gelo_fem": {
    "slot": "calcado",
@@ -2059,7 +2083,10 @@
     "pes"
    ],
    "estado": "teste",
-   "nota": "Cor fixa; sola contrastante."
+   "nota": "Cor fixa; sola contrastante.",
+   "equivale": [
+    "calcado:tenis"
+   ]
   },
   "tenis_vinho_creme_fem": {
    "slot": "calcado",
@@ -2080,7 +2107,10 @@
     "pes"
    ],
    "estado": "teste",
-   "nota": "Cor fixa; sola contrastante."
+   "nota": "Cor fixa; sola contrastante.",
+   "equivale": [
+    "calcado:tenis"
+   ]
   },
   "polo_piquet": {
    "slot": "roupa_cima",
@@ -2109,6 +2139,9 @@
    "esconde_corpo": [
     "bracos_curto",
     "tronco"
+   ],
+   "equivale": [
+    "topo:camisa"
    ]
   },
   "regata_esportiva_mesh": {
@@ -2129,7 +2162,10 @@
     }
    ],
    "estado": "teste",
-   "nota": "Modelo novo; variante de cor fixa."
+   "nota": "Modelo novo; variante de cor fixa.",
+   "equivale": [
+    "topo:regata"
+   ]
   },
   "regata_basquete": {
    "slot": "roupa_cima",
@@ -2149,7 +2185,10 @@
     }
    ],
    "estado": "teste",
-   "nota": "Modelo novo; variante de cor fixa."
+   "nota": "Modelo novo; variante de cor fixa.",
+   "equivale": [
+    "topo:regata"
+   ]
   },
   "camisa_floral_tropical": {
    "slot": "roupa_cima",
@@ -2173,6 +2212,9 @@
    "esconde_corpo": [
     "bracos_curto",
     "tronco"
+   ],
+   "equivale": [
+    "topo:camisa"
    ]
   },
   "camisa_social_manga_longa": {
@@ -2202,6 +2244,9 @@
    "esconde_corpo": [
     "bracos_longo",
     "tronco"
+   ],
+   "equivale": [
+    "topo:camisa"
    ]
   },
   "camisa_linho_botao": {
@@ -2226,6 +2271,9 @@
    "esconde_corpo": [
     "bracos_curto",
     "tronco"
+   ],
+   "equivale": [
+    "topo:camisa"
    ]
   },
   "camiseta_raglan": {
@@ -2250,6 +2298,9 @@
    "esconde_corpo": [
     "bracos_curto",
     "tronco"
+   ],
+   "equivale": [
+    "topo:camiseta"
    ]
   },
   "camisa_futebol_geometrica": {
@@ -2339,6 +2390,9 @@
    "esconde_corpo": [
     "bracos_longo",
     "tronco"
+   ],
+   "equivale": [
+    "topo:camisa"
    ]
   },
   "camiseta_manga_longa_faixas": {
@@ -2392,6 +2446,9 @@
    "esconde_corpo": [
     "bracos_longo",
     "tronco"
+   ],
+   "equivale": [
+    "jaqueta:moletom"
    ]
   },
   "corta_vento_bicolor": {
@@ -2416,6 +2473,9 @@
    "esconde_corpo": [
     "bracos_longo",
     "tronco"
+   ],
+   "equivale": [
+    "jaqueta:cortavento"
    ]
   },
   "colete_puffer": {
@@ -2441,7 +2501,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Modelo novo; variante tingível."
+   "nota": "Modelo novo; variante tingível.",
+   "equivale": [
+    "jaqueta:puffer",
+    "topo:puffer"
+   ]
   },
   "jaqueta_college": {
    "slot": "jaqueta",
@@ -2465,6 +2529,9 @@
    "esconde_corpo": [
     "bracos_longo",
     "tronco"
+   ],
+   "equivale": [
+    "jaqueta:college"
    ]
   },
   "jaqueta_jeans": {
@@ -2489,6 +2556,9 @@
    "esconde_corpo": [
     "bracos_longo",
     "tronco"
+   ],
+   "equivale": [
+    "jaqueta:bomber"
    ]
   },
   "jaqueta_sarja": {
@@ -2513,6 +2583,9 @@
    "esconde_corpo": [
     "bracos_longo",
     "tronco"
+   ],
+   "equivale": [
+    "jaqueta:bomber"
    ]
   },
   "calca_jogger": {
@@ -2541,6 +2614,9 @@
    "nota": "Modelo novo; variante tingível.",
    "esconde_corpo": [
     "pernas_longo"
+   ],
+   "equivale": [
+    "baixo:moletom"
    ]
   },
   "calca_tactel_faixa": {
@@ -2587,6 +2663,9 @@
    "nota": "Modelo novo; variante de cor fixa.",
    "esconde_corpo": [
     "pernas_longo"
+   ],
+   "equivale": [
+    "baixo:calca"
    ]
   },
   "calca_jeans_rasgada": {
@@ -2610,6 +2689,9 @@
    "nota": "Modelo novo; variante de cor fixa.",
    "esconde_corpo": [
     "pernas_longo"
+   ],
+   "equivale": [
+    "baixo:calca"
    ]
   },
   "calca_moletom": {
@@ -2638,6 +2720,9 @@
    "nota": "Modelo novo; variante tingível.",
    "esconde_corpo": [
     "pernas_longo"
+   ],
+   "equivale": [
+    "baixo:moletom"
    ]
   },
   "calca_carpinteiro_jeans": {
@@ -2681,7 +2766,10 @@
     }
    ],
    "estado": "teste",
-   "nota": "Modelo novo; variante de cor fixa."
+   "nota": "Modelo novo; variante de cor fixa.",
+   "equivale": [
+    "baixo:bermuda"
+   ]
   },
   "bermuda_cargo": {
    "slot": "roupa_baixo",
@@ -2701,7 +2789,11 @@
     }
    ],
    "estado": "teste",
-   "nota": "Modelo novo; variante de cor fixa."
+   "nota": "Modelo novo; variante de cor fixa.",
+   "equivale": [
+    "baixo:bermuda",
+    "baixo:cargo"
+   ]
   },
   "short_praia_floral": {
    "slot": "roupa_baixo",
