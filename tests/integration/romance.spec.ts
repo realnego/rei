@@ -35,6 +35,8 @@ test('casal adulto: painel, romance, clima com recusa respeitada e transição d
   // aceite: transição discreta, sem texto explícito, e toque pula
   await page.evaluate(() => { const w = window as W; const r = w.s.partner.rom; r.desejo = 100; r.quimica = 100; r.conf = 100; r.ress = 0; r.ofensas = []; r.fase = 'paixao'; w.s.partner.mood = 100; delete w.s.done.ri_momento_intimo; w.Math.random = () => 0.01; });
   await page.evaluate(() => (window as W).romInter('momento_intimo'));
+  // dá pra engravidar: o jogo pergunta da proteção antes (como no sistema antigo)
+  const prot = page.locator('#md button', { hasText: 'Com camisinha' }); if (await prot.count()) await prot.click();
   const fade = page.locator('.rom-fade'); await expect(fade).toBeVisible();
   const txt = (await fade.innerText()).toLowerCase(); expect(txt).toMatch(/luz|porta|ventilador/);
   await page.screenshot({ path: 'production/qa/evidence/romance-transicao.png' });
