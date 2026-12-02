@@ -36,7 +36,7 @@ import { novaGente as novaGenteG, novaPessoa as novaPessoaG, ligarFilho as ligar
 import { vidaMes as vidaMesG, nome as nomeV, sobrenome as sobrenomeV, genero as generoV } from './game/vidas';
 import { partilhar as partilharG, elegiveis as elegiveisG, podeTransferir as podeTransferirG, novaGeracao as novaGeracaoG, reputacaoFamilia as reputacaoFamiliaG, pesoDoNome as pesoDoNomeG, falaLegado as falaLegadoG } from './game/geracoes';
 import { conversar as conversarC, chegada as chegadaC, ASSUNTOS as ASSUNTOS_C, JEITOS as JEITOS_C, CONV as CONVX } from './game/conversa';
-import { iniciar as iniciarR, agir as agirR, ofender as ofenderR, amor as amorR, mesRomance as mesRomanceR, pisoRess as pisoRessR, mexerRom as mexerRomR, nomeFase as nomeFaseR, ROM as ROMD } from './game/romance';
+import { iniciar as iniciarR, agir as agirR, ofender as ofenderR, amor as amorR, mesRomance as mesRomanceR, pisoRess as pisoRessR, mexerRom as mexerRomR, nomeFase as nomeFaseR, ROM as ROMD, INTERACOES as INTER_R, ATRIBUTOS_CASAL, APELIDOS, TRANSICAO as TRANS_R, CONVITE as CONVITE_R, CLIMA_MES, interacao as interacaoR, garantirClima, adultos as adultosR, liberada as liberadaR, chanceAceitar, interagir as interagirR, mesClima, fala as falaR } from './game/romance';
 import { C2 as CADEIA2_D, UNIDADES as UNIDADES_C2, unidadeDe as unidadeDeC2, escolherUnidade as escolherUnidadeC2, superlotacao as superlotacaoC2, registrar as registrarC2, posicao as posicaoC2, podeSerFrente as podeSerFrenteC2, libera as liberaC2, fama as famaC2, famaFx as famaFxC2, psicoInicial as psicoInicialC2, psicoMes as psicoMesC2, modMente as modMenteC2, leituraPsico as leituraPsicoC2, precos as precosC2, consumoMes as consumoMesC2, comprar as comprarItemC2, coletivosMes as coletivosMesC2, efeitoColetivo as efeitoColetivoC2, lotacaoCela as lotacaoCelaC2, atividadeAberta as atividadeAbertaC2, chanceVisita as chanceVisitaC2, reintegracao as reintegracaoC2 } from './game/cadeia2';
 import { EVENTOS as EVENTOS_C2, HISTORIAS as HISTORIAS_C2, enriquecer as enriquecerC2, enriquecerGuarda as enriquecerGuardaC2, revela as revelaC2, falaDe as falaDeC2, falaGuarda as falaGuardaC2, vidaMes as vidaMesC2, agentesMes as agentesMesC2, sortear as sortearC2, agendado as agendadoC2, escolher as escolherC2, historiaMes as historiaMesC2, lembrar as lembrarC2, viraExPreso as viraExPresoC2, reencontro as reencontroC2 } from './game/cadeia-vida';
 import { montarEdicao, JORNAL as JORNAL_D } from './game/jornal';
@@ -2690,8 +2690,10 @@ function personSheet(ref){const [p,kind]=pRef(ref);if(!p){sheetFn=null;return''}
  h+=memHtml(p);if(p.news&&p.news.length)h+=`<div class="opin"><b>📰 Vida del${p.g==='f'?'a':'e'}</b>${p.news.slice(0,4).map(n=>`<span>• ${MESES[n.m%12]}: ${n.t}</span>`).join('')}</div>`;
  const g=(t,btns)=>btns.filter(Boolean).length?`<h3 class="sh3">${t}</h3><div class="btns">${btns.join('')}</div>`:'';
  if(kind==='par'){const b=(a,t,dis)=>B(t,`parDo('${a}')`,dis||once('pd_'+a),'alt'),c=k=>B(CPL[k][0]+(CPL[k][1]?` ${fmt(CPL[k][1](P))}`:''),`cplDo('${k}')`,once('cp_'+k),'alt'),m=(k,t)=>B(t,`meanDo('${k}')`,once('mn_'+k),'alt');
+  h+=romPainel(p);
   h+=g('💬 CONVERSA',[B('💬 Conversar','talkPartner()',once('pt_talk')),m('desculpa','🙏 Pedir desculpa'),b('dr','🗣️ DR')]);
-  h+=g('💞 JUNTOS',[b('carinho','💋 Carinho'),b('jantar',`🍽️ Jantar ${fmt(P(250))}`),b('cinema','🎬 Cinema'),b('role','🎉 Rolê junto'),b('familia','🏡 Almoço em família'),...Object.keys(CPL).map(c)]);
+  h+=g('💞 JUNTOS',[b('carinho','💋 Carinho'),b('jantar',`🍽️ Jantar ${fmt(P(250))}`),b('cinema','🎬 Cinema'),b('role','🎉 Rolê junto'),b('familia','🏡 Almoço em família'),...Object.keys(CPL).filter(k=>!['massagem','cozinhar','noite','cafe'].includes(k)).map(c)]);
+  h+=romBotoes(p);
   h+=g('🎁 PRESENTES',Object.keys(GIFTS).map(k=>B(`${GIFTS[k][0]} ${fmt(P(GIFTS[k][1]))}`,`parDo('gift','${k}')`,avail()<P(GIFTS[k][1]),'alt')));
   h+=g('✈️ VIAGENS',Object.keys(TRIPS).map(k=>B(`${TRIPS[k][0]} ${fmt(P(TRIPS[k][1]))}`,`parDo('trip','${k}')`,once('pd_trip')||avail()<P(TRIPS[k][1]),'alt')));
   h+=g('💍 FUTURO',[p.stage==='namoro'?B('💍 Pedir em noivado','proposal()',p.rel<70||p.trust<45):'',p.stage==='noivo'?B('💒 Casar','wedding()'):'',p.liveIn?'':B('🏠 Morar junto',"parAct('morar')",s.house===0,'alt'),B('👶 Ter um filho','tryBaby()',p.preg!=null||p.rel<65||once('pd_baby'),'alt'),!p.sabe?B('🫣 Contar do corre','revealCrime()',0,'alt'):'',p.sonho==='estudo'&&!p.fac?B(`🎓 Pagar a faculdade ${fmt(P(10800))}`,"parDo('fac')",0,'alt'):'']);
@@ -3976,7 +3978,7 @@ Object.assign(CPL,{banho:['🛁 Banho juntos',0,6,'carinho'],vinho:['🍷 Noite 
 // ---------- intimidade: beijo, provocar, conchinha, fazer amor ----------
 const myG=()=>((s.face||(typeof myFace==='function'?myFace():{}))||{}).g||'m';
 function fertil(p){if(!p||p.g===myG())return null;const mulher=p.g==='f'?p:null,ageF=mulher?(p.age||30):s.age;return ageF<=46?(mulher?'ela':'tu'):null}
-function intimo(ref,a,prot){const T=chatTarget(ref);if(!T||T.p.dead)return;const p=T.p,k=T.kind,nm=sN(p.n),M=p.mood??60,R=p.rel||0;
+function intimo(ref,a,prot){const T=chatTarget(ref);if(!T||T.p.dead)return;if(!adultosR(s.age,T.p.age))return;const p=T.p,k=T.kind,nm=sN(p.n),M=p.mood??60,R=p.rel||0;
  const key='int_'+ref+a;if(a!=='amor'&&once(key))return toast('Já fez isso esse mês');
  const quer=R>=55&&M>=35&&!(p.fear>60),L0=s.log[0];
  if(a==='beijo'){mark(key);if(quer){p.rel=clamp(R+2);p.mood=clamp(M+5);log(`💋 Beijo demorado em ${p.n}.`);react(ref,p,'beijo','pos')}else{p.mood=clamp(M-2);log(`💋 ${p.n} virou o rosto.`);react(ref,p,'beijo','neg')}}
@@ -3991,7 +3993,7 @@ function intimo(ref,a,prot){const T=chatTarget(ref);if(!T||T.p.dead)return;const
   const who=fertil(p);if(who&&p.preg==null&&p.pregH==null&&!(k==='par'&&p.preg!=null)&&Math.random()<(prot?.02:.17)){p.pregH=s.month;p.pregW=who}
   showEvent({title:`❤️‍🔥 ${nm}`,face:p.face,text:`<div class="speech">${pick(['As luzes apagaram, o celular ficou no silencioso e o resto… fica entre vocês dois.','Foi daquelas noites que ninguém dormiu direito.','Ninguém viu mais ninguém até de manhã.','Foi intenso. Ficou aquele silêncio bom depois.'])}</div>`,choices:[{t:'😏'}]});react(ref,p,'amor','pos')}
  save();if(sheetFn&&!queue.length)openSheet(()=>T.kind==='mt'?mateSheet(p.id):T.kind==='fn'?fnSheet(p.id):personSheet(ref));render()}
-function intimoBtns(ref){const T=chatTarget(ref);if(!T||T.p.dead||!['par','am','cr'].includes(T.kind))return'';const p=T.p,b=(a,t,dis)=>B(t,`intimo('${ref}','${a}')`,dis,'alt');if(T.kind==='cr'&&(p.rel||0)<60)return`<h3 class="sh3">🔥 CLIMA</h3><small>Ainda não tem intimidade pra isso (precisa de 60+).</small>`;
+function intimoBtns(ref){const T=chatTarget(ref);if(!T||T.p.dead||!['par','am','cr'].includes(T.kind))return'';if(!adultosR(s.age,T.p.age))return'';if(T.kind==='par')return'';const p=T.p,b=(a,t,dis)=>B(t,`intimo('${ref}','${a}')`,dis,'alt');if(T.kind==='cr'&&(p.rel||0)<60)return`<h3 class="sh3">🔥 CLIMA</h3><small>Ainda não tem intimidade pra isso (precisa de 60+).</small>`;
  return`<h3 class="sh3">🔥 INTIMIDADE</h3><div class="btns">${b('beijo','💋 Beijo demorado',once('int_'+ref+'beijo'))}${b('provocar','😏 Provocar',once('int_'+ref+'provocar'))}${T.kind==='par'&&p.liveIn?b('conchinha','🛏️ Conchinha',once('int_'+ref+'conchinha')):''}${B('❤️‍🔥 Fazer amor',`amorMenu('${ref}')`,0,'')}</div>${p.preg!=null?`<small>🤰 Grávida de ${p.preg} ${p.preg===1?'mês':'meses'}.</small>`:''}`}
 function amorMenu(ref){const T=chatTarget(ref);if(!T)return;const p=T.p,who=fertil(p);showEvent({title:`❤️‍🔥 Com ${sN(p.n)}`,face:p.face,text:who?`${who==='ela'?'Ela pode':'Tu pode'} engravidar. Sem proteção a chance é real.`:'Só vocês dois.',choices:[{t:'🛡️ Com camisinha',fn:()=>intimo(ref,'amor',1)},{t:'🔥 Sem proteção',fn:()=>intimo(ref,'amor',0)},{t:'Depois'}]})}
 const _ps18d=personSheet;personSheet=function(ref){if(ref==='par:'||ref==='am:')fixRel();const h=_ps18d.apply(this,arguments);if(!h)return h;const b=intimoBtns(ref);if(!b)return h;const i=h.indexOf('<h3 class="sh3">');return i>=0?h.slice(0,i)+b+h.slice(i):h+b};
@@ -6940,9 +6942,10 @@ const MARCO_BOM={casamento:1,formatura:1,nascimento:1,liberdade:1,aposentadoria:
 // só depois que as imagens carregaram. Nada novo vai no save: o visual sai do mesmo `face` de sempre.
 const URLS_V2=import.meta.glob('../assets/personagens2/jogo/**/*.png',{eager:true,query:'?url',import:'default'});
 const MOTOR2=criarMotorV2(MAN_V2,a=>URLS_V2['../assets/personagens2/jogo/'+a],()=>{try{if(motorNovo()&&s&&s.alive){render();if(sheetFn||queue.length)drawEvent()}}catch(e){}});
-let _motorParam=null;try{if(typeof location!=='undefined'){const q=new URLSearchParams(location.search).get('motor');if(q==='novo'||q==='antigo')_motorParam=q}}catch(e){}
 /** O motor novo está ligado (Ajustes → Personagens, ou ?motor=novo no endereço pra teste). */
-function motorNovo(){return(_motorParam||(typeof s!=='undefined'&&s&&s.ui&&s.ui.motor))==='novo'}
+/** Só existe o motor novo de personagens. O desenho antigo fica de reserva automática pra quem o motor novo ainda
+ * não tem corpo (criança, idoso) e no instante em que as imagens ainda carregam. */
+function motorNovo(){return true}
 const _vis2=new Map();
 // estilo de cada peça do motor novo (pelo catálogo) e as que NPC não usa: variante de marca com identidade ainda pendente
 const OPC_V2=(()=>{const estilos={},evitar=new Set();for(const i of ITENS_ROUPA){if(!i.v2)continue;for(const m of Object.values(i.v2)){estilos[m]=[...new Set([...(estilos[m]||[]),...(i.estilos||[])])];if(i.identidade_pendente)evitar.add(m)}}return{estilos,evitar}})();
@@ -6971,11 +6974,51 @@ function cabeloManut(){const c=cabeloEu();if(!c)return;s.face.cab={...c.e,manut:
 {const _tb2=tabBens;tabBens=function(){const h=_tb2.apply(this,arguments);try{if(motorNovo()&&s&&s.face){cabeloEu();return h+cartaoSalao(dadosSalao())}}catch(e){}return h}}
 Object.assign(window,{salaoSheet,salaoLugar,salaoServ,salaoAlvo,salaoPagar,cabeloManut});
 function visualV2(f){const k=JSON.stringify(f);if(_vis2.has(k))return _vis2.get(k);const v=visualDeV2(MAN_V2,f,OPC_V2);if(_vis2.size>500)_vis2.delete(_vis2.keys().next().value);_vis2.set(k,v);return v}
-{const _px2=pxURL;pxURL=function(f,mode){if(motorNovo()&&f&&typeof f==='object'&&!temArte(f.art)){try{const v=visualV2(f);if(v){const bg=BGC[f.bg]||BGC[0];const u=mode==='p'||mode==='pb'?MOTOR2.retratoURL(v,pxFundo(bg),bg):MOTOR2.corpoURL(v);if(u)return u}}catch(e){console.error(e)}}return _px2.apply(this,arguments)}}
+{const _px2=pxURL;pxURL=function(f,mode){if(f&&typeof f==='object'){try{const v=visualV2(f);if(v){const bg=BGC[f.bg]||BGC[0];const u=mode==='p'||mode==='pb'?MOTOR2.retratoURL(v,pxFundo(bg),bg):MOTOR2.corpoURL(v);if(u)return u}}catch(e){console.error(e)}}return _px2.apply(this,arguments)}}
 let _pre2=false;function v2Precarregar(){if(_pre2||typeof document==='undefined')return;_pre2=true;MOTOR2.precarregar().then(()=>{try{if(s&&s.alive)render()}catch(e){}})}
 {const _r3=render;render=function(){if(motorNovo())v2Precarregar();try{document.body.classList.toggle('motor2',motorNovo())}catch(e){}return _r3.apply(this,arguments)}}
-function motorAjustes(){const M=MAN_V2,nc=Object.keys(M.corpos).length,ni=Object.keys(M.itens).length,novo=motorNovo();
- return`<h3 class="sh3">Personagens (teste)</h3><div class="v3fz" role="group" aria-label="Motor dos personagens"><button class="${novo?'alt':''}" onclick="ajuste('motor','antigo')">Desenho atual</button><button class="${novo?'':'alt'}" onclick="ajuste('motor','novo')">Motor novo</button></div><small>Motor novo: ${nc} corpo${nc===1?'':'s'} e ${ni} peça${ni===1?'':'s'} no manifesto. Quem ainda não tem corpo novo (criança, idoso…) continua no desenho atual. Teu save não muda.</small>`}
+function motorAjustes(){return''}
+// ---------- romance: intimidade do casal e "Clima a dois" (src/game/romance.ts, data/romance_interacoes.json) ----------
+// Os atributos novos (desejo, química, intimidade, saudade, carinho) andam junto com os antigos, cada um no seu ritmo.
+// "Clima a dois" só aparece quando os dois são adultos, e quem tá contigo pode dizer que não tá no clima: é respeitado.
+// Momento íntimo é sempre fora de cena: a tela apaga, e a história volta na manhã seguinte.
+function romCtx(p){return{nome:p.n.split(' ')[0],gPar:p.g,gEu:(s.face&&s.face.g)||'m',apelido:p.apelido}}
+function romLib(p,i){return liberadaR(i,{idades:[s.age,p.age],mora:!!p.liveIn,casados:!!p.married,meses:p.m||0})}
+const ROM_NA_CADEIA=['mensagem_provocante','declaracao','futuro','segredos','primeiro_beijo','apelido','relembrar_intimo','do_que_gosta','elogiar'];
+function romCss(){if(typeof document==='undefined')return;if(!document.getElementById('rom-css')){const st=document.createElement('style');st.id='rom-css';st.textContent=`.rom-fade{position:fixed;inset:0;z-index:9999;background:#06040b;color:#efe3c8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-size:18px;line-height:1.5;animation:romIn .9s ease both;cursor:pointer}.rom-fade small{opacity:.6;font-size:12px}@keyframes romIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.rom-fade{animation:none}}body.calmo .rom-fade{animation:none}
+.rom-at .rom-l{display:grid;grid-template-columns:minmax(0,1fr) 46%;gap:6px;align-items:center}.rom-at i{font-style:normal;font-size:12px}.rom-b{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.rom-b u{display:block;height:100%;background:linear-gradient(90deg,#c2185b,#ff7aa2)}.rom-dica{display:block;margin:4px 0 8px;opacity:.75}`;document.head.appendChild(st)}}
+function romPainel(p){romCss();const r=garantirClima(romDe(p)),k=['atracao','desejo','quimica','intim','compan','conf','satisf','saudade','carinho','intimEmoc'];
+ return`<div class="opin rom-at"><b>💗 Como tá o casal</b>${k.map(x=>{const A=ATRIBUTOS_CASAL[x],v=Math.round(r[x]);return`<span class="rom-l"><i>${A.icone} ${A.nome}</i><em class="rom-b" role="meter" aria-label="${A.nome}" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"><u style="width:${v}%"></u></em></span>`}).join('')}</div>`}
+function romBotoes(p){const bt=i=>{const c=i.custo?P(i.custo):0;return B(`${i.icone} ${i.nome}${c?' '+fmt(c):''}`,`romInter('${i.id}')`,once('ri_'+i.id)||(c&&avail()<c),'alt')};
+ const g=(t,L)=>L.length?`<h3 class="sh3">${t}</h3><div class="btns">${L.join('')}</div>`:'';
+ const rom=INTER_R.filter(i=>i.cat==='romance'&&romLib(p,i)),cl=INTER_R.filter(i=>i.cat==='clima'&&romLib(p,i));
+ return g('💞 ROMANCE',rom.map(bt))+(cl.length?g('🔥 CLIMA A DOIS',cl.map(bt))+'<small class="rom-dica">Só rola se os dois quiserem. Se não tiver no clima, tudo bem.</small>':'')}
+function romAplicar(p,id){const G=G2(),P=p.pid&&G.p[p.pid],r=romDe(p);romSync(p);const x=interagirR(r,P&&P.psy,id,s.month);p.rel=amorR(r);p.trust=Math.round(r.conf);p._relS=p.rel;p._trS=p.trust;p.attM=s.month;p.mood=clamp((p.mood??50)+4*x.mult);s.happy=clamp(s.happy+3);return x}
+function romInter(id){const p=s.partner,i=interacaoR(id);if(!p||!i||!romLib(p,i))return;if(once('ri_'+id))return toast('Já fizeram isso esse mês');
+ if(s.prison&&!ROM_NA_CADEIA.includes(id))return toast('Isso só dá quando tu tiver solto');
+ const c=i.custo?P(i.custo):0;if(c&&avail()<c)return toast(liso());
+ if(id==='apelido'&&!p.apelido)p.apelido=falaR(pick(APELIDOS),{...romCtx(p),apelido:''}).replace(/\{o\}/g,p.g==='f'?'a':'o');
+ const C=romCtx(p);mark('ri_'+id);
+ if(i.cat==='clima'&&Math.random()>chanceAceitar(garantirClima(romDe(p)),i,p.mood??50)){
+  // não topou: a resposta é respeitada (e respeitar conta pra confiança)
+  showEvent({title:`${i.icone} ${C.nome} não tá no clima`,face:p.face,text:`<div class="speech">${esc(falaR(pick(i.recusa||['"Hoje não, tá?"']),C))}</div>`,choices:[{t:'🤗 Tudo bem, respeitar',fn:()=>{mexerRomR(romDe(p),{conf:1,carinho:1},s.month);romSync(p);save();render()}}]});save();return}
+ if(c)payAny(c);if(i.intimo){romMomento(p);return}romAplicar(p,id);const f=falaR(pick(i.falas),romCtx(p));
+ log(`${i.icone} ${i.nome} com ${p.n}.`);toast(`${i.icone} ${f}`);save();render();if(sheetFn)drawEvent()}
+/** Transição discreta: a tela escurece com uma frase, e volta na manhã seguinte. Toque pula; sem animação se pedirem menos movimento. */
+function transicaoIntima(p,depois){if(typeof document==='undefined'){depois&&depois();return}const C=romCtx(p);
+ romCss();
+ const el=document.createElement('div');el.className='rom-fade';el.setAttribute('role','status');el.innerHTML=`<div style="font-size:34px">🌙</div><p>${esc(falaR(pick(TRANS_R.durante),C))}</p><small>toque pra continuar</small>`;document.body.appendChild(el);
+ const fim=()=>{if(!el.isConnected)return;el.remove();toast(falaR(pick(TRANS_R.depois),C));depois&&depois()};el.onclick=fim;setTimeout(fim,v3Calmo()?1400:3000)}
+/** Os dois toparam: se der pra engravidar, escolhem a proteção (como no jogo antigo); depois a transição discreta. */
+function romMomento(p){const who=fertil(p),C=romCtx(p);
+ const go=prot=>{romAplicar(p,'momento_intimo');if(who&&p.preg==null&&p.pregH==null&&Math.random()<(prot?.02:.17)){p.pregH=s.month;p.pregW=who}if(p._lvM!==s.month){p._lvM=s.month;remember(p,'noite quente contigo')}log(`🌙 Noite a dois com ${p.n}${who&&prot?' (com proteção)':''}.`);save();render();setTimeout(()=>transicaoIntima(p),50)};
+ if(!who)return go(1);
+ showEvent({title:`🌙 Com ${C.nome}`,face:p.face,text:`${who==='ela'?'Ela pode':'Tu pode'} engravidar. Sem proteção a chance é real.`,choices:[{t:'🛡️ Com camisinha',fn:()=>go(1)},{t:'🔥 Sem proteção',fn:()=>go(0)},{t:'Melhor deixar pra outro dia',fn:()=>toast(falaR(pick(CONVITE_R.recusou),C))}]})}
+// todo mês: os atributos novos andam; e às vezes é quem tá contigo que chama (tu pode dizer que não)
+{const _rmC=romMes;romMes=function(prison){const r=_rmC.apply(this,arguments);try{const p=s.partner;if(p&&p.rom){const junto=!prison&&(p.liveIn||p.married||p.attM>=s.month-1);mesClima(p.rom,{junto:!!junto,atencao:p.attM===s.month||p.attM===s.month-1,preso:!!prison});
+ const rc=garantirClima(p.rom);if(!prison&&adultosR(s.age,p.age)&&rc.desejo>=CLIMA_MES.convite_desejo_min&&!['crise','afastamento','separacao'].includes(rc.fase)&&Math.random()<CLIMA_MES.convite_chance){const C=romCtx(p);
+  showEvent({title:falaR(CONVITE_R.titulo,C),face:p.face,text:`<div class="speech">${esc(falaR(pick(CONVITE_R.falas),C))}</div>`,choices:[{t:'🌙 '+falaR(CONVITE_R.aceitar,C),fn:()=>setTimeout(()=>romMomento(p),0)},{t:'😴 '+falaR(CONVITE_R.recusar,C),fn:()=>{toast(falaR(pick(CONVITE_R.recusou),C))}}]})}}}catch(e){console.error(e)}return r}}
+Object.assign(window,{romInter});
 if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear,motorNovo});
 if(typeof window!=='undefined')Object.assign(window.__rua2||(window.__rua2={}),{MOTOR2,visualV2,motorNovo});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem

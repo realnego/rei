@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const build = pathToFileURL(resolve('dist-single/index.html')).href + '?motor=novo';
+const build = pathToFileURL(resolve('dist-single/index.html')).href;
 
 test('salão: escolher no provador não cobra; pagar pinta, mantém os genes e cobra o preço do lugar', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));

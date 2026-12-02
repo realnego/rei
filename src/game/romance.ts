@@ -7,6 +7,7 @@
  * Design: prompt "Gerações 2.0", partes 6, 7 e 24.
  */
 import R from '../../data/romance.json';
+import RI from '../../data/romance_interacoes.json';
 import type { Psique } from './gente';
 
 type Rnd = () => number;
@@ -76,3 +77,75 @@ export function mesRomance(r: Romance, q: Psique | undefined, c: { mes: number; 
   return null;
 }
 export const nomeFase = (id: string) => (R.fases.find(f => f.id === id) || { n: id }).n;
+
+// ---------- intimidade do casal: atributos novos, interações e "Clima a dois" ----------
+// Expansão romântica: desejo, química, intimidade, saudade e carinho, cada um com vida própria (um casal
+// pode se amar muito e estar numa fase de pouca intimidade). "Clima a dois" só entre adultos e sempre
+// com consentimento: quem tá contigo pode não estar no clima, e isso é respeitado. Momento íntimo é
+// sempre fora de cena. Dados em data/romance_interacoes.json.
+/** Os atributos novos (ficam no mesmo objeto do romance; saves antigos ganham na primeira leitura). */
+export interface Clima { desejo: number; quimica: number; intim: number; saudade: number; carinho: number }
+export interface Interacao { id: string; nome: string; icone: string; cat: 'romance' | 'clima'; nivel?: number; amor?: string; custo?: number; req?: string[]; intimo?: boolean; efeitos: Record<string, number>; falas: string[]; recusa?: string[] }
+const D = RI as unknown as {
+  atributos: Record<string, { nome: string; icone: string }>; apelidos: string[]; interacoes: Interacao[];
+  aceitar: { base: number; desejo: number; quimica: number; conf: number; humor: number; ress: number; nivel: number; fase_ruim: number; minimo: number; maximo: number; fases_ruins: string[] };
+  mes: { desejo_alvo_atracao: number; desejo_alvo_quimica: number; desejo_volta: number; intim_cai: number; intim_cai_rotina: number; carinho_cai: number; saudade_sobe_longe: number; saudade_sobe_sem_atencao: number; saudade_cai_junto: number; quimica_volta: number; convite_chance: number; convite_desejo_min: number };
+  saudade_bonus: { min: number; mult: number; gasta: number };
+  transicao: { durante: string[]; depois: string[] }; convite: { titulo: string; falas: string[]; aceitar: string; recusar: string; recusou: string[] };
+};
+export const INTERACOES = D.interacoes, ATRIBUTOS_CASAL = D.atributos, APELIDOS = D.apelidos, TRANSICAO = D.transicao, CONVITE = D.convite, CLIMA_MES = D.mes;
+export const interacao = (id: string) => D.interacoes.find(i => i.id === id);
+type RomanceClima = Romance & Partial<Clima>;
+
+/** Garante os atributos novos num romance de save antigo, partindo do que o casal já tem. */
+export function garantirClima(r: RomanceClima): Romance & Clima {
+  if (r.desejo == null) r.desejo = cl(r.atracao * 0.8);
+  if (r.quimica == null) r.quimica = cl((r.compat + r.atracao) / 2);
+  if (r.intim == null) r.intim = cl(r.intimEmoc * 0.7 + 10);
+  if (r.saudade == null) r.saudade = 0;
+  if (r.carinho == null) r.carinho = cl(40 + amor(r) * 0.3);
+  return r as Romance & Clima;
+}
+/** Os dois são adultos? "Clima a dois" só existe assim. */
+export const adultos = (...idades: (number | undefined | null)[]) => idades.length > 0 && idades.every(i => i != null && i >= 18);
+/** A interação está liberada pra esse casal? (adultos pro Clima; morar junto, casados ou tempo de namoro quando pede) */
+export function liberada(i: Interacao, c: { idades: (number | undefined)[]; mora: boolean; casados: boolean; meses: number }): boolean {
+  if (i.cat === 'clima' && !adultos(...c.idades)) return false;
+  for (const q of i.req ?? []) { if (q === 'mora' && !(c.mora || c.casados)) return false; if (q === 'casados' && !c.casados) return false; if (q === 'tempo' && c.meses < 3) return false; }
+  return true;
+}
+/**
+ * Chance de quem tá contigo topar uma interação do Clima a dois: desejo, química, confiança e humor
+ * ajudam; mágoa e fase ruim atrapalham; quanto mais clima a interação pede (nivel), mais difícil.
+ */
+export function chanceAceitar(r: Romance & Clima, i: Interacao, humor = 50): number {
+  const A = D.aceitar; let p = A.base + r.desejo * A.desejo + r.quimica * A.quimica + r.conf * A.conf + (humor - 50) * A.humor + r.ress * A.ress + ((i.nivel ?? 1) - 1) * A.nivel;
+  if (A.fases_ruins.includes(r.fase)) p += A.fase_ruim;
+  return Math.max(A.minimo, Math.min(A.maximo, p));
+}
+/** Faz a interação (já aceita): mexe nos atributos, rende mais se bate com a linguagem de amor e com saudade, menos se repetida. */
+export function interagir(r: RomanceClima, q: Psique | undefined, id: string, mes: number): { mult: number; fx: Record<string, number> } {
+  const i = interacao(id); if (!i) return { mult: 0, fx: {} }; const rc = garantirClima(r);
+  const L = (rc.usos[id] || []).filter(m => mes - m < 6); rc.usos[id] = [...L, mes];
+  const rep = [1, 0.7, 0.45, 0.25, 0.1, 0][Math.min(L.length, 5)], casa = q && i.amor === q.amor ? 1.5 : 1, sb = D.saudade_bonus, saud = rc.saudade >= sb.min ? sb.mult : 1;
+  const mult = rep * casa * saud, fx: Record<string, number> = {};
+  for (const [k, v] of Object.entries(i.efeitos)) { if (typeof (rc as unknown as Record<string, number>)[k] !== 'number') continue; const d = v > 0 ? v * mult : v; (rc as unknown as Record<string, number>)[k] = cl((rc as unknown as Record<string, number>)[k] + d); fx[k] = d; }
+  rc.saudade = cl(rc.saudade - sb.gasta); rc.ress = Math.max(rc.ress, pisoRess(rc, mes));
+  return { mult, fx };
+}
+/**
+ * O mês dos atributos novos: o desejo volta pro natural do casal (atração e química), intimidade e
+ * carinho esfriam sem momentos juntos (mais na rotina), saudade sobe longe (cadeia, sem atenção) e cai junto.
+ */
+export function mesClima(r: RomanceClima, c: { junto: boolean; atencao: boolean; preso: boolean }): void {
+  const M = D.mes, rc = garantirClima(r), alvo = rc.atracao * M.desejo_alvo_atracao + rc.quimica * M.desejo_alvo_quimica;
+  rc.desejo = cl(rc.desejo + (alvo - rc.desejo) * M.desejo_volta);
+  rc.intim = cl(rc.intim - (rc.fase === 'rotina' || rc.fase === 'afastamento' ? M.intim_cai_rotina : M.intim_cai));
+  rc.carinho = cl(rc.carinho - M.carinho_cai);
+  rc.saudade = cl(c.preso || !c.junto ? rc.saudade + M.saudade_sobe_longe : !c.atencao ? rc.saudade + M.saudade_sobe_sem_atencao : rc.saudade - M.saudade_cai_junto);
+  rc.quimica = cl(rc.quimica + ((rc.compat + rc.atracao) / 2 - rc.quimica) * M.quimica_volta);
+}
+/** Troca as marcas das falas: {nome}, {o} (gênero de quem tá contigo), {eu} (do jogador), {apelido}. */
+export function fala(t: string, c: { nome: string; gPar: string; gEu: string; apelido?: string }): string {
+  return t.replace(/\{nome\}/g, c.nome).replace(/\{apelido\}/g, (c.apelido ?? 'amor').replace(/\{o\}/g, c.gPar === 'f' ? 'a' : 'o')).replace(/\{o\}/g, c.gPar === 'f' ? 'a' : 'o').replace(/\{eu\}/g, c.gEu === 'f' ? 'a' : 'o');
+}
