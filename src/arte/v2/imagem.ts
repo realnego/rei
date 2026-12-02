@@ -34,13 +34,15 @@ export function corNaRampa(r: Rampa, lum: number): [number, number, number] {
  * Tinge uma camada: cada pixel visível (dentro da máscara, se houver) vira a cor da rampa na luminância dele.
  * Pixels mais claros que `ate` ficam como vieram (dente, brilho). Com `meio`, a luminância mais comum da peça
  * (a mediana) cai no meio da rampa, que é a cor escolhida: peça desenhada em cinza escuro ou claro sai na
- * mesma cor, com a sombra e o brilho dela. A camada vem em cinza; o alfa nunca muda. Devolve uma cópia.
+ * mesma cor, com a sombra e o brilho dela. Com `degraus` (os cinzas exatos da arte), cada cinza vira a parada
+ * correspondente da rampa. A camada vem em cinza; o alfa nunca muda. Devolve uma cópia.
  */
-export function tingir(img: Raw, rampa: Rampa, mascara?: Raw | null, ate = 255, meio = false): Raw {
+export function tingir(img: Raw, rampa: Rampa, mascara?: Raw | null, ate = 255, meio = false, degraus?: number[]): Raw {
   const d = new Uint8ClampedArray(img.d), pode = (i: number) => d[i + 3] !== 0 && !(mascara && mascara.d[i + 3] < 128) && luminancia(d[i], d[i + 1], d[i + 2]) <= ate;
   let med = 127.5;
   if (meio) { const h = new Uint32Array(256); let n = 0; for (let i = 0; i < d.length; i += 4) if (pode(i)) { h[Math.round(luminancia(d[i], d[i + 1], d[i + 2]))]++; n++; } let a = 0; for (let k = 0; k < 256; k++) { a += h[k]; if (a * 2 >= n) { med = Math.max(8, Math.min(247, k)); break; } } }
-  const ajuste = (L: number) => !meio ? L : L <= med ? L / med * 127.5 : 127.5 + (L - med) / (255 - med) * 127.5;
+  const porDegrau = (L: number) => { const g = degraus!, n = g.length; if (L <= g[0]) return 0; if (L >= g[n - 1]) return 255; let k = 0; while (L > g[k + 1]) k++; return (k + (L - g[k]) / (g[k + 1] - g[k])) / (n - 1) * 255; };
+  const ajuste = (L: number) => degraus && degraus.length > 1 ? porDegrau(L) : !meio ? L : L <= med ? L / med * 127.5 : 127.5 + (L - med) / (255 - med) * 127.5;
   for (let i = 0; i < d.length; i += 4) {
     if (!pode(i)) continue; // acima do teto fica como veio (ex.: dente branco na boca)
     const [r, g, b] = corNaRampa(rampa, ajuste(luminancia(d[i], d[i + 1], d[i + 2])));

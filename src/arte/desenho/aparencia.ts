@@ -41,7 +41,7 @@ export function idadeVisual(f: RostoDoJogo): Idade {
 /** A aparência de uma pessoa do jogo no desenhista novo. */
 export function aparenciaDe(f: RostoDoJogo): Aparencia {
   const base: RostoDoJogo = { ...f };
-  delete base.kidA; delete base.ageV; delete base.art; delete base.roupa; delete base.expr; delete base.est;
+  delete base.kidA; delete base.ageV; delete base.art; delete base.roupa; delete base.expr; delete base.est; delete base.cg; delete base.cab;
   const semente = JSON.stringify(base);
   const rnd = sorteio('v4' + semente);
   const sexo = f.g === 'f' ? 'f' : 'm', idade = idadeVisual(f), acc = new Set(f.acc ?? []);

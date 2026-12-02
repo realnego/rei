@@ -25,7 +25,10 @@ import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDaCasa, cenaDoProtagonist
 import { cenaURL, veiculoURL } from './ui/cenas';
 import { emblemaURL } from './ui/emblema';
 import { criarMotorV2 } from './arte/v2/motor';
-import { visualDe as visualDeV2 } from './arte/v2/traduzir';
+import { visualDe as visualDeV2, idadeDe as idadeDeV2 } from './arte/v2/traduzir';
+import { aparenciaDe } from './arte/desenho/aparencia';
+import { cabeloDe, cabeloInicialDe, herdar as herdarCabelo, crescer as crescerCabelo, aplicarServico, precoServico, MANUTENCAO_MENSAL, CORTES as CORTES_CABELO, SERVICOS as SERVICOS_CABELO, CORES_CABELO } from './game/cabelo';
+import { cartaoSalao, telaSalao, escolherSalao, escolherServico, escolherAlvo, salaoAtual, faltaEscolha } from './ui/salao';
 import MAN_V2 from '../assets/personagens2/manifesto.json';
 import { criarSom as criarSomV, SOM as SOM_D } from './audio/musica';
 import dados_jornal_variedades from '../data/jornal_variedades.json';
@@ -6943,6 +6946,30 @@ function motorNovo(){return(_motorParam||(typeof s!=='undefined'&&s&&s.ui&&s.ui.
 const _vis2=new Map();
 // estilo de cada peça do motor novo (pelo catálogo) e as que NPC não usa: variante de marca com identidade ainda pendente
 const OPC_V2=(()=>{const estilos={},evitar=new Set();for(const i of ITENS_ROUPA){if(!i.v2)continue;for(const m of Object.values(i.v2)){estilos[m]=[...new Set([...(estilos[m]||[]),...(i.estilos||[])])];if(i.identidade_pendente)evitar.add(m)}}return{estilos,evitar}})();
+// cabelo no motor novo (src/game/cabelo.ts): genes e estilo gravados no rosto (jogador, filhos) ou fixos pela semente
+OPC_V2.cabelo=(f,q)=>cabeloDe({...q,sk:f.sk??2,hc:f.hc,genes:f.cg,estilo:f.cab});
+const CORTES_V2=Object.keys(MAN_V2.itens).filter(id=>MAN_V2.itens[id].slot==='cabelo'&&MAN_V2.itens[id].estado!=='arquivado').sort();
+/** Os genes e o estilo do cabelo de um rosto: os gravados, ou os que o motor já mostrava pra ele (nada muda ao gravar). */
+function cabeloDaFace(f){const a=aparenciaDe(f),q={sexo:a.sexo,idade:idadeDeV2(f,a),sem:a.semente,antigo:a.cabelo.estilo,disponiveis:CORTES_V2,equivale:id=>MAN_V2.itens[id].equivale||[],sk:f.sk??2,hc:f.hc,genes:f.cg,estilo:f.cab};return{...cabeloInicialDe(q),q}}
+function cabeloEu(){if(!s||!s.face)return null;if(!s.face.cg||!s.face.cab){const c=cabeloDaFace(s.face);s.face.cg=c.g;s.face.cab=c.e}return{g:s.face.cg,e:s.face.cab}}
+// o filho herda os genes do cabelo dos pais (nunca a tinta, o alisamento ou o corte)
+{const _hr=herdarRosto;herdarRosto=function(fc,pai,mae){const r=_hr.apply(this,arguments);try{if(fc&&(pai||mae)){const gp=pai?cabeloDaFace(pai).g:null,gm=mae?cabeloDaFace(mae).g:null,sem='cg'+Math.random();fc.cg=herdarCabelo(gp||gm,gm||gp,sem)}}catch(e){}return r}}
+// barbearia e salão (só com o motor novo de personagens, que é quem desenha os cabelos novos)
+function dadosSalao(){const c=cabeloEu(),{salao:S,serv,alvo}=salaoAtual(),novo=aplicarServico(c.e,c.g,serv,alvo||undefined),f=myFace(),fn={...f,cab:novo};
+ return{genes:c.g,estilo:c.e,disponiveis:CORTES_V2,dinheiro:avail(),preco:P,fmt,antes:pxURL(f,'p'),depois:pxURL(fn,'p'),depoisCorpo:pxURL(fn,'b'),manutencao:MANUTENCAO_MENSAL}}
+function salaoSheet(){return telaSalao(dadosSalao())}
+const _redesSalao=()=>{if(sheetFn===salaoSheet)drawEvent()};
+function salaoLugar(id){escolherSalao(id);_redesSalao()}
+function salaoServ(id){escolherServico(id);_redesSalao()}
+function salaoAlvo(x){escolherAlvo(x);_redesSalao()}
+function salaoPagar(){const c=cabeloEu();if(!c||faltaEscolha())return;const{salao:S,serv,alvo}=salaoAtual(),v=P(precoServico(S,serv,c.g,alvo||undefined,c.e));if(avail()<v)return toast(liso());
+ payAny(v);s.face.cab=aplicarServico(c.e,c.g,serv,alvo||undefined);const o=alvo?(CORTES_CABELO[alvo]?CORTES_CABELO[alvo].nome:CORES_CABELO[alvo]?CORES_CABELO[alvo].nome:''):'';
+ log(`💈 ${SERVICOS_CABELO[serv].nome}${o?': '+o:''} na ${S.nome} (${fmt(v)}).`);toast('💈 Ficou na régua');s.happy=clamp(s.happy+2);save();render();drawEvent()}
+function cabeloManut(){const c=cabeloEu();if(!c)return;s.face.cab={...c.e,manut:!c.e.manut};toast(s.face.cab.manut?'🧴 O corte vai ficar sempre feito (cobra todo mês)':'Cabelo vai crescer de novo');save();render()}
+// todo mês: o cabelo cresce, ou a manutenção paga mantém o corte (sem grana, ela para)
+{const _mo3=monthTick;monthTick=function(prison){const r=_mo3.apply(this,arguments);try{const c=s&&s.face&&s.face.cab&&cabeloEu();if(c){let e=c.e;if(e.manut&&!prison){const v=P(MANUTENCAO_MENSAL);if(avail()>=v)payAny(v);else{e={...e,manut:false};log('🧴 Sem grana pra manutenção do cabelo: vai crescer.')}}s.face.cab=prison?{...crescerCabelo({...e,manut:false}),manut:e.manut}:crescerCabelo(e)}}catch(e){}return r}}
+{const _tb2=tabBens;tabBens=function(){const h=_tb2.apply(this,arguments);try{if(motorNovo()&&s&&s.face){cabeloEu();return h+cartaoSalao(dadosSalao())}}catch(e){}return h}}
+Object.assign(window,{salaoSheet,salaoLugar,salaoServ,salaoAlvo,salaoPagar,cabeloManut});
 function visualV2(f){const k=JSON.stringify(f);if(_vis2.has(k))return _vis2.get(k);const v=visualDeV2(MAN_V2,f,OPC_V2);if(_vis2.size>500)_vis2.delete(_vis2.keys().next().value);_vis2.set(k,v);return v}
 {const _px2=pxURL;pxURL=function(f,mode){if(motorNovo()&&f&&typeof f==='object'&&!temArte(f.art)){try{const v=visualV2(f);if(v){const bg=BGC[f.bg]||BGC[0];const u=mode==='p'||mode==='pb'?MOTOR2.retratoURL(v,pxFundo(bg),bg):MOTOR2.corpoURL(v);if(u)return u}}catch(e){console.error(e)}}return _px2.apply(this,arguments)}}
 let _pre2=false;function v2Precarregar(){if(_pre2||typeof document==='undefined')return;_pre2=true;MOTOR2.precarregar().then(()=>{try{if(s&&s.alive)render()}catch(e){}})}

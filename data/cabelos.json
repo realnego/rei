@@ -1,0 +1,796 @@
+{
+ "LEIA": "Cabelo no motor novo de personagens (src/game/cabelo.ts). cores: 7 tons por cor, um pra cada cinza das artes de cabelo (cinzas, do escuro ao claro): o mais escuro é a sombra e o contorno, os do meio o corpo, os claros as mechas e o brilho — assim loiro e platinado mantêm raiz, sombra e mechas. natural = pode nascer com ela (genética); as outras só com tinta. cortes: textura natural que o corte aceita sem química (alisado e trançado abrem mais), comprimento (raspado < curto < medio < longo), volume e o público mais comum (pref; não proíbe). Genética: a textura puxa pouco pela pele (nunca decide), cor e textura vêm dos pais com variação. Crescimento: meses_para_crescer por comprimento; sem asset do comprimento seguinte, fica igual. Envelhecimento: idade dos primeiros fios brancos e anos até ficar todo branco; calvície só pra quem tem tendência.",
+ "cinzas": [
+  30,
+  60,
+  90,
+  126,
+  160,
+  196,
+  230
+ ],
+ "cores": {
+  "preto": {
+   "nome": "Preto",
+   "natural": true,
+   "tons": [
+    "#08070a",
+    "#121014",
+    "#1c181d",
+    "#2a2428",
+    "#3b3338",
+    "#564c50",
+    "#7a6f72"
+   ]
+  },
+  "castanho_escuro": {
+   "nome": "Castanho escuro",
+   "natural": true,
+   "tons": [
+    "#120b08",
+    "#22150e",
+    "#331f14",
+    "#47301e",
+    "#5e412a",
+    "#7a5838",
+    "#9c774f"
+   ]
+  },
+  "castanho_medio": {
+   "nome": "Castanho médio",
+   "natural": true,
+   "tons": [
+    "#21140b",
+    "#3a2414",
+    "#55361d",
+    "#704a28",
+    "#8a6034",
+    "#a57a46",
+    "#c49a62"
+   ]
+  },
+  "castanho_claro": {
+   "nome": "Castanho claro",
+   "natural": true,
+   "tons": [
+    "#3a2512",
+    "#583a1e",
+    "#77522b",
+    "#946a38",
+    "#ae8248",
+    "#c79d60",
+    "#e0bd82"
+   ]
+  },
+  "loiro_escuro": {
+   "nome": "Loiro escuro",
+   "natural": true,
+   "tons": [
+    "#4a3418",
+    "#6b4d24",
+    "#8b6832",
+    "#a88342",
+    "#c09c56",
+    "#d6b670",
+    "#ead093"
+   ]
+  },
+  "loiro_dourado": {
+   "nome": "Loiro dourado",
+   "natural": true,
+   "tons": [
+    "#5e4116",
+    "#84601f",
+    "#a8812d",
+    "#c69e3e",
+    "#dbb655",
+    "#ebcd76",
+    "#f8e4a3"
+   ]
+  },
+  "loiro_claro": {
+   "nome": "Loiro claro",
+   "natural": true,
+   "tons": [
+    "#6e5a34",
+    "#94794a",
+    "#b59a62",
+    "#cfb57c",
+    "#e2cc98",
+    "#f0e0b6",
+    "#fbf2d8"
+   ]
+  },
+  "loiro_platinado": {
+   "nome": "Loiro platinado",
+   "natural": false,
+   "tons": [
+    "#6f6a62",
+    "#928c82",
+    "#b3ada3",
+    "#cdc8bf",
+    "#e0dcd5",
+    "#eeebe6",
+    "#fbfaf7"
+   ]
+  },
+  "ruivo": {
+   "nome": "Ruivo natural",
+   "natural": true,
+   "tons": [
+    "#3d150a",
+    "#621f0e",
+    "#863015",
+    "#a5431f",
+    "#bf5a2b",
+    "#d6783f",
+    "#eb9c5f"
+   ]
+  },
+  "acobreado": {
+   "nome": "Acobreado",
+   "natural": true,
+   "tons": [
+    "#3a1c0c",
+    "#5c2d13",
+    "#7e421b",
+    "#9c5a26",
+    "#b67233",
+    "#cc8d47",
+    "#e2ad66"
+   ]
+  },
+  "grisalho": {
+   "nome": "Grisalho",
+   "natural": false,
+   "tons": [
+    "#2b2a2b",
+    "#4a4848",
+    "#6a6766",
+    "#8a8785",
+    "#a8a5a2",
+    "#c4c1bd",
+    "#dedbd7"
+   ]
+  },
+  "branco": {
+   "nome": "Branco",
+   "natural": false,
+   "tons": [
+    "#5e5c5a",
+    "#85827f",
+    "#a8a5a1",
+    "#c6c3bf",
+    "#dbd8d4",
+    "#ebe9e6",
+    "#f9f8f6"
+   ]
+  },
+  "vermelho": {
+   "nome": "Vermelho",
+   "natural": false,
+   "tons": [
+    "#3a050c",
+    "#620814",
+    "#8a0f1f",
+    "#b0182b",
+    "#cc2a3a",
+    "#e04c55",
+    "#f27b7b"
+   ]
+  },
+  "azul": {
+   "nome": "Azul",
+   "natural": false,
+   "tons": [
+    "#071033",
+    "#0d1d5a",
+    "#152c82",
+    "#1f40a8",
+    "#3058c4",
+    "#5079d8",
+    "#7ea0ea"
+   ]
+  },
+  "roxo": {
+   "nome": "Roxo",
+   "natural": false,
+   "tons": [
+    "#1c0a2e",
+    "#2f124d",
+    "#461b6e",
+    "#5e268e",
+    "#7835a8",
+    "#944fc0",
+    "#b679d8"
+   ]
+  },
+  "rosa": {
+   "nome": "Rosa",
+   "natural": false,
+   "tons": [
+    "#4a1530",
+    "#702048",
+    "#962f63",
+    "#b9437e",
+    "#d25e98",
+    "#e481b2",
+    "#f2a9cd"
+   ]
+  },
+  "verde": {
+   "nome": "Verde",
+   "natural": false,
+   "tons": [
+    "#06261a",
+    "#0b3b28",
+    "#135339",
+    "#1d6b4b",
+    "#2a865e",
+    "#43a277",
+    "#6ec096"
+   ]
+  }
+ },
+ "hc_antigo": [
+  "preto",
+  "castanho_escuro",
+  "castanho_medio",
+  "castanho_claro",
+  "loiro_dourado",
+  "grisalho",
+  "branco",
+  "ruivo"
+ ],
+ "naturais_por_pele": {
+  "LEIA": "Chance de cada cor natural por tom de pele (0 = mais clara, 5 = mais escura). É tendência, não regra.",
+  "0": {
+   "preto": 2,
+   "castanho_escuro": 4,
+   "castanho_medio": 4,
+   "castanho_claro": 3,
+   "loiro_escuro": 2,
+   "loiro_dourado": 2,
+   "loiro_claro": 1,
+   "ruivo": 1,
+   "acobreado": 1
+  },
+  "1": {
+   "preto": 3,
+   "castanho_escuro": 5,
+   "castanho_medio": 4,
+   "castanho_claro": 2,
+   "loiro_escuro": 1.2,
+   "loiro_dourado": 0.8,
+   "loiro_claro": 0.3,
+   "ruivo": 0.4,
+   "acobreado": 0.6
+  },
+  "2": {
+   "preto": 5,
+   "castanho_escuro": 5,
+   "castanho_medio": 3,
+   "castanho_claro": 1,
+   "loiro_escuro": 0.4,
+   "loiro_dourado": 0.2,
+   "ruivo": 0.15,
+   "acobreado": 0.4
+  },
+  "3": {
+   "preto": 7,
+   "castanho_escuro": 4,
+   "castanho_medio": 1.5,
+   "castanho_claro": 0.3,
+   "loiro_escuro": 0.15,
+   "acobreado": 0.2
+  },
+  "4": {
+   "preto": 8,
+   "castanho_escuro": 3,
+   "castanho_medio": 0.8,
+   "castanho_claro": 0.15,
+   "acobreado": 0.1
+  },
+  "5": {
+   "preto": 9,
+   "castanho_escuro": 2,
+   "castanho_medio": 0.4
+  }
+ },
+ "texturas_por_pele": {
+  "LEIA": "Chance de cada textura natural por tom de pele. Tendência fraca: toda textura aparece em todo tom.",
+  "0": {
+   "liso": 5,
+   "ondulado": 4,
+   "cacheado": 2,
+   "crespo": 0.6
+  },
+  "1": {
+   "liso": 4,
+   "ondulado": 4,
+   "cacheado": 3,
+   "crespo": 1
+  },
+  "2": {
+   "liso": 3,
+   "ondulado": 4,
+   "cacheado": 4,
+   "crespo": 2
+  },
+  "3": {
+   "liso": 1.5,
+   "ondulado": 3,
+   "cacheado": 4,
+   "crespo": 4
+  },
+  "4": {
+   "liso": 0.8,
+   "ondulado": 2,
+   "cacheado": 4,
+   "crespo": 5
+  },
+  "5": {
+   "liso": 0.5,
+   "ondulado": 1.5,
+   "cacheado": 3.5,
+   "crespo": 6
+  }
+ },
+ "texturas": {
+  "liso": "Liso",
+  "ondulado": "Ondulado",
+  "cacheado": "Cacheado",
+  "crespo": "Crespo"
+ },
+ "cortes": {
+  "cabelo_raspado": {
+   "nome": "Raspado",
+   "tex": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+   ],
+   "comp": "raspado",
+   "pref": "*"
+  },
+  "cabelo_militar": {
+   "nome": "Militar",
+   "tex": [
+    "liso",
+    "ondulado",
+    "cacheado",
+    "crespo"
+   ],
+   "comp": "curto",
+   "pref": "m"
+  },
+  "cabelo_low_fade": {
+   "nome": "Low fade",
+   "tex": [
+    "crespo",
+    "cacheado",
+    "ondulado"
+   ],
+   "comp": "curto",
+   "pref": "m",
+   "degrade": true
+  },
+  "cabelo_crespo_curto": {
+   "nome": "Crespo curto",
+   "tex": [
+    "crespo"
+   ],
+   "comp": "curto",
+   "pref": "*"
+  },
+  "cabelo_waves": {
+   "nome": "Waves",
+   "tex": [
+    "crespo",
+    "cacheado"
+   ],
+   "comp": "curto",
+   "pref": "m",
+   "penteado": true
+  },
+  "cabelo_side_part": {
+   "nome": "Repartido de lado",
+   "tex": [
+    "liso",
+    "ondulado"
+   ],
+   "comp": "curto",
+   "pref": "m"
+  },
+  "cabelo_topete": {
+   "nome": "Topete",
+   "tex": [
+    "liso",
+    "ondulado"
+   ],
+   "comp": "curto",
+   "pref": "m",
+   "penteado": true
+  },
+  "cabelo_slick_back": {
+   "nome": "Penteado pra trás",
+   "tex": [
+    "liso",
+    "ondulado"
+   ],
+   "comp": "curto",
+   "pref": "*",
+   "penteado": true
+  },
+  "cabelo_franja_curta": {
+   "nome": "Franja curta",
+   "tex": [
+    "liso"
+   ],
+   "comp": "curto",
+   "pref": "m"
+  },
+  "cabelo_undercut_liso": {
+   "nome": "Undercut",
+   "tex": [
+    "liso",
+    "ondulado"
+   ],
+   "comp": "curto",
+   "pref": "*",
+   "degrade": true
+  },
+  "cabelo_pixie_liso": {
+   "nome": "Pixie",
+   "tex": [
+    "liso",
+    "ondulado"
+   ],
+   "comp": "curto",
+   "pref": "f"
+  },
+  "cabelo_ondulado_curto": {
+   "nome": "Ondulado curto",
+   "tex": [
+    "ondulado"
+   ],
+   "comp": "curto",
+   "pref": "*"
+  },
+  "cabelo_franja_lateral": {
+   "nome": "Franja de lado",
+   "tex": [
+    "liso"
+   ],
+   "comp": "medio",
+   "pref": "*"
+  },
+  "cabelo_cortina": {
+   "nome": "Cortininha",
+   "tex": [
+    "liso",
+    "ondulado"
+   ],
+   "comp": "medio",
+   "pref": "m"
+  },
+  "cabelo_liso_desarrumado": {
+   "nome": "Liso bagunçado",
+   "tex": [
+    "liso"
+   ],
+   "comp": "medio",
+   "pref": "*"
+  },
+  "cabelo_mullet": {
+   "nome": "Mullet",
+   "tex": [
+    "liso",
+    "ondulado",
+    "cacheado"
+   ],
+   "comp": "medio",
+   "pref": "*"
+  },
+  "cabelo_black_power": {
+   "nome": "Black power",
+   "tex": [
+    "crespo",
+    "cacheado"
+   ],
+   "comp": "medio",
+   "pref": "*",
+   "volume": true
+  },
+  "cabelo_twists": {
+   "nome": "Twists",
+   "tex": [
+    "crespo",
+    "cacheado"
+   ],
+   "comp": "medio",
+   "pref": "*",
+   "trancado": true
+  },
+  "cabelo_trancas_nago": {
+   "nome": "Tranças nagô",
+   "tex": [
+    "crespo",
+    "cacheado",
+    "ondulado",
+    "liso"
+   ],
+   "comp": "curto",
+   "pref": "*",
+   "trancado": true
+  },
+  "cabelo_afro_puff": {
+   "nome": "Puff",
+   "tex": [
+    "crespo",
+    "cacheado"
+   ],
+   "comp": "medio",
+   "pref": "f",
+   "penteado": true,
+   "volume": true
+  },
+  "cabelo_cacheado_preso": {
+   "nome": "Cacheado preso",
+   "tex": [
+    "cacheado",
+    "ondulado"
+   ],
+   "comp": "medio",
+   "pref": "f",
+   "penteado": true
+  },
+  "cabelo_chanel_liso": {
+   "nome": "Chanel",
+   "tex": [
+    "liso"
+   ],
+   "comp": "medio",
+   "pref": "f"
+  },
+  "cabelo_chanel_franja": {
+   "nome": "Chanel com franja",
+   "tex": [
+    "liso"
+   ],
+   "comp": "medio",
+   "pref": "f"
+  },
+  "cabelo_long_bob": {
+   "nome": "Long bob",
+   "tex": [
+    "liso",
+    "ondulado"
+   ],
+   "comp": "medio",
+   "pref": "f"
+  },
+  "cabelo_ondulado_medio": {
+   "nome": "Ondulado médio",
+   "tex": [
+    "ondulado"
+   ],
+   "comp": "longo",
+   "pref": "*"
+  },
+  "cabelo_locs_medios": {
+   "nome": "Locs",
+   "tex": [
+    "crespo",
+    "cacheado"
+   ],
+   "comp": "longo",
+   "pref": "*",
+   "trancado": true
+  },
+  "cabelo_cacheado_longo": {
+   "nome": "Cacheado longo",
+   "tex": [
+    "cacheado"
+   ],
+   "comp": "longo",
+   "pref": "f",
+   "volume": true
+  },
+  "cabelo_box_braids": {
+   "nome": "Box braids",
+   "tex": [
+    "crespo",
+    "cacheado",
+    "ondulado",
+    "liso"
+   ],
+   "comp": "longo",
+   "pref": "f",
+   "trancado": true
+  },
+  "cabelo_liso_longo_central": {
+   "nome": "Liso longo",
+   "tex": [
+    "liso"
+   ],
+   "comp": "longo",
+   "pref": "f"
+  },
+  "cabelo_liso_longo_franja": {
+   "nome": "Liso longo com franja",
+   "tex": [
+    "liso"
+   ],
+   "comp": "longo",
+   "pref": "f"
+  },
+  "cabelo_liso_lateral_camadas": {
+   "nome": "Repicado de lado",
+   "tex": [
+    "liso",
+    "ondulado"
+   ],
+   "comp": "longo",
+   "pref": "f"
+  },
+  "cabelo_rabo_cavalo_liso": {
+   "nome": "Rabo de cavalo",
+   "tex": [
+    "liso",
+    "ondulado"
+   ],
+   "comp": "longo",
+   "pref": "f",
+   "penteado": true
+  }
+ },
+ "comprimentos": [
+  "raspado",
+  "curto",
+  "medio",
+  "longo"
+ ],
+ "meses_para_crescer": {
+  "raspado": 2,
+  "curto": 7,
+  "medio": 14
+ },
+ "pref_outro": 0.3,
+ "genetica": {
+  "mutacao_cor": 0.12,
+  "mutacao_textura": 0.15,
+  "variacao": 0.15
+ },
+ "velhice": {
+  "brancos_min": 30,
+  "brancos_max": 55,
+  "anos_ate_branco": 28,
+  "calvicie_m": 0.32,
+  "calvicie_f": 0.06,
+  "inicio_calvicie": 28,
+  "anos_calvicie": 30
+ },
+ "servicos": {
+  "corte": {
+   "nome": "Cortar",
+   "icone": "✂️",
+   "preco": 35
+  },
+  "raspar": {
+   "nome": "Raspar",
+   "icone": "🪒",
+   "preco": 20
+  },
+  "degrade": {
+   "nome": "Degradê",
+   "icone": "💈",
+   "preco": 45
+  },
+  "pintar": {
+   "nome": "Pintar",
+   "icone": "🎨",
+   "preco": 90
+  },
+  "descolorir": {
+   "nome": "Descolorir",
+   "icone": "🧪",
+   "preco": 140
+  },
+  "trancas": {
+   "nome": "Tranças",
+   "icone": "🪢",
+   "preco": 220
+  },
+  "penteado": {
+   "nome": "Penteado",
+   "icone": "💇",
+   "preco": 50
+  },
+  "alisar": {
+   "nome": "Alisar",
+   "icone": "♨️",
+   "preco": 180
+  },
+  "manutencao": {
+   "nome": "Manutenção",
+   "icone": "🧴",
+   "preco": 30
+  },
+  "natural": {
+   "nome": "Voltar à cor natural",
+   "icone": "🌱",
+   "preco": 120
+  }
+ },
+ "saloes": [
+  {
+   "id": "barbearia_esquina",
+   "nome": "Barbearia da Esquina",
+   "desc": "Corte, raspado e degradê no capricho, preço de quebrada.",
+   "mult": 0.8,
+   "servicos": [
+    "corte",
+    "raspar",
+    "degrade",
+    "penteado",
+    "manutencao",
+    "pintar"
+   ]
+  },
+  {
+   "id": "barbearia_top",
+   "nome": "Barbearia Navalha de Ouro",
+   "desc": "Degradê na régua, desenho e tinta. Mais caro.",
+   "mult": 1.5,
+   "servicos": [
+    "corte",
+    "raspar",
+    "degrade",
+    "penteado",
+    "manutencao",
+    "pintar",
+    "descolorir",
+    "natural"
+   ]
+  },
+  {
+   "id": "salao",
+   "nome": "Salão de Beleza Boa Vista",
+   "desc": "Corte, química, cor, escova e penteado.",
+   "mult": 1.2,
+   "servicos": [
+    "corte",
+    "pintar",
+    "descolorir",
+    "alisar",
+    "penteado",
+    "manutencao",
+    "natural",
+    "raspar"
+   ]
+  },
+  {
+   "id": "trancista",
+   "nome": "Trancista da Comunidade",
+   "desc": "Box braids, nagô, twists e locs. Demora, mas dura.",
+   "mult": 1.0,
+   "servicos": [
+    "trancas",
+    "penteado",
+    "manutencao",
+    "corte"
+   ]
+  }
+ ],
+ "manutencao_mensal": 40,
+ "chegada": {
+  "LEIA": "Quem já aparece no jogo com química: chance de cor fantasia e de loiro/descolorido (jovem = até jovem_ate anos; mais velhos × fator_velho) e chance de usar trança fora da textura natural.",
+  "fantasia": 0.035,
+  "loiro": 0.12,
+  "jovem_ate": 35,
+  "fator_velho": 0.4,
+  "tranca": 0.6
+ }
+}

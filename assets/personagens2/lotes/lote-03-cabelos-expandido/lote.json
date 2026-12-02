@@ -1,0 +1,982 @@
+{
+  "lote": "lote-03-cabelos-expandido",
+  "autor": "ChatGPT",
+  "corpos": [],
+  "itens": [
+    {
+      "id": "cabelo_crespo_curto",
+      "slot": "cabelo",
+      "categoria": "crespo_curto",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_crespo_curto.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:black"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_black_power",
+      "slot": "cabelo",
+      "categoria": "black_power",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_black_power.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:black"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_low_fade",
+      "slot": "cabelo",
+      "categoria": "low_fade",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_low_fade.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:lateral"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_waves",
+      "slot": "cabelo",
+      "categoria": "waves",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_waves.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:curto"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_trancas_nago",
+      "slot": "cabelo",
+      "categoria": "trancas_nago",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_trancas_nago.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:trancas"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_twists",
+      "slot": "cabelo",
+      "categoria": "twists",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_twists.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:trancas"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_locs_medios",
+      "slot": "cabelo",
+      "categoria": "locs_medios",
+      "sexo": "m",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_locs_medios_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_locs_medios_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:dread"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_cacheado_longo",
+      "slot": "cabelo",
+      "categoria": "cacheado_longo",
+      "sexo": "f",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_cacheado_longo_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_cacheado_longo_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:cacheado",
+        "cabelo:longo"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_afro_puff",
+      "slot": "cabelo",
+      "categoria": "afro_puff",
+      "sexo": "f",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_afro_puff.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:coque"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_cacheado_preso",
+      "slot": "cabelo",
+      "categoria": "cacheado_preso",
+      "sexo": "f",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_cacheado_preso.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:coque"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_box_braids",
+      "slot": "cabelo",
+      "categoria": "box_braids",
+      "sexo": "f",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_box_braids_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_box_braids_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:trancas"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_ondulado_medio",
+      "slot": "cabelo",
+      "categoria": "ondulado_medio",
+      "sexo": "f",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_ondulado_medio_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_ondulado_medio_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:longo",
+        "cabelo:ondulado"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_raspado",
+      "slot": "cabelo",
+      "categoria": "raspado",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_raspado.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:curto"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_militar",
+      "slot": "cabelo",
+      "categoria": "militar",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_militar.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:curto"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_side_part",
+      "slot": "cabelo",
+      "categoria": "side_part",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_side_part.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:lateral"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_topete",
+      "slot": "cabelo",
+      "categoria": "topete",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_topete.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:curto"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_slick_back",
+      "slot": "cabelo",
+      "categoria": "slick_back",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_slick_back.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:curto"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_franja_curta",
+      "slot": "cabelo",
+      "categoria": "franja_curta",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_franja_curta.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:curto"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_franja_lateral",
+      "slot": "cabelo",
+      "categoria": "franja_lateral",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_franja_lateral.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:lateral"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_cortina",
+      "slot": "cabelo",
+      "categoria": "cortina",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_cortina.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:lateral"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_undercut_liso",
+      "slot": "cabelo",
+      "categoria": "undercut_liso",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_undercut_liso.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:lateral"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_mullet",
+      "slot": "cabelo",
+      "categoria": "mullet",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_mullet.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:longo"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_ondulado_curto",
+      "slot": "cabelo",
+      "categoria": "ondulado_curto",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_ondulado_curto.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:ondulado"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_liso_desarrumado",
+      "slot": "cabelo",
+      "categoria": "liso_desarrumado",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_liso_desarrumado.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:lateral"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "cabelo_chanel_liso",
+      "slot": "cabelo",
+      "categoria": "chanel_liso",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_chanel_liso_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_chanel_liso_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:longo"
+      ],
+      "estado": "teste",
+      "sexo": "f"
+    },
+    {
+      "id": "cabelo_chanel_franja",
+      "slot": "cabelo",
+      "categoria": "chanel_franja",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_chanel_franja_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_chanel_franja_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:longo"
+      ],
+      "estado": "teste",
+      "sexo": "f"
+    },
+    {
+      "id": "cabelo_long_bob",
+      "slot": "cabelo",
+      "categoria": "long_bob",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_long_bob_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_long_bob_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:longo"
+      ],
+      "estado": "teste",
+      "sexo": "f"
+    },
+    {
+      "id": "cabelo_liso_longo_central",
+      "slot": "cabelo",
+      "categoria": "liso_longo_central",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_liso_longo_central_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_liso_longo_central_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:longo"
+      ],
+      "estado": "teste",
+      "sexo": "f"
+    },
+    {
+      "id": "cabelo_liso_longo_franja",
+      "slot": "cabelo",
+      "categoria": "liso_longo_franja",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_liso_longo_franja_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_liso_longo_franja_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:longo"
+      ],
+      "estado": "teste",
+      "sexo": "f"
+    },
+    {
+      "id": "cabelo_liso_lateral_camadas",
+      "slot": "cabelo",
+      "categoria": "liso_lateral_camadas",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_liso_lateral_camadas_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_liso_lateral_camadas_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:longo"
+      ],
+      "estado": "teste",
+      "sexo": "f"
+    },
+    {
+      "id": "cabelo_rabo_cavalo_liso",
+      "slot": "cabelo",
+      "categoria": "rabo_cavalo_liso",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_rabo_cavalo_liso_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_rabo_cavalo_liso_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:coque"
+      ],
+      "estado": "teste",
+      "sexo": "f"
+    },
+    {
+      "id": "cabelo_pixie_liso",
+      "slot": "cabelo",
+      "categoria": "pixie_liso",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_pixie_liso.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:curto"
+      ],
+      "estado": "teste",
+      "sexo": "f"
+    }
+  ]
+}

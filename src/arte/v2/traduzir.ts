@@ -23,7 +23,11 @@ function servem(M: Manifesto, slot: string, corpo: string, idade: number): strin
   return Object.keys(M.itens).filter(id => M.itens[id].slot === slot && M.itens[id].estado !== 'arquivado' && compativel(M, id, corpo, idade)).sort();
 }
 /** Preferências de quem chama (o jogo): o estilo de cada peça e as peças que NPC não usa (ex.: marca com identidade pendente). */
-export interface OpcoesTraducao { estilos?: Record<string, string[]>; evitar?: Set<string> }
+export interface OpcoesTraducao {
+  estilos?: Record<string, string[]>; evitar?: Set<string>;
+  /** Quem decide o cabelo (src/game/cabelo.ts → cabeloDe): o corte (ou null = careca), os tons do cabelo e os da sobrancelha. */
+  cabelo?: (f: RostoDoJogo, q: { sexo: 'm' | 'f'; idade: number; sem: string; antigo: string; disponiveis: string[]; equivale: (id: string) => string[] }) => { corte: string | null; tons: string[]; sobrancelha: string[] } | null;
+}
 type Ctx = { M: Manifesto; sem: string; corpo: string; idade: number; est?: string; o: OpcoesTraducao };
 /** Escolhe a peça que representa o valor antigo; sem equivalente, cai em qualquer peça do slot (ou em nada).
  * Entre as candidatas, prefere as do estilo da pessoa (f.est) e deixa de fora as que o jogo pediu pra evitar. */
@@ -62,7 +66,9 @@ export function visualDe(M: Manifesto, f: RostoDoJogo, o: OpcoesTraducao = {}): 
   for (const [slot, ind] of [['cabeca', f.sh], ['olhos', f.ey], ['sobrancelha', f.brow], ['nariz', undefined], ['boca', f.mo]] as [string, number | undefined][]) {
     const id = pecaGenetica(M, slot, corpo, idade, slot === 'cabeca' ? undefined : ind, sem); if (id) itens[slot] = id;
   }
-  if (a.cabelo.estilo !== 'careca') por(peca(c, ['cabelo'], 'cabelo:' + a.cabelo.estilo));
+  const cab = o.cabelo?.(f, { sexo: a.sexo, idade, sem, antigo: a.cabelo.estilo, disponiveis: servem(M, 'cabelo', corpo, idade), equivale: id => M.itens[id]?.equivale ?? [] });
+  if (cab) { rampas.cabelo = cab.sobrancelha; if (cab.corte && M.itens[cab.corte]) { itens.cabelo = cab.corte; rampas[`${cab.corte}:cabelo`] = cab.tons; } }
+  else if (a.cabelo.estilo !== 'careca') por(peca(c, ['cabelo'], 'cabelo:' + a.cabelo.estilo));
   if (a.barba > 0) por(peca(c, ['barba'], 'barba:' + BARBA[a.barba]));
   if (a.rugas) por(peca(c, ['idade_rosto'], 'rugas:' + a.rugas, false));
   if (a.cicatriz) por(peca(c, ['marca'], 'rosto:cicatriz', false));
