@@ -1,0 +1,933 @@
+{
+  "versao": "07-complemento",
+  "base": "HUD 05",
+  "nota": "IDs sugeridos; mapear aos IDs reais do jogo. Icones 32 sao variantes de resolucao, nao itens novos.",
+  "imagens": {
+    "icones/moveis/cama_solteiro_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "cama_solteiro",
+      "escala": 1
+    },
+    "icones/moveis/cama_solteiro_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "cama_solteiro",
+      "escala": 2
+    },
+    "props/cama_solteiro.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        89,
+        92
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "cama_solteiro",
+      "ancora": [
+        44,
+        91
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/sofa_tecido_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "sofa_tecido",
+      "escala": 1
+    },
+    "icones/moveis/sofa_tecido_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "sofa_tecido",
+      "escala": 2
+    },
+    "props/sofa_tecido.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        92,
+        67
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "sofa_tecido",
+      "ancora": [
+        46,
+        66
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/tv_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "tv",
+      "escala": 1
+    },
+    "icones/moveis/tv_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "tv",
+      "escala": 2
+    },
+    "props/tv.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        92,
+        85
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "tv",
+      "ancora": [
+        46,
+        84
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/geladeira_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "geladeira",
+      "escala": 1
+    },
+    "icones/moveis/geladeira_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "geladeira",
+      "escala": 2
+    },
+    "props/geladeira.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        52,
+        92
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "geladeira",
+      "ancora": [
+        26,
+        91
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/fogao_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "fogao",
+      "escala": 1
+    },
+    "icones/moveis/fogao_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "fogao",
+      "escala": 2
+    },
+    "props/fogao.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        74,
+        92
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "fogao",
+      "ancora": [
+        37,
+        91
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/micro_ondas_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "micro_ondas",
+      "escala": 1
+    },
+    "icones/moveis/micro_ondas_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "micro_ondas",
+      "escala": 2
+    },
+    "props/micro_ondas.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        92,
+        66
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "micro_ondas",
+      "ancora": [
+        46,
+        65
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/air_fryer_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "air_fryer",
+      "escala": 1
+    },
+    "icones/moveis/air_fryer_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "air_fryer",
+      "escala": 2
+    },
+    "props/air_fryer.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        81,
+        92
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "air_fryer",
+      "ancora": [
+        40,
+        91
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/maquina_lavar_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "maquina_lavar",
+      "escala": 1
+    },
+    "icones/moveis/maquina_lavar_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "maquina_lavar",
+      "escala": 2
+    },
+    "props/maquina_lavar.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        74,
+        92
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "maquina_lavar",
+      "ancora": [
+        37,
+        91
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/ventilador_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "ventilador",
+      "escala": 1
+    },
+    "icones/moveis/ventilador_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "ventilador",
+      "escala": 2
+    },
+    "props/ventilador.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        61,
+        92
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "ventilador",
+      "ancora": [
+        30,
+        91
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/ar_condicionado_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "ar_condicionado",
+      "escala": 1
+    },
+    "icones/moveis/ar_condicionado_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "ar_condicionado",
+      "escala": 2
+    },
+    "props/ar_condicionado.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        92,
+        43
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "ar_condicionado",
+      "ancora": [
+        46,
+        42
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/computador_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "computador",
+      "escala": 1
+    },
+    "icones/moveis/computador_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "computador",
+      "escala": 2
+    },
+    "props/computador.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        92,
+        75
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "computador",
+      "ancora": [
+        46,
+        74
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/guarda_roupa_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "guarda_roupa",
+      "escala": 1
+    },
+    "icones/moveis/guarda_roupa_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "guarda_roupa",
+      "escala": 2
+    },
+    "props/guarda_roupa.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        58,
+        92
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "guarda_roupa",
+      "ancora": [
+        29,
+        91
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/mesa_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "mesa",
+      "escala": 1
+    },
+    "icones/moveis/mesa_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "mesa",
+      "escala": 2
+    },
+    "props/mesa.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        92,
+        72
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "mesa",
+      "ancora": [
+        46,
+        71
+      ],
+      "escala_prototipo": true
+    },
+    "icones/moveis/aquario_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "aquario",
+      "escala": 1
+    },
+    "icones/moveis/aquario_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "moveis",
+      "id_sugerido": "aquario",
+      "escala": 2
+    },
+    "props/aquario.png": {
+      "tipo": "objeto_cena",
+      "tamanho": [
+        92,
+        74
+      ],
+      "margens": null,
+      "estado": null,
+      "id_sugerido": "aquario",
+      "ancora": [
+        46,
+        73
+      ],
+      "escala_prototipo": true
+    },
+    "icones/apps/arrecife_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "apps",
+      "id_sugerido": "arrecife",
+      "escala": 1
+    },
+    "icones/apps/arrecife_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "apps",
+      "id_sugerido": "arrecife",
+      "escala": 2
+    },
+    "icones/apps/mapas_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "apps",
+      "id_sugerido": "mapas",
+      "escala": 1
+    },
+    "icones/apps/mapas_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "apps",
+      "id_sugerido": "mapas",
+      "escala": 2
+    },
+    "icones/reacoes/curtir_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "curtir",
+      "escala": 1
+    },
+    "icones/reacoes/curtir_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "curtir",
+      "escala": 2
+    },
+    "icones/reacoes/amei_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "amei",
+      "escala": 1
+    },
+    "icones/reacoes/amei_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "amei",
+      "escala": 2
+    },
+    "icones/reacoes/forca_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "forca",
+      "escala": 1
+    },
+    "icones/reacoes/forca_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "forca",
+      "escala": 2
+    },
+    "icones/reacoes/haha_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "haha",
+      "escala": 1
+    },
+    "icones/reacoes/haha_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "haha",
+      "escala": 2
+    },
+    "icones/reacoes/triste_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "triste",
+      "escala": 1
+    },
+    "icones/reacoes/triste_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "triste",
+      "escala": 2
+    },
+    "icones/reacoes/bravo_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "bravo",
+      "escala": 1
+    },
+    "icones/reacoes/bravo_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "reacoes",
+      "id_sugerido": "bravo",
+      "escala": 2
+    },
+    "icones/bairro/comercio_aberto_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "comercio_aberto",
+      "escala": 1
+    },
+    "icones/bairro/comercio_aberto_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "comercio_aberto",
+      "escala": 2
+    },
+    "icones/bairro/obra_publica_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "obra_publica",
+      "escala": 1
+    },
+    "icones/bairro/obra_publica_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "obra_publica",
+      "escala": 2
+    },
+    "icones/bairro/enchente_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "enchente",
+      "escala": 1
+    },
+    "icones/bairro/enchente_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "enchente",
+      "escala": 2
+    },
+    "icones/bairro/festa_bairro_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "festa_bairro",
+      "escala": 1
+    },
+    "icones/bairro/festa_bairro_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "festa_bairro",
+      "escala": 2
+    },
+    "icones/bairro/seguranca_bairro_16.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "seguranca_bairro",
+      "escala": 1
+    },
+    "icones/bairro/seguranca_bairro_32.png": {
+      "tipo": "icone",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": null,
+      "estado": null,
+      "grupo": "bairro",
+      "id_sugerido": "seguranca_bairro",
+      "escala": 2
+    },
+    "molduras/celular.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        180,
+        340
+      ],
+      "margens": null,
+      "estado": null,
+      "uso": "moldura de proporcao fixa; tela HTML sobreposta; nao usar 9-slice",
+      "area_conteudo_provisoria": [
+        22,
+        37,
+        136,
+        262
+      ]
+    },
+    "molduras/galeria_geracoes.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        320,
+        240
+      ],
+      "margens": null,
+      "estado": null,
+      "uso": "proporcao fixa; retratos e texto em HTML"
+    },
+    "cenarios/casa_simples.png": {
+      "tipo": "fundo",
+      "tamanho": [
+        320,
+        268
+      ],
+      "margens": null,
+      "estado": null,
+      "uso": "cenario ilustrativo por conforto; moveis embutidos; nao representa inventario individual",
+      "ancora_personagem": [
+        160,
+        248
+      ]
+    },
+    "cenarios/casa_arrumada.png": {
+      "tipo": "fundo",
+      "tamanho": [
+        320,
+        268
+      ],
+      "margens": null,
+      "estado": null,
+      "uso": "cenario ilustrativo por conforto; moveis embutidos; nao representa inventario individual",
+      "ancora_personagem": [
+        160,
+        248
+      ]
+    },
+    "cenarios/casa_caprichada.png": {
+      "tipo": "fundo",
+      "tamanho": [
+        320,
+        268
+      ],
+      "margens": null,
+      "estado": null,
+      "uso": "cenario ilustrativo por conforto; moveis embutidos; nao representa inventario individual",
+      "ancora_personagem": [
+        160,
+        248
+      ]
+    }
+  }
+}

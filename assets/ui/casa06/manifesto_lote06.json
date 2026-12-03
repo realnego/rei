@@ -1,0 +1,1558 @@
+{
+  "versao": 1,
+  "status": "prototipo",
+  "resolucao_cenario": [
+    320,
+    176
+  ],
+  "regra": "PNG RGBA 1x, alfa binario, nearest neighbor. Âncoras em coordenadas locais. Posição e escala de NPCs devem ser adaptadas pelo compositor real.",
+  "assets": {
+    "sofa_tecido": {
+      "arquivo": "assets/moveis/sofa_tecido.png",
+      "tipo": "moveis",
+      "tamanho": [
+        65,
+        30
+      ],
+      "ancora": [
+        32,
+        29
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "cama_solteiro": {
+      "arquivo": "assets/moveis/cama_solteiro.png",
+      "tipo": "moveis",
+      "tamanho": [
+        36,
+        48
+      ],
+      "ancora": [
+        18,
+        47
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "cama_casal": {
+      "arquivo": "assets/moveis/cama_casal.png",
+      "tipo": "moveis",
+      "tamanho": [
+        59,
+        48
+      ],
+      "ancora": [
+        29,
+        47
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "geladeira": {
+      "arquivo": "assets/moveis/geladeira.png",
+      "tipo": "moveis",
+      "tamanho": [
+        29,
+        56
+      ],
+      "ancora": [
+        14,
+        55
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "frigobar": {
+      "arquivo": "assets/moveis/frigobar.png",
+      "tipo": "moveis",
+      "tamanho": [
+        26,
+        35
+      ],
+      "ancora": [
+        13,
+        34
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "fogao": {
+      "arquivo": "assets/moveis/fogao.png",
+      "tipo": "moveis",
+      "tamanho": [
+        35,
+        32
+      ],
+      "ancora": [
+        17,
+        31
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "guarda_roupa": {
+      "arquivo": "assets/moveis/guarda_roupa.png",
+      "tipo": "moveis",
+      "tamanho": [
+        48,
+        61
+      ],
+      "ancora": [
+        24,
+        60
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "comoda": {
+      "arquivo": "assets/moveis/comoda.png",
+      "tipo": "moveis",
+      "tamanho": [
+        39,
+        34
+      ],
+      "ancora": [
+        19,
+        33
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "armario_cozinha": {
+      "arquivo": "assets/moveis/armario_cozinha.png",
+      "tipo": "moveis",
+      "tamanho": [
+        43,
+        34
+      ],
+      "ancora": [
+        21,
+        33
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "estante_livros": {
+      "arquivo": "assets/moveis/estante_livros.png",
+      "tipo": "moveis",
+      "tamanho": [
+        32,
+        47
+      ],
+      "ancora": [
+        16,
+        46
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "mesa": {
+      "arquivo": "assets/moveis/mesa.png",
+      "tipo": "moveis",
+      "tamanho": [
+        51,
+        29
+      ],
+      "ancora": [
+        25,
+        28
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "escrivaninha": {
+      "arquivo": "assets/moveis/escrivaninha.png",
+      "tipo": "moveis",
+      "tamanho": [
+        51,
+        32
+      ],
+      "ancora": [
+        25,
+        31
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "tv": {
+      "arquivo": "assets/moveis/tv.png",
+      "tipo": "moveis",
+      "tamanho": [
+        40,
+        28
+      ],
+      "ancora": [
+        20,
+        27
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "computador": {
+      "arquivo": "assets/moveis/computador.png",
+      "tipo": "moveis",
+      "tamanho": [
+        37,
+        28
+      ],
+      "ancora": [
+        18,
+        27
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "maquina_lavar": {
+      "arquivo": "assets/moveis/maquina_lavar.png",
+      "tipo": "moveis",
+      "tamanho": [
+        32,
+        39
+      ],
+      "ancora": [
+        16,
+        38
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "micro_ondas": {
+      "arquivo": "assets/moveis/micro_ondas.png",
+      "tipo": "moveis",
+      "tamanho": [
+        31,
+        21
+      ],
+      "ancora": [
+        15,
+        20
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "air_fryer": {
+      "arquivo": "assets/moveis/air_fryer.png",
+      "tipo": "moveis",
+      "tamanho": [
+        19,
+        25
+      ],
+      "ancora": [
+        9,
+        24
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "ventilador": {
+      "arquivo": "assets/moveis/ventilador.png",
+      "tipo": "moveis",
+      "tamanho": [
+        23,
+        38
+      ],
+      "ancora": [
+        11,
+        37
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "ar_condicionado": {
+      "arquivo": "assets/moveis/ar_condicionado.png",
+      "tipo": "moveis",
+      "tamanho": [
+        48,
+        14
+      ],
+      "ancora": [
+        24,
+        13
+      ],
+      "escala": 1,
+      "camada": "parede",
+      "grade_colocacao": 4
+    },
+    "planta_vaso": {
+      "arquivo": "assets/moveis/planta_vaso.png",
+      "tipo": "moveis",
+      "tamanho": [
+        25,
+        33
+      ],
+      "ancora": [
+        12,
+        32
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "aquario": {
+      "arquivo": "assets/moveis/aquario.png",
+      "tipo": "moveis",
+      "tamanho": [
+        44,
+        29
+      ],
+      "ancora": [
+        22,
+        28
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "videogame": {
+      "arquivo": "assets/moveis/videogame.png",
+      "tipo": "moveis",
+      "tamanho": [
+        27,
+        13
+      ],
+      "ancora": [
+        13,
+        12
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "cadeira": {
+      "arquivo": "assets/moveis/cadeira.png",
+      "tipo": "moveis",
+      "tamanho": [
+        23,
+        35
+      ],
+      "ancora": [
+        11,
+        34
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "tapete": {
+      "arquivo": "assets/moveis/tapete.png",
+      "tipo": "moveis",
+      "tamanho": [
+        63,
+        18
+      ],
+      "ancora": [
+        31,
+        17
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "abajur": {
+      "arquivo": "assets/moveis/abajur.png",
+      "tipo": "moveis",
+      "tamanho": [
+        19,
+        31
+      ],
+      "ancora": [
+        9,
+        30
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "caixa_som": {
+      "arquivo": "assets/moveis/caixa_som.png",
+      "tipo": "moveis",
+      "tamanho": [
+        19,
+        28
+      ],
+      "ancora": [
+        9,
+        27
+      ],
+      "escala": 1,
+      "camada": "objeto",
+      "grade_colocacao": 4
+    },
+    "casa_popular": {
+      "arquivo": "assets/cenarios/casa_popular.png",
+      "tipo": "cenarios",
+      "tamanho": [
+        320,
+        176
+      ],
+      "ancora": [
+        160,
+        153
+      ],
+      "escala": 1,
+      "piso_y": 153,
+      "area_util": [
+        8,
+        95,
+        312,
+        166
+      ],
+      "perspectiva": "frontal_2d",
+      "sem_personagens": true
+    },
+    "kitnet": {
+      "arquivo": "assets/cenarios/kitnet.png",
+      "tipo": "cenarios",
+      "tamanho": [
+        320,
+        176
+      ],
+      "ancora": [
+        160,
+        153
+      ],
+      "escala": 1,
+      "piso_y": 153,
+      "area_util": [
+        8,
+        95,
+        312,
+        166
+      ],
+      "perspectiva": "frontal_2d",
+      "sem_personagens": true
+    },
+    "sala_reformada": {
+      "arquivo": "assets/cenarios/sala_reformada.png",
+      "tipo": "cenarios",
+      "tamanho": [
+        320,
+        176
+      ],
+      "ancora": [
+        160,
+        153
+      ],
+      "escala": 1,
+      "piso_y": 153,
+      "area_util": [
+        8,
+        95,
+        312,
+        166
+      ],
+      "perspectiva": "frontal_2d",
+      "sem_personagens": true
+    },
+    "cozinha_azulejada": {
+      "arquivo": "assets/cenarios/cozinha_azulejada.png",
+      "tipo": "cenarios",
+      "tamanho": [
+        320,
+        176
+      ],
+      "ancora": [
+        160,
+        153
+      ],
+      "escala": 1,
+      "piso_y": 153,
+      "area_util": [
+        8,
+        95,
+        312,
+        166
+      ],
+      "perspectiva": "frontal_2d",
+      "sem_personagens": true
+    },
+    "bicicleta": {
+      "arquivo": "assets/veiculos/bicicleta.png",
+      "tipo": "veiculos",
+      "tamanho": [
+        49,
+        34
+      ],
+      "ancora": [
+        24,
+        33
+      ],
+      "escala": 1,
+      "vista": "lateral",
+      "cor_fixa": "#c26f42"
+    },
+    "moto_urbana": {
+      "arquivo": "assets/veiculos/moto_urbana.png",
+      "tipo": "veiculos",
+      "tamanho": [
+        49,
+        34
+      ],
+      "ancora": [
+        24,
+        33
+      ],
+      "escala": 1,
+      "vista": "lateral",
+      "cor_fixa": "#9b4f43"
+    },
+    "carro_hatch": {
+      "arquivo": "assets/veiculos/carro_hatch.png",
+      "tipo": "veiculos",
+      "tamanho": [
+        82,
+        35
+      ],
+      "ancora": [
+        41,
+        34
+      ],
+      "escala": 1,
+      "vista": "lateral",
+      "cor_fixa": "#6b9aa6"
+    },
+    "carro_sedan": {
+      "arquivo": "assets/veiculos/carro_sedan.png",
+      "tipo": "veiculos",
+      "tamanho": [
+        82,
+        35
+      ],
+      "ancora": [
+        41,
+        34
+      ],
+      "escala": 1,
+      "vista": "lateral",
+      "cor_fixa": "#b4b6ae"
+    },
+    "picape": {
+      "arquivo": "assets/veiculos/picape.png",
+      "tipo": "veiculos",
+      "tamanho": [
+        82,
+        35
+      ],
+      "ancora": [
+        41,
+        34
+      ],
+      "escala": 1,
+      "vista": "lateral",
+      "cor_fixa": "#8a8871"
+    },
+    "van_comercial": {
+      "arquivo": "assets/veiculos/van_comercial.png",
+      "tipo": "veiculos",
+      "tamanho": [
+        82,
+        35
+      ],
+      "ancora": [
+        41,
+        34
+      ],
+      "escala": 1,
+      "vista": "lateral",
+      "cor_fixa": "#d2c5ab"
+    },
+    "mercadinho": {
+      "arquivo": "assets/fachadas/mercadinho.png",
+      "tipo": "fachadas",
+      "tamanho": [
+        124,
+        100
+      ],
+      "ancora": [
+        62,
+        99
+      ],
+      "escala": 1,
+      "placa_html": [
+        12,
+        17,
+        101,
+        17
+      ]
+    },
+    "barbearia": {
+      "arquivo": "assets/fachadas/barbearia.png",
+      "tipo": "fachadas",
+      "tamanho": [
+        124,
+        100
+      ],
+      "ancora": [
+        62,
+        99
+      ],
+      "escala": 1,
+      "placa_html": [
+        12,
+        17,
+        101,
+        17
+      ]
+    },
+    "loja_roupas": {
+      "arquivo": "assets/fachadas/loja_roupas.png",
+      "tipo": "fachadas",
+      "tamanho": [
+        124,
+        100
+      ],
+      "ancora": [
+        62,
+        99
+      ],
+      "escala": 1,
+      "placa_html": [
+        12,
+        17,
+        101,
+        17
+      ]
+    },
+    "oficina": {
+      "arquivo": "assets/fachadas/oficina.png",
+      "tipo": "fachadas",
+      "tamanho": [
+        124,
+        100
+      ],
+      "ancora": [
+        62,
+        99
+      ],
+      "escala": 1,
+      "placa_html": [
+        12,
+        17,
+        101,
+        17
+      ]
+    },
+    "lanchonete": {
+      "arquivo": "assets/fachadas/lanchonete.png",
+      "tipo": "fachadas",
+      "tamanho": [
+        124,
+        100
+      ],
+      "ancora": [
+        62,
+        99
+      ],
+      "escala": 1,
+      "placa_html": [
+        12,
+        17,
+        101,
+        17
+      ]
+    },
+    "academia": {
+      "arquivo": "assets/fachadas/academia.png",
+      "tipo": "fachadas",
+      "tamanho": [
+        124,
+        100
+      ],
+      "ancora": [
+        62,
+        99
+      ],
+      "escala": 1,
+      "placa_html": [
+        12,
+        17,
+        101,
+        17
+      ]
+    },
+    "cachorro_caramelo": {
+      "arquivo": "assets/animais/cachorro_caramelo.png",
+      "tipo": "animais",
+      "tamanho": [
+        34,
+        30
+      ],
+      "ancora": [
+        17,
+        29
+      ],
+      "escala": 1,
+      "especie": "dog"
+    },
+    "cachorro_pequeno": {
+      "arquivo": "assets/animais/cachorro_pequeno.png",
+      "tipo": "animais",
+      "tamanho": [
+        34,
+        30
+      ],
+      "ancora": [
+        17,
+        29
+      ],
+      "escala": 1,
+      "especie": "dog"
+    },
+    "gato_preto": {
+      "arquivo": "assets/animais/gato_preto.png",
+      "tipo": "animais",
+      "tamanho": [
+        34,
+        30
+      ],
+      "ancora": [
+        17,
+        29
+      ],
+      "escala": 1,
+      "especie": "cat"
+    },
+    "gato_malhado": {
+      "arquivo": "assets/animais/gato_malhado.png",
+      "tipo": "animais",
+      "tamanho": [
+        34,
+        30
+      ],
+      "ancora": [
+        17,
+        29
+      ],
+      "escala": 1,
+      "especie": "cat"
+    },
+    "passaro_domestico": {
+      "arquivo": "assets/animais/passaro_domestico.png",
+      "tipo": "animais",
+      "tamanho": [
+        34,
+        30
+      ],
+      "ancora": [
+        17,
+        29
+      ],
+      "escala": 1,
+      "especie": "bird"
+    },
+    "bandeirolas_sao_joao": {
+      "arquivo": "assets/decoracoes/bandeirolas_sao_joao.png",
+      "tipo": "decoracoes",
+      "tamanho": [
+        80,
+        32
+      ],
+      "ancora": [
+        40,
+        31
+      ],
+      "escala": 1
+    },
+    "sombrinha_frevo": {
+      "arquivo": "assets/decoracoes/sombrinha_frevo.png",
+      "tipo": "decoracoes",
+      "tamanho": [
+        80,
+        32
+      ],
+      "ancora": [
+        40,
+        31
+      ],
+      "escala": 1
+    },
+    "luzes_festa": {
+      "arquivo": "assets/decoracoes/luzes_festa.png",
+      "tipo": "decoracoes",
+      "tamanho": [
+        80,
+        32
+      ],
+      "ancora": [
+        40,
+        31
+      ],
+      "escala": 1
+    },
+    "azulejo_azul": {
+      "arquivo": "assets/decoracoes/azulejo_azul.png",
+      "tipo": "decoracoes",
+      "tamanho": [
+        80,
+        32
+      ],
+      "ancora": [
+        40,
+        31
+      ],
+      "escala": 1
+    },
+    "lambe_lambe_abstrato": {
+      "arquivo": "assets/decoracoes/lambe_lambe_abstrato.png",
+      "tipo": "decoracoes",
+      "tamanho": [
+        80,
+        32
+      ],
+      "ancora": [
+        40,
+        31
+      ],
+      "escala": 1
+    },
+    "barraca_feira": {
+      "arquivo": "assets/decoracoes/barraca_feira.png",
+      "tipo": "decoracoes",
+      "tamanho": [
+        80,
+        32
+      ],
+      "ancora": [
+        40,
+        31
+      ],
+      "escala": 1
+    },
+    "icone_sofa_tecido": {
+      "arquivo": "assets/icones/icone_sofa_tecido.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "sofa_tecido"
+    },
+    "icone_cama_solteiro": {
+      "arquivo": "assets/icones/icone_cama_solteiro.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "cama_solteiro"
+    },
+    "icone_cama_casal": {
+      "arquivo": "assets/icones/icone_cama_casal.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "cama_casal"
+    },
+    "icone_geladeira": {
+      "arquivo": "assets/icones/icone_geladeira.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "geladeira"
+    },
+    "icone_frigobar": {
+      "arquivo": "assets/icones/icone_frigobar.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "frigobar"
+    },
+    "icone_fogao": {
+      "arquivo": "assets/icones/icone_fogao.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "fogao"
+    },
+    "icone_guarda_roupa": {
+      "arquivo": "assets/icones/icone_guarda_roupa.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "guarda_roupa"
+    },
+    "icone_comoda": {
+      "arquivo": "assets/icones/icone_comoda.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "comoda"
+    },
+    "icone_armario_cozinha": {
+      "arquivo": "assets/icones/icone_armario_cozinha.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "armario_cozinha"
+    },
+    "icone_estante_livros": {
+      "arquivo": "assets/icones/icone_estante_livros.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "estante_livros"
+    },
+    "icone_mesa": {
+      "arquivo": "assets/icones/icone_mesa.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "mesa"
+    },
+    "icone_escrivaninha": {
+      "arquivo": "assets/icones/icone_escrivaninha.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "escrivaninha"
+    },
+    "icone_tv": {
+      "arquivo": "assets/icones/icone_tv.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "tv"
+    },
+    "icone_computador": {
+      "arquivo": "assets/icones/icone_computador.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "computador"
+    },
+    "icone_maquina_lavar": {
+      "arquivo": "assets/icones/icone_maquina_lavar.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "maquina_lavar"
+    },
+    "icone_micro_ondas": {
+      "arquivo": "assets/icones/icone_micro_ondas.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "micro_ondas"
+    },
+    "icone_air_fryer": {
+      "arquivo": "assets/icones/icone_air_fryer.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "air_fryer"
+    },
+    "icone_ventilador": {
+      "arquivo": "assets/icones/icone_ventilador.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "ventilador"
+    },
+    "icone_ar_condicionado": {
+      "arquivo": "assets/icones/icone_ar_condicionado.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "ar_condicionado"
+    },
+    "icone_planta_vaso": {
+      "arquivo": "assets/icones/icone_planta_vaso.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "planta_vaso"
+    },
+    "icone_aquario": {
+      "arquivo": "assets/icones/icone_aquario.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "aquario"
+    },
+    "icone_videogame": {
+      "arquivo": "assets/icones/icone_videogame.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "videogame"
+    },
+    "icone_cadeira": {
+      "arquivo": "assets/icones/icone_cadeira.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "cadeira"
+    },
+    "icone_tapete": {
+      "arquivo": "assets/icones/icone_tapete.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "tapete"
+    },
+    "icone_abajur": {
+      "arquivo": "assets/icones/icone_abajur.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "abajur"
+    },
+    "icone_caixa_som": {
+      "arquivo": "assets/icones/icone_caixa_som.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "caixa_som"
+    },
+    "icone_bicicleta": {
+      "arquivo": "assets/icones/icone_bicicleta.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "bicicleta"
+    },
+    "icone_moto_urbana": {
+      "arquivo": "assets/icones/icone_moto_urbana.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "moto_urbana"
+    },
+    "icone_carro_hatch": {
+      "arquivo": "assets/icones/icone_carro_hatch.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "carro_hatch"
+    },
+    "icone_carro_sedan": {
+      "arquivo": "assets/icones/icone_carro_sedan.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "carro_sedan"
+    },
+    "icone_picape": {
+      "arquivo": "assets/icones/icone_picape.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "picape"
+    },
+    "icone_van_comercial": {
+      "arquivo": "assets/icones/icone_van_comercial.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "van_comercial"
+    },
+    "icone_cachorro_caramelo": {
+      "arquivo": "assets/icones/icone_cachorro_caramelo.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "cachorro_caramelo"
+    },
+    "icone_cachorro_pequeno": {
+      "arquivo": "assets/icones/icone_cachorro_pequeno.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "cachorro_pequeno"
+    },
+    "icone_gato_preto": {
+      "arquivo": "assets/icones/icone_gato_preto.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "gato_preto"
+    },
+    "icone_gato_malhado": {
+      "arquivo": "assets/icones/icone_gato_malhado.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "gato_malhado"
+    },
+    "icone_passaro_domestico": {
+      "arquivo": "assets/icones/icone_passaro_domestico.png",
+      "tipo": "icones",
+      "tamanho": [
+        16,
+        16
+      ],
+      "ancora": [
+        8,
+        8
+      ],
+      "escala": 1,
+      "referencia": "passaro_domestico"
+    }
+  },
+  "audio": {
+    "clique": {
+      "arquivo": "audio/clique.wav",
+      "duracao_s": 0.055,
+      "loop": false,
+      "prototipo": true,
+      "ganho_inicial": 0.35
+    },
+    "notificacao": {
+      "arquivo": "audio/notificacao.wav",
+      "duracao_s": 0.19,
+      "loop": false,
+      "prototipo": true,
+      "ganho_inicial": 0.35
+    },
+    "compra": {
+      "arquivo": "audio/compra.wav",
+      "duracao_s": 0.23,
+      "loop": false,
+      "prototipo": true,
+      "ganho_inicial": 0.35
+    },
+    "passar_mes": {
+      "arquivo": "audio/passar_mes.wav",
+      "duracao_s": 0.33,
+      "loop": false,
+      "prototipo": true,
+      "ganho_inicial": 0.35
+    },
+    "chuva_leve": {
+      "arquivo": "audio/chuva_leve.wav",
+      "duracao_s": 2.0,
+      "loop": true,
+      "prototipo": true,
+      "ganho_inicial": 0.35
+    },
+    "ambiente_ventilador": {
+      "arquivo": "audio/ambiente_ventilador.wav",
+      "duracao_s": 1.0,
+      "loop": true,
+      "prototipo": true,
+      "ganho_inicial": 0.35
+    }
+  },
+  "layouts_exemplo": {
+    "casa_popular": [
+      {
+        "asset": "cama_solteiro",
+        "x": 47,
+        "y": 153
+      },
+      {
+        "asset": "mesa",
+        "x": 129,
+        "y": 153
+      },
+      {
+        "asset": "cadeira",
+        "x": 102,
+        "y": 159
+      },
+      {
+        "asset": "ventilador",
+        "x": 184,
+        "y": 153
+      },
+      {
+        "asset": "tv",
+        "x": 234,
+        "y": 132
+      },
+      {
+        "asset": "comoda",
+        "x": 234,
+        "y": 153
+      }
+    ],
+    "kitnet": [
+      {
+        "asset": "cama_casal",
+        "x": 48,
+        "y": 153
+      },
+      {
+        "asset": "frigobar",
+        "x": 207,
+        "y": 153
+      },
+      {
+        "asset": "fogao",
+        "x": 247,
+        "y": 153
+      },
+      {
+        "asset": "armario_cozinha",
+        "x": 247,
+        "y": 110
+      },
+      {
+        "asset": "mesa",
+        "x": 137,
+        "y": 153
+      },
+      {
+        "asset": "cadeira",
+        "x": 117,
+        "y": 161
+      }
+    ],
+    "sala_reformada": [
+      {
+        "asset": "tapete",
+        "x": 145,
+        "y": 165
+      },
+      {
+        "asset": "sofa_tecido",
+        "x": 75,
+        "y": 151
+      },
+      {
+        "asset": "mesa",
+        "x": 154,
+        "y": 154
+      },
+      {
+        "asset": "tv",
+        "x": 221,
+        "y": 125
+      },
+      {
+        "asset": "comoda",
+        "x": 221,
+        "y": 154
+      },
+      {
+        "asset": "planta_vaso",
+        "x": 255,
+        "y": 158
+      },
+      {
+        "asset": "ar_condicionado",
+        "x": 194,
+        "y": 25
+      },
+      {
+        "asset": "aquario",
+        "x": 144,
+        "y": 128
+      }
+    ],
+    "cozinha_azulejada": [
+      {
+        "asset": "geladeira",
+        "x": 41,
+        "y": 153
+      },
+      {
+        "asset": "fogao",
+        "x": 89,
+        "y": 153
+      },
+      {
+        "asset": "armario_cozinha",
+        "x": 89,
+        "y": 89
+      },
+      {
+        "asset": "armario_cozinha",
+        "x": 143,
+        "y": 89
+      },
+      {
+        "asset": "micro_ondas",
+        "x": 144,
+        "y": 119
+      },
+      {
+        "asset": "comoda",
+        "x": 144,
+        "y": 153
+      },
+      {
+        "asset": "mesa",
+        "x": 231,
+        "y": 153
+      },
+      {
+        "asset": "cadeira",
+        "x": 202,
+        "y": 161
+      },
+      {
+        "asset": "cadeira",
+        "x": 262,
+        "y": 161
+      }
+    ]
+  }
+}

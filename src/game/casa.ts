@@ -13,13 +13,17 @@ export type ReformaK = keyof typeof D.reformas;
 /** Um móvel ou eletrodoméstico da casa. `q` qualidade 1–3, `e` estado 0–100, `m` mês da compra. */
 export interface Movel { k: string; q: number; e: number; m: number }
 /** O que fica no save: móveis (vão na mudança) e reformas (ficam no imóvel `h`). */
-export interface Casa { v: 1; mv: Movel[]; ref: Record<string, number>; h: number }
+export interface Casa { v: 1; mv: Movel[]; ref: Record<string, number>; h: number; lay?: Record<string, Disposicao> }
+/** Como o jogador arrumou uma moradia: ordem dos móveis no chão e o que preferiu guardar. Salvo por moradia (índice da casa). */
+export interface Disposicao { ord?: string[]; gd?: string[] }
 /** O que o jogo informa no mês. `hp` é o conforto de base do imóvel, `alugada` se não é própria. */
 export interface CtxCasa { mes: number; casa: number; hp: number; alugada: boolean; chuva: boolean }
 /** Resultado do mês da casa. */
 export interface MesCasa { humor: number; saude: number; grana: number; eventos: string[]; quebrou: string[] }
 
-const IT = D.itens as Record<string, { n: string; ic: string; comodo: string; preco: number; conf: number; saude?: number; conta?: number; vida: number; refresca?: boolean; gas?: boolean; mesa?: boolean }>;
+const IT = D.itens as Record<string, { n: string; ic: string; comodo: string; preco: number; conf: number; saude?: number; conta?: number; vida: number; refresca?: boolean; gas?: boolean; mesa?: boolean; grupo?: string; deco?: boolean }>;
+/** Itens do mesmo grupo se substituem (cama de solteiro e de casal; geladeira e frigobar). */
+const grupoDe = (k: string) => IT[k]?.grupo ?? k;
 const QL = D.qualidades as Record<string, { n: string; preco: number; util: number; vida: number; conta: number }>;
 const RF = D.reformas as Record<string, { n: string; ic: string; alugada: boolean; conf: number; conta?: number; niveis: { n: string; c: number }[] }>;
 const cl = (v: number, a = 0, b = 100) => Math.max(a, Math.min(b, v));
@@ -53,13 +57,19 @@ export function proximaReforma(c: Casa, k: string): { nivel: number; n: string; 
   const n = (c.ref[k] ?? 0) + 1; const L = RF[k].niveis[n]; return L ? { nivel: n, n: L.n, c: L.c } : null;
 }
 
-/** Conforto 0–100: base do imóvel + móveis que funcionam (pela qualidade e estado) + reformas. */
-export function conforto(c: Casa, hp: number): number {
-  let v = hp * D.conforto.por_hp; const vistos = new Set<string>();
-  for (const m of c.mv) { if (!funciona(m) || vistos.has(m.k) || !IT[m.k]) continue; vistos.add(m.k); v += IT[m.k].conf * QL[String(m.q)].util * (0.6 + 0.4 * m.e / 100); }
-  for (const [k, n] of Object.entries(c.ref)) if (RF[k]) v += RF[k].conf * n;
-  return Math.round(cl(v, 0, D.conforto.max));
+function partes(c: Casa, hp: number): [number, number] {
+  let e = hp * D.conforto.por_hp, m = 0; const vistos = new Set<string>();
+  for (const x of c.mv) { if (!funciona(x) || vistos.has(x.k) || !IT[x.k]) continue; vistos.add(x.k); m += IT[x.k].conf * QL[String(x.q)].util * (0.6 + 0.4 * x.e / 100); }
+  for (const [k, n] of Object.entries(c.ref)) if (RF[k]) e += RF[k].conf * n;
+  return [e, m];
 }
+/**
+ * Conforto em duas partes: o estrutural (o imóvel e as reformas, que ficam nele) e o dos móveis (que vão junto na mudança).
+ * Só conta móvel que funciona, um por tipo, pela qualidade e estado.
+ */
+export function confortoPartes(c: Casa, hp: number): { estrutura: number; moveis: number } { const [e, m] = partes(c, hp); return { estrutura: Math.round(e), moveis: Math.round(m) }; }
+/** Conforto 0–100: estrutura (imóvel + reformas) + móveis. */
+export function conforto(c: Casa, hp: number): number { const [e, m] = partes(c, hp); return Math.round(cl(e + m, 0, D.conforto.max)); }
 /** Multiplicador da conta de luz: aparelhos gastam, LED economiza. 1 = conta normal da casa. */
 export function fatorConta(c: Casa): number {
   let p = 0; const vistos = new Set<string>();
@@ -109,10 +119,12 @@ export function mesCasa(c: Casa, k: CtxCasa, rnd: Rnd = Math.random): MesCasa {
   return out;
 }
 
-/** Compra (ou troca) um item: o antigo do mesmo tipo sai. Devolve o valor de revenda do antigo. */
+/** O que sai se comprar `k`: o mesmo item ou outro do mesmo grupo (ex.: frigobar sai quando chega a geladeira). */
+export const substitui = (c: Casa, k: string) => c.mv.filter(m => m.k === k || grupoDe(m.k) === grupoDe(k));
+/** Compra (ou troca) um item: o antigo do mesmo tipo ou grupo sai. Devolve o valor de revenda do que saiu. */
 export function comprar(c: Casa, k: string, q: number, mes: number): number {
-  const i = c.mv.findIndex(m => m.k === k); let volta = 0;
-  if (i >= 0) { volta = precoVenda(c.mv[i]); c.mv.splice(i, 1); }
+  let volta = 0;
+  for (const m of substitui(c, k)) { volta += precoVenda(m); c.mv.splice(c.mv.indexOf(m), 1); }
   c.mv.push({ k, q, e: 100, m: mes }); return volta;
 }
 /** Conserta: volta pra um estado bom (não fica novo). */

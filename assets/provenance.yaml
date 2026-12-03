@@ -16,3 +16,718 @@
   origin: ai
   tool: "IA de imagem do dono (folha de personagem, expressão RINDO)"
   source: "folha de personagem do Zeca, recorte do retrato"
+- path: assets/ui/casa06/manifesto_lote06.json
+  sha256: 31bcd60304caa0ef779b074828167ded8506cf0e4dfba2b02e04b47f9983cb91
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/abajur.png
+  sha256: de1107f2de0e229c89d44dbb3ba12cf6578b9ffc0cba1803684e7a3794d0a0b5
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/air_fryer.png
+  sha256: 1a44682b4719add9c6b9c3ac6f85e767e881e1885c64d479d12609e1495b9758
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/aquario.png
+  sha256: 6464f6e5bbc4ba05e96e53ad3ae524be3b7069960a591a86cfa14f540d2ee9c9
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/ar_condicionado.png
+  sha256: c679d2ba47c9db2429fc9b0c89c873db46757e52cffc9df29938da97ed781409
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/armario_cozinha.png
+  sha256: 5e2f40555a7fc8f773bab05864bee4e7fbf1bef6158390b5b7b5d920582fbb2a
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/cadeira.png
+  sha256: 1b9dd26d0db5a1863ef059416aa8c08537539717071c9fe446dc4813d13217bf
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/caixa_som.png
+  sha256: 88f0e3565334792524e3914beee5a59856cbfc3ef40205d453f9d6755e77260d
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/cama_casal.png
+  sha256: 5571e2ed8cf9ebd4b3a116cbec97adcdf00c037a1cc03c5fd99716d73c7905f9
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/cama_solteiro.png
+  sha256: 5e099c75bb1fa562ecfbc8fa666a57753c346a0024d3f5607f1537986fcc9506
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/comoda.png
+  sha256: b797490ad171b0c60990c3692aa182e5cd310138c9c2f134e4b806ec83c89413
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/computador.png
+  sha256: 508cc99f36ca640bbc2d173732ee0768e8c41ebef6b974f801ee5c7325957b21
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/escrivaninha.png
+  sha256: 184982843184e168874d7aeb41949fbc055313c996df879bacd1216a2c5bdc93
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/estante_livros.png
+  sha256: 3749b1de8d92ded648479adb1eb9155f1829d1d8acd9691b6be67a8d4c1b3a12
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/fogao.png
+  sha256: b4323e490284e95f581cd0de94c4a944c32d705c716f9b89c8066367ef56a4d5
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/frigobar.png
+  sha256: 08962b00d77d43f493f3cf07c6def608200216c15f3c8ab9ea297cd80899de12
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/geladeira.png
+  sha256: 3a3b9f69ed621a11721b073764e6b4eaf0f392f888036249da81c74ab4a944c2
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/guarda_roupa.png
+  sha256: dd46cecefa85c48863c7c46bcf6cd90a214abb8cbc7ec330bf0f487660548716
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/maquina_lavar.png
+  sha256: 44f3cd0cd8c9d36d18c34387e96dccf72817010a0d8368561ef6037016893d55
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/mesa.png
+  sha256: 75958d82be19042939e19fd702ad794fa0e2bb508dcef45128fa7b3f1ce40937
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/micro_ondas.png
+  sha256: 631ed22901f77a6dac5dbc8a1e9510d75d2d78c102b5654d0f3402f44d7a0768
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/planta_vaso.png
+  sha256: 195909e2f2f21f50c8860eb3c550dba3e85d3702194cae6a527a24b9c4cf95ca
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/sofa_tecido.png
+  sha256: 3d6cc921b18a113cc59c01de45cd02f2d1437413cd7e7f9d337f2e644b4c2f43
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/tapete.png
+  sha256: 1f0c82a00c27d1a36b140686d4c4816f7ccc4b771b9711921f9f7b98e2adc6b7
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/tv.png
+  sha256: f16764575fd1df8823f256b15132984a99500f9c65cdb644bc073421a89b8911
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/ventilador.png
+  sha256: b99aee05b5d2603fa4115e1d74131b315fd31cb30643cc963060eb694e4f13a4
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/moveis/videogame.png
+  sha256: e8e46ae5b0238fdb6646a3787470e22606e4e81ce08407dcf78d5c1d3e442471
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/veiculos/bicicleta.png
+  sha256: 4d092a179db3de61ad2be8396b9ba736695b47d55592966fa7900a2df7d7c5fa
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/veiculos/carro_hatch.png
+  sha256: 7e37da139783d903443d7332d1283c97727af7c3e77194a978ba1227d99cb587
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/veiculos/carro_sedan.png
+  sha256: 0954409d13ca5a06baa58f0af577f992afb9660ec862c7e19dcbb77fb9d5f00b
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/veiculos/moto_urbana.png
+  sha256: 8bd335e8ee9d8cdda352323a58b1bfc892980157b9a498d20d6c52d3391e2fac
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/veiculos/picape.png
+  sha256: 23194066b1a2328dd62ebaf8c04deeffbacb6959eaf674bdbef1ab2e93b5108c
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/veiculos/van_comercial.png
+  sha256: ae6196ec84b9274962f4474bd64676c3dceec0db007b73ad4740e21d19f3383c
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/fundos/casa_popular.png
+  sha256: 88fbfe41a1eb3403e0bf16fb4a8e65381bc5f0e31c233dd46db3958e23a2182f
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/fundos/cozinha_azulejada.png
+  sha256: 384257788964ec9d9331248cd2f37ad3b014294d1173fa9db9b69bb6dd5b0cfd
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/fundos/kitnet.png
+  sha256: 0bd983aea42902e7565590ff4d51e0b4961535b887a0d75029fa5301801dd47e
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/fundos/sala_reformada.png
+  sha256: b7d57bddf7a82a49c04516e83eee9aaf2b60a800f6b43f032f163f92997929c5
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/abajur.png
+  sha256: ed7f7b9d2fbad62f2af421e3b35e5d99ebb3e6704e3236ed54eb3cd5a4d17826
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/air_fryer.png
+  sha256: ef90b4e7a7fd7646f481a1c64a68ff00b7ab5a0917afb021e4e1270652e9499b
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/aquario.png
+  sha256: c7893e4c589e1fb451cc9476bd93121eeff73d195ffdc57adf604ba9238fbf3c
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/ar_condicionado.png
+  sha256: 16fefb101b6ee3af30cac547ac9f12a7bc1c24beb421e8f3153ed97c508f5bdc
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/armario_cozinha.png
+  sha256: 204141a3c6f2e1c6a52b89e0fee44fb3bf15e975e277cf0de2e4d06f916ffaf6
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/bicicleta.png
+  sha256: c03f3268b338e970e9392803af748712b753032bfceb7b3194d6b43c99905d00
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/cadeira.png
+  sha256: 12e4bb505910ec39ca3a63ad8238623aac414ddc60fdcf1771743827795f3b62
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/caixa_som.png
+  sha256: e1599e3e4aea06ed110584908340e27e4d462ed3f6db1c05785f4c9801b6c387
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/cama_casal.png
+  sha256: 35cba363f470ef1015b215b105cbe5aed6e594ab2af23500e615243154435614
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/cama_solteiro.png
+  sha256: 9e3bfd1e0975d8e0bcfbe7c86a6c8333e67aa7be7bc4b8e588cd4412eff08b4e
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/carro_hatch.png
+  sha256: 04fb075efadbc52676bcdbec5a15b6eb752c512b476e9358b065ea6a5076ec92
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/carro_sedan.png
+  sha256: 8a69bf18eb516f568133be6beec2edf2f70eed51c6a406a0721b1806105f44f5
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/comoda.png
+  sha256: cb9dc054ab1d3f2d9c282a28a375db96f923ff71e3962b4414173df031108c77
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/computador.png
+  sha256: e1774d70136377b95aa25db08f06bd598dd37ad429564149f296b983d9977300
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/escrivaninha.png
+  sha256: 34ad76b0012346e946d6a5d8de5e8e13415a65727e4b22b524aefd46cb28e17d
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/estante_livros.png
+  sha256: 63f29a982e7983260cfbb233da763993fd4a5748d3084df2d369dad791b48fef
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/fogao.png
+  sha256: 7a1723de58f49b43b40da70e82d87376d9143e8b4145089afe596fe96656f565
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/frigobar.png
+  sha256: 9c7093acab7977322cc820099a570d1839784f008a97cff011e7e1d33c9d412e
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/geladeira.png
+  sha256: 7d87a07477e43124a1d0b8b55663cb38e7c01995cf09d33a6ce2a5cb5bdecb85
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/guarda_roupa.png
+  sha256: 1ae9a3a5a87252dadd515409a6e25c02c24c6b7a801a53fc6b83d0fbbb3ab293
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/maquina_lavar.png
+  sha256: 2c3dc82d5a51007be98930ee5f645cbd92d8b720d455de1b0c71defcfcc6c076
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/mesa.png
+  sha256: bf12f8d657de83b6eb1bd99c33525a2a5e4e53d14b0def812a5ce5d5dd072fce
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/micro_ondas.png
+  sha256: 7682faa20fa154914547a11ca0a65ef84f9fb8b8c8ec6d8d57b806640a070bef
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/moto_urbana.png
+  sha256: 6086db937ebfa07d45e0a2ccd8e25bb776a22e025e4d4570dbb9036a501cec99
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/picape.png
+  sha256: c6e0d9204da96279faeb052ec65dd4180aa567788a8a7dc85b2ffdf428cdf678
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/planta_vaso.png
+  sha256: 991d69c97c7986ed642b2c3f9cb8097eb3c2e05b5d767ec9c6070cc7a4c24035
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/sofa_tecido.png
+  sha256: 566cfb54402cdcad7225f861867f7bfeb90c92931112583c603f79073728f09a
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/tapete.png
+  sha256: d8649b17bebc8a3c8dd06285d3f35a14d1b4c2ac964ebe45378de43fee74fbee
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/tv.png
+  sha256: a5f90a8594de5fc5cd938ea2bc4f8e3a0e0da6726c63f2ff4082c12883a4d63e
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/van_comercial.png
+  sha256: ae11a707a921984fbcc7db096e2cd684a2263e5d01a4d68aa02a9210d22aa68a
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/ventilador.png
+  sha256: a72e54980ada0308049403679ac47d8910521a0cc78b0ecc22e652c5cc7ad04a
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/casa06/icones/videogame.png
+  sha256: 760884d0f8de9e0299a66315ed37359dee46bc74e2a0d90d702d88e659830eac
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 06 (expansão, protótipo)"
+  source: "o_corre_lote_06_expansao.zip"
+- path: assets/ui/lote07/ui.json
+  sha256: 9b64e8f36b865550dd0dd11a340dbd67c2d36e4db3e081e0d16234faccef20e9
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/cenarios/casa_arrumada.png
+  sha256: 6d5c08f8abd72713eeacf2e19b3a120224230dddcc2d1096d475cd509b3b5402
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/cenarios/casa_caprichada.png
+  sha256: 3a63e1c8f4ccb0b154cf6de5648492454850189e9285c25bc92174b2f547099b
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/cenarios/casa_simples.png
+  sha256: 2cf3737fe025d08631c059fbc11657c8dfdbcaec2ceb2beb994db760f9abd90f
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/molduras/celular.png
+  sha256: 7e518d17b5cf3be3cedd419eb986ee5674f1b08acb2b56700af8d02a35a4c9be
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/molduras/galeria_geracoes.png
+  sha256: de8fc7d86ae91b9c0cdbb187ff24b95c479a59c3c873dbbff60808a2bfae0092
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/air_fryer_16.png
+  sha256: 25384d657d6de6a85568118982a6d56c6dbfe0455905f18654ff27b2328d59df
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/air_fryer_32.png
+  sha256: c9d1172d12b1d68ecd1b6920968affd6b0966e5e547f96846da30e03e2e1b8f5
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/aquario_16.png
+  sha256: 5fcbded97519019f651bb0451b7b41d64d9571e1590994f5a26d9777dd1b270e
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/aquario_32.png
+  sha256: b9e0f44061952acdb3badd3b99529a0dc762475393a22a47a59b3f6446c0c4c1
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/ar_condicionado_16.png
+  sha256: 1f6fb7980537acba896bd3342ddc5b79106c2ae22daf15059ac24502085eb6f2
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/ar_condicionado_32.png
+  sha256: 6623aef0f175cf2141e4a8d2ff62157e5587efe2451d853d8ef063e8f92414a0
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/cama_solteiro_16.png
+  sha256: 2fb268f8e6a3e4a87a7bd40e402e77ce00ba1827c3190f6b755a614a7d4b28e6
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/cama_solteiro_32.png
+  sha256: 00c9ef7bbb9052329801f615bb6aa273f2ac08bbf120b77535ed54d7ec0f11cf
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/computador_16.png
+  sha256: 04053200d47a3ba4a8af87ba382c7c9aafe2cfc6bfb28d08de3e36b186005cdb
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/computador_32.png
+  sha256: 5b7f6e6913563c1b37afee0a526b443837a1387729af236886be959a5f986a18
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/fogao_16.png
+  sha256: 7daba8db38c09eb22930d80a1d4d0632bf8b0b2f148229f50406bbe1b917c5b4
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/fogao_32.png
+  sha256: c02169d4daf20cc1554e42406f9d441b3469b2bb4e978c05f1872fe466ab0ea6
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/geladeira_16.png
+  sha256: a6b02daac7f373b26eec18d461cf1b7d4d36f46fccfa71a491cdae5169b4ffd8
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/geladeira_32.png
+  sha256: f1605834006c2b3a97f572c3a74f16fc45bf5c3051931d474d78bfd9555ee963
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/guarda_roupa_16.png
+  sha256: ae788d647b66296f7f97f2b39dc57cdd8312fd6e67ff6797db5e90358e254938
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/guarda_roupa_32.png
+  sha256: db563626d1c0b43681818c3c329b773b952a63553b1c140a1e8edb1ab8463f06
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/maquina_lavar_16.png
+  sha256: 5ed84227b22bc1bf4c94181a1b26b9e3470cc4216d925ad3afa8c6c232632ea6
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/maquina_lavar_32.png
+  sha256: 3f43b46b3c31abf710d1a6d7e2ecaad1679a637ea0e2109ff1a372beaa5b0dd6
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/mesa_16.png
+  sha256: 72281e4ce81bed170f0aab06eec1a9230c6c40d85c5d9c3d458ada8fe106acf2
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/mesa_32.png
+  sha256: 4fce1a88bc9531bddcc9aab5986cfb27110e676ae4b2536e43f9a2a677495294
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/micro_ondas_16.png
+  sha256: d31ff65f60f5211329f3f22ea6c8900b86a35bca845be695fd4548b5ff10ef57
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/micro_ondas_32.png
+  sha256: b0e48cc7ce2db19538fff40045a981ca069e1887157b244283d38922836e2ae0
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/sofa_tecido_16.png
+  sha256: 74cbe8115828f08141182a9dddce86ca7f4e029b33866d0b7bc9aab6aa3be03f
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/sofa_tecido_32.png
+  sha256: 1f3a91646bb5c5b457dd7d7e166a3714dd55890a6bbe02b77cc604d1e582b706
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/tv_16.png
+  sha256: 40c44553f7b81954c1a498c1ed44563c927e1ae6c9a3d383677447f9726496f6
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/tv_32.png
+  sha256: f4e2f1c371ab92ee7c7d5700b9229d7b3d2011d3a11f21817aa85d1462c101d6
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/ventilador_16.png
+  sha256: 97e88b6d12ce353517fe324f5b96dfe053f4a0380651a1754a70c9e74936c292
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/moveis/ventilador_32.png
+  sha256: 4ebb9bdb931da5b184ddf54556572b4035339d5d130feeb0c20b8a3824801d9d
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/amei_16.png
+  sha256: 7066c2953a010de094b7673cb41835be882fb57320a366ce9796bddfca9ddbae
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/amei_32.png
+  sha256: 7b187013e5e9a8f184f5dbb63b7002a6bdd451601069fa8b54a9fabdffb619b2
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/bravo_16.png
+  sha256: fdfb623af29cd4c786fa10439846bdf75ae8471ae0d21fd6628b8b376ec82c1e
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/bravo_32.png
+  sha256: e4df355de168c1d48e0e4bc501a2b9786a5927fd7a33c8fd7f925683586d9e84
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/curtir_16.png
+  sha256: 4775ee67ea2f26ac022db2e297ad60d0a8180c3869093624581843a3736f0a2b
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/curtir_32.png
+  sha256: 2d7e638e72091986ccbfe636a2787c06280614e7e350b680c245560650d9b03a
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/forca_16.png
+  sha256: dbdbe08b4bbff6e3230d0b318b55f9188d236217ec0649357dc479632c3bfe43
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/forca_32.png
+  sha256: c391b46bca70d31d2dca730d335f8bd955b24c374c786d795a36e346e6c4a0f4
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/haha_16.png
+  sha256: e80d40f2f1b4885305140234baa66394f4d0beb578d1374ea13be8b44df34527
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/haha_32.png
+  sha256: 92d413f2ecd87528977c862d807474ce96170240e4cf727543e858c1008694af
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/triste_16.png
+  sha256: 54554422a9be095e4596d442e5ed6dc0bd689d8590f11f49670a476a1d389faa
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/reacoes/triste_32.png
+  sha256: 6c35886d84feb1b215adc8f064f2df4821de454862d9b1da4f1ea53d0d5d145a
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/comercio_aberto_16.png
+  sha256: debe61132f0bc3c9e4788a6386d2f0bc9f05e2219138659e32ab62017b1a5c96
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/comercio_aberto_32.png
+  sha256: 47d6cbca210e6f2721b3cc5f1fb87bd67386f45de7113a969c7afd4bb84eb707
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/enchente_16.png
+  sha256: b33db1c70e829bc61e752142276304b99350151739cc65f1b1182a861c783192
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/enchente_32.png
+  sha256: bd389079e1dc28bc14b050c714d623cb7231cfbdf5d406d636435292f65a7f73
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/festa_bairro_16.png
+  sha256: 3df2a64f8e661f031dacaa3d9a378d0a3a6ef416c25c1cc263743155453fed6e
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/festa_bairro_32.png
+  sha256: 78295ebd95b266e5048009248158c12cb4e2dee34a4d5177de24154a6219ed6f
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/obra_publica_16.png
+  sha256: 65e59bd8b04da27da2ce965a5eee8198804b1fb6ead72244101d043846ae9d7b
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/obra_publica_32.png
+  sha256: 731ef097999f6384eff6f49a7fa2fa0b1f25d7d748bc1fdbf91af89c75abd725
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/seguranca_bairro_16.png
+  sha256: 3ba6b34e324e38b117dca052d0b6eb4b53db3c5e25d2d78467f1be45d0fdb207
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/bairro/seguranca_bairro_32.png
+  sha256: 40097ea93b44a285b41d6e2c137f578232b7020c2cfe973f2b072f8c10c131aa
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/apps/arrecife_16.png
+  sha256: 918d45d66ae6bafb0c425871de1b216b7f1c57b6f521a9898a9f181dcd954e50
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/apps/arrecife_32.png
+  sha256: 3e630b0d94605954e9b45eb8b13505f2bdaf0fe3b1fc55cc4ee6abc167b67881
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/apps/mapas_16.png
+  sha256: 1d988354325379ea3a3b88405c604e0d38f9d0fabf4a865fe9dda54fc6c7aeab
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/icones/apps/mapas_32.png
+  sha256: 5546967c9a8c2ff03c975f12c2a17648443e49e8a8914ce3833dde9c77068225
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/air_fryer.png
+  sha256: f6e09ca93edb7a5b5eb61644632ca842476888dbfb6872acb0fe5d4f3095c9f9
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/aquario.png
+  sha256: 2a91972d4f6b80e0fada953fc7f024ca664202d839d623a07ede0707f73e2fb1
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/ar_condicionado.png
+  sha256: b23b92548d119a171ec201eb89f454dfabd5e052d283a11be4260e71918f28d0
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/cama_solteiro.png
+  sha256: 0bb962aedc4a047df67ff072280ea91b6377e0650afd0ed56c57601a292292a1
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/computador.png
+  sha256: ba9372d6b4f17cdfdd505d192b5f5f37cbe76b68ca70c0cf35003d96364532b5
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/fogao.png
+  sha256: d9cd383959cbeddc8fe1f20b4eb02c1c18fdefc48622c75409757d9f2bc40890
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/geladeira.png
+  sha256: c2bc3feec17ec22f099acf3519b7e509c35a0337f62a91e8122bb8bf0a7de9ad
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/guarda_roupa.png
+  sha256: d644787ba8d2eb2465679e4ad337a99aaef6bcb355aa89ae681445bd33fd540d
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/maquina_lavar.png
+  sha256: b8c330185bf1b4be2070923abdfadfd912394e3e8f0d2ad1a670e2bcaa2d1033
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/mesa.png
+  sha256: e2cedb699360ca026fbc194166a96cab48092199301741a1f13cc36481eb8446
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/micro_ondas.png
+  sha256: f0c1b4d298da5747f7a95ff74d219dcc8b976086c9cb28cf97a5f7021e709139
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/sofa_tecido.png
+  sha256: e7b120c3bea89061468657f26ff9c14f5585ad8e313b390943e778e9c23706d6
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/tv.png
+  sha256: 3ebabf4a843bf39f3a52690e582dd3154cd08f554042f0b9be730eca8894c657
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"
+- path: assets/ui/lote07/props/ventilador.png
+  sha256: 3398890a78c20692951fe6827e8a2bbe1aed69cc40ef9d07e45560774f35eb66
+  origin: ai
+  tool: "IA de imagem do dono (ChatGPT), lote 07 (complemento)"
+  source: "o_corre_lote_07_complemento.zip"

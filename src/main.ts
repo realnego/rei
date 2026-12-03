@@ -30,7 +30,9 @@ import { cenaURL, veiculoURL } from './ui/cenas';
 import { emblemaURL } from './ui/emblema';
 import { icone05, NAV_05, aplicarTema05 } from './ui/tema05';
 import { CEL as CEL_C, tema as temaC, temasLiberados as temasLiberadosC, postsRestantes as postsRestantesC, publicar as publicarC, efeitoPost as efeitoPostC, curtidasNpc as curtidasNpcC, anunciosDoMes as anunciosDoMesC } from './game/celular';
-import { CASA as CASA_C, ajustarCasa as ajustarCasaC, mesCasa as mesCasaC, conforto as confortoC, fatorConta as fatorContaC, humorDoConforto as humorDoConfortoC, item as itemC, qualidade as qualidadeC, reforma as reformaC, precoItem as precoItemC, precoConserto as precoConsertoC, precoVenda as precoVendaC, podeReformar as podeReformarC, proximaReforma as proximaReformaC, comprar as comprarC, consertar as consertarC, vender as venderC, reformar as reformarC } from './game/casa';
+import { CASA as CASA_C, ajustarCasa as ajustarCasaC, mesCasa as mesCasaC, conforto as confortoC, fatorConta as fatorContaC, humorDoConforto as humorDoConfortoC, item as itemC, qualidade as qualidadeC, reforma as reformaC, precoItem as precoItemC, precoConserto as precoConsertoC, precoVenda as precoVendaC, podeReformar as podeReformarC, proximaReforma as proximaReformaC, comprar as comprarC, consertar as consertarC, vender as venderC, reformar as reformarC, confortoPartes as confortoPartesC, substitui as substituiC } from './game/casa';
+import { montarCasa as montarCasaC, moverMovel as moverMovelC, alternarGuardado as alternarGuardadoC, limparDisposicao as limparDisposicaoC, nivelConforto as nivelConfortoC, MOTIVO_TXT as MOTIVO_C, CENA_CASA } from './game/casa-cena';
+import { fundoCasa, spriteMovel, iconeArte, vitrine as vitrineA, moldura as molduraA, referenciaConforto, veiculo as veiculoA } from './ui/arte07';
 import { PAINEL, normalizarUi as normalizarUiP, alternar as alternarP, montarCentral, pendenciasImportantes, resumoDoMes as resumoDoMesP, limparVistos, chaveSecao } from './game/painel';
 import { HISTORIA, detectarMarcos, linhaDoTempo, iconeMarco, emoMarco } from './game/historia';
 import { marcoNaCronica } from './game/gente';
@@ -6760,7 +6762,7 @@ function cenaHtml(id,pessoas=[],o={}){if(typeof document==='undefined'||(s.ui&&s
 /** Onde o protagonista tá agora. */
 function cenaAgora(){if(s.prison){const C=['cela','cela','patio','pavilhao','corredor','refeitorio'];if(s.prison.work)C.push('oficina_cadeia');if(s.prison.study)C.push('aula_cadeia');return C[s.month%C.length]}
  const A=v3Amb('rua');const casa=['noite','madrugada','amanhecer'].includes(A.periodo)||(!s.job&&s.month%3===0);return cenaDoProtagonista({preso:false,trampo:s.job?s.job.k:null,emCasa:casa,nivelCasa:s.house||0,bairro:s.place,noite:v3Noite()})}
-function palco(){const id=cenaAgora();return cenaHtml(id,[{f:myFace(),sz:96,x:50}],{cls:'palco',frio:!!s.prison})}
+function palco(){const id=cenaAgora();if(!s.prison&&CENAS.casa_por_moradia.includes(id)){const h=casaCenaHtml([{f:myFace(),sz:96,x:50}],{cls:'palco',cm:v3Noite()?'quarto':'sala',chips:false});if(h)return h}return cenaHtml(id,[{f:myFace(),sz:96,x:50}],{cls:'palco',frio:!!s.prison})}
 {const _ti=tabInicio;tabInicio=function(){return palco()+_ti.apply(this,arguments)}}
 {const _tc=tabCadeia;tabCadeia=function(){const h=_tc.apply(this,arguments);return palco()+h}}
 
@@ -6884,7 +6886,7 @@ function exprConversa(tom,j){const X=CENAS.expressao_conversa,t=tom==='pos'?'pos
 const pessoaPalco=(f,x,n,e)=>({f:comExpr(f,e),sz:96,x,n});
 /** Casa: o nível da moradia vira cenário com mobília; quem mora junto aparece. */
 {const _hc=houseCard;houseCard=function(){const h=_hc.apply(this,arguments);try{if(typeof document==='undefined'||s.ui.semCena)return h;const P=[pessoaPalco(myFace(),s.partner&&s.partner.liveIn?40:50,s.name.split(' ')[0])];if(s.partner&&s.partner.liveIn&&s.partner.face)P.push(pessoaPalco(s.partner.face,62,nomeCurto(s.partner.n)));(s.kids||[]).filter(k=>k.face&&!k.dead&&(k.age||0)<18).slice(0,2).forEach((k,i)=>P.push(pessoaPalco(k.face,24+i*52,k.n)));
- return h.replace(/(<h3>[^<]*MINHA CASA<\/h3>)/,`$1${cenaHtml(cenaDaCasa(s.house||0),P,{cls:'cena-casa'})}`)}catch(e){console.error(e);return h}}}
+ return h.replace(/(<h3>[^<]*MINHA CASA<\/h3>)/,`$1${casaCenaHtml(P,{cls:'cena-casa'})}`)}catch(e){console.error(e);return h}}}
 /** Trampo: o lugar do trabalho com o uniforme e os colegas. */
 {const _tt=tabTrampo;tabTrampo=function(){const h=_tt.apply(this,arguments);try{if(tsub!=='emprego'||!s.job||s.ui.semCena||typeof document==='undefined')return h;const J=s.job,id=(CENAS.trabalho||{})[J.k]||'escritorio',M=(J.mates||[]).filter(m=>m.face).slice(0,2);
  const est=(J.stress||0)>70?'cansado':(J.boss||50)>70?'feliz':'neutro';const P=[pessoaPalco(myFace(),M.length?40:50,s.name.split(' ')[0],est),...M.map((m,i)=>pessoaPalco(m.face,i?82:64,nomeCurto(m.n)))];
@@ -7223,22 +7225,63 @@ function fatorContaP(){try{return s.casa05?fatorContaC(s.casa05):1}catch(e){retu
 const estrelasC=q=>'★'.repeat(q)+(q<3?`<s>${'★'.repeat(3-q)}</s>`:'');
 const barraC=e=>`<span class="cs-bar" title="Estado ${Math.round(e)}%"><i style="width:${Math.max(3,Math.round(e))}%;background:${e<=0?'#ff5a5f':e<25?'#ff9f43':e<60?'#ffc544':'#3ddc84'}"></i></span>`;
 const estadoC=e=>e<=0?'quebrado':e<25?'nas últimas':e<60?'usado':e<90?'bom estado':'novinho';
-function casaMoveisHtml(){const c=casaP(),cf=confortoC(c,HOUSES[s.house].hp),al=alugadaP(),f=fatorContaC(c);
- let h=`<div class="card casa05"><h3>🛋️ CASA POR DENTRO</h3><div class="cs-cf"><b>😊 Conforto ${cf}</b><span class="cs-bar big"><i style="width:${cf}%;background:${cf<45?'#ff9f43':cf<70?'#ffc544':'#3ddc84'}"></i></span><small>${humorDoConfortoC(cf)>0?`+${humorDoConfortoC(cf)}`:humorDoConfortoC(cf)} de humor por mês · luz ${f>=1?'+':''}${Math.round((f-1)*100)}%</small></div>`;
- for(const [cm,nome] of Object.entries(CASA_C.comodos)){const ks=Object.keys(CASA_C.itens).filter(k=>itemC(k).comodo===cm);h+=`<h4 class="cs-cm">${nome}</h4>`;
-  for(const k of ks){const I=itemC(k),m=c.mv.find(x=>x.k===k);
-   if(m)h+=`<div class="cs-it ${m.e<=0?'off':''}"><span class="cs-ic">${I.ic}</span><div class="cs-tx"><b>${I.n} <em class="cs-q">${estrelasC(m.q)}</em></b>${barraC(m.e)}<small>${qualidadeC(m.q).n} · ${estadoC(m.e)}</small></div><div class="cs-bt">${m.e<CASA_C.conserto.volta_a?B(`🔧 ${fmtK(P(precoConsertoC(m)))}`,`casaConsertar('${k}')`,avail()<P(precoConsertoC(m)),'alt'):''}${B('Trocar',`openSheet(()=>casaLoja('${k}'))`,0,'alt')}</div></div>`;
-   else h+=`<div class="cs-it falta"><span class="cs-ic">${I.ic}</span><div class="cs-tx"><b>${I.n}</b><small>Não tem · a partir de ${fmtK(P(precoItemC(k,1)))}</small></div><div class="cs-bt">${B('Comprar',`openSheet(()=>casaLoja('${k}'))`,0)}</div></div>`}}
+/** Ícone do móvel: arte dos lotes 07/06 em 32 (nítido, 2×), ou o emoji quando ainda não tem desenho. */
+function icM(k,t=32){const A=CENA_CASA.arte[k],u=A?iconeArte(A.i,32):'';return u?`<img class="pxi cs-icm" src="${u}" width="${t}" height="${t}" alt="">`:`<span class="cs-emo" aria-hidden="true">${itemC(k).ic}</span>`}
+let casaCm=null,casaCat='tudo';
+/**
+ * A casa montada: fundo vazio do cômodo (lote 06) e só os móveis que o jogador tem, cada um pela âncora inferior e na
+ * ordem de profundidade. `previa` mostra um item antes de comprar (contornado). Sem a arte, volta pro cenário desenhado.
+ */
+function casaCenaHtml(P=[],o={}){if(typeof document==='undefined'||(s.ui&&s.ui.semCena))return'';const c=casaP(),M=montarCasaC(c,s.house||0,o.previa),L=M.comodos;if(!L.length)return'';
+ const R=(o.previa&&L.find(x=>x.pecas.some(p=>p.previa)))||(o.cm&&L.find(x=>x.id===o.cm))||L.find(x=>x.id===casaCm)||L.find(x=>x.id==='sala')||L[0];
+ const bg=fundoCasa(R.fundo);if(!bg)return cenaHtml(cenaDaCasa(s.house||0),P,{cls:o.cls||'cena-casa'});
+ const C=CENA_CASA,W=C.tam[0],H=C.tam[1],per=(s.ui&&s.ui.per)||'tarde',pct=v=>(v*100).toFixed(2)+'%';
+ const nomes=[...new Set(R.pecas.filter(p=>p.camada!=='cadeira').map(p=>itemC(p.k).n.toLowerCase()+(p.quebrado?' (quebrado)':'')+(p.previa?' (prévia)':'')))];
+ const pc=R.pecas.map(p=>{const u=spriteMovel(p.s);if(!u)return'';const base=p.y+1+(p.h-1-p.ay);return`<img class="cc-m${p.quebrado?' qb':''}${p.previa?' pv':''}" src="${u}" alt="" draggable="false" style="left:${pct(p.x/W)};bottom:${pct((H-base)/H)};width:${pct(p.w/W)};z-index:${p.z};--ax:${(-p.ax/p.w*100).toFixed(1)}%${p.espelho?';--sx:-1':''}">`}).join('');
+ const gente=P.map((q,i)=>`<div class="cena-p" style="left:${q.x}%;bottom:${pct((H-C.frente_y)/H)};--ph:${C.pessoa_alt*100}%;z-index:${100+i}">${q.html||face(q.f,q.sz||96,q.cls||'')}${q.n?`<span class="cena-n">${esc(q.n)}</span>`:''}</div>`).join('');
+ const chips=o.chips===false||L.length<2?'':`<div class="chips cc-cms" role="group" aria-label="Cômodos">${L.map(x=>`<button class="chipb ${x.id===R.id?'on':''}" aria-pressed="${x.id===R.id}" onclick="casaCm='${x.id}';${o.re||'render()'}">${esc(x.n)}</button>`).join('')}</div>`;
+ return`${chips}<div class="cena cc07 ${o.cls||''}" data-fundo="${R.fundo}" data-comodo="${R.id}" role="img" aria-label="${esc(R.n)}: ${esc(nomes.join(', ')||'sem móveis')}"><img class="pxi cena-bg" src="${bg}" alt="">${pc}<i class="cc-luz" data-per="${per}"></i>${gente}${o.tag===false?'':`<span class="cena-tag">${esc(R.n)} · ${PER_N[per]||''}</span>`}</div>`}
+const ondeC=(M,k)=>{const r=M.comodos.find(x=>x.pecas.some(p=>p.k===k&&p.camada!=='cadeira'));if(r)return`<span class="cs-onde">${esc(r.n)}</span>`;const g=M.guardados.find(x=>x.k===k);return g?`<span class="cs-onde gd">${esc(MOTIVO_C[g.motivo])}</span>`:''};
+function casaMoveisHtml(){const c=casaP(),hp=HOUSES[s.house].hp,cf=confortoC(c,hp),pt=confortoPartesC(c,hp),al=alugadaP(),f=fatorContaC(c),M=montarCasaC(c,s.house||0),nv=nivelConfortoC(cf),ref=referenciaConforto(nv.img);
+ let h=`<div class="card casa05"><h3>🛋️ CASA POR DENTRO</h3><div class="cs-cf"><b>😊 Conforto ${cf}</b><span class="cs-bar big"><i style="width:${cf}%;background:${cf<45?'#ff9f43':cf<70?'#ffc544':'#3ddc84'}"></i></span><small>🏠 Estrutura ${pt.estrutura} (imóvel e reformas) · 🛋️ Móveis ${pt.moveis}</small><small>${humorDoConfortoC(cf)>0?`+${humorDoConfortoC(cf)}`:humorDoConfortoC(cf)} de humor por mês · luz ${f>=1?'+':''}${Math.round((f-1)*100)}%</small></div>`;
+ if(ref)h+=`<figure class="cs-ref"><img class="pxi" src="${ref}" alt="Ilustração de uma casa no nível ${esc(nv.n)}"><figcaption>Nível <b>${esc(nv.n)}</b>. A imagem só ilustra o nível; tua casa de verdade está no cenário acima.</figcaption></figure>`;
+ h+=`<div class="btns">${B('🛒 Comprar móveis',"casaCat='tudo';openSheet(casaCatalogo)")}${B('🧹 Arrumar a casa','openSheet(casaArrumar)',!c.mv.length,'alt')}</div>`;
+ for(const [cm,nome] of Object.entries(CASA_C.comodos)){const ms=c.mv.filter(m=>itemC(m.k)&&itemC(m.k).comodo===cm);if(!ms.length)continue;h+=`<h4 class="cs-cm">${nome}</h4>`;
+  for(const m of ms){const k=m.k,I=itemC(k);
+   h+=`<div class="cs-it ${m.e<=0?'off':''}"><span class="cs-ic">${icM(k)}</span><div class="cs-tx"><b>${I.n} <em class="cs-q">${estrelasC(m.q)}</em></b>${barraC(m.e)}<small>${qualidadeC(m.q).n} · ${estadoC(m.e)} ${ondeC(M,k)}</small></div><div class="cs-bt">${m.e<CASA_C.conserto.volta_a?B(`🔧 ${fmtK(P(precoConsertoC(m)))}`,`casaConsertar('${k}')`,avail()<P(precoConsertoC(m)),'alt'):''}${B('Trocar',`openSheet(()=>casaLoja('${k}'))`,0,'alt')}</div></div>`}}
+ if(!c.mv.length)h+=`<div class="empty">Casa vazia. Cada móvel que tu comprar aparece no cenário.</div>`;
  h+=`<h4 class="cs-cm">🧰 Reformas</h4>`;
  for(const k of Object.keys(CASA_C.reformas)){const R=reformaC(k),n=c.ref[k]||0,px=proximaReformaC(c,k),ok=podeReformarC(k,al);
   h+=`<div class="cs-it"><span class="cs-ic">${R.ic}</span><div class="cs-tx"><b>${R.n}</b><span class="cs-pips">${R.niveis.slice(1).map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><small>${esc(R.niveis[n].n)}${px?` → ${esc(px.n)}`:' · no máximo'}</small></div><div class="cs-bt">${px?(ok?B(fmtK(P(px.c)),`casaReformar('${k}')`,avail()<P(px.c)):'<small>🔒 casa própria</small>'):''}</div></div>`}
  return h+`<small>Móveis vão junto na mudança. Reforma fica no imóvel. Aparelho bom gasta menos luz.</small></div>`}
-function casaLoja(k){const I=itemC(k),c=casaP(),m=c.mv.find(x=>x.k===k);let h=`<div class="sh-hero" style="--hc:#3a4a5a"><div style="font-size:44px">${I.ic}</div><div><b>${I.n}</b><small>${m?`Atual: ${qualidadeC(m.q).n} (${estadoC(m.e)}) · o usado sai por ${fmt(P(precoVendaC(m)))}`:'Ainda não tem em casa'}</small></div></div>`;
+/** Catálogo de móveis da loja, com filtro por cômodo. */
+function casaCatalogo(){const c=casaP(),F=[['tudo','Tudo'],...Object.entries(CASA_C.comodos)];
+ let h=`<div class="sh-hero" style="--hc:#3a4a5a"><div style="font-size:40px">🛒</div><div><b>Loja de móveis</b><small>Escolhe o que levar. Dá pra ver na casa antes de pagar.</small></div></div><div class="chips" role="group" aria-label="Cômodo">${F.map(([k,t])=>`<button class="chipb ${casaCat===k?'on':''}" aria-pressed="${casaCat===k}" onclick="casaCat='${k}';openSheet(casaCatalogo)">${esc(t.replace(/^\S+\s/,''))}</button>`).join('')}</div>`;
+ for(const k of Object.keys(CASA_C.itens).filter(k=>casaCat==='tudo'||itemC(k).comodo===casaCat)){const I=itemC(k),m=c.mv.find(x=>x.k===k);
+  h+=`<div class="cs-it"><span class="cs-ic">${icM(k)}</span><div class="cs-tx"><b>${esc(I.n)}${m?` <em class="cs-q">${estrelasC(m.q)}</em>`:''}</b><small>${m?`Já tem · ${estadoC(m.e)}`:`a partir de ${fmt(P(precoItemC(k,1)))}`} · conforto +${I.conf}${I.deco?' · decoração':''}</small></div><div class="cs-bt">${B(m?'Trocar':'Ver',`openSheet(()=>casaLoja('${k}'))`,0,m?'alt':'')}</div></div>`}
+ return h}
+let casaPrevia=false;
+function casaLoja(k){const I=itemC(k),c=casaP(),m=c.mv.find(x=>x.k===k),Ar=CENA_CASA.arte[k],v=Ar?vitrineA(Ar.i):'',sai=substituiC(c,k).filter(x=>x.k!==k);
+ let h=`<div class="sh-hero cs-vit" style="--hc:#3a4a5a"><div class="cs-vimg">${v?`<img class="pxi" src="${v}" alt="${esc(I.n)}">`:icM(k,48)}</div><div><b>${esc(I.n)}</b><small>${m?`Atual: ${qualidadeC(m.q).n} (${estadoC(m.e)}) · o usado sai por ${fmt(P(precoVendaC(m)))}`:'Ainda não tem em casa'}</small>${sai.length?`<small>Vai no lugar de: ${sai.map(x=>esc(itemC(x.k).n.toLowerCase())).join(', ')} (o usado sai por ${fmt(P(sai.reduce((a,x)=>a+precoVendaC(x),0)))})</small>`:''}</div></div>`;
+ if(Ar&&!s.ui.semCena)h+=casaPrevia?`${casaCenaHtml([],{previa:k,chips:false,cls:'cs-prev'})}${(()=>{const g=montarCasaC(c,s.house||0,k).guardados.find(x=>x.k===k);return g?`<small class="cs-onde gd">Na tua casa agora ia ficar guardado: ${esc(MOTIVO_C[g.motivo])}.</small>`:''})()}<div class="btns">${B('Fechar prévia',`casaPrevia=false;openSheet(()=>casaLoja('${k}'))`,0,'alt')}</div>`:`<div class="btns">${B('👀 Ver na casa',`casaPrevia=true;openSheet(()=>casaLoja('${k}'))`,0,'alt')}</div>`;
+ else if(!Ar)h+=`<small class="cs-onde gd">${esc(CENA_CASA.sem_desenho[k]||'sem desenho ainda')}</small>`;
  for(const q of [1,2,3]){const Q=qualidadeC(q),px=P(precoItemC(k,q));h+=A(`${estrelasC(q)} ${Q.n}`,`${fmt(px)} · conforto +${Math.round(I.conf*Q.util)}${I.saude?` · saúde +${I.saude}`:''}${I.conta?` · luz +${Math.round(I.conta*Q.conta)}%`:''} · dura uns ${Math.round(I.vida*Q.vida/12)} anos`,B('Comprar',`casaComprar('${k}',${q})`,avail()<px))}
  if(m)h+=`<div class="btns" style="margin-top:8px">${B(`Vender o usado (${fmt(P(precoVendaC(m)))})`,`casaVender('${k}')`,0,'alt')}</div>`;return h}
-function casaComprar(k,q){const c=casaP(),px=P(precoItemC(k,q));if(avail()<px)return toast(liso());payAny(px);const v=P(comprarC(c,k,q,s.month));if(v>0)s.cash+=v;log(`🛒 Comprou ${itemC(k).n.toLowerCase()} (${qualidadeC(q).n.toLowerCase()})${v>0?`; o usado saiu por ${fmt(v)}`:''}.`);save();closeSheet();render()}
+/** Comprar: valida o saldo antes, paga uma vez só e tira da cena o que foi substituído. */
+function casaComprar(k,q){if(!itemC(k)||![1,2,3].includes(q))return;const c=casaP(),px=P(precoItemC(k,q));if(avail()<px)return toast(liso());payAny(px);const v=P(comprarC(c,k,q,s.month));if(v>0)s.cash+=v;limparDisposicaoC(c);casaPrevia=false;log(`🛒 Comprou ${itemC(k).n.toLowerCase()} (${qualidadeC(q).n.toLowerCase()})${v>0?`; o usado saiu por ${fmt(v)}`:''}.`);save();closeSheet();render()}
+/** Arrumar a casa: escolher o que fica à mostra e a ordem no chão, por cômodo. Salvo por moradia. */
+function casaArrumar(){const c=casaP(),M=montarCasaC(c,s.house||0);let h=`<div class="sh-hero" style="--hc:#3a4a5a"><div style="font-size:40px">🧹</div><div><b>Arrumar a casa</b><small>${esc(HOUSES[s.house].n)}. O que não couber fica guardado; tu escolhe o que mostrar. Cada moradia guarda a sua arrumação.</small></div></div>`;
+ h+=casaCenaHtml([],{re:'openSheet(casaArrumar)',cls:'cs-prev'});
+ const R=M.comodos.find(x=>x.id===casaCm)||M.comodos.find(x=>x.id==='sala')||M.comodos[0];
+ const ks=[...new Set(R.pecas.filter(p=>p.camada!=='cadeira').sort((a,b)=>a.x-b.x).map(p=>p.k))],chao=k=>CENA_CASA.arte[k]&&CENA_CASA.arte[k].lugar==='chao';
+ h+=`<h4 class="cs-cm">À mostra em ${esc(R.n.toLowerCase())}</h4>`+(ks.length?ks.map(k=>`<div class="cs-it"><span class="cs-ic">${icM(k)}</span><div class="cs-tx"><b>${esc(itemC(k).n)}</b></div><div class="cs-bt">${chao(k)?`<button class="alt" aria-label="Mover ${esc(itemC(k).n.toLowerCase())} pra esquerda" onclick="casaMover('${k}',-1)">◀</button><button class="alt" aria-label="Mover ${esc(itemC(k).n.toLowerCase())} pra direita" onclick="casaMover('${k}',1)">▶</button>`:''}${B('Guardar',`casaGuardar('${k}')`,0,'alt')}</div></div>`).join(''):'<small>Nada nesse cômodo.</small>');
+ const G=M.guardados;if(G.length)h+=`<h4 class="cs-cm">📦 Guardados</h4>`+G.map(g=>`<div class="cs-it"><span class="cs-ic">${icM(g.k)}</span><div class="cs-tx"><b>${esc(itemC(g.k).n)}</b><small class="cs-onde gd">${esc(MOTIVO_C[g.motivo])}</small></div><div class="cs-bt">${g.motivo==='escolha'?B('Mostrar',`casaGuardar('${g.k}')`):g.motivo==='sem_espaco'&&chao(g.k)?B('◀ Trazer',`casaMover('${g.k}',-1)`,0,'alt'):''}</div></div>`).join('');
+ return h}
+function casaMover(k,d){const c=casaP();if(!c.mv.some(m=>m.k===k))return;moverMovelC(c,s.house||0,k,d);save();openSheet(casaArrumar)}
+if(typeof window!=='undefined'){Object.assign(window,{casaCatalogo,casaArrumar,casaMover,casaGuardar,casaCenaHtml});for(const [n,g,st] of [['casaCm',()=>casaCm,v=>{casaCm=v}],['casaCat',()=>casaCat,v=>{casaCat=v}],['casaPrevia',()=>casaPrevia,v=>{casaPrevia=v}]])Object.defineProperty(window,n,{configurable:true,get:g,set:st})}
+function casaGuardar(k){const c=casaP();if(!c.mv.some(m=>m.k===k))return;alternarGuardadoC(c,s.house||0,k);save();openSheet(casaArrumar)}
 function casaConsertar(k){const c=casaP(),m=c.mv.find(x=>x.k===k);if(!m)return;const px=P(precoConsertoC(m));if(avail()<px)return toast(liso());if(!consertarC(c,k))return;payAny(px);log(`🔧 Consertou ${itemC(k).n.toLowerCase()}.`);save();render()}
-function casaVender(k){const c=casaP(),v=P(venderC(c,k));s.cash+=v;log(`💸 Vendeu ${itemC(k).n.toLowerCase()} usado por ${fmt(v)}.`);save();closeSheet();render()}
+function casaVender(k){const c=casaP();if(!c.mv.some(m=>m.k===k))return;const v=P(venderC(c,k));s.cash+=v;limparDisposicaoC(c);log(`💸 Vendeu ${itemC(k).n.toLowerCase()} usado por ${fmt(v)}.`);save();closeSheet();render()}
 function casaReformar(k){const c=casaP(),px=proximaReformaC(c,k);if(!px)return;const v=P(px.c);if(avail()<v)return toast(liso());if(!reformarC(c,k,alugadaP()))return toast('Só em casa própria');payAny(v);log(`🧰 Reforma: ${reformaC(k).n.toLowerCase()} agora é ${px.n.toLowerCase()}.`);save();render()}
 {const _hc=houseCard;houseCard=function(){return _hc()+casaMoveisHtml()}}
 {const _ic=itensCentral;itensCentral=function(){const L=_ic();if(s.casa05&&!s.prison)for(const m of s.casa05.mv)if(m.e<=0)L.push({k:'casa_'+m.k,cat:'casa',t:`${itemC(m.k).n} quebrado em casa`,ir:"gsub='bens';go('grana')",ic:'casa'});return L}}

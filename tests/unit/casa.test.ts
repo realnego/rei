@@ -44,8 +44,9 @@ describe('Casa por dentro', () => {
     expect(condicao('chuva&pintura<2', d, ctx(4, { chuva: true }), 50)).toBe(true); reformar(d, 'pintura', false); reformar(d, 'pintura', false); expect(condicao('chuva&pintura<2', d, ctx(4, { chuva: true }), 50)).toBe(false);
   });
   it('save da casa não cresce com o tempo', () => {
-    const c = novaCasa(0, 0); const rnd = semente(9); const t0 = JSON.stringify(c).length;
-    for (let m = 1; m <= 600; m++) { mesCasa(c, ctx(m), rnd); if (m % 100 === 0) for (const k of Object.keys(CASA.itens)) comprar(c, k, 2, m); }
-    expect(c.mv.length).toBeLessThanOrEqual(Object.keys(CASA.itens).length); expect(JSON.stringify(c).length).toBeLessThan(t0 * 3);
+    // o tamanho depende do catálogo (comprou de tudo), não do tempo: depois da 1ª rodada de compras ele para de crescer
+    const c = novaCasa(0, 0); const rnd = semente(9); let t1 = 0;
+    for (let m = 1; m <= 600; m++) { mesCasa(c, ctx(m), rnd); if (m % 100 === 0) { for (const k of Object.keys(CASA.itens)) comprar(c, k, 2, m); if (!t1) t1 = JSON.stringify(c).length; } }
+    expect(c.mv.length).toBeLessThanOrEqual(Object.keys(CASA.itens).length); expect(JSON.stringify(c).length).toBeLessThan(t1 * 1.15);
   });
 });
