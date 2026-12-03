@@ -89,6 +89,42 @@ J = [
  ('relogio_dourado_bijuteria', 'Relógio dourado (bijuteria)', 'relogio', 120, 'bijuteria', 1, 'comum', 'relogio_analogico_ouro', '#e2b64a', None),
 ]
 
+# lote 04D — vestuário feminino adulto (molde fem_padrao; idosas do mesmo molde também vestem)
+# id, nome, slot do jogo, preço, estilo, estilos, ícone, visual antigo (chave, tipo), cor padrão, extras (inteira = cobre a parte de baixo; joia)
+F = [
+ ('vestido_alca_curto', 'Vestido de alcinha curto', 'camisa', 120, 5, [casual, praiano, streetwear], 'vestido', ('topo', 'regata'), '#c0392b', {'inteira': True}),
+ ('vestido_midi_estampado', 'Vestido midi de chita', 'camisa', 160, 6, [praiano, casual, alternativo], 'vestido', ('topo', 'regata'), None, {'inteira': True}),
+ ('vestido_tubinho', 'Vestido tubinho', 'camisa', 190, 7, [social, elegante, discreto], 'vestido', ('topo', 'camisa'), '#1d2547', {'inteira': True}),
+ ('vestido_longo_alca', 'Vestido longo de alça', 'camisa', 210, 7, [elegante, praiano, casual], 'vestido', ('topo', 'regata'), '#2f6b4f', {'inteira': True}),
+ ('macacao_jeans', 'Macacão jeans', 'camisa', 200, 6, [streetwear, casual, alternativo], 'jardineira', ('baixo', 'jardineira'), None, {'inteira': True}),
+ ('maio_liso', 'Maiô liso', 'camisa', 110, 4, [praiano, esportivo], 'regata', ('topo', 'regata'), '#d8a23a', {'inteira': True}),
+ ('blusa_alca_fina', 'Blusa de alcinha', 'camisa', 50, 3, [basico, casual, praiano], 'regata', ('topo', 'regata'), '#ecebe6', {}),
+ ('blusa_ciganinha', 'Blusa ciganinha', 'camisa', 80, 5, [casual, praiano, elegante], 'regata', ('topo', 'regata'), '#ecebe6', {}),
+ ('top_esportivo', 'Top esportivo', 'camisa', 70, 4, [esportivo, streetwear], 'regata', ('topo', 'regata'), '#9c2f6e', {}),
+ ('camisa_social_feminina', 'Camisa social feminina', 'camisa', 150, 6, [social, elegante, discreto], 'camisa', ('topo', 'camisa'), '#ecebe6', {}),
+ ('body_manga_longa', 'Body manga longa', 'camisa', 110, 5, [alternativo, elegante, streetwear], 'moletom', ('topo', 'moletom'), '#1d1d22', {}),
+ ('saia_jeans_curta', 'Saia jeans curta', 'calca', 90, 4, [casual, streetwear, praiano], 'saia', ('baixo', 'bermuda'), None, {}),
+ ('saia_midi_plissada', 'Saia midi plissada', 'calca', 130, 6, [elegante, social, alternativo], 'saia', ('baixo', 'calca'), '#7a2e3b', {}),
+ ('short_saia', 'Short-saia', 'calca', 70, 4, [esportivo, casual, praiano], 'saia', ('baixo', 'bermuda'), '#1d1d22', {}),
+ ('legging', 'Legging', 'calca', 80, 3, [esportivo, basico, casual], 'calca', ('baixo', 'calca'), '#1d1d22', {}),
+ ('calca_pantalona', 'Calça pantalona', 'calca', 150, 6, [elegante, social, casual], 'calca', ('baixo', 'calca'), '#c9c7c1', {}),
+ ('short_cintura_alta', 'Short de cintura alta', 'calca', 75, 4, [casual, praiano, basico], 'bermuda', ('baixo', 'bermuda'), '#2b5fa8', {}),
+ ('cardiga_aberto', 'Cardigã aberto', 'jaqueta', 140, 5, [casual, elegante, discreto], 'jaqueta', ('jaqueta', 'moletom'), '#c9a26c', {}),
+ ('kimono_estampado', 'Kimono estampado', 'jaqueta', 150, 6, [alternativo, praiano, elegante], 'jaqueta', ('jaqueta', 'moletom'), None, {}),
+ ('saida_de_praia', 'Saída de praia', 'jaqueta', 110, 5, [praiano], 'jaqueta', ('jaqueta', 'moletom'), None, {}),
+ ('rasteirinha', 'Rasteirinha', 'tenis', 60, 3, [praiano, casual, basico], 'chinelo', ('calcado', 'chinelo'), '#d8a23a', {}),
+ ('sandalia_salto_bloco', 'Sandália salto bloco', 'tenis', 170, 6, [elegante, social, casual], 'chinelo', ('calcado', 'chinelo'), '#1d1d22', {}),
+ ('sapatilha', 'Sapatilha', 'tenis', 110, 4, [social, discreto, casual], 'tenis', ('calcado', 'tenis'), '#1d1d22', {}),
+ ('tamanco_plataforma', 'Tamanco plataforma', 'tenis', 150, 5, [casual, alternativo, praiano], 'chinelo', ('calcado', 'chinelo'), None, {}),
+ ('tenis_plataforma', 'Tênis plataforma', 'tenis', 230, 5, [streetwear, esportivo, casual], 'tenis', ('calcado', 'tenis'), '#ecebe6', {}),
+ ('bolsa_transversal', 'Bolsa transversal', 'lado', 120, 4, [casual, streetwear, basico], 'bolsa', ('bolsa', 'transversal'), '#8a5a3a', {}),
+ ('bolsa_de_mao', 'Bolsa de mão', 'lado', 180, 6, [elegante, social], 'bolsa', ('bolsa', 'transversal'), '#1d1d22', {}),
+ ('faixa_cabelo', 'Faixa de cabelo', 'cabeca', 30, 2, [esportivo, casual, alternativo], 'bandana', ('chapeu', 'bandana'), '#c0392b', {}),
+ ('oculos_gatinho', 'Óculos gatinho', 'oculos', 120, 6, [elegante, praiano, alternativo], 'oculos_escuro', ('oculos', 'escuro'), None, {}),
+ ('brinco_argola_ouro', 'Brinco de argola de ouro', 'brinco', 900, 6, [streetwear, elegante, praiano], 'brinco', ('brinco', True), None, {'joia': True, 'material': 'ouro', 'qualidade': 3, 'raridade': 'incomum', 'cor': '#e2b64a'}),
+ ('brinco_pequeno_prata', 'Brinco pequeno de prata', 'brinco', 220, 4, [discreto, elegante, casual], 'brinco', ('brinco', True), None, {'joia': True, 'material': 'prata', 'qualidade': 3, 'raridade': 'comum', 'cor': '#c9ccd4'}),
+]
+
 def v2_de(base):
     """O id da peça no manifesto pra cada sexo (arquivo por molde num item só, ou um item por sexo)."""
     if base in M['itens']: return {'*': base}
@@ -135,8 +171,20 @@ for base, nome, slot, preco, mat, q, rar, v2id, vis, esp in J:
                   'oleo': 2 if (mat == 'ouro' and esp == 'grossa') else 0, 'estilos': estilos, 'joia': True, 'material': mat, 'qualidade': q, 'raridade': rar,
                   'v2': v2, 'tintavel': False, 'cor': None, 'sexo': '*', 'visual': visual, 'icone': {'forma': 'corrente' if slot == 'pescoco' else 'relogio', 'cor': cor, **({'espessura': esp} if esp else {})}})
 
+for base, nome, slot, preco, est, estilos, forma, (chave, tipo), cor, x in F:
+    v2 = v2_de(base); assert v2, base
+    tin = tintavel(v2); c = x.get('cor') or cor or '#7e7e7e'
+    if chave == 'calcado': vis = {'calcado': {'tipo': tipo, 'cor': c, 'sola': '#eeeae2'}}
+    elif chave in ('oculos', 'brinco'): vis = {chave: tipo}
+    else: vis = {chave: {'tipo': tipo, 'cor': c}}
+    it = {'id': 'u_' + base, 'nome': nome, 'slot': slot, 'marca': 'sem', 'preco': preco, 'estilo': est, 'estilos': estilos,
+          'v2': v2, 'tintavel': tin, 'cor': c if tin else None, 'sexo': 'f', 'visual': vis, 'icone': {'forma': forma, 'cor': c}}
+    if x.get('inteira'): it['inteira'] = True
+    if x.get('joia'): it.update({'joia': True, 'material': x['material'], 'qualidade': x['qualidade'], 'raridade': x['raridade'], 'tintavel': False, 'cor': None})
+    itens.append(it)
+
 out = {
- 'LEIA': 'Peças do motor novo de personagens como itens do guarda-roupa (gerado por tools/personagens2/catalogo.py). v2 = id da peça no manifesto por sexo (masc/fem) ou * (um item com arquivo por molde). tintavel = o jogador escolhe a cor (paleta do provador); peças de cor fixa/estampa mantêm a arte. visual = reserva pro desenho antigo. estilos = estilos de pessoa que usam a peça (NPCs escolhem por isso). identidade_pendente = símbolo de marca do lote diferente do símbolo oficial do jogo: o jogo não sorteia essas peças pra NPC até a aprovação. Joias: material (ouro, prata, aco, bijuteria, resina), qualidade 1–5, raridade; a revenda depende do material e do estado.',
+ 'LEIA': 'Peças do motor novo de personagens como itens do guarda-roupa (gerado por tools/personagens2/catalogo.py). v2 = id da peça no manifesto por sexo (masc/fem) ou * (um item com arquivo por molde). tintavel = o jogador escolhe a cor (paleta do provador); inteira = peça que cobre a parte de baixo (vestido, macacão, maiô): vestir tira a calça; peças de cor fixa/estampa mantêm a arte. visual = reserva pro desenho antigo. estilos = estilos de pessoa que usam a peça (NPCs escolhem por isso). identidade_pendente = símbolo de marca do lote diferente do símbolo oficial do jogo: o jogo não sorteia essas peças pra NPC até a aprovação. Joias: material (ouro, prata, aco, bijuteria, resina), qualidade 1–5, raridade; a revenda depende do material e do estado.',
  'paleta': ['#ecebe6', '#1d1d22', '#3b3b3b', '#6b6e78', '#c9c7c1', '#2d3a5c', '#1d2547', '#2b5fa8', '#1f6f8b', '#2f6b4f', '#3d5a3a', '#6b7a3a', '#c47a1c', '#d8a23a', '#c0392b', '#7a2e3b', '#9c2f6e', '#5b3d8a', '#e890a0', '#8a5a3a', '#c9a26c', '#f2e6c8'],
  'itens': itens,
 }

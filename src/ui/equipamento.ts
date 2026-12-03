@@ -229,7 +229,8 @@ export function telaProvador(j: Jogo): string {
       <div class="eqx-bts">${tem ? '<span class="eqx-tem">✅ Já é tua</span>' : `<button onclick="comprarPeca('${i.id}','${p.loja ?? ''}','${p.cor ?? ''}')" ${j.dinheiro < preco ? 'disabled' : ''}>Comprar ${j.fmt(preco)}</button>`}<button class="alt" onclick="provarTirar('${i.id}')">Tirar</button></div></div></div>`;
   }).join('');
   const total = prova.filter(p => !j.roupa.tem.includes(p.id)).reduce((a, p) => { const i = item(p.id), L = lojaPorId(p.loja); return a + (i ? j.preco(L ? precoNaLoja(L, i) : i.preco) : 0); }, 0);
-  const veste = (Object.values(j.roupa.veste) as string[]).map(item).filter((i): i is Item => !!i && !prova.some(p => item(p.id)?.slot === i.slot));
+  const inteira = prova.some(p => item(p.id)?.inteira);
+  const veste = (Object.values(j.roupa.veste) as string[]).map(item).filter((i): i is Item => !!i && !prova.some(p => item(p.id)?.slot === i.slot) && !(inteira && i.slot === 'calca'));
   return `<div class="eqx"><div class="eqx-card"><div class="eqx-tag">Provador</div>
     <div class="eqx-prov"><div class="eqx-prov-corpo">${j.provaURL ? `<img src="${j.provaURL}" alt="Como fica">` : ''}</div>
       <div class="eqx-prov-lado"><div class="eqx-h">Continua vestindo</div><div class="eqx-conj-pecas">${veste.map(i => `<span title="${esc(i.nome)}">${ic(i.icone, i.marca)}</span>`).join('') || '<small>Nada</small>'}</div>

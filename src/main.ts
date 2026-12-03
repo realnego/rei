@@ -10,6 +10,8 @@ import { liso, escama, glossarioParaRoteiro } from './game/girias';
 import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, naEscama, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA, ITENS as ITENS_ROUPA, PALETA as PALETA_ROUPA, estadoDe, valorRevenda, patrimonioJoias, desgastar, salvarConjunto, aplicarConjunto, apagarConjunto, provar } from './game/equipamento';
 import { lojaPorId, estoqueDoMes as estoqueLoja, precoNaLoja, estadoNaLoja } from './game/lojas';
 import { estiloAtualizado } from './game/estilo';
+import D_ESTILOS_NPC from '../data/estilos_npc.json';
+const dados_estilos_npc_fem=(D_ESTILOS_NPC as any).feminino;
 import { kitInicial, ocasiaoAgora, roupaDaOcasiao, visualInfantil, comprarInfantil, pecaInfantil, PECAS_INFANTIS, OCASIOES as OCASIOES_K } from './game/roupa-infantil';
 import { telaEquipamento, lojaRoupas, selecionar, abrirLoja, escolherLoja, filtrarLoja, provaPor, provaCor, provaTirar, provaLimpar, prova as PROVA, telaProvador, escolherConjunto } from './ui/equipamento';
 import { REGRAS as REGRAS_B, MORADORES, ZECA, CONVITES, INDICACOES, completar as completarB, repDe, nivelDe as nivelB, ganharRep as ganharRepB, comDesconto, atividadesDe, moradoresDe, atividadesRestantes, contarAtividade, conversaRende, ajudaDisponivel, saudacao as saudacaoB, historiaLiberada, esquecer as esquecerB, marcarVisita, eventoDoMes, zecaAparece, resolverEscolha, resolverAtividade } from './game/bairros';
@@ -6951,6 +6953,7 @@ const _vis2=new Map();
 // estilo de cada peça do motor novo (pelo catálogo) e as que NPC não usa: variante de marca com identidade ainda pendente
 const OPC_V2=(()=>{const estilos={},evitar=new Set();for(const i of ITENS_ROUPA){if(!i.v2)continue;for(const m of Object.values(i.v2)){estilos[m]=[...new Set([...(estilos[m]||[]),...(i.estilos||[])])];if(i.identidade_pendente)evitar.add(m)}}return{estilos,evitar}})();
 // cabelo no motor novo (src/game/cabelo.ts): genes e estilo gravados no rosto (jogador, filhos) ou fixos pela semente
+OPC_V2.feminino=dados_estilos_npc_fem;
 OPC_V2.cabelo=(f,q)=>cabeloDe({...q,sk:f.sk??2,hc:f.hc,genes:f.cg,estilo:f.cab});
 const CORTES_V2=Object.keys(MAN_V2.itens).filter(id=>MAN_V2.itens[id].slot==='cabelo'&&MAN_V2.itens[id].estado!=='arquivado').sort();
 /** Os genes e o estilo do cabelo de um rosto: os gravados, ou os que o motor já mostrava pra ele (nada muda ao gravar). */

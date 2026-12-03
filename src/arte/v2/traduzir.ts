@@ -11,6 +11,8 @@ import { rampaDeCor } from './imagem';
 import { compativel, corpoPara, escolherEstavel, hash01, type Manifesto, type Visual } from './regras';
 
 const BARBA = ['', 'rala', 'cavanhaque', 'cheia'];
+/** Peças que nunca entram no sorteio de reserva (quando o visual antigo pede algo que ainda não tem arte): só por escolha ou pela regra de estilo. */
+const SO_POR_ESCOLHA = ['maio', 'saida_de_praia'];
 /** Idade em anos que o visual representa. */
 export function idadeDe(f: RostoDoJogo, a: Aparencia): number {
   // kidA vai até 17 (o desenho antigo só trata como criança abaixo de 15; o motor novo tem corpo de 3 a 17)
@@ -26,6 +28,8 @@ function servem(M: Manifesto, slot: string, corpo: string, idade: number): strin
 /** Preferências de quem chama (o jogo): o estilo de cada peça e as peças que NPC não usa (ex.: marca com identidade pendente). */
 export interface OpcoesTraducao {
   estilos?: Record<string, string[]>; evitar?: Set<string>;
+  /** Mulher adulta sem roupa escolhida: chance de vestido/peça inteira e de saia (fixa por pessoa). */
+  feminino?: { vestido: number; saia: number };
   /** Quem decide o cabelo (src/game/cabelo.ts → cabeloDe): o corte (ou null = careca), os tons do cabelo e os da sobrancelha. */
   cabelo?: (f: RostoDoJogo, q: { sexo: 'm' | 'f'; idade: number; sem: string; antigo: string; disponiveis: string[]; equivale: (id: string) => string[] }) => { corte: string | null; tons: string[]; sobrancelha: string[] } | null;
 }
@@ -37,7 +41,7 @@ function peca(c: Ctx, slots: string[], tag: string | null, qualquer = true): [st
   for (const slot of slots) {
     const ok0 = servem(M, slot, corpo, idade), livres = c.o.evitar ? ok0.filter(id => !c.o.evitar!.has(id)) : ok0, ok = livres.length ? livres : ok0; if (!ok.length) continue;
     const eq = tag ? ok.filter(id => (M.itens[id].equivale ?? []).includes(tag)) : [];
-    let ids = eq.length ? eq : (qualquer && slot === slots[slots.length - 1] ? ok.filter(id => !(M.itens[id].equivale ?? []).some(e => e.startsWith('uniforme') || e.startsWith('acc:'))) : []);
+    let ids = eq.length ? eq : (qualquer && slot === slots[slots.length - 1] ? ok.filter(id => !(M.itens[id].equivale ?? []).some(e => e.startsWith('uniforme') || e.startsWith('acc:')) && !M.itens[id].substitui && !SO_POR_ESCOLHA.includes(M.itens[id].categoria)) : []);
     if (c.est && c.o.estilos) { const p = ids.filter(id => c.o.estilos![id]?.includes(c.est!)); if (p.length) ids = p; }
     const id = escolherEstavel(sem + slot, ids, i => M.itens[i].peso ?? 1); if (id) return [slot, id];
   }
@@ -87,6 +91,14 @@ export function visualDe(M: Manifesto, f: RostoDoJogo, o: OpcoesTraducao = {}): 
   if (a.relogio && !menor) por(peca(c, ['relogio'], 'acc:relogio', false));
   if (a.bolsa) por(peca(c, ['bolsa'], 'bolsa:' + a.bolsa.tipo, false), a.bolsa.cor);
   if (a.gravata && !menor) por(peca(c, ['gravata'], 'acc:gravata', false), a.gravata);
+  // vestido e saia pras mulheres adultas (o visual antigo não tinha): chance fixa por pessoa, peça pelo estilo dela
+  const temRoupaEscolhida = !!(f.roupa && typeof f.roupa === 'object'), presa = (f.acc ?? []).includes('stripes');
+  if (o.feminino && M.corpos[corpo].sexo === 'f' && idade >= 18 && !temRoupaEscolhida && !presa && itens.roupa_cima && !itens.uniforme) {
+    const x = hash01(sem + '|vestido'), ok = (cat: string[], subst: boolean) => servem(M, subst ? 'roupa_cima' : 'roupa_baixo', corpo, idade).filter(id => cat.includes(M.itens[id].categoria) && !!M.itens[id].substitui?.includes('roupa_baixo') === subst && !(o.evitar?.has(id)));
+    const escolher = (ids: string[], chave: string) => { const pref = est && o.estilos ? ids.filter(id => o.estilos![id]?.includes(est)) : []; return escolherEstavel(sem + chave, pref.length ? pref : ids, id => M.itens[id].peso ?? 1); };
+    if (x < o.feminino.vestido) { const id = escolher(ok(['vestido', 'jardineira'], true), '|vest'); if (id) { const cor = a.topo.cor; delete itens.roupa_cima; itens.roupa_cima = id; rampas[`${id}:roupa`] = rampaDeCor(cor); } }
+    else if (x < o.feminino.vestido + o.feminino.saia) { const id = escolher(ok(['saia'], false), '|saia'); if (id) { itens.roupa_baixo = id; rampas[`${id}:roupa`] = rampaDeCor(a.baixo.cor); } }
+  }
   // peças do catálogo novo que a pessoa equipou (f.roupa.v2_<lugar>, de src/game/equipamento.ts ou src/game/roupa-infantil.ts): vão exatamente
   // como escolhidas, com a cor da paleta se a peça é tingível. Na cadeia vale o uniforme.
   const r = f.roupa as Record<string, unknown> | undefined;

@@ -229,6 +229,29 @@ function relogio(x: Ctx, i: Icone): void {
   linha(x, [[50, 50], [50, 41]], 2.4); linha(x, [[50, 50], [58, 54]], 2.4);
 }
 
+function vestido(x: Ctx, i: Icone): void {
+  // alças, corpo justo e saia rodada
+  const f = F([[36, 6], [42, 6], [44, 22], [56, 22], [58, 6], [64, 6], [66, 34], [62, 46], [86, 94], [14, 94], [38, 46], [34, 34]], 0.14);
+  tinta(x, f, i.cor, i.cor);
+  linha(x, [[38, 46], [62, 46]], 3, misturar(i.cor, '#000000', 0.35));
+}
+
+function saia(x: Ctx, i: Icone): void {
+  const f = F([[30, 22], [70, 22], [88, 86], [12, 86]], 0.12);
+  tinta(x, f, i.cor, i.cor);
+  linha(x, [[30, 32], [70, 32]], 3, misturar(i.cor, '#000000', 0.35));
+  for (const xx of [36, 50, 64]) linha(x, [[xx, 36], [xx + (xx - 50) * 0.5, 84]], 2, misturar(i.cor, '#000000', 0.25));
+}
+
+function brinco(x: Ctx, i: Icone): void {
+  const r = rampa(i.cor, 0.9);
+  for (const cx of [32, 68]) {
+    x.lineWidth = 11; x.strokeStyle = CONTORNO; x.stroke(elipse(cx, 60, 14, 18).p);
+    x.lineWidth = 6; x.strokeStyle = r.base; x.stroke(elipse(cx, 60, 14, 18).p);
+    tinta(x, F([[cx - 4, 30], [cx + 4, 30], [cx + 4, 40], [cx - 4, 40]], 0.2), r.base, r.base, { sombra: 2, linha: 2.4 });
+  }
+}
+
 function anel(x: Ctx, i: Icone): void {
   const r = rampa(i.cor, 0.9);
   x.lineWidth = 14; x.strokeStyle = CONTORNO; x.stroke(elipse(50, 62, 28, 22).p);
@@ -284,7 +307,7 @@ const DESENHOS: Record<string, (x: Ctx, i: Icone, marca?: string) => void> = {
   calca: (x, i) => calca(x, i), bermuda: (x, i) => calca(x, i, true),
   tenis, cano: tenis, runner: tenis, molinha: tenis, coturno: tenis, chinelo,
   bone, bucket, touca, bandana, oculos, oculos_escuro: oculos,
-  colar: corrente, corrente, corrente_cruz: corrente, relogio, anel, bolsa, pochete: bolsa,
+  colar: corrente, corrente, corrente_cruz: corrente, relogio, anel, brinco, bolsa, pochete: bolsa, vestido, saia,
   mochila, colete, kit: x => kit(x), granada: x => granada(x), caixa: x => caixa(x),
 };
 

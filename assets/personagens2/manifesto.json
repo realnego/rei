@@ -6504,6 +6504,881 @@
      "mascara": "itens/calcado/chinelo_infantil_adolescente_fem/chinelo_infantil_adolescente_fem_recorte_corpo.png"
     }
    ]
+  },
+  "vestido_alca_curto": {
+   "slot": "roupa_cima",
+   "categoria": "vestido",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/vestido_alca_curto/vestido_alca_curto_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "substitui": [
+    "roupa_baixo"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "vestido_midi_estampado": {
+   "slot": "roupa_cima",
+   "categoria": "vestido",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/vestido_midi_estampado/vestido_midi_estampado_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "substitui": [
+    "roupa_baixo"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "vestido_tubinho": {
+   "slot": "roupa_cima",
+   "categoria": "vestido",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/vestido_tubinho/vestido_tubinho_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "substitui": [
+    "roupa_baixo"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "vestido_longo_alca": {
+   "slot": "roupa_cima",
+   "categoria": "vestido",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/vestido_longo_alca/vestido_longo_alca_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "substitui": [
+    "roupa_baixo"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "saia_jeans_curta": {
+   "slot": "roupa_baixo",
+   "categoria": "saia",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_baixo/saia_jeans_curta/saia_jeans_curta_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "saia_midi_plissada": {
+   "slot": "roupa_baixo",
+   "categoria": "saia",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_baixo/saia_midi_plissada/saia_midi_plissada_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "short_saia": {
+   "slot": "roupa_baixo",
+   "categoria": "short",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_baixo/short_saia/short_saia_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "blusa_alca_fina": {
+   "slot": "roupa_cima",
+   "categoria": "regata",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/blusa_alca_fina/blusa_alca_fina_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "equivale": [
+    "topo:regata"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "blusa_ciganinha": {
+   "slot": "roupa_cima",
+   "categoria": "blusa_ciganinha",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/blusa_ciganinha/blusa_ciganinha_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Modelo ombro a ombro com alças discretas para cobrir a base incorporada.",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "top_esportivo": {
+   "slot": "roupa_cima",
+   "categoria": "top_esportivo",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/top_esportivo/top_esportivo_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "camisa_social_feminina": {
+   "slot": "roupa_cima",
+   "categoria": "camisa",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/camisa_social_feminina/camisa_social_feminina_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "equivale": [
+    "topo:camisa"
+   ],
+   "esconde_corpo": [
+    "bracos_longo",
+    "bracos_curto"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "body_manga_longa": {
+   "slot": "roupa_cima",
+   "categoria": "body_manga_longa",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/body_manga_longa/body_manga_longa_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "esconde_corpo": [
+    "bracos_longo",
+    "bracos_curto"
+   ],
+   "nota": "Representação do body por cima do cós; parte inferior permanece sob a roupa de baixo.",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "cardiga_aberto": {
+   "slot": "jaqueta",
+   "categoria": "cardiga",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "fem_padrao": "itens/jaqueta/cardiga_aberto/cardiga_aberto_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "esconde_corpo": [
+    "bracos_curto"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "kimono_estampado": {
+   "slot": "jaqueta",
+   "categoria": "kimono_estampado",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "fem_padrao": "itens/jaqueta/kimono_estampado/kimono_estampado_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "esconde_corpo": [
+    "bracos_curto"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "saida_de_praia": {
+   "slot": "jaqueta",
+   "categoria": "saida_de_praia",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "jaqueta",
+     "arquivos": {
+      "fem_padrao": "itens/jaqueta/saida_de_praia/saida_de_praia_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "esconde_corpo": [
+    "bracos_curto"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "legging": {
+   "slot": "roupa_baixo",
+   "categoria": "calca",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_baixo/legging/legging_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "equivale": [
+    "baixo:calca"
+   ],
+   "esconde_corpo": [
+    "pernas_curto",
+    "pernas_longo"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "calca_pantalona": {
+   "slot": "roupa_baixo",
+   "categoria": "calca",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_baixo/calca_pantalona/calca_pantalona_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "esconde_corpo": [
+    "pernas_curto",
+    "pernas_longo"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "short_cintura_alta": {
+   "slot": "roupa_baixo",
+   "categoria": "short",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_baixo",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_baixo/short_cintura_alta/short_cintura_alta_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "macacao_jeans": {
+   "slot": "roupa_cima",
+   "categoria": "jardineira",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/macacao_jeans/macacao_jeans_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "equivale": [
+    "baixo:jardineira"
+   ],
+   "substitui": [
+    "roupa_baixo"
+   ],
+   "esconde_corpo": [
+    "pernas_longo",
+    "pernas_curto"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "maio_liso": {
+   "slot": "roupa_cima",
+   "categoria": "maio",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "fem_padrao": "itens/roupa_cima/maio_liso/maio_liso_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "substitui": [
+    "roupa_baixo"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "rasteirinha": {
+   "slot": "calcado",
+   "categoria": "chinelo",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "fem_padrao": "itens/calcado/rasteirinha/rasteirinha_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "equivale": [
+    "calcado:chinelo"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "sandalia_salto_bloco": {
+   "slot": "calcado",
+   "categoria": "sandalia_salto_bloco",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "fem_padrao": "itens/calcado/sandalia_salto_bloco/sandalia_salto_bloco_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Salto/plataforma estilizado mantendo a linha do chão e o molde; conferir proporção no jogo.",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "sapatilha": {
+   "slot": "calcado",
+   "categoria": "sapatilha",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "fem_padrao": "itens/calcado/sapatilha/sapatilha_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "esconde_corpo": [
+    "pes"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "tamanco_plataforma": {
+   "slot": "calcado",
+   "categoria": "tamanco_plataforma",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "fem_padrao": "itens/calcado/tamanco_plataforma/tamanco_plataforma_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "nota": "Salto/plataforma estilizado mantendo a linha do chão e o molde; conferir proporção no jogo.",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "tenis_plataforma": {
+   "slot": "calcado",
+   "categoria": "tenis",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "calcado",
+     "arquivos": {
+      "fem_padrao": "itens/calcado/tenis_plataforma/tenis_plataforma_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "equivale": [
+    "calcado:tenis"
+   ],
+   "esconde_corpo": [
+    "pes"
+   ],
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "brinco_argola_ouro": {
+   "slot": "brinco",
+   "categoria": "brinco",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "brinco",
+     "arquivos": {
+      "*": "itens/brinco/brinco_argola_ouro/brinco_argola_ouro_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "material": "ouro",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "brinco_pequeno_prata": {
+   "slot": "brinco",
+   "categoria": "brinco",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "brinco",
+     "arquivos": {
+      "*": "itens/brinco/brinco_pequeno_prata/brinco_pequeno_prata_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "material": "prata",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "bolsa_transversal": {
+   "slot": "bolsa",
+   "categoria": "bolsa",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "cinto_bolsa",
+     "arquivos": {
+      "fem_padrao": "itens/bolsa/bolsa_transversal/bolsa_transversal_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Encaixe por tela no molde feminino para manter a alça na mão/ombro; não escala pela largura da cabeça.",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "bolsa_de_mao": {
+   "slot": "bolsa",
+   "categoria": "bolsa",
+   "ajuste": "tela",
+   "moldes": [
+    "fem_padrao"
+   ],
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "cinto_bolsa",
+     "arquivos": {
+      "fem_padrao": "itens/bolsa/bolsa_de_mao/bolsa_de_mao_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Encaixe por tela no molde feminino para manter a alça na mão/ombro; não escala pela largura da cabeça.",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "faixa_cabelo": {
+   "slot": "chapeu",
+   "categoria": "faixa",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/faixa_cabelo/faixa_cabelo_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa"
+      }
+     ]
+    }
+   ],
+   "estado": "teste",
+   "nota": "Sem corta_acima: faixa não deve apagar cabelo.",
+   "idade": [
+    18,
+    110
+   ]
+  },
+  "oculos_gatinho": {
+   "slot": "oculos",
+   "categoria": "oculos",
+   "ajuste": "ancora",
+   "feito_para": "fem_padrao_adulto",
+   "ancora": "olhos",
+   "medida": "largura_cabeca",
+   "sexo": "f",
+   "partes": [
+    {
+     "camada": "oculos",
+     "arquivos": {
+      "*": "itens/oculos/oculos_gatinho/oculos_gatinho_fem.png"
+     }
+    }
+   ],
+   "estado": "teste",
+   "equivale": [
+    "oculos:escuro"
+   ],
+   "idade": [
+    18,
+    110
+   ]
   }
  }
 }

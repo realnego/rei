@@ -23,6 +23,8 @@ export interface Item {
   /** O jogador escolhe a cor (peça em cinza no motor novo); `cor` é a padrão. */
   tintavel?: boolean; cor?: string | null;
   sexo?: 'm' | 'f' | '*'; estilos?: string[]; identidade_pendente?: boolean;
+  /** Cobre a parte de baixo (vestido, macacão, maiô): vestir tira a calça. */
+  inteira?: boolean;
   /** Joia: material, qualidade (1–5) e raridade. */
   joia?: boolean; material?: string; qualidade?: number; raridade?: string;
 }
@@ -64,7 +66,11 @@ export function guardaRoupaInicial(): GuardaRoupa {
 export function vestir(g: GuardaRoupa, id: string): GuardaRoupa {
   const i = item(id);
   if (!i || !g.tem.includes(id)) return g;
-  return { ...g, veste: { ...g.veste, [i.slot]: id } };
+  const veste = { ...g.veste, [i.slot]: id };
+  // peça inteira (vestido, macacão, maiô) cobre a parte de baixo: vestir uma tira a calça, e vestir calça tira a inteira
+  if (i.inteira) delete veste.calca;
+  if (i.slot === 'calca' && item(veste.camisa)?.inteira) delete veste.camisa;
+  return { ...g, veste };
 }
 
 /** Tira o que está num lugar. */

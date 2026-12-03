@@ -1,5 +1,5 @@
 {
- "LEIA": "Peças do motor novo de personagens como itens do guarda-roupa (gerado por tools/personagens2/catalogo.py). v2 = id da peça no manifesto por sexo (masc/fem) ou * (um item com arquivo por molde). tintavel = o jogador escolhe a cor (paleta do provador); peças de cor fixa/estampa mantêm a arte. visual = reserva pro desenho antigo. estilos = estilos de pessoa que usam a peça (NPCs escolhem por isso). identidade_pendente = símbolo de marca do lote diferente do símbolo oficial do jogo: o jogo não sorteia essas peças pra NPC até a aprovação. Joias: material (ouro, prata, aco, bijuteria, resina), qualidade 1–5, raridade; a revenda depende do material e do estado.",
+ "LEIA": "Peças do motor novo de personagens como itens do guarda-roupa (gerado por tools/personagens2/catalogo.py). v2 = id da peça no manifesto por sexo (masc/fem) ou * (um item com arquivo por molde). tintavel = o jogador escolhe a cor (paleta do provador); inteira = peça que cobre a parte de baixo (vestido, macacão, maiô): vestir tira a calça; peças de cor fixa/estampa mantêm a arte. visual = reserva pro desenho antigo. estilos = estilos de pessoa que usam a peça (NPCs escolhem por isso). identidade_pendente = símbolo de marca do lote diferente do símbolo oficial do jogo: o jogo não sorteia essas peças pra NPC até a aprovação. Joias: material (ouro, prata, aco, bijuteria, resina), qualidade 1–5, raridade; a revenda depende do material e do estado.",
  "paleta": [
   "#ecebe6",
   "#1d1d22",
@@ -2324,6 +2324,910 @@
     "forma": "relogio",
     "cor": "#d8b24a"
    }
+  },
+  {
+   "id": "u_vestido_alca_curto",
+   "nome": "Vestido de alcinha curto",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 5,
+   "estilos": [
+    "casual",
+    "praiano",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "vestido_alca_curto"
+   },
+   "tintavel": true,
+   "cor": "#c0392b",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#c0392b"
+    }
+   },
+   "icone": {
+    "forma": "vestido",
+    "cor": "#c0392b"
+   },
+   "inteira": true
+  },
+  {
+   "id": "u_vestido_midi_estampado",
+   "nome": "Vestido midi de chita",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 160,
+   "estilo": 6,
+   "estilos": [
+    "praiano",
+    "casual",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "vestido_midi_estampado"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "vestido",
+    "cor": "#7e7e7e"
+   },
+   "inteira": true
+  },
+  {
+   "id": "u_vestido_tubinho",
+   "nome": "Vestido tubinho",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 190,
+   "estilo": 7,
+   "estilos": [
+    "social",
+    "elegante",
+    "discreto"
+   ],
+   "v2": {
+    "*": "vestido_tubinho"
+   },
+   "tintavel": true,
+   "cor": "#1d2547",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#1d2547"
+    }
+   },
+   "icone": {
+    "forma": "vestido",
+    "cor": "#1d2547"
+   },
+   "inteira": true
+  },
+  {
+   "id": "u_vestido_longo_alca",
+   "nome": "Vestido longo de alça",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 210,
+   "estilo": 7,
+   "estilos": [
+    "elegante",
+    "praiano",
+    "casual"
+   ],
+   "v2": {
+    "*": "vestido_longo_alca"
+   },
+   "tintavel": true,
+   "cor": "#2f6b4f",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#2f6b4f"
+    }
+   },
+   "icone": {
+    "forma": "vestido",
+    "cor": "#2f6b4f"
+   },
+   "inteira": true
+  },
+  {
+   "id": "u_macacao_jeans",
+   "nome": "Macacão jeans",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 200,
+   "estilo": 6,
+   "estilos": [
+    "streetwear",
+    "casual",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "macacao_jeans"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "baixo": {
+     "tipo": "jardineira",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "jardineira",
+    "cor": "#7e7e7e"
+   },
+   "inteira": true
+  },
+  {
+   "id": "u_maio_liso",
+   "nome": "Maiô liso",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 110,
+   "estilo": 4,
+   "estilos": [
+    "praiano",
+    "esportivo"
+   ],
+   "v2": {
+    "*": "maio_liso"
+   },
+   "tintavel": true,
+   "cor": "#d8a23a",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#d8a23a"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#d8a23a"
+   },
+   "inteira": true
+  },
+  {
+   "id": "u_blusa_alca_fina",
+   "nome": "Blusa de alcinha",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 50,
+   "estilo": 3,
+   "estilos": [
+    "basico",
+    "casual",
+    "praiano"
+   ],
+   "v2": {
+    "*": "blusa_alca_fina"
+   },
+   "tintavel": true,
+   "cor": "#ecebe6",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#ecebe6"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#ecebe6"
+   }
+  },
+  {
+   "id": "u_blusa_ciganinha",
+   "nome": "Blusa ciganinha",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 80,
+   "estilo": 5,
+   "estilos": [
+    "casual",
+    "praiano",
+    "elegante"
+   ],
+   "v2": {
+    "*": "blusa_ciganinha"
+   },
+   "tintavel": true,
+   "cor": "#ecebe6",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#ecebe6"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#ecebe6"
+   }
+  },
+  {
+   "id": "u_top_esportivo",
+   "nome": "Top esportivo",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 70,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "top_esportivo"
+   },
+   "tintavel": true,
+   "cor": "#9c2f6e",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#9c2f6e"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#9c2f6e"
+   }
+  },
+  {
+   "id": "u_camisa_social_feminina",
+   "nome": "Camisa social feminina",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 6,
+   "estilos": [
+    "social",
+    "elegante",
+    "discreto"
+   ],
+   "v2": {
+    "*": "camisa_social_feminina"
+   },
+   "tintavel": true,
+   "cor": "#ecebe6",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#ecebe6"
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#ecebe6"
+   }
+  },
+  {
+   "id": "u_body_manga_longa",
+   "nome": "Body manga longa",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 110,
+   "estilo": 5,
+   "estilos": [
+    "alternativo",
+    "elegante",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "body_manga_longa"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "f",
+   "visual": {
+    "topo": {
+     "tipo": "moletom",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "moletom",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_saia_jeans_curta",
+   "nome": "Saia jeans curta",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 4,
+   "estilos": [
+    "casual",
+    "streetwear",
+    "praiano"
+   ],
+   "v2": {
+    "*": "saia_jeans_curta"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "saia",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_saia_midi_plissada",
+   "nome": "Saia midi plissada",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 130,
+   "estilo": 6,
+   "estilos": [
+    "elegante",
+    "social",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "saia_midi_plissada"
+   },
+   "tintavel": true,
+   "cor": "#7a2e3b",
+   "sexo": "f",
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#7a2e3b"
+    }
+   },
+   "icone": {
+    "forma": "saia",
+    "cor": "#7a2e3b"
+   }
+  },
+  {
+   "id": "u_short_saia",
+   "nome": "Short-saia",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 70,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "casual",
+    "praiano"
+   ],
+   "v2": {
+    "*": "short_saia"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "f",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "saia",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_legging",
+   "nome": "Legging",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 80,
+   "estilo": 3,
+   "estilos": [
+    "esportivo",
+    "basico",
+    "casual"
+   ],
+   "v2": {
+    "*": "legging"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "f",
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_calca_pantalona",
+   "nome": "Calça pantalona",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 6,
+   "estilos": [
+    "elegante",
+    "social",
+    "casual"
+   ],
+   "v2": {
+    "*": "calca_pantalona"
+   },
+   "tintavel": true,
+   "cor": "#c9c7c1",
+   "sexo": "f",
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#c9c7c1"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#c9c7c1"
+   }
+  },
+  {
+   "id": "u_short_cintura_alta",
+   "nome": "Short de cintura alta",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 75,
+   "estilo": 4,
+   "estilos": [
+    "casual",
+    "praiano",
+    "basico"
+   ],
+   "v2": {
+    "*": "short_cintura_alta"
+   },
+   "tintavel": true,
+   "cor": "#2b5fa8",
+   "sexo": "f",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#2b5fa8"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#2b5fa8"
+   }
+  },
+  {
+   "id": "u_cardiga_aberto",
+   "nome": "Cardigã aberto",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 140,
+   "estilo": 5,
+   "estilos": [
+    "casual",
+    "elegante",
+    "discreto"
+   ],
+   "v2": {
+    "*": "cardiga_aberto"
+   },
+   "tintavel": true,
+   "cor": "#c9a26c",
+   "sexo": "f",
+   "visual": {
+    "jaqueta": {
+     "tipo": "moletom",
+     "cor": "#c9a26c"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#c9a26c"
+   }
+  },
+  {
+   "id": "u_kimono_estampado",
+   "nome": "Kimono estampado",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 6,
+   "estilos": [
+    "alternativo",
+    "praiano",
+    "elegante"
+   ],
+   "v2": {
+    "*": "kimono_estampado"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "jaqueta": {
+     "tipo": "moletom",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_saida_de_praia",
+   "nome": "Saída de praia",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 110,
+   "estilo": 5,
+   "estilos": [
+    "praiano"
+   ],
+   "v2": {
+    "*": "saida_de_praia"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "jaqueta": {
+     "tipo": "moletom",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_rasteirinha",
+   "nome": "Rasteirinha",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 60,
+   "estilo": 3,
+   "estilos": [
+    "praiano",
+    "casual",
+    "basico"
+   ],
+   "v2": {
+    "*": "rasteirinha"
+   },
+   "tintavel": true,
+   "cor": "#d8a23a",
+   "sexo": "f",
+   "visual": {
+    "calcado": {
+     "tipo": "chinelo",
+     "cor": "#d8a23a",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "chinelo",
+    "cor": "#d8a23a"
+   }
+  },
+  {
+   "id": "u_sandalia_salto_bloco",
+   "nome": "Sandália salto bloco",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 170,
+   "estilo": 6,
+   "estilos": [
+    "elegante",
+    "social",
+    "casual"
+   ],
+   "v2": {
+    "*": "sandalia_salto_bloco"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "f",
+   "visual": {
+    "calcado": {
+     "tipo": "chinelo",
+     "cor": "#1d1d22",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "chinelo",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_sapatilha",
+   "nome": "Sapatilha",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 110,
+   "estilo": 4,
+   "estilos": [
+    "social",
+    "discreto",
+    "casual"
+   ],
+   "v2": {
+    "*": "sapatilha"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "f",
+   "visual": {
+    "calcado": {
+     "tipo": "tenis",
+     "cor": "#1d1d22",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_tamanco_plataforma",
+   "nome": "Tamanco plataforma",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 5,
+   "estilos": [
+    "casual",
+    "alternativo",
+    "praiano"
+   ],
+   "v2": {
+    "*": "tamanco_plataforma"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "calcado": {
+     "tipo": "chinelo",
+     "cor": "#7e7e7e",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "chinelo",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_tenis_plataforma",
+   "nome": "Tênis plataforma",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 230,
+   "estilo": 5,
+   "estilos": [
+    "streetwear",
+    "esportivo",
+    "casual"
+   ],
+   "v2": {
+    "*": "tenis_plataforma"
+   },
+   "tintavel": true,
+   "cor": "#ecebe6",
+   "sexo": "f",
+   "visual": {
+    "calcado": {
+     "tipo": "tenis",
+     "cor": "#ecebe6",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#ecebe6"
+   }
+  },
+  {
+   "id": "u_bolsa_transversal",
+   "nome": "Bolsa transversal",
+   "slot": "lado",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 4,
+   "estilos": [
+    "casual",
+    "streetwear",
+    "basico"
+   ],
+   "v2": {
+    "*": "bolsa_transversal"
+   },
+   "tintavel": true,
+   "cor": "#8a5a3a",
+   "sexo": "f",
+   "visual": {
+    "bolsa": {
+     "tipo": "transversal",
+     "cor": "#8a5a3a"
+    }
+   },
+   "icone": {
+    "forma": "bolsa",
+    "cor": "#8a5a3a"
+   }
+  },
+  {
+   "id": "u_bolsa_de_mao",
+   "nome": "Bolsa de mão",
+   "slot": "lado",
+   "marca": "sem",
+   "preco": 180,
+   "estilo": 6,
+   "estilos": [
+    "elegante",
+    "social"
+   ],
+   "v2": {
+    "*": "bolsa_de_mao"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "f",
+   "visual": {
+    "bolsa": {
+     "tipo": "transversal",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "bolsa",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_faixa_cabelo",
+   "nome": "Faixa de cabelo",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 30,
+   "estilo": 2,
+   "estilos": [
+    "esportivo",
+    "casual",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "faixa_cabelo"
+   },
+   "tintavel": true,
+   "cor": "#c0392b",
+   "sexo": "f",
+   "visual": {
+    "chapeu": {
+     "tipo": "bandana",
+     "cor": "#c0392b"
+    }
+   },
+   "icone": {
+    "forma": "bandana",
+    "cor": "#c0392b"
+   }
+  },
+  {
+   "id": "u_oculos_gatinho",
+   "nome": "Óculos gatinho",
+   "slot": "oculos",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 6,
+   "estilos": [
+    "elegante",
+    "praiano",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "oculos_gatinho"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "oculos": "escuro"
+   },
+   "icone": {
+    "forma": "oculos_escuro",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_brinco_argola_ouro",
+   "nome": "Brinco de argola de ouro",
+   "slot": "brinco",
+   "marca": "sem",
+   "preco": 900,
+   "estilo": 6,
+   "estilos": [
+    "streetwear",
+    "elegante",
+    "praiano"
+   ],
+   "v2": {
+    "*": "brinco_argola_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "brinco": true
+   },
+   "icone": {
+    "forma": "brinco",
+    "cor": "#e2b64a"
+   },
+   "joia": true,
+   "material": "ouro",
+   "qualidade": 3,
+   "raridade": "incomum"
+  },
+  {
+   "id": "u_brinco_pequeno_prata",
+   "nome": "Brinco pequeno de prata",
+   "slot": "brinco",
+   "marca": "sem",
+   "preco": 220,
+   "estilo": 4,
+   "estilos": [
+    "discreto",
+    "elegante",
+    "casual"
+   ],
+   "v2": {
+    "*": "brinco_pequeno_prata"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "f",
+   "visual": {
+    "brinco": true
+   },
+   "icone": {
+    "forma": "brinco",
+    "cor": "#c9ccd4"
+   },
+   "joia": true,
+   "material": "prata",
+   "qualidade": 3,
+   "raridade": "comum"
   }
  ]
 }
