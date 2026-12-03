@@ -45,7 +45,7 @@ test('menu, ajustes, mapa vivo, conversa em cena e texto maior funcionam', async
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(build); await page.evaluate(() => localStorage.clear()); await page.reload();
   await page.getByText('Começar a vida').click(); await page.getByText('Bora').click(); await limpa(page);
-  await page.evaluate(() => (window as W).openSheet((window as W).maisSheet)); await expect(page.locator('#md .v3tile')).toHaveCount(3);
+  await page.evaluate(() => (window as W).openSheet((window as W).maisSheet)); await expect(page.locator('#md .v3grid').first().locator('.v3tile')).toHaveCount(3); // o Menu; a segunda grade são os atalhos (lote 05)
   await page.evaluate(() => (window as W).ajuste('fz', 1.3)); expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--fz').trim())).toBe('1.3');
   await page.evaluate(() => (window as W).ajuste('calmo', true)); expect(await page.evaluate(() => document.body.classList.contains('calmo'))).toBe(true);
   await page.evaluate(() => { (window as W).ajuste('fz', 1); (window as W).ajuste('calmo', false); (window as W).closeSheet(); });

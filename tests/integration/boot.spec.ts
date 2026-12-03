@@ -53,7 +53,12 @@ test('passar o tempo avança o mês, e a mesma sorte repete a partida exatamente
     await page.getByText('Bora').click();
     for (let m = 0; m < 3; m++) {
       await page.locator('[onclick="timeMenu()"]').first().click();
+      // pendência importante em aberto (lote 05): o jogo pergunta antes; segue mesmo assim
+      const aviso = page.locator('#md button', { hasText: 'mesmo assim' });
+      if (await aviso.count()) await aviso.click();
       await page.getByText(/1 m[eê]s/).first().click();
+      // o resumo da virada (lote 05) fecha com um toque, como o jogador faz
+      if (await page.locator('.passagem').count()) await page.locator('.passagem').first().click().catch(() => {});
       // um evento do mês pode abrir um aviso; fecha escolhendo a primeira opção que dá pra escolher
       for (let i = 0; i < 5 && await page.locator('#ov.on').count(); i++) {
         await page.locator('#md button:not([disabled])').first().click();

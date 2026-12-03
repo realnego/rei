@@ -29,6 +29,10 @@ import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDaCasa, cenaDoProtagonist
 import { cenaURL, veiculoURL } from './ui/cenas';
 import { emblemaURL } from './ui/emblema';
 import { icone05, NAV_05, aplicarTema05 } from './ui/tema05';
+import { PAINEL, normalizarUi as normalizarUiP, alternar as alternarP, montarCentral, pendenciasImportantes, resumoDoMes as resumoDoMesP, limparVistos, chaveSecao } from './game/painel';
+import { HISTORIA, detectarMarcos, linhaDoTempo, iconeMarco, emoMarco } from './game/historia';
+import { marcoNaCronica } from './game/gente';
+import './ui/painel.css';
 import { criarMotorV2 } from './arte/v2/motor';
 import { visualDe as visualDeV2, idadeDe as idadeDeV2 } from './arte/v2/traduzir';
 import { aparenciaDe } from './arte/desenho/aparencia';
@@ -7078,6 +7082,132 @@ const t05=()=>!(s&&s.ui&&s.ui.visual==='v3');
 {const _rs=renderStart;renderStart=function(){_rs.apply(this,arguments);if(typeof document==='undefined')return;try{if(!s||!s.ui||s.ui.visual!=='v3')document.body.classList.add('t05')}catch(e){document.body.classList.add('t05')}const c=document.querySelectorAll('#app .card');if(c[0])c[0].classList.add('c05ini');const b=[...document.querySelectorAll('#app button')].find(x=>/Começar a vida/.test(x.textContent));if(b)b.classList.add('c05ini-b')}}
 function visualAjustes(){const v=(s.ui&&s.ui.visual)||'05';return`<h3 class="sh3">Visual</h3><div class="v3fz" role="group" aria-label="Visual da interface"><button class="${v!=='v3'?'':'alt'}" aria-pressed="${v!=='v3'}" onclick="ajuste('visual','05')">Recife 05</button><button class="${v==='v3'?'':'alt'}" aria-pressed="${v==='v3'}" onclick="ajuste('visual','v3')">Anterior</button></div>`}
 {const _aj=ajustesSheet;ajustesSheet=function(){return _aj.apply(this,arguments).replace('<h3 class="sh3">Leitura</h3>',visualAjustes()+'<h3 class="sh3">Leitura</h3>')}}
+// ---------- lote 05, parte 3: painel do jogador (cabeçalho escolhível, central de acontecimentos, atalhos, resumo do mês, seções recolhíveis) ----------
+// Tudo melhora o que já existia (header, v3Alertas/alertasSheet, passagemAnim, timeMenu, maisSheet, ajustesSheet); regras em src/game/painel.ts.
+function uiP(){s.ui=s.ui||{};return normalizarUiP(s.ui)}
+const liquidoP=()=>Math.round((s.cash||0)+(s.bk?(s.bk.conta||0)+(s.bk.poup||0)+(s.bk.cdb||0)+((s.bk.cx||[]).reduce((a,c)=>a+(c.v||0),0)):0));
+const nomeRef=ref=>{try{const T=chatTarget(ref);return T&&T.p?T.p.n:''}catch(e){return''}};
+/** Junta as pendências do save em itens da central (cada uma com chave estável, categoria e pra onde ir). */
+function itensCentral(){const L=[],m=s.month,add=(k,cat,t,ir,o)=>L.push(Object.assign({k,cat,t,ir},o||{}));
+ if(s.prison){add('preso','judicial',`Preso: faltam ${anosEMeses(s.prison.left)}`,"go('corre')",{ic:'jail'});add('visita_cadeia','visitas',`Dia de visita: ${(()=>{try{return visitantesC2().length}catch(e){return 0}})()} pessoa(s) podem vir te ver`,"go('corre')",{ic:'familia'})}
+ if(s.wanted>m)add('foragido','judicial','Tu tá foragido: qualquer blitz te leva',"go('rua')",{ic:'siren',pri:95});
+ if(s.cond>m)add('condicional','judicial',`Em condicional até ${MESES[s.cond%12]}: um vacilo dobra a pena`,"go('rua')",{pri:72});
+ if(s.pol&&s.pol.inv>70)add('inquerito','judicial','Polícia investigando forte',"rsub='policia';go('rua')",{ic:'siren',pri:85});
+ if(s.bk&&s.bk.conta<0)add('conta_neg','contas','Conta no vermelho: os juros comem todo mês',"gsub='banco';go('grana')",{ic:'bank',pri:82});
+ if(s.agi&&s.agi.alive&&s.agi.debt>0)add('agiota','contas',`Agiota: tu deve ${fmt(s.agi.debt)}`,"gsub='banco';go('grana')",{pri:m>=(s.agi.since||0)+3?88:76});
+ if(s.galDebt>0)add('galego','contas',`Galego cobrando ${fmt(s.galDebt)}${m>s.galDue?' (atrasado)':''}`,"go('rua')",{pri:m>s.galDue?86:72});
+ if(s.paraDebt>0)add('paraguaio','contas',`Paraguaio cobrando ${fmt(s.paraDebt)}${m>s.paraDue?' (atrasado)':''}`,"go('rua')",{pri:m>s.paraDue?86:72});
+ try{const g=livingCost().total;if(!s.prison&&avail()<g)add('custo','contas',`A grana não cobre o custo do mês (${fmt(g)})`,"gsub='resumo';go('grana')",{pri:84})}catch(e){}
+ try{const td=totalDebt();if(td>Math.max(1000,netWorth()*.5))add('divida','contas','Dívida pesada pro teu patrimônio',"gsub='banco';go('grana')",{pri:70})}catch(e){}
+ const p=s.partner;if(p&&!p.dead){if(p.ult)add('ultimato','familia',`Ultimato de ${p.n}: até ${MESES[p.ult%12]}`,"openSheet(()=>personSheet('par'))",{ic:'amor',pri:88});if(!s.prison&&!attn(p))add('par_atencao','familia',`${p.n} tá sem tua atenção esse mês`,"openSheet(()=>personSheet('par'))",{ic:'amor'});if(p.preg!=null)add('gravidez','familia',`${p.n} grávida de ${p.preg} meses`,"openSheet(()=>personSheet('par'))",{ic:'familia',pri:62});if(p.bday!=null&&m%12===p.bday)add('niver_par','aniversarios',`Aniversário de ${p.n}`,"openSheet(()=>personSheet('par'))",{ic:'amor'})}
+ (s.kids||[]).forEach(k=>{if(!k.dead&&k._ki&&k.tv!==m&&kidAge(k)<18&&!s.prison)add('kid_'+k.id,'familia',`${k.n} quer tua atenção`,`openSheet(()=>personSheet('k:${k.id}'))`,{ic:'familia',pri:58})});
+ (s.fam||[]).forEach(f=>{if(f.dead)return;if(f.bday!=null&&m%12===f.bday)add('niver_'+f.id,'aniversarios',`Aniversário de ${f.n} (${f.role})`,`openSheet(()=>personSheet('f:${f.id}'))`);if(!s.prison&&(f.rel??50)<25)add('saudade_'+f.id,'visitas',`${f.n} sente tua falta: faz tempo que tu não aparece`,`openSheet(()=>personSheet('f:${f.id}'))`)});
+ if(s.job){if((s.job.perf??60)<30)add('chefe','compromissos',`${CAREERS[s.job.k].boss||'O chefe'} tá insatisfeito com teu trampo`,"go('trampo')",{pri:78});if(s.job.warn)add('advert','compromissos',`Advertências no trampo: ${s.job.warn}/3`,"go('trampo')",{pri:s.job.warn>=2?86:66})}
+ if(s.edu&&s.edu.cur)add('estudo','compromissos',`Curso em andamento: ${s.edu.cur.n}`,"go('trampo')",{pri:40});
+ if(s.porte&&!s.porte.ok)add('porte','compromissos','Porte de arma em análise na PF',"go('trampo')",{pri:35});
+ if(s.health<30)add('saude','saude','Saúde baixa: cuida de ti',"go('vida')",{pri:80});if(s.happy<25)add('humor','saude','Humor lá embaixo',"go('vida')",{ic:'smile',pri:60});if(s.heat>70)add('oleo','saude','Óleo alto: tu tá chamando atenção',"go('rua')",{ic:'flame',pri:62});
+ for(const r of Object.keys(s.unread||{}).slice(0,6)){const n=nomeRef(r);add('msg_'+r,'mensagens',n?`${n} mandou mensagem`:'Conversa sem ler',`vsub2='zap';go('vida')`)}
+ if((s.offers||[]).length)add('pedidos','convites',`${s.offers.length} pedido${s.offers.length>1?'s':''} no zap`,"rsub='trafico';go('rua')");
+ if((s.missions||[]).length&&!s.prison)add('missoes','convites',`${s.missions.length} proposta${s.missions.length>1?'s':''} de missão na rua`,"go('rua')",{pri:32});
+ try{const fe=festaDoMes(s.month%12);if(fe&&!s.prison)add('festa','bairro',`${FES_N[fe]} no bairro`,"go('mapa')",{ic:'musica'})}catch(e){} // sem v3Amb: ela sorteia o período e mudaria a sorte da partida
+ try{const w=s.city.wars.find(w=>w.i===s.place);if(w&&!s.prison)add('guerra','bairro',`Guerra em ${pl().n}: ${GANGS[w.a].s} x ${GANGS[w.b].s}`,"go('rua')",{ic:'gun',pri:74})}catch(e){}
+ try{const B=s.rua2&&s.rua2.cidade&&s.rua2.cidade.bairros&&s.rua2.cidade.bairros[s.place];if(B&&B.mem)B.mem.filter(x=>x.m>=m-1).slice(0,3).forEach((x,i)=>add('bairro_'+x.m+'_'+i,'bairro',x.t,"go('mapa')"))}catch(e){}
+ return L}
+function centralAgora(){const U=uiP();limparVistos(U.vistos,s.month);return montarCentral(itensCentral(),U.vistos,s.month)}
+/** Os avisos de sempre (badge do cabeçalho e painel do desktop) agora saem da central: mais urgente primeiro, sem os vistos. */
+v3Alertas=function(){try{return centralAgora().grupos.flatMap(g=>g.itens.map(i=>[i.ic||g.ic,i.t,i.ir]))}catch(e){return[]}};
+function centralVisto(k){const U=uiP();U.vistos[k]=s.month;save();drawEvent();render()}
+function centralIr(k){const it=itensCentral().find(i=>i.k===k);closeSheet();if(it)try{(new Function(it.ir))()}catch(e){console.error(e)}}
+/** Central de acontecimentos: por categoria e prioridade; tocar leva pra tela certa; "visto" esconde até o mês virar. */
+function centralSheet(){const C=centralAgora(),esq=k=>k.replace(/'/g,'');
+ const row=(i,g,vis)=>`<div class="ce-row ${vis?'ce-vis':''}"><button class="alt v3row" onclick="centralIr('${esq(i.k)}')">${pxIcon(i.ic||g.ic,20)}<span>${esc(i.t)}</span><b aria-hidden="true">›</b></button>${vis?'':`<button class="alt ce-ok" onclick="centralVisto('${esq(i.k)}')" aria-label="Marcar como visto: ${esc(i.t)}">${pxIcon('check',16)}</button>`}</div>`;
+ let h=`<h2 class="v3t">${pxIcon('alerta',22)} Acontecimentos</h2>`;
+ if(!C.grupos.length&&!C.vistos.length)return h+'<p class="empty">Nada pendente. Segue o corre.</p>';
+ h+=`<small class="ce-dica">Toca pra ir direto. O ✓ guarda até o mês virar; se ainda estiver pendente, volta.</small>`;
+ for(const g of C.grupos)h+=`<h3 class="sh3 ce-cat">${pxIcon(g.ic,16)} ${esc(g.n)} <i class="ce-n">${g.itens.length+(C.resto[g.cat]||0)}</i></h3>${g.itens.map(i=>row(i,g,false)).join('')}${C.resto[g.cat]?`<small class="ce-mais">e mais ${C.resto[g.cat]}</small>`:''}`;
+ if(C.vistos.length)h+=`<details class="ce-vistos"><summary>Vistos esse mês (${C.vistos.length})</summary>${C.vistos.map(i=>row(i,{ic:PAINEL.categorias[i.cat].ic},true)).join('')}</details>`;
+ return h}
+alertasSheet=centralSheet;
+// ---------- cabeçalho: compacto (campos escolhidos), completo e minimalista ----------
+function camposHud(){const U=uiP(),[hi,hl]=v3Humor(s.happy),cp=(()=>{try{return itensCentral().filter(i=>i.cat==='compromissos'||i.cat==='familia').length}catch(e){return 0}})();
+ const F={dinheiro:`<span class="h3cash ${s.cash<0?'neg':''}" title="Dinheiro no bolso">${pxIcon('cash',14)}${fmtH(s.cash)}</span>`,saude:`<span class="h3hp" title="Saúde ${Math.round(s.health)}">${pxIcon('heart',12)}${v3Segs(s.health)}</span>`,humor:`<span class="h3md" title="Humor: ${hl}">${pxIcon(hi,14)}<small>${hl}</small></span>`,respeito:`<span class="h3f" title="Respeito">${pxIcon('star',12)}<b>${Math.round(s.rep)}</b></span>`,compromissos:`<span class="h3f" title="Compromissos e família">${pxIcon('calendario',12)}<b>${cp}</b></span>`};
+ const c=U.campos,top=c.includes('dinheiro')?F.dinheiro:'',resto=c.filter(k=>k!=='dinheiro').map(k=>F[k]).join('');
+ return`<div class="h3st">${top}${resto?`<span class="h3row">${resto}</span>`:''}</div>`}
+{const _hd=header;header=function(){const U=uiP();let h=_hd.apply(this,arguments);if(v3Desk())return h;
+ if(U.hud==='e')return h.replace(`onclick="hudModo('c')" aria-label="Recolher"`,`onclick="hudModo('${U.hudPref}')" aria-label="Recolher"`);
+ const i=h.indexOf('<div class="h3st">'),j=i<0?-1:h.indexOf('<button',i);if(i>=0&&j>i)h=h.slice(0,i)+camposHud()+h.slice(j);
+ if(U.hud==='m')h=h.replace('<div class="top v3">','<div class="top v3 hudM">').replace(/<div class="h3ctx">[\s\S]*?<\/div><\/div>$/,'</div>');
+ return h}}
+{const _hm=hudModo;hudModo=function(m){const U=uiP();if(m==='c'||m==='m')U.hudPref=m;return _hm.apply(this,arguments)}}
+function painelHud(m){const U=uiP();U.hud=m;if(m!=='e')U.hudPref=m;save();drawEvent();render()}
+function painelCampo(k){const U=uiP();U.campos=alternarP(U.campos,k,PAINEL.hud.max_campos);save();drawEvent();render()}
+function painelAtalho(k){const U=uiP();U.atalhos=alternarP(U.atalhos,k,PAINEL.max_atalhos);save();drawEvent();render()}
+// ---------- atalhos configuráveis (Início e Menu) ----------
+const ATALHO_IR={zap:"vsub2='zap';go('vida')",parceiro:()=>s.partner&&!s.partner.dead?"openSheet(()=>personSheet('par'))":"vsub2='pessoas';go('vida')",trabalho:"go('trampo')",mochila:'openSheet(estoqueSheet)',financas:"gsub='resumo';go('grana')",casa:"gsub='bens';go('grana')",compromissos:'openSheet(centralSheet)',guarda_roupa:'openSheet(eqSheet)'};
+function atalhoBtn(k,cls){const A=PAINEL.atalhos[k],ir=typeof ATALHO_IR[k]==='function'?ATALHO_IR[k]():ATALHO_IR[k],nome=k==='parceiro'&&s.partner&&!s.partner.dead?sN(s.partner.n):A.n;return`<button class="alt ${cls}" onclick="closeSheet();${ir}">${pxIcon(A.ic,cls==='v3tile'?26:18)}<span>${esc(nome)}</span></button>`}
+function atalhosHtml(){if(s.prison)return'';const U=uiP();return U.atalhos.length?`<nav class="atalhos05" aria-label="Atalhos">${U.atalhos.map(k=>atalhoBtn(k,'atl')).join('')}</nav>`:''}
+{const _ti=tabInicio;tabInicio=function(){const h=_ti.apply(this,arguments),a=atalhosHtml();if(!a)return h;const i=h.search(/<div class="[^"]*\bpalco\b/);if(i<0)return a+h;const e=blockEnd(h,i);return h.slice(0,e)+a+h.slice(e)}}
+{const _ms=maisSheet;maisSheet=function(){const h=_ms.apply(this,arguments);return h+`<h3 class="sh3">Atalhos</h3><div class="v3grid">${Object.keys(PAINEL.atalhos).map(k=>atalhoBtn(k,'v3tile')).join('')}</div><small>Escolhe os 4 do Início em Ajustes → Painel.</small>`}}
+// ---------- ajustes do painel ----------
+function painelAjustes(){const U=uiP(),pr=(on,f,t)=>`<button class="${on?'':'alt'}" aria-pressed="${on}" onclick="${f}">${t}</button>`;
+ return`<h3 class="sh3">Painel</h3><div class="v3fz" role="group" aria-label="Cabeçalho">${Object.entries(PAINEL.hud.modos).map(([k,n])=>pr(U.hud===k,`painelHud('${k}')`,n)).join('')}</div>
+ <small>No compacto, mostrar (até ${PAINEL.hud.max_campos}):</small><div class="chips" role="group" aria-label="Campos do cabeçalho compacto">${Object.entries(PAINEL.hud.campos).map(([k,c])=>`<button class="chipb ${U.campos.includes(k)?'on':''}" aria-pressed="${U.campos.includes(k)}" onclick="painelCampo('${k}')">${pxIcon(c.ic,14)} ${c.n}</button>`).join('')}</div>
+ <small>Atalhos no Início (até ${PAINEL.max_atalhos}):</small><div class="chips" role="group" aria-label="Atalhos do Início">${Object.entries(PAINEL.atalhos).map(([k,a])=>`<button class="chipb ${U.atalhos.includes(k)?'on':''}" aria-pressed="${U.atalhos.includes(k)}" onclick="painelAtalho('${k}')">${pxIcon(a.ic,14)} ${a.n}</button>`).join('')}</div>
+ <label class="v3sw"><input type="checkbox" ${U.semResumo?'checked':''} onchange="ajuste('semResumo',this.checked)"><span><b>Pular o resumo do mês</b><small>Na virada, só a ampulheta e a data</small></span></label>
+ <label class="v3sw"><input type="checkbox" ${U.semAvisoMes?'checked':''} onchange="ajuste('semAvisoMes',this.checked)"><span><b>Não lembrar pendências</b><small>Passa o mês direto, sem avisar de contas e compromissos</small></span></label>`}
+{const _aj=ajustesSheet;ajustesSheet=function(){return _aj.apply(this,arguments).replace('<h3 class="sh3">Leitura</h3>',painelAjustes()+'<h3 class="sh3">Leitura</h3>')}}
+// ---------- virada do mês: aviso de pendências antes e resumo depois ----------
+{const _tm=timeMenu;timeMenu=function(){try{const U=uiP();if(s&&s.alive&&!s.prison&&!combat&&!U.semAvisoMes&&U.avisou!==s.month){const P=pendenciasImportantes(itensCentral());if(P.length){
+  return showEvent({title:'📋 Antes de virar o mês',text:`Tem coisa importante em aberto:<ul class="pend05">${P.slice(0,5).map(i=>`<li>${esc(i.t)}</li>`).join('')}</ul>`,choices:[{t:'🔎 Ver os acontecimentos',fn:()=>setTimeout(()=>openSheet(centralSheet),0)},{t:'⏳ Passar o mês mesmo assim',fn:()=>{uiP().avisou=s.month;setTimeout(()=>timeMenu(),0)}},{t:'🔕 Não lembrar mais disso',fn:()=>{uiP().semAvisoMes=true;uiP().avisou=s.month;save();setTimeout(()=>timeMenu(),0)}}]})}}}catch(e){console.error(e)}return _tm.apply(this,arguments)}}
+function fotoMesP(){let renda=0,custo=0;try{renda=monthIncome()}catch(e){}try{custo=livingCost().total}catch(e){}if(!Number.isFinite(renda))renda=0;if(!Number.isFinite(custo))custo=0;
+ return{m:s.month,liquido:liquidoP(),renda,custo,health:s.health,happy:s.happy,rep:s.rep,heat:s.heat,inv:s.pol?s.pol.inv:0,familia:(s.kids||[]).filter(k=>!k.dead).map(k=>k.n),mortos:mortosP(),trampo:s.job?jobName():'',nivel:s.job?(s.job.lvl||0):0,contatos:[...(s.friends||[]),...(s.crushes||[]),...(s.partner?[s.partner]:[]),...(s.amante?[s.amante]:[])].map(x=>x&&x.n).filter(Boolean),marcos:0}}
+let _fotoMes=null;
+{const _tv=travel;travel=function(i){try{if(s&&s.alive&&!s.prison)_fotoMes=fotoMesP()}catch(e){_fotoMes=null}return _tv.apply(this,arguments)}}
+{const _pa=passagemAnim;passagemAnim=function(antes){const U=uiP(),A0=_fotoMes;_fotoMes=null;if(U.semResumo||!A0||typeof document==='undefined')return _pa.apply(this,arguments);
+ try{const G=s.gente,ev=(G?G.cronica:[]).filter(c=>c.tipo==='marco'&&c.m>A0.m&&c.ger===G.ger).map(c=>c.d||c.t),R=resumoDoMesP(A0,fotoMesP(),ev),Am=v3Amb('rua');
+  const din=`<div class="pt-din"><span class="up">${pxIcon('cash',14)}Entrou <b>${fmtK(R.dinheiro.entrou)}</b></span><span class="dn">${pxIcon('debt',14)}Custo de vida <b>${fmtK(R.dinheiro.saiu)}</b></span><span class="${R.dinheiro.saldo>=0?'up':'dn'}">Saldo <b>${R.dinheiro.saldo>=0?'+':'−'}${fmtK(Math.abs(R.dinheiro.saldo))}</b></span></div>`;
+  const at=R.atributos.map(a=>{const bom=(a.k==='heat'||a.k==='inv')?a.d<0:a.d>0;return`<span class="pt-c ${bom?'up':'dn'}">${pxIcon(a.ic,14)}${a.n} <b>${a.d>0?'+':''}${a.d}</b></span>`}).join('');
+  const li=R.linhas.map(l=>`<li class="pt-${l.tom}">${pxIcon(l.ic,14)}<span>${esc(l.t)}</span></li>`).join('');
+  const el=document.createElement('div');el.className=`passagem pt05 per-${Am.periodo}`;el.setAttribute('role','dialog');el.setAttribute('aria-label','Resumo do mês');
+  el.innerHTML=`<div class="pt-amp">${pxIcon('hour',40)}</div><div class="pt-d"><s>${esc(antes&&antes.data||'')}</s> → <b>${dateStr()}</b></div><div class="pt-l">${PER_N[Am.periodo]} · ${CLI_N[Am.clima]}${Am.festa?' · '+FES_N[Am.festa]:''}</div>${din}${at?`<div class="pt-r">${at}</div>`:''}${li?`<ul class="pt-ls">${li}</ul>`:''}<i>Toca pra seguir</i>`;
+  const fim=()=>{el.classList.add('sai');setTimeout(()=>el.remove(),220)};el.onclick=fim;el.tabIndex=0;el.onkeydown=e=>{if(e.key==='Enter'||e.key==='Escape'||e.key===' ')fim()};document.body.appendChild(el);try{SOMV.efeito('tempo')}catch(e){}
+  setTimeout(fim,R.importante?PAINEL.resumo.auto_fecha_importante_ms:v3Calmo()?PAINEL.resumo.auto_fecha_calmo_ms:PAINEL.resumo.auto_fecha_ms)}catch(e){console.error(e);return _pa.apply(this,arguments)}}}
+// ---------- seções recolhíveis: toca no título de um card pra fechar/abrir; lembra por aba ----------
+function recolhiveis(){if(typeof document==='undefined')return;const U=uiP();U.rec=U.rec||{};const ab=tab+(tab==='vida'?':'+vsub2:tab==='grana'?':'+gsub:'');
+ document.querySelectorAll('#app .wrap .card > h3:first-child').forEach(h=>{const c=h.parentElement;if(c.children.length<2||h.querySelector('button,input,select,a'))return;const k=chaveSecao(ab,h.textContent||'');h.dataset.rk=k;h.classList.add('rh');h.setAttribute('role','button');h.tabIndex=0;const fechado=!!U.rec[k];c.classList.toggle('rec',fechado);h.setAttribute('aria-expanded',String(!fechado))})}
+function alternaSecao(h){const U=uiP();U.rec=U.rec||{};const k=h.dataset.rk;if(!k)return;if(U.rec[k])delete U.rec[k];else{U.rec[k]=1;const ks=Object.keys(U.rec);if(ks.length>80)delete U.rec[ks[0]]}const c=h.parentElement,f=!!U.rec[k];c.classList.toggle('rec',f);h.setAttribute('aria-expanded',String(!f));save()}
+if(typeof document!=='undefined'){document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('h3.rh');if(h&&!e.target.closest('button,a,input'))alternaSecao(h)});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('rh')){e.preventDefault();alternaSecao(e.target)}})}
+// ---------- lote 05, parte 4: Minha História (marcos da vida, por geração e ano) ----------
+const mortosP=()=>[...(s.fam||[]).filter(f=>f.dead).map(f=>f.n),...(s.kids||[]).filter(k=>k.dead).map(k=>k.n),...(s.partner&&s.partner.dead?[s.partner.n]:[])];
+function formacoesP(){const E=s.edu||{},L=[];if(E.medio)L.push('ensino médio');for(const k of Object.keys(E.tec||{}))if(E.tec[k])L.push('técnico em '+(TECS[k]||k));for(const k of Object.keys(E.fac||{}))if(E.fac[k])L.push('faculdade de '+(FACS[k]||k));return L}
+function fotoVidaP(){const G=s.gente;return{eu:G&&G.eu?G.eu:'',m:s.month,trampo:s.job?CAREERS[s.job.k].n:'',cargo:s.job?jobName():'',nivel:s.job?(s.job.lvl||0):0,par:s.partner&&!s.partner.dead?s.partner.n:'',casado:!!(s.partner&&s.partner.married),exes:(s.exes||[]).map(e=>e.n).filter(Boolean).slice(-12),filhos:(s.kids||[]).map(k=>k.n),mortos:mortosP(),casaPropria:!!s.houseOwned,casa:s.house,veiculos:(s.cars||[]).length,formacoes:formacoesP(),preso:!!s.prison,patrimonio:Math.round(netWorth()),faccao:s.member&&GANGS[s.member]?GANGS[s.member].n:'',bonde:!!s.bonde,ja:[]}}
+function idsDeNomes(G,L){const ids=[];for(const n of L||[]){const p=Object.values(G.p).find(x=>x.n===n||(x.n+' '+(x.sn||'')).trim()===n);if(p)ids.push(p.id)}return ids}
+/** Compara a foto guardada com o save agora e grava os marcos novos na crônica da família (e na memória de quem estava junto). */
+function checarMarcos(){if(!s||!s.alive)return;const G=s.gente,b=fotoVidaP(),a=s.histFoto; // não cria o registro aqui: G2() sorteia e mudaria a sorte da partida
+ if(a&&!a.eu&&b.eu)a.eu=b.eu; // o registro de pessoas nasceu agora: mesmo protagonista
+ const L=detectarMarcos(a,b);s.histFoto=b;const P=(s.histPend||[]).concat(L.map(x=>Object.assign({m:s.month},x)));
+ if(!G||!G.eu){s.histPend=P.slice(-20);return}delete s.histPend;
+ for(const x of P){const ids=idsDeNomes(G,x.com);marcoNaCronica(G,x.m,x.k,x.t,x.d,x.emo,[G.eu,...ids]);for(const id of ids){const Q=G.p[id];if(Q&&Q.mem)try{lembrarG(Q,x.m,x.d,'marco',x.emo*30,[G.eu])}catch(e){}}}}
+function marcoManual(k,d,com){const G=s.gente;if(!s.histFoto)return;const T=HISTORIA.tipos[k];if(!T)return;if(T.uma_vez){if(s.histFoto.ja.includes(k))return;s.histFoto.ja.push(k)}if(!G||!G.eu){(s.histPend=s.histPend||[]).push({m:s.month,k,t:T.t,d,emo:T.emo,com});return}marcoNaCronica(G,s.month,k,T.t,d,T.emo,[G.eu,...idsDeNomes(G,com)])}
+{const _r=render;render=function(){try{if(s&&s.alive)checarMarcos()}catch(e){console.error(e)}const r=_r.apply(this,arguments);try{if(s&&s.alive)recolhiveis()}catch(e){}return r}}
+{const _in=intimo;intimo=function(ref,a){const l0=s.log[0];const r=_in.apply(this,arguments);try{if(a==='beijo'&&s.log[0]!==l0&&/Beijo demorado/.test(s.log[0].t||'')){const T=chatTarget(ref);if(T&&T.p)marcoManual('primeiro_beijo',`Primeiro beijo, com ${T.p.n}.`,[T.p.n])}}catch(e){}return r}}
+let histFiltro='todos';
+if(typeof window!=='undefined')Object.defineProperty(window,'histFiltro',{configurable:true,get:()=>histFiltro,set:v=>{histFiltro=v}});
+function historiaHtml(){const G=G2();if(!G)return'';checarMarcos();
+ const nascDe=g=>{const P=Object.values(G.p).find(p=>p.protag&&p.protag.ger===g);return P?P.nasc:null},quem=g=>{const P=Object.values(G.p).find(p=>p.protag&&p.protag.ger===g);return P?`${P.n} ${P.sn||''}`.trim():''};
+ const T=linhaDoTempo(G.cronica,m=>anoDeF2(m),nascDe,histFiltro==='marcos'?c=>c.tipo==='marco':histFiltro==='fortes'?c=>(c.emo||emoMarco(c.k||c.tipo))>=3:undefined);
+ const emo=n=>`<i class="hm-emo" role="img" aria-label="Importância ${n} de 3">${'●'.repeat(n)}${'○'.repeat(3-n)}</i>`;
+ const gente=ids=>(ids||[]).filter(id=>id!==G.eu&&G.p[id]).slice(0,4).map(id=>`<button class="hm-p" onclick="openSheet(()=>pessoaSheet('${id}'))" aria-label="${esc(G.p[id].n)}">${face(faceDe(id),26,G.p[id].status==='morto'?'dead':'')}</button>`).join('');
+ let h=`<div class="card hist05"><h3>📖 MINHA HISTÓRIA</h3><small>Os momentos que marcaram cada vida da família. O dia a dia fica no Diário; aqui entra o que ninguém esquece.</small><div class="chips" role="group" aria-label="Filtro">${[['todos','Tudo'],['marcos','Só marcos'],['fortes','Inesquecíveis']].map(([k,t])=>`<button class="chipb ${histFiltro===k?'on':''}" aria-pressed="${histFiltro===k}" onclick="histFiltro='${k}';render()">${t}</button>`).join('')}</div></div>`;
+ if(!T.length)return h+'<div class="card"><small>A história começa agora. Primeiro emprego, primeiro amor, casa, filhos: tudo que marcar vai aparecer aqui.</small></div>';
+ for(const g of T){const atual=g.ger===G.ger;h+=`<details class="card hm-ger" ${atual?'open':''}><summary><b>${g.ger}ª geração</b>${quem(g.ger)?` · ${esc(quem(g.ger))}`:''}${atual?' <span class="pill">agora</span>':''}</summary>`;
+  for(const a of g.anos)h+=`<div class="tld"><span>${a.ano}</span>${a.idade!=null&&a.idade>=0?`<small>${a.idade} anos</small>`:''}</div>${a.itens.map(c=>{const n=c.emo||emoMarco(c.k||c.tipo);return`<div class="hm-it emo${n}">${pxIcon(iconeMarco(c.k||c.tipo),20)}<div class="hm-tx"><b>${esc(c.t)}</b>${c.d?`<span>${esc(c.d)}</span>`:''}<small>${MESES[((c.m%12)+12)%12]}</small></div><div class="hm-pp">${gente(c.ids)}</div>${emo(n)}</div>`}).join('')}`;
+  h+='</details>'}
+ return h}
+{const _td=tabDiario;tabDiario=function(){const seg=b=>b.replace('rseg rseg3','rseg rseg4').replace(/(<div class="rseg rseg4">[\s\S]*?)<\/div>/,`$1<button class="${dsub==='historia'?'on':''}" onclick="dsub='historia';render()">📜<small>História</small></button></div>`);
+ if(dsub==='historia'){const d0=dsub;dsub='ficha';let h=_td.apply(this,arguments);dsub=d0;const i=h.indexOf('</div>');h=h.slice(0,i+6).replace(/class="on"/g,'class=""');return seg(h)+historiaHtml()}
+ return seg(_td.apply(this,arguments))}}
+if(typeof window!=='undefined')Object.assign(window,{centralSheet,centralVisto,centralIr,painelHud,painelCampo,painelAtalho,historiaHtml,__painel:{itensCentral,fotoMesP,fotoVidaP,checarMarcos}});
 if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear,motorNovo});
 if(typeof window!=='undefined')Object.assign(window.__rua2||(window.__rua2={}),{MOTOR2,visualV2,motorNovo});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem

@@ -1,0 +1,28 @@
+{
+ "LEIA": "Marcos da vida (lote 05, parte 4). Cada tipo tem ícone, título e importância emocional (emo: 1 = marcante, 2 = muito marcante, 3 = inesquecível). 'uma_vez' = só o primeiro conta (primeiro emprego, primeiro carro…). Interações pequenas não entram aqui; essas ficam no diário e na memória de cada pessoa. 'patrimonio' são os degraus de conquista em reais do jogo, e 'falencia_de' o patrimônio mínimo pra uma queda a zero contar como falência.",
+ "tipos": {
+  "primeiro_emprego": {"ic": "brief", "t": "Primeiro emprego", "emo": 2, "uma_vez": true},
+  "primeiro_salario": {"ic": "cash", "t": "Primeiro salário", "emo": 2, "uma_vez": true},
+  "promocao": {"ic": "star", "t": "Promoção", "emo": 1},
+  "primeiro_relacionamento": {"ic": "amor", "t": "Primeiro relacionamento", "emo": 3, "uma_vez": true},
+  "relacionamento": {"ic": "amor", "t": "Começou a namorar", "emo": 1},
+  "primeiro_beijo": {"ic": "amor", "t": "Primeiro beijo", "emo": 2, "uma_vez": true},
+  "reconciliacao": {"ic": "amor", "t": "Reconciliação", "emo": 2},
+  "casamento": {"ic": "amor", "t": "Casamento", "emo": 3},
+  "separacao": {"ic": "igreja", "t": "Separação", "emo": 2},
+  "filho": {"ic": "familia", "t": "Nasceu um filho", "emo": 3},
+  "casa_propria": {"ic": "casa", "t": "Casa própria", "emo": 3, "uma_vez": true},
+  "mudanca": {"ic": "casa", "t": "Mudança", "emo": 1},
+  "primeiro_veiculo": {"ic": "carro", "t": "Primeiro veículo", "emo": 2, "uma_vez": true},
+  "formatura": {"ic": "escola", "t": "Formatura", "emo": 2},
+  "falencia": {"ic": "debt", "t": "Falência", "emo": 2},
+  "prisao": {"ic": "jail", "t": "Prisão", "emo": 3},
+  "liberdade": {"ic": "check", "t": "Liberdade", "emo": 3},
+  "morte": {"ic": "igreja", "t": "Despedida", "emo": 3},
+  "conquista": {"ic": "star", "t": "Conquista", "emo": 1},
+  "protagonista": {"ic": "star", "t": "Um novo capítulo", "emo": 3}
+ },
+ "patrimonio": [100000, 1000000, 10000000],
+ "falencia_de": 50000,
+ "max_marcos": 600
+}

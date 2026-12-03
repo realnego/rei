@@ -34,7 +34,7 @@ export interface Pessoa {
 /** Laço entre duas pessoas (independe do jogador). */
 export interface Laco { amiz: number; conf: number; intim: number; ress: number; resp: number; afin: number; tipo?: string; ult: number; desde: number }
 /** Uma linha da crônica da família. */
-export interface Cronica { m: number; t: string; tipo: string; ger: number; ids?: string[] }
+export interface Cronica { m: number; t: string; tipo: string; ger: number; ids?: string[]; d?: string; emo?: number; k?: string }
 /** O mundo social. */
 export interface Gente { v: number; seq: number; p: Record<string, Pessoa>; l: Record<string, Laco>; eu: string; ger: number; cronica: Cronica[]; usos: Record<string, number[]>; sn0?: string }
 
@@ -216,4 +216,8 @@ export function distancia(G: Gente, de: string, max = 4): Map<string, number> {
 }
 
 /** Registra na crônica da família. */
-export function cronica(G: Gente, mes: number, t: string, tipo: string, ids: string[] = []): void { G.cronica.push({ m: mes, t, tipo, ger: G.ger, ids }); if (G.cronica.length > 400) G.cronica.splice(0, G.cronica.length - 400); }
+export function cronica(G: Gente, mes: number, t: string, tipo: string, ids: string[] = []): void { G.cronica.push({ m: mes, t, tipo, ger: G.ger, ids }); podar(G); }
+/** Teto da crônica: tira primeiro o que não é marco da vida (os marcos de todas as gerações ficam). */
+function podar(G: Gente): void { if (G.cronica.length <= 400) return; let sobra = G.cronica.length - 400; G.cronica = G.cronica.filter(c => { if (sobra > 0 && c.tipo !== 'marco') { sobra--; return false; } return true; }); if (G.cronica.length > 600) G.cronica.splice(0, G.cronica.length - 600); }
+/** Registra um marco da vida na crônica (com descrição, quem estava junto e importância emocional). */
+export function marcoNaCronica(G: Gente, mes: number, k: string, t: string, d: string, emo: number, ids: string[] = []): void { G.cronica.push({ m: mes, t, tipo: 'marco', ger: G.ger, ids, d, emo, k }); podar(G); }
