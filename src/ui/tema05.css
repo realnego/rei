@@ -1,0 +1,204 @@
+/*
+ * HUD 05 — identidade recifense (lote 05 do ChatGPT, assets/ui/hud05/, ui.json).
+ * Molduras em 9-slice (border-image), botões com 4 estados (normal, pressionado, desativado, selecionado),
+ * ícones 16×16 e enfeites (fita zebrada, azulejo, lambe-lambe). Texto e números continuam em HTML.
+ * Tudo vale só com body.t05 (Ajustes → Visual): sem a classe, o visual anterior fica intacto.
+ * Pixel art em 1× (1 pixel da arte = 1 pixel de CSS), ampliada sem borrar (image-rendering: pixelated).
+ */
+body.t05{
+ --t-bg:#10151c;--t-sup:#222c35;--t-sup2:#2d3843;--t-borda:#080a0e;--t-tx:#fff3d9;--t-mu:#b8c1c4;--t-ac:#ffc544;--t-ok:#75db9b;--t-mal:#ff7771;--t-info:#62b7dc;
+ --bg:#10151c;--card:#222c35;--card2:#2d3843;--line:#475963;--tx:#fff3d9;--mu:#b8c1c4;--ac:#ffc544;--gr:#75db9b;--rd:#ff7771;--bl:#62b7dc;--pu:#c4a8ff;
+ --papel:#ead9ae;--tinta:#26333b;--amarelo-tx:#171b1c;
+ --fita:url(../../assets/ui/hud05/fita_zebrada.png);
+ background:#10151c url(../../assets/ui/hud05/fundo_azulejo_escuro.png) repeat!important;color:var(--tx);image-rendering:auto
+}
+body.t05::before,body.t05::after{display:none!important}
+body.t05 .wrap,body.t05 .md,body.t05 .top{color:var(--tx)}
+body.t05 img.pxi.px05{image-rendering:pixelated}
+
+/* ---------- 9-slice: mixins por peça ---------- */
+body.t05 .hud3,body.t05 .top .in.hud,body.t05 .card,body.t05 .cena,body.t05 .md,body.t05 .toast,body.t05 .ctx,body.t05 .nav,
+body.t05 button,body.t05 .h3av .fc-av,body.t05 .pav .fc-av,body.t05 .speech,body.t05 .islot,body.t05 .eqs,body.t05 .prog,body.t05 .mbar,
+body.t05 .tv-selo,body.t05 .tv-ticker,body.t05 .cena-tag,body.t05 .hero h1,body.t05 .rseg,body.t05 .gseg,body.t05 .mc,body.t05 .mtr,
+body.t05 .v3sw,body.t05 .prow,body.t05 .zrow,body.t05 .npc,body.t05 .crow,body.t05 .labc,body.t05 .bocard,body.t05 .stc,body.t05 .ghero,
+body.t05 .rhero,body.t05 .bkcard,body.t05 .sh-hero,body.t05 .fone,body.t05 .arvp,body.t05 .orgn,body.t05 .alb,body.t05 .crd,body.t05 .kpi>div,
+body.t05 .gh-kpi>div,body.t05 .rh-kpi>div,body.t05 .wcard,body.t05 input[type=text],body.t05 textarea,body.t05 select,body.t05 .eqx-prod,body.t05 .h05box{border-style:solid!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;image-rendering:pixelated;border-image-repeat:repeat
+!important}
+
+/* ---------- 1 e 2. cabeçalho ---------- */
+body.t05 .top{background:none!important}
+body.t05 .hud3,body.t05 .top .in.hud{border-width:6px!important;border-image:url(../../assets/ui/hud05/cabecalho_compacto.png) 6 fill/6px repeat!important;background:none!important;padding:6px 6px 12px!important;position:relative}
+body.t05 .top .in.hud.hudE{border-image-source:url(../../assets/ui/hud05/cabecalho_expandido.png)!important}
+body.t05 .hud3::after,body.t05 .top .in.hud::after{content:'';position:absolute;left:-4px;right:-4px;bottom:-4px;height:8px!important;background:var(--fita) repeat-x;opacity:1;image-rendering:pixelated}
+body.t05 .top .in.hud::before{display:none!important}
+body.t05.preso .hud3::after{filter:grayscale(1) brightness(1.1)}
+body.t05 .h3av,body.t05 .pav{padding:0!important}
+body.t05 .h3av .fc-av,body.t05 .pav .fc-av{border-width:6px!important;border-image:url(../../assets/ui/hud05/moldura_retrato.png) 6 fill/6px repeat!important;background:none!important;outline:0!important}
+body.t05 .h3id b,body.t05 .who2 b{color:var(--tx);font-size:15px;text-shadow:1px 1px 0 #080a0e}
+body.t05 .h3id small,body.t05 .who2 small{color:var(--mu)}
+body.t05 .h3cash{color:var(--gr)}body.t05 .h3cash.neg{color:var(--rd)}
+body.t05 .segs{gap:1px}body.t05 .segs i{width:7px;height:8px!important;border:0!important;background:url(../../assets/ui/hud05/barra_vazia.png)}
+body.t05 .segs i.on{background:url(../../assets/ui/hud05/barra_saude.png)}body.t05 .segs.meh i.on{background:url(../../assets/ui/hud05/barra_oleo.png)}body.t05 .segs.mal i.on{background:url(../../assets/ui/hud05/barra_policia.png)}
+body.t05 .segs i{image-rendering:pixelated;background-size:8px 8px}
+/* caixas de dinheiro e medidores (expandido) */
+body.t05 .mc,body.t05 .mtr{border-width:6px!important;border-image:url(../../assets/ui/hud05/caixa_dinheiro.png) 6 fill/6px repeat!important;background:none!important}
+body.t05 .mtr{border-image-source:url(../../assets/ui/hud05/caixa_medidor.png)!important}
+body.t05 .mc small,body.t05 .mtv small{color:var(--mu)}body.t05 .mc b{color:var(--tx)}
+body.t05 .mtr .mbar{border-width:3px!important;border-image:url(../../assets/ui/hud05/barra_trilho.png) 6 fill/3px repeat!important;height:10px!important;background:none!important}
+body.t05 .mtr .mbar i{background:url(../../assets/ui/hud05/barra_saude.png) repeat-x!important;background-size:8px 100%!important;image-rendering:pixelated}
+body.t05 .hmtr .mtr:nth-child(2) .mbar i{background-image:url(../../assets/ui/hud05/barra_humor.png)!important}
+body.t05 .hmtr .mtr:nth-child(3) .mbar i{background-image:url(../../assets/ui/hud05/barra_respeito.png)!important}
+body.t05 .hmtr .mtr:nth-child(4) .mbar i{background-image:url(../../assets/ui/hud05/barra_oleo.png)!important}
+body.t05 .hmtr .mtr:nth-child(5) .mbar i{background-image:url(../../assets/ui/hud05/barra_policia.png)!important}
+
+/* ---------- 3. faixa do momento ---------- */
+body.t05 .ctx{border-width:6px!important;border-image:url(../../assets/ui/hud05/faixa_momento.png) 6 fill/6px repeat!important;background:none!important;padding:1px 4px;color:var(--tx);min-height:32px!important}
+body.t05 .ctx small{color:var(--mu)}body.t05 .ctx b{color:var(--tx)}
+
+/* ---------- 4. palco / cena ---------- */
+body.t05 .cena{border-width:6px!important;border-image:url(../../assets/ui/hud05/palco_moldura.png) 6/6px repeat!important;background:#10151c}
+body.t05 .cena-tag{border-width:6px!important;border-image:url(../../assets/ui/hud05/etiqueta_cena.png) 6 fill/6px repeat!important;background:none!important;padding:0 4px;color:var(--tx);left:4px;top:4px}
+
+/* ---------- 5. cards ---------- */
+body.t05 .card{border-width:6px!important;border-image:url(../../assets/ui/hud05/card_fundo.png) 6 fill/6px repeat!important;background:none!important;padding:8px 10px}
+body.t05 .card.destaque,body.t05 .card.c05d{border-image-source:url(../../assets/ui/hud05/card_destaque.png)!important}
+body.t05 .card.alerta,body.t05 .card.c05a,body.t05 .galert{border-image-source:url(../../assets/ui/hud05/card_alerta.png)!important}
+body.t05 .card.positivo,body.t05 .card.c05p{border-image-source:url(../../assets/ui/hud05/card_positivo.png)!important}
+body.t05 .card>h3:first-child,body.t05 .card h3,body.t05 .sh3{font-family:var(--px);font-weight:400;color:var(--ac);letter-spacing:.3px;text-shadow:1px 1px 0 #080a0e;border:0!important;padding-bottom:7px;margin-bottom:8px;background:url(../../assets/ui/hud05/divisor_tracejado.png) repeat-x left bottom;image-rendering:pixelated}
+body.t05 .card>h3:first-child::after{display:none!important}
+body.t05 .card .mu,body.t05 small,body.t05 .mu{color:var(--mu)}
+
+/* ---------- 6. notícia / TV ---------- */
+body.t05 .cena-tv{border-image-source:url(../../assets/ui/hud05/noticia_fundo.png)!important}
+body.t05 .tv-selo{border-width:6px!important;border-image:url(../../assets/ui/hud05/selo_ao_vivo.png) 6 fill/6px repeat!important;background:none!important;color:#fff3d9;padding:0 4px;font-size:10px}
+body.t05 .tv-ticker{border-width:6px 0 0!important;border-image:url(../../assets/ui/hud05/tarja_manchete.png) 6 0 0 fill/6px 0 0 repeat!important;background:#10151cee!important}
+body.t05 .tv-emb{position:absolute;left:6px;top:6px;width:24px;height:20px!important;image-rendering:pixelated}
+
+/* ---------- 7. navegação inferior ---------- */
+body.t05 .nav{border-width:6px 6px 0!important;border-image:url(../../assets/ui/hud05/nav_fundo.png) 6 6 0 fill/6px 6px 0 repeat!important;background:none!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom))!important;gap:3px}
+body.t05 .nav::before{content:'';position:absolute;left:0;right:0;top:-12px;height:8px!important;background:var(--fita) repeat-x;image-rendering:pixelated;pointer-events:none}
+body.t05 .nav button:not(.fab){border-width:6px!important;border-image:url(../../assets/ui/hud05/nav_botao_normal.png) 6 fill/6px repeat!important;background:none!important;color:var(--mu)!important;min-height:48px!important;padding:2px 0!important;font-size:11px}
+body.t05 .nav button:not(.fab):active{border-image-source:url(../../assets/ui/hud05/nav_botao_pressionado.png)!important}
+body.t05 .nav button.on:not(.fab){border-image-source:url(../../assets/ui/hud05/nav_botao_selecionado.png)!important;color:var(--ac)!important}
+body.t05 .nav button.on:not(.fab)::before,body.t05 .nav button.on::after{display:none!important}
+body.t05 .nav button.fab{border-width:6px!important;border-image:url(../../assets/ui/hud05/nav_mes_normal.png) 6 fill/6px repeat!important;background:none!important;color:var(--amarelo-tx)!important;min-height:60px!important;margin-top:-14px}
+body.t05 .nav button.fab:active{border-image-source:url(../../assets/ui/hud05/nav_mes_pressionado.png)!important}
+body.t05 .nav button.fab:disabled{border-image-source:url(../../assets/ui/hud05/nav_mes_desativado.png)!important}
+body.t05 .nav button.fab span{background:none!important;border:0!important;box-shadow:none!important}
+body.t05 .nav button span{background:none!important}
+body.t05 .nav button:not(.on) span img{filter:none!important;opacity:.92}
+body.t05 .badge,body.t05 .nav .badge,body.t05 .h3b .badge{border:0!important;border-radius:0!important;background:url(../../assets/ui/hud05/badge_aviso.png) center/100% 100%!important;color:#fff3d9!important;image-rendering:pixelated;min-width:18px;font-family:var(--px);font-weight:400;text-shadow:1px 1px 0 #080a0e}
+
+/* ---------- 8. abas internas ---------- */
+body.t05 .rseg,body.t05 .gseg{border-width:6px!important;border-image:url(../../assets/ui/hud05/abas_fundo.png) 6 fill/6px repeat!important;background:none!important;padding:2px!important;gap:3px!important}
+body.t05 .rseg button,body.t05 .gseg button,body.t05 .zap-tabs button,body.t05 .invtabs button{border-width:6px!important;border-image:url(../../assets/ui/hud05/aba_botao_normal.png) 6 fill/6px repeat!important;background:none!important;color:var(--mu)!important;min-height:44px!important}
+body.t05 .rseg button:active,body.t05 .gseg button:active{border-image-source:url(../../assets/ui/hud05/aba_botao_pressionado.png)!important}
+body.t05 .rseg button.on,body.t05 .gseg button.on,body.t05 .zap-tabs button.on,body.t05 .invtabs button.on{border-image-source:url(../../assets/ui/hud05/aba_botao_selecionado.png)!important;color:var(--ac)!important}
+body.t05 .rseg button:disabled,body.t05 .gseg button:disabled{border-image-source:url(../../assets/ui/hud05/aba_botao_desativado.png)!important}
+
+/* ---------- 9. botões ---------- */
+body.t05 button{border-width:6px!important;border-image:url(../../assets/ui/hud05/botao_primario_normal.png) 6 fill/6px repeat!important;background:none!important;color:var(--amarelo-tx)!important;text-shadow:none!important;transform:none;min-height:40px!important}
+body.t05 button:active:not(:disabled){border-image-source:url(../../assets/ui/hud05/botao_primario_pressionado.png)!important;transform:translateY(1px)}
+body.t05 button[aria-pressed=true],body.t05 button.sel05{border-image-source:url(../../assets/ui/hud05/botao_primario_selecionado.png)!important}
+body.t05 button:disabled{border-image-source:url(../../assets/ui/hud05/botao_primario_desativado.png)!important;color:#5d5a50!important;opacity:1!important}
+body.t05 button.alt{border-image-source:url(../../assets/ui/hud05/botao_secundario_normal.png)!important;color:var(--tx)!important}
+body.t05 button.alt:active:not(:disabled){border-image-source:url(../../assets/ui/hud05/botao_secundario_pressionado.png)!important}
+body.t05 button.alt[aria-pressed=true],body.t05 button.alt.sel05{border-image-source:url(../../assets/ui/hud05/botao_secundario_selecionado.png)!important}
+body.t05 button.alt:disabled{border-image-source:url(../../assets/ui/hud05/botao_secundario_desativado.png)!important;color:#7a8488!important}
+body.t05 button.red{border-image-source:url(../../assets/ui/hud05/botao_perigo_normal.png)!important;color:#fff3d9!important}
+body.t05 button.red:active:not(:disabled){border-image-source:url(../../assets/ui/hud05/botao_perigo_pressionado.png)!important}
+body.t05 button.red:disabled{border-image-source:url(../../assets/ui/hud05/botao_perigo_desativado.png)!important;color:#9a7a78!important}
+body.t05 .chipb,body.t05 button.chipb,body.t05 .pill{border-width:6px!important;border-style:solid!important;border-image:url(../../assets/ui/hud05/botao_chip_normal.png) 6 fill/6px repeat!important;background:none!important;color:var(--tx)!important;border-radius:0!important;box-shadow:none!important;image-rendering:pixelated}
+body.t05 button.chipb:active:not(:disabled){border-image-source:url(../../assets/ui/hud05/botao_chip_pressionado.png)!important}
+body.t05 .chipb.on,body.t05 button.chipb.on,body.t05 .pill.hot{border-image-source:url(../../assets/ui/hud05/botao_chip_selecionado.png)!important;color:var(--ac)!important}
+body.t05 button.chipb:disabled{border-image-source:url(../../assets/ui/hud05/botao_chip_desativado.png)!important}
+/* botões do cabeçalho */
+body.t05 .h3b{border-image-source:url(../../assets/ui/hud05/menu_normal.png)!important;min-width:44px;min-height:44px!important;display:inline-flex;align-items:center;justify-content:center}
+body.t05 .h3b:active{border-image-source:url(../../assets/ui/hud05/menu_pressionado.png)!important}
+body.t05 .h3b.tem{border-image-source:url(../../assets/ui/hud05/alerta_botao_normal.png)!important}
+body.t05 .h3b.tem:active{border-image-source:url(../../assets/ui/hud05/alerta_botao_pressionado.png)!important}
+body.t05 .h3b.on05{border-image-source:url(../../assets/ui/hud05/alerta_botao_selecionado.png)!important}
+/* fechar */
+body.t05 .md>.x,body.t05 .md .x,body.t05 .shx,body.t05 .sheet-x,body.t05 .via-x{border-image-source:url(../../assets/ui/hud05/fechar_normal.png)!important;color:var(--tx)!important;min-width:44px;min-height:44px!important}
+body.t05 .md>.x:active,body.t05 .md .x:active,body.t05 .shx:active,body.t05 .sheet-x:active{border-image-source:url(../../assets/ui/hud05/fechar_pressionado.png)!important}
+
+/* ---------- 10. barras ---------- */
+body.t05 .prog,body.t05 .rbar,body.t05 .shbar,body.t05 .qbar,body.t05 .compbar{border-width:3px!important;border-image:url(../../assets/ui/hud05/barra_trilho.png) 6 fill/3px repeat!important;background:none!important;border-radius:0!important}
+body.t05 .prog i,body.t05 .rbar i,body.t05 .qbar i{border-radius:0!important;background-image:url(../../assets/ui/hud05/barra_energia.png)!important;background-repeat:repeat-x!important;background-size:8px 100%!important;image-rendering:pixelated}
+body.t05 .prog.bad i{background-image:url(../../assets/ui/hud05/barra_policia.png)!important}
+body.t05 .rbars i,body.t05 .mbars i,body.t05 .pmr .mbar i{border-radius:0!important;image-rendering:pixelated}
+
+/* ---------- 11. evento ---------- */
+body.t05 .md{border-width:6px!important;border-image:url(../../assets/ui/hud05/sheet_fundo.png) 6 fill/6px repeat!important;background:none!important}
+body.t05 .md.ev05,body.t05 .md.cine{border-image-source:url(../../assets/ui/hud05/evento_moldura.png)!important}
+body.t05 .speech,body.t05 .speech.cvx-fala,body.t05 .bubble{border-width:6px!important;border-image:url(../../assets/ui/hud05/balao_fala.png) 6 fill/6px repeat!important;background:none!important;color:var(--tinta)!important;border-radius:0!important;box-shadow:none!important}
+body.t05 .speech::before,body.t05 .speech.cvx-fala::before{display:none}
+body.t05 .md .ch button,body.t05 .ch button{border-image-source:url(../../assets/ui/hud05/evento_escolha_normal.png)!important;color:var(--tx)!important;text-align:left;min-height:48px!important}
+body.t05 .md .ch button:active:not(:disabled){border-image-source:url(../../assets/ui/hud05/evento_escolha_pressionado.png)!important}
+body.t05 .md .ch button:disabled{border-image-source:url(../../assets/ui/hud05/evento_escolha_desativado.png)!important}
+body.t05 .md .ch button.risk{border-image-source:url(../../assets/ui/hud05/evento_arriscado_normal.png)!important;color:#fff3d9!important}
+body.t05 .md .ch button.risk:active:not(:disabled){border-image-source:url(../../assets/ui/hud05/evento_arriscado_pressionado.png)!important}
+body.t05 .md .ch button.risk:disabled{border-image-source:url(../../assets/ui/hud05/evento_arriscado_desativado.png)!important}
+body.t05 .evh h2,body.t05 .md h2,body.t05 .v3t{font-family:var(--px);font-weight:400;color:var(--tx);text-shadow:1px 1px 0 #080a0e}
+
+/* ---------- 13. toast ---------- */
+body.t05 .toast{border-width:6px!important;border-image:url(../../assets/ui/hud05/toast_normal.png) 6 fill/6px repeat!important;background:none!important;color:var(--tx)!important}
+body.t05 .toast.t05a{border-image-source:url(../../assets/ui/hud05/toast_alerta.png)!important}
+body.t05 .toast.t05p{border-image-source:url(../../assets/ui/hud05/toast_positivo.png)!important}
+
+/* ---------- 14. alertas ---------- */
+body.t05 .v3row{border-image-source:url(../../assets/ui/hud05/alerta_linha.png)!important;color:var(--tx)!important;min-height:48px!important}
+body.t05 .h3al{border-width:6px!important;border-style:solid!important;border-image:url(../../assets/ui/hud05/alertas_painel.png) 6 fill/6px repeat!important;padding:4px}
+
+/* ---------- 15. equipamento ---------- */
+body.t05 .equip,body.t05 .eqx-papel{border-width:6px!important;border-style:solid!important;border-image:url(../../assets/ui/hud05/equipamento_papel.png) 6 fill/6px repeat!important;background:none!important;color:var(--tinta)}
+body.t05 .eqs,body.t05 .islot{border-width:6px!important;border-image:url(../../assets/ui/hud05/equipamento_slot.png) 6 fill/6px repeat!important;background:none!important;color:var(--tx)}
+body.t05 .eqs.on,body.t05 .islot.on{filter:brightness(1.15)}
+
+/* ---------- 16. loja ---------- */
+body.t05 .eqx-prod,body.t05 .prod{border-width:6px!important;border-image:url(../../assets/ui/hud05/produto_card.png) 6 fill/6px repeat!important;background:none!important}
+body.t05 .eqx-loja .chipb{border-image-source:url(../../assets/ui/hud05/loja_chip.png)!important}
+body.t05 .eqx-prod button.alt{border-image-source:url(../../assets/ui/hud05/produto_botao_normal.png)!important}
+body.t05 .eqx-prod button.alt:active:not(:disabled){border-image-source:url(../../assets/ui/hud05/produto_botao_pressionado.png)!important}
+body.t05 .eqx-prod button.alt:disabled{border-image-source:url(../../assets/ui/hud05/produto_botao_desativado.png)!important}
+
+/* ---------- 17. tela inicial e criação ---------- */
+body.t05 .hero{position:relative;padding-top:6px}
+body.t05 .hero::before{content:'';display:block;width:128px;height:72px!important;margin:0 auto 6px!important;background:url(../../assets/ui/hud05/emblema_recife.png) center/128px 72px no-repeat;image-rendering:pixelated}
+body.t05 .hero h1{display:inline-block;border-width:6px!important;border-image:url(../../assets/ui/hud05/titulo_placa.png) 6 fill/6px repeat!important;padding:4px 14px;color:#ffc544!important;font-family:var(--px);font-weight:400;text-shadow:none;margin:6px auto 4px!important}
+body.t05 .hero{text-align:center}
+body.t05 .hero p{color:var(--mu)}
+body.t05 .c05ini{border-image-source:url(../../assets/ui/hud05/criacao_painel.png)!important}
+body.t05 .c05ini::after{content:'';position:absolute;right:8px;top:-10px;width:32px;height:24px!important;background:url(../../assets/ui/hud05/lambe_lambe.png) center/32px 24px no-repeat;image-rendering:pixelated;transform:rotate(4deg)}
+body.t05 .c05ini{position:relative}
+body.t05 button.c05ini-b{border-image-source:url(../../assets/ui/hud05/botao_inicio_normal.png)!important}
+body.t05 button.c05ini-b:active:not(:disabled){border-image-source:url(../../assets/ui/hud05/botao_inicio_pressionado.png)!important}
+
+/* ---------- linhas, listas e painéis comuns ---------- */
+body.t05 .prow,body.t05 .zrow,body.t05 .npc,body.t05 .crow,body.t05 .labc,body.t05 .bocard,body.t05 .stc,body.t05 .wcard,body.t05 .orgn,body.t05 .alb,body.t05 .crd,body.t05 .v3sw,body.t05 .kpi>div,body.t05 .gh-kpi>div,body.t05 .rh-kpi>div,body.t05 .h05box{border-width:6px!important;border-image:url(../../assets/ui/hud05/alerta_linha.png) 6 fill/6px repeat!important;background:none!important}
+body.t05 .arvp{border-width:6px!important;border-image:url(../../assets/ui/hud05/equipamento_slot.png) 6 fill/6px repeat!important;background:none!important}
+body.t05 .arvp.eu{border-image-source:url(../../assets/ui/hud05/card_destaque.png)!important;box-shadow:none!important}
+body.t05 .ghero,body.t05 .rhero,body.t05 .bkcard,body.t05 .sh-hero{border-width:6px!important;border-image:url(../../assets/ui/hud05/card_destaque.png) 6 fill/6px repeat!important;background:none!important}
+body.t05 .ghero::after,body.t05 .bkcard::after,body.t05 .rhero::before{display:none!important}
+body.t05 .fone{border-width:6px!important;border-image:url(../../assets/ui/hud05/sheet_fundo.png) 6 fill/6px repeat!important;background:none!important}
+body.t05 input[type=text],body.t05 textarea,body.t05 select{border-width:6px!important;border-image:url(../../assets/ui/hud05/faixa_momento.png) 6 fill/6px repeat!important;background:none!important;color:var(--tx)}
+body.t05 .zm i,body.t05 .msg.them{border-radius:0!important}
+body.t05 .msg.me{background:#2f4a3c!important}body.t05 .msg.them{background:#2d3843!important}
+body.t05 .tagl,body.t05 .rtag,body.t05 .gtag,body.t05 .vtag{border-radius:0!important}
+body.t05 .empty{color:var(--mu)}
+
+/* ---------- desktop ---------- */
+@media (min-width:1024px){
+ body.t05.v3 .nav{border-width:6px!important;border-image:url(../../assets/ui/hud05/nav_fundo.png) 6 fill/6px repeat!important}
+ body.t05 .nav::before{top:-10px}
+}
+@media (max-width:360px){body.t05 .nav button:not(.fab){font-size:10px}}
+/* regras antigas com !important e mais específicas */
+body.t05 .nav button.fab{box-shadow:none!important;border-radius:0!important;background:none!important}
+body.t05 .nav button.fab span{filter:none}
+body.t05 .tv-ticker{border-width:6px!important;border-image:url(../../assets/ui/hud05/tarja_manchete.png) 6 fill/6px repeat!important;padding:0!important}
+/* loja: o cartão do produto é escuro (produto_card), então o texto é claro */
+body.t05 .eqx .eqx-prod,body.t05 .eqx-prod b{color:var(--tx)!important}
+body.t05 .eqx-prod small,body.t05 .eqx-prod .eqx-est{color:var(--mu)!important}
+/* desktop: a coluna do cabeçalho é estreita; moldura mais fina pra caber o valor do dinheiro e dos medidores */
+@media (min-width:1024px){body.t05 .mc,body.t05 .mtr{border-width:4px!important;border-image-width:4px!important;padding:3px 4px!important;gap:4px}body.t05 .mc b{font-size:12px}}

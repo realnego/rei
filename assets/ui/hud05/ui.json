@@ -1,0 +1,3794 @@
+{
+  "versao": "05",
+  "escala": 1,
+  "referencia_css": [
+    390,
+    844
+  ],
+  "largura_minima_css": 360,
+  "paleta": {
+    "bg": "#10151c",
+    "surface": "#222c35",
+    "surface2": "#2d3843",
+    "black": "#080a0e",
+    "border": "#475963",
+    "text": "#fff3d9",
+    "muted": "#b8c1c4",
+    "yellow": "#ffc544",
+    "yellowdark": "#a76624",
+    "blue": "#62b7dc",
+    "teal": "#58d6b6",
+    "red": "#ff7771",
+    "green": "#75db9b",
+    "paper": "#ead9ae",
+    "purple": "#c4a8ff"
+  },
+  "formato_margens": "topo,direita,baixo,esquerda",
+  "renderizacao": "pixelated; sem interpolacao; 9-slice repetir centro e bordas",
+  "imagens": {
+    "hud/cabecalho_compacto.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        1
+      ],
+      "centro": "repetir"
+    },
+    "hud/cabecalho_expandido.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        2
+      ],
+      "centro": "repetir"
+    },
+    "hud/moldura_retrato.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        12
+      ],
+      "centro": "repetir"
+    },
+    "hud/caixa_dinheiro.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        2
+      ],
+      "centro": "repetir"
+    },
+    "hud/caixa_medidor.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        2
+      ],
+      "centro": "repetir"
+    },
+    "hud/faixa_momento.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        3
+      ],
+      "centro": "repetir"
+    },
+    "hud/palco_moldura.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        4
+      ],
+      "centro": "repetir"
+    },
+    "hud/etiqueta_cena.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        4
+      ],
+      "centro": "repetir"
+    },
+    "hud/card_fundo.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        5
+      ],
+      "centro": "repetir"
+    },
+    "hud/card_destaque.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        5
+      ],
+      "centro": "repetir"
+    },
+    "hud/card_alerta.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        5
+      ],
+      "centro": "repetir"
+    },
+    "hud/card_positivo.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        5
+      ],
+      "centro": "repetir"
+    },
+    "hud/noticia_fundo.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        6
+      ],
+      "centro": "repetir"
+    },
+    "hud/selo_ao_vivo.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        6
+      ],
+      "centro": "repetir"
+    },
+    "hud/tarja_manchete.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        6
+      ],
+      "centro": "repetir"
+    },
+    "hud/nav_fundo.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/abas_fundo.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        8
+      ],
+      "centro": "repetir"
+    },
+    "hud/barra_trilho.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        10
+      ],
+      "centro": "repetir"
+    },
+    "hud/evento_moldura.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/balao_fala.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/sheet_fundo.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        12
+      ],
+      "centro": "repetir"
+    },
+    "hud/toast_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        13
+      ],
+      "centro": "repetir"
+    },
+    "hud/toast_alerta.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        13
+      ],
+      "centro": "repetir"
+    },
+    "hud/toast_positivo.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        13
+      ],
+      "centro": "repetir"
+    },
+    "hud/alertas_painel.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/alerta_linha.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/equipamento_papel.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        15
+      ],
+      "centro": "repetir"
+    },
+    "hud/equipamento_slot.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        15
+      ],
+      "centro": "repetir"
+    },
+    "hud/produto_card.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/loja_chip.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/criacao_painel.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        17
+      ],
+      "centro": "repetir"
+    },
+    "hud/titulo_placa.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        17
+      ],
+      "centro": "repetir"
+    },
+    "hud/badge_aviso.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        32
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": null,
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_primario_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_primario_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_primario_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_primario_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_secundario_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_secundario_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_secundario_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_secundario_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_perigo_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_perigo_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_perigo_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_perigo_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        9
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_chip_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        3,
+        9,
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_chip_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        3,
+        9,
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_chip_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        3,
+        9,
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_chip_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        3,
+        9,
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/nav_botao_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/nav_botao_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/nav_botao_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/nav_botao_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/nav_mes_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/nav_mes_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/nav_mes_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/nav_mes_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        7
+      ],
+      "centro": "repetir"
+    },
+    "hud/aba_botao_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        8
+      ],
+      "centro": "repetir"
+    },
+    "hud/aba_botao_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        8
+      ],
+      "centro": "repetir"
+    },
+    "hud/aba_botao_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        8
+      ],
+      "centro": "repetir"
+    },
+    "hud/aba_botao_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        8
+      ],
+      "centro": "repetir"
+    },
+    "hud/evento_escolha_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/evento_escolha_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/evento_escolha_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/evento_escolha_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/evento_arriscado_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/evento_arriscado_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/evento_arriscado_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/evento_arriscado_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        11
+      ],
+      "centro": "repetir"
+    },
+    "hud/fechar_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        11,
+        12,
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/fechar_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        11,
+        12,
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/fechar_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        11,
+        12,
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/fechar_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        11,
+        12,
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/menu_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        1,
+        2,
+        12
+      ],
+      "centro": "repetir"
+    },
+    "hud/menu_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        1,
+        2,
+        12
+      ],
+      "centro": "repetir"
+    },
+    "hud/menu_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        1,
+        2,
+        12
+      ],
+      "centro": "repetir"
+    },
+    "hud/menu_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        1,
+        2,
+        12
+      ],
+      "centro": "repetir"
+    },
+    "hud/alerta_botao_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        1,
+        2,
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/alerta_botao_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        1,
+        2,
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/alerta_botao_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        1,
+        2,
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/alerta_botao_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        1,
+        2,
+        14
+      ],
+      "centro": "repetir"
+    },
+    "hud/produto_botao_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/produto_botao_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/produto_botao_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/produto_botao_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        16
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_inicio_normal.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "normal",
+      "elementos": [
+        17
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_inicio_pressionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "pressionado",
+      "elementos": [
+        17
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_inicio_desativado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "desativado",
+      "elementos": [
+        17
+      ],
+      "centro": "repetir"
+    },
+    "hud/botao_inicio_selecionado.png": {
+      "tipo": "9slice",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "estado": "selecionado",
+      "elementos": [
+        17
+      ],
+      "centro": "repetir"
+    },
+    "hud/fita_zebrada.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        16,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        7
+      ],
+      "repetir": "x"
+    },
+    "hud/azulejo_mangue.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        4,
+        5,
+        12,
+        17
+      ],
+      "repetir": "xy"
+    },
+    "hud/divisor_tracejado.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        16,
+        3
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        5,
+        6,
+        14,
+        16
+      ],
+      "repetir": "x"
+    },
+    "hud/fundo_azulejo_escuro.png": {
+      "tipo": "fundo",
+      "tamanho": [
+        12,
+        12
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "repetir": "xy"
+    },
+    "hud/lambe_lambe.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        32,
+        24
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        5,
+        15,
+        17
+      ]
+    },
+    "hud/barra_saude.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/barra_humor.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/barra_respeito.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/barra_oleo.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/barra_policia.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/barra_amor.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/barra_confianca.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/barra_amizade.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/barra_energia.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/barra_vazia.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        8,
+        8
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        10
+      ],
+      "repetir": "x"
+    },
+    "hud/icone_bag.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_bank.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_book.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_brief.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_cash.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_debt.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_factory.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_flame.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_gun.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_heart.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_hour.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_jail.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_money.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_person.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_pin.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_save.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_siren.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_smile.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_star.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_ajustes.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_alerta.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_amizade.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_amor.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_arvore.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_bola.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_calendario.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_carro.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_casa.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_celular.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_cidade.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        7
+      ]
+    },
+    "hud/icone_comida.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_confianca.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_empresa.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_escola.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_faculdade.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_familia.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_ficha.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_grana.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        7
+      ]
+    },
+    "hud/icone_halter.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_higiene.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_igreja.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_justica.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_legado.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_menu.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_msg.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_mudo.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_musica.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_onibus.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_praia.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_predios.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_reputacao.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_roupa.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_som.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_inicio.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        7
+      ]
+    },
+    "hud/icone_vida.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        7
+      ]
+    },
+    "hud/icone_trampo.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        7
+      ]
+    },
+    "hud/icone_rua.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        7
+      ]
+    },
+    "hud/icone_passar_mes.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        7
+      ]
+    },
+    "hud/icone_fechar.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_recolher.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_check.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_lock.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_tv.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_clima.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_chuva.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_capacete.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_loja.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_bairro.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_oleo.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_policia.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_humor.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_respeito.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_mochila.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/icone_aviso.png": {
+      "tipo": "icone",
+      "tamanho": [
+        16,
+        16
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "hud/emblema_recife.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        64,
+        36
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        17
+      ]
+    },
+    "hud/emblema_tv_capibaribe.png": {
+      "tipo": "enfeite",
+      "tamanho": [
+        24,
+        20
+      ],
+      "margens": null,
+      "estado": null,
+      "elementos": [
+        6
+      ]
+    }
+  },
+  "integracao": {
+    "texto": "HTML, nomes acessiveis e valores reais; nunca incluir nas texturas",
+    "estado": "aria-pressed/aria-selected/disabled; indicador visual e texto; hit area 44px mesmo se sprite menor",
+    "layout": "compacto em 360: nome em elipse, dinheiro em linha propria se necessario; grade de nav 7 colunas; abas rolam; sheet respeita safe-area; desktop colunas",
+    "contraste": "texto #fff3d9 ou #b8c1c4 sobre fundos escuros; #171b1c em amarelo; #26333b em papel; nao usar vermelho isolado para alertas",
+    "prévias": "quatro montagens estáticas; conteúdo ilustrativo; não são sprites importáveis"
+  }
+}

@@ -73,5 +73,5 @@ export const EMOJI_ICONE: Record<string, string> = {
   '📚': 'escola', '🎓': 'faculdade', '👨‍👩‍👧': 'familia', '👪': 'familia', '💞': 'amor', '💘': 'amor', '💑': 'amor', '🤝': 'amizade', '📣': 'reputacao', '⚖️': 'justica', '🍲': 'comida', '🧼': 'higiene',
   '🚌': 'onibus', '🚗': 'carro', '👕': 'roupa', '📱': 'celular', '💬': 'msg', '🎶': 'musica', '⚽': 'bola', '⛪': 'igreja', '🏋️': 'halter', '🏖️': 'praia', '🏠': 'casa', '🏡': 'casa', '🏪': 'empresa',
   '📅': 'calendario', '🗓️': 'calendario', '🌳': 'arvore', '📜': 'legado', '⚠️': 'alerta', '📖': 'book', '🎒': 'bag', '📍': 'pin', '⏳': 'hour', '🏭': 'factory', '📺': 'tv', '🔫': 'gun', '👑': 'crown',
-  '🏘️': 'predios', '🪪': 'ficha', '📊': 'grana', '🗺️': 'cidade', '🛍️': 'bag', '🏢': 'empresa', '🛡️': 'confianca', '🪦': 'legado', '🕊️': 'legado',
+  '👥': 'amizade', '📰': 'tv', '🎉': 'musica', '🔎': 'justica', '🔍': 'justica', '🧾': 'ficha', '🏧': 'bank', '💳': 'cash', '🐷': 'grana', '🎒️': 'bag', '👟': 'roupa', '🧢': 'roupa', '💍': 'amor', '🍼': 'familia', '👶': 'familia', '🏥': 'heart', '🚑': 'heart', '🛵': 'carro', '🏍️': 'carro', '📦': 'bag', '🏘️': 'predios', '🪪': 'ficha', '📊': 'grana', '🗺️': 'cidade', '🛍️': 'bag', '🏢': 'empresa', '🛡️': 'confianca', '🪦': 'legado', '🕊️': 'legado',
 };

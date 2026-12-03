@@ -28,6 +28,7 @@ import { iconesUI, EMOJI_ICONE } from './arte/icones2';
 import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDaCasa, cenaDoProtagonista, cenaDoEvento, marcoDe, cenaDaConversa } from './ui/cenas-regras';
 import { cenaURL, veiculoURL } from './ui/cenas';
 import { emblemaURL } from './ui/emblema';
+import { icone05, NAV_05, aplicarTema05 } from './ui/tema05';
 import { criarMotorV2 } from './arte/v2/motor';
 import { visualDe as visualDeV2, idadeDe as idadeDeV2 } from './arte/v2/traduzir';
 import { aparenciaDe } from './arte/desenho/aparencia';
@@ -7066,6 +7067,17 @@ function aliancaPar(){const p=s.partner;if(!p||!adultosR(s.age,p.age))return;if(
  showEvent({title:'💍 Alianças',face:p.face,text:`<div class="speech">${esc(falaR(pick(AL.falas),romCtx(p)))}</div><small>A tua tá no guarda-roupa: usa quando quiser.</small>`,choices:[{t:'💍 Colocar a minha agora',fn:()=>vestirPeca('u_alianca_ouro')},{t:'Depois'}]});save();render()}
 {const _psA=personSheet;personSheet=function(ref){const h=_psA.apply(this,arguments);try{if(ref==='par:'&&s.partner&&adultosR(s.age,s.partner.age)&&h){const p=s.partner,b=p.alianca?`<small>💍 ${esc(sN(p.n))} usa a aliança de vocês.</small>`:B(`💍 Par de alianças ${fmt(P(AL.preco_par))}`,'aliancaPar()',avail()<P(AL.preco_par),'alt');const i=h.indexOf('<h3 class="sh3">💍 FUTURO</h3>');const card=`<h3 class="sh3">💍 ALIANÇA</h3><div class="btns">${b}</div>`;return i>=0?h.slice(0,i)+card+h.slice(i):h+card}}catch(e){console.error(e)}return h}}
 Object.assign(window,{aliancaPar});
+// ---------- HUD 05: identidade recifense (src/ui/tema05.css, assets/ui/hud05/) ----------
+/** O visual 05 vale por padrão; Ajustes → Visual pode voltar pro anterior (s.ui.visual='v3'). */
+const t05=()=>!(s&&s.ui&&s.ui.visual==='v3');
+{const _px=pxIcon;pxIcon=function(n,sz){if(typeof document!=='undefined'&&t05()){const u=icone05(n);if(u){sz=sz||24;return`<img class="pxi pxic px05" src="${u}" width="${sz}" height="${sz}" alt="">`}}return _px.apply(this,arguments)}}
+{const _nv=navBar;navBar=function(nb,fabB){if(!t05())return _nv.apply(this,arguments);const nb2=(id,i,t)=>nb(id,NAV_05[i]||i,t).replace('<button class="on"','<button class="on" aria-current="page"');return _nv.call(this,nb2,fabB.replace(/<span>.*<\/span>/,`<span>${pxIcon('passar_mes',34)}</span>`))}}
+{const _va=v3Aplicar;v3Aplicar=function(){_va.apply(this,arguments);aplicarTema05(t05())}}
+{const _de=drawEvent;drawEvent=function(){_de.apply(this,arguments);const md=typeof document!=='undefined'&&document.getElementById('md');if(md)md.classList.toggle('ev05',!sheetFn&&queue.length>0)}}
+{const _to=toast;toast=function(t){_to.apply(this,arguments);const el=typeof document!=='undefined'&&document.getElementById('toast');if(!el)return;const x=String(t||'');el.classList.toggle('t05a',/^(⚠️|🚨|❌|💀|🚔|⛓️|😡|💔|🩸|🔥)/u.test(x));el.classList.toggle('t05p',/^(✅|💰|💵|🎉|❤️|💞|⭐|🏆|📈|🎓)/u.test(x))}}
+{const _rs=renderStart;renderStart=function(){_rs.apply(this,arguments);if(typeof document==='undefined')return;try{if(!s||!s.ui||s.ui.visual!=='v3')document.body.classList.add('t05')}catch(e){document.body.classList.add('t05')}const c=document.querySelectorAll('#app .card');if(c[0])c[0].classList.add('c05ini');const b=[...document.querySelectorAll('#app button')].find(x=>/Começar a vida/.test(x.textContent));if(b)b.classList.add('c05ini-b')}}
+function visualAjustes(){const v=(s.ui&&s.ui.visual)||'05';return`<h3 class="sh3">Visual</h3><div class="v3fz" role="group" aria-label="Visual da interface"><button class="${v!=='v3'?'':'alt'}" aria-pressed="${v!=='v3'}" onclick="ajuste('visual','05')">Recife 05</button><button class="${v==='v3'?'':'alt'}" aria-pressed="${v==='v3'}" onclick="ajuste('visual','v3')">Anterior</button></div>`}
+{const _aj=ajustesSheet;ajustesSheet=function(){return _aj.apply(this,arguments).replace('<h3 class="sh3">Leitura</h3>',visualAjustes()+'<h3 class="sh3">Leitura</h3>')}}
 if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear,motorNovo});
 if(typeof window!=='undefined')Object.assign(window.__rua2||(window.__rua2={}),{MOTOR2,visualV2,motorNovo});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
