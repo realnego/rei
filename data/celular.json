@@ -7,7 +7,8 @@
   "max_contatos": 40,
   "humor_por_reacao": 0.15,
   "humor_max": 4,
-  "retorno_post_extra": 0.5
+  "retorno_post_extra": 0.5,
+  "legenda_max": 500
  },
  "apps": [
   {
@@ -64,7 +65,8 @@
    "n": "Arrecife",
    "ic": "star",
    "app": "rede",
-   "e": "🌊"
+   "e": "🌊",
+   "arte": "arrecife"
   },
   {
    "k": "galeria",
@@ -78,7 +80,8 @@
    "n": "Mapas",
    "ic": "bairro",
    "ir": "go('cidade')",
-   "e": "🗺️"
+   "e": "🗺️",
+   "arte": "mapas"
   }
  ],
  "temas": {
@@ -215,5 +218,66 @@
    75
   ],
   "venda_mult": 1.5
+ },
+ "reacoes_info": {
+  "LEIA": "Nome acessível e arte (lote 07) de cada reação. 'grr' é o id antigo do save; a arte nova chama 'bravo'.",
+  "curtir": {
+   "n": "Curtir",
+   "arte": "curtir"
+  },
+  "amei": {
+   "n": "Amei",
+   "arte": "amei"
+  },
+  "forca": {
+   "n": "Força",
+   "arte": "forca"
+  },
+  "haha": {
+   "n": "Haha",
+   "arte": "haha"
+  },
+  "triste": {
+   "n": "Triste",
+   "arte": "triste"
+  },
+  "grr": {
+   "n": "Bravo",
+   "arte": "bravo"
+  }
+ },
+ "reacoes_npc_peso": {
+  "LEIA": "Como os outros reagem a um post de NPC, pelo tom do acontecimento (o emoji da notícia). Sem 'haha' em notícia triste.",
+  "pos": {
+   "curtir": 55,
+   "amei": 22,
+   "forca": 8,
+   "haha": 8,
+   "triste": 4,
+   "grr": 3
+  },
+  "triste": {
+   "forca": 42,
+   "triste": 36,
+   "curtir": 14,
+   "amei": 8,
+   "haha": 0,
+   "grr": 0
+  },
+  "tom_triste": [
+   "💔",
+   "📉",
+   "⚰️",
+   "🕯️",
+   "🚑",
+   "🏥",
+   "😢",
+   "⛓️",
+   "🚔",
+   "🗣️",
+   "🩺",
+   "🥀",
+   "😔"
+  ]
  }
 }

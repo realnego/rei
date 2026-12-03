@@ -138,3 +138,26 @@ body .hm-ger button.hm-p{padding:0!important;min-height:0!important;width:30px;h
 .cs-vit .cs-vimg{width:72px;height:72px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .cs-vit .cs-vimg img{max-width:72px;max-height:72px;image-rendering:pixelated}
 @media (max-width:380px){.cs-ref img{width:96px}}
+/* ===== lote 07: Arrecife (legenda livre, reações com ícone) e moldura do celular ===== */
+.rd-lb{display:block;font-size:12px;margin:6px 0 3px}
+.rd-txt{width:100%;box-sizing:border-box;min-height:70px;resize:vertical;font:inherit;font-size:14px;padding:6px 8px;border:2px solid #000;border-radius:4px;background:#0e1519;color:var(--tx,#eef)}
+.rd-txt:focus-visible{outline:2px solid #ffd54a;outline-offset:1px}
+.rd-cnt{display:block;text-align:right;font-size:11px;opacity:.8}
+.rd-t{white-space:pre-wrap;overflow-wrap:anywhere}
+.rd-ed{opacity:.7;font-style:italic}
+.rd-ac,.rd-del .btns{display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
+.rd-ac button,.rd-del button{min-height:30px!important;padding:2px 10px!important;font-size:12px}
+.rd-rx{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.rd-rb{display:inline-flex!important;align-items:center;gap:3px;min-height:30px!important;min-width:44px;padding:2px 6px!important;font-size:12px}
+.rd-rb.on{outline:2px solid #ffd54a;background:#2a3a24!important}
+.rd-ri{image-rendering:pixelated;vertical-align:-3px}
+.rd-rv{display:inline-flex;align-items:center;gap:3px;margin-right:6px}
+.rd-prev{margin:6px 0}
+.fone-ia{image-rendering:pixelated}
+/* moldura de proporção fixa (não é 9-slice): só em tela larga; no celular de verdade (≤429px) some e a tela usa tudo */
+@media (min-width:430px){
+ .fone05.fm07{position:relative;aspect-ratio:180/340;width:100%;max-width:400px;border:0;border-radius:0;box-shadow:none;background:var(--fm) center/100% 100% no-repeat;image-rendering:pixelated;overflow:visible}
+ .fone05.fm07>.fone-in{position:absolute;left:12.22%;top:10.88%;width:75.56%;height:77.06%;overflow:auto;background:#121a1e;border-radius:2px}
+ .fone05.fm07 .fone-tela{min-height:0}
+ body.t05 .fone05.fm07{border:0!important;border-image:none!important;background:var(--fm) center/100% 100% no-repeat!important}
+}
