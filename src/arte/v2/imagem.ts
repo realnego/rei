@@ -37,12 +37,17 @@ export function corNaRampa(r: Rampa, lum: number): [number, number, number] {
  * mesma cor, com a sombra e o brilho dela. Com `degraus` (os cinzas exatos da arte), cada cinza vira a parada
  * correspondente da rampa. A camada vem em cinza; o alfa nunca muda. Devolve uma cópia.
  */
-export function tingir(img: Raw, rampa: Rampa, mascara?: Raw | null, ate = 255, meio = false, degraus?: number[]): Raw {
+export function tingir(img: Raw, rampa: Rampa, mascara?: Raw | null, ate = 255, meio = false, degraus?: number[], alvo?: number[]): Raw {
   const d = new Uint8ClampedArray(img.d), pode = (i: number) => d[i + 3] !== 0 && !(mascara && mascara.d[i + 3] < 128) && luminancia(d[i], d[i + 1], d[i + 2]) <= ate;
   let med = 127.5;
   if (meio) { const h = new Uint32Array(256); let n = 0; for (let i = 0; i < d.length; i += 4) if (pode(i)) { h[Math.round(luminancia(d[i], d[i + 1], d[i + 2]))]++; n++; } let a = 0; for (let k = 0; k < 256; k++) { a += h[k]; if (a * 2 >= n) { med = Math.max(8, Math.min(247, k)); break; } } }
   const porDegrau = (L: number) => { const g = degraus!, n = g.length; if (L <= g[0]) return 0; if (L >= g[n - 1]) return 255; let k = 0; while (L > g[k + 1]) k++; return (k + (L - g[k]) / (g[k + 1] - g[k])) / (n - 1) * 255; };
-  const ajuste = (L: number) => degraus && degraus.length > 1 ? porDegrau(L) : !meio ? L : L <= med ? L / med * 127.5 : 127.5 + (L - med) / (255 - med) * 127.5;
+  // igualar a outra pintura (ex.: a pele desenhada numa regata com a pele do corpo): cada claridade vira a do mesmo quantil do alvo
+  let igual: ((L: number) => number) | null = null;
+  if (alvo && alvo.length > 1) { const H = new Uint32Array(256); let n = 0; for (let i = 0; i < d.length; i += 4) if (pode(i)) { H[Math.round(luminancia(d[i], d[i + 1], d[i + 2]))]++; n++; }
+    const acc = new Float64Array(256); let a = 0; for (let k = 0; k < 256; k++) { acc[k] = n ? (a + H[k] / 2) / n : 0; a += H[k]; }
+    igual = L => alvo[Math.max(0, Math.min(alvo.length - 1, Math.round(acc[Math.max(0, Math.min(255, Math.round(L)))] * (alvo.length - 1))))]; }
+  const ajuste = (L: number) => igual ? igual(L) : degraus && degraus.length > 1 ? porDegrau(L) : !meio ? L : L <= med ? L / med * 127.5 : 127.5 + (L - med) / (255 - med) * 127.5;
   for (let i = 0; i < d.length; i += 4) {
     if (!pode(i)) continue; // acima do teto fica como veio (ex.: dente branco na boca)
     const [r, g, b] = corNaRampa(rampa, ajuste(luminancia(d[i], d[i + 1], d[i + 2])));
@@ -118,4 +123,11 @@ export function analisar(img: Raw, grade = 4): Analise {
   return { w: img.w, h: img.h, opacos, semitransparentes: semi, fracSemi: opacos ? semi / (opacos + semi) : 0, verdes, caixa,
     encostaBorda: !!caixa && (caixa.x === 0 || caixa.y === 0 || caixa.x + caixa.w === img.w || caixa.y + caixa.h === img.h),
     saturacaoMax: satMax, fracCinza: opacos ? cinza / opacos : 0, fracBlocosLisos: blocos ? lisos / blocos : 0, cores: cores.size };
+}
+
+/** Os quantis de claridade (0..255) dos pixels visíveis (dentro da máscara): o "perfil" de uma pintura, pra igualar outra a ela. */
+export function quantis(img: Raw, mascara?: Raw | null, n = 64): number[] {
+  const L: number[] = [];
+  for (let i = 0; i < img.d.length; i += 4) { if (img.d[i + 3] === 0 || (mascara && mascara.d[i + 3] < 128)) continue; L.push(luminancia(img.d[i], img.d[i + 1], img.d[i + 2])); }
+  if (!L.length) return []; L.sort((a, b) => a - b); return Array.from({ length: n }, (_, k) => L[Math.round((k / (n - 1)) * (L.length - 1))]);
 }

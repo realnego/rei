@@ -1,0 +1,692 @@
+{
+  "lote": "lote-04c-roupas-infantis",
+  "autor": "ChatGPT",
+  "corpos": [],
+  "itens": [
+    {
+      "id": "camiseta_infantil",
+      "slot": "roupa_cima",
+      "categoria": "camiseta",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_masc",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "crianca_pequena": "camiseta_infantil_crianca_pequena.png",
+            "crianca": "camiseta_infantil_crianca.png",
+            "adolescente_masc": "camiseta_infantil_adolescente_masc.png",
+            "adolescente_fem": "camiseta_infantil_adolescente_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "topo:camiseta"
+      ],
+      "estado": "teste",
+      "esconde_corpo": []
+    },
+    {
+      "id": "regata_infantil",
+      "slot": "roupa_cima",
+      "categoria": "regata",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "crianca_pequena": "regata_infantil_crianca_pequena.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa",
+              "mascara": "regata_infantil_crianca_pequena_tecido.png"
+            },
+            {
+              "canal": "pele",
+              "mascara": "regata_infantil_crianca_pequena_pele.png"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "topo:regata"
+      ],
+      "estado": "teste",
+      "esconde_corpo": [],
+      "recorta": [
+        {
+          "camada": "corpo",
+          "mascara": "regata_infantil_crianca_pequena_recorte_corpo.png"
+        }
+      ]
+    },
+    {
+      "id": "regata_infantil_crianca",
+      "slot": "roupa_cima",
+      "categoria": "regata",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "crianca": "regata_infantil_crianca.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa",
+              "mascara": "regata_infantil_crianca_tecido.png"
+            },
+            {
+              "canal": "pele",
+              "mascara": "regata_infantil_crianca_pele.png"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "topo:regata"
+      ],
+      "estado": "teste",
+      "esconde_corpo": [],
+      "recorta": [
+        {
+          "camada": "corpo",
+          "mascara": "regata_infantil_crianca_recorte_corpo.png"
+        }
+      ]
+    },
+    {
+      "id": "regata_infantil_adolescente_masc",
+      "slot": "roupa_cima",
+      "categoria": "regata",
+      "ajuste": "tela",
+      "moldes": [
+        "adolescente_masc"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "adolescente_masc": "regata_infantil_adolescente_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa",
+              "mascara": "regata_infantil_adolescente_masc_tecido.png"
+            },
+            {
+              "canal": "pele",
+              "mascara": "regata_infantil_adolescente_masc_pele.png"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "topo:regata"
+      ],
+      "estado": "teste",
+      "esconde_corpo": [],
+      "recorta": [
+        {
+          "camada": "corpo",
+          "mascara": "regata_infantil_adolescente_masc_recorte_corpo.png"
+        }
+      ]
+    },
+    {
+      "id": "regata_infantil_adolescente_fem",
+      "slot": "roupa_cima",
+      "categoria": "regata",
+      "ajuste": "tela",
+      "moldes": [
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "adolescente_fem": "regata_infantil_adolescente_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa",
+              "mascara": "regata_infantil_adolescente_fem_tecido.png"
+            },
+            {
+              "canal": "pele",
+              "mascara": "regata_infantil_adolescente_fem_pele.png"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "topo:regata"
+      ],
+      "estado": "teste",
+      "esconde_corpo": [],
+      "recorta": [
+        {
+          "camada": "corpo",
+          "mascara": "regata_infantil_adolescente_fem_recorte_corpo.png"
+        }
+      ]
+    },
+    {
+      "id": "moletom_infantil",
+      "slot": "roupa_cima",
+      "categoria": "moletom",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_masc",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "crianca_pequena": "moletom_infantil_crianca_pequena.png",
+            "crianca": "moletom_infantil_crianca.png",
+            "adolescente_masc": "moletom_infantil_adolescente_masc.png",
+            "adolescente_fem": "moletom_infantil_adolescente_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "topo:moletom"
+      ],
+      "estado": "teste",
+      "esconde_corpo": []
+    },
+    {
+      "id": "bermuda_infantil",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_masc",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "crianca_pequena": "bermuda_infantil_crianca_pequena.png",
+            "crianca": "bermuda_infantil_crianca.png",
+            "adolescente_masc": "bermuda_infantil_adolescente_masc.png",
+            "adolescente_fem": "bermuda_infantil_adolescente_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "baixo:bermuda"
+      ],
+      "estado": "teste",
+      "esconde_corpo": []
+    },
+    {
+      "id": "calca_infantil",
+      "slot": "roupa_baixo",
+      "categoria": "calca",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_masc",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "crianca_pequena": "calca_infantil_crianca_pequena.png",
+            "crianca": "calca_infantil_crianca.png",
+            "adolescente_masc": "calca_infantil_adolescente_masc.png",
+            "adolescente_fem": "calca_infantil_adolescente_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "baixo:calca"
+      ],
+      "estado": "teste",
+      "esconde_corpo": []
+    },
+    {
+      "id": "short_infantil",
+      "slot": "roupa_baixo",
+      "categoria": "short",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_masc",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "crianca_pequena": "short_infantil_crianca_pequena.png",
+            "crianca": "short_infantil_crianca.png",
+            "adolescente_masc": "short_infantil_adolescente_masc.png",
+            "adolescente_fem": "short_infantil_adolescente_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [],
+      "estado": "teste",
+      "esconde_corpo": []
+    },
+    {
+      "id": "vestido_infantil",
+      "slot": "roupa_cima",
+      "categoria": "vestido",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "crianca_pequena": "vestido_infantil_crianca_pequena.png",
+            "crianca": "vestido_infantil_crianca.png",
+            "adolescente_fem": "vestido_infantil_adolescente_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [],
+      "estado": "teste",
+      "esconde_corpo": [],
+      "substitui": [
+        "roupa_baixo"
+      ]
+    },
+    {
+      "id": "farda_escolar_camisa",
+      "slot": "roupa_cima",
+      "categoria": "camisa",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_masc",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "crianca_pequena": "farda_escolar_camisa_crianca_pequena.png",
+            "crianca": "farda_escolar_camisa_crianca.png",
+            "adolescente_masc": "farda_escolar_camisa_adolescente_masc.png",
+            "adolescente_fem": "farda_escolar_camisa_adolescente_fem.png"
+          },
+          "tinta": []
+        }
+      ],
+      "equivale": [],
+      "estado": "teste",
+      "esconde_corpo": []
+    },
+    {
+      "id": "farda_escolar_bermuda",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_masc",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "crianca_pequena": "farda_escolar_bermuda_crianca_pequena.png",
+            "crianca": "farda_escolar_bermuda_crianca.png",
+            "adolescente_masc": "farda_escolar_bermuda_adolescente_masc.png",
+            "adolescente_fem": "farda_escolar_bermuda_adolescente_fem.png"
+          },
+          "tinta": []
+        }
+      ],
+      "equivale": [],
+      "estado": "teste",
+      "esconde_corpo": []
+    },
+    {
+      "id": "farda_escolar_saia",
+      "slot": "roupa_baixo",
+      "categoria": "saia",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_masc",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "crianca_pequena": "farda_escolar_saia_crianca_pequena.png",
+            "crianca": "farda_escolar_saia_crianca.png",
+            "adolescente_masc": "farda_escolar_saia_adolescente_masc.png",
+            "adolescente_fem": "farda_escolar_saia_adolescente_fem.png"
+          },
+          "tinta": []
+        }
+      ],
+      "equivale": [],
+      "estado": "teste",
+      "esconde_corpo": []
+    },
+    {
+      "id": "tenis_infantil",
+      "slot": "calcado",
+      "categoria": "tenis",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena",
+        "crianca",
+        "adolescente_masc",
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "crianca_pequena": "tenis_infantil_crianca_pequena.png",
+            "crianca": "tenis_infantil_crianca.png",
+            "adolescente_masc": "tenis_infantil_adolescente_masc.png",
+            "adolescente_fem": "tenis_infantil_adolescente_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "calcado:tenis"
+      ],
+      "estado": "teste",
+      "esconde_corpo": []
+    },
+    {
+      "id": "chinelo_infantil",
+      "slot": "calcado",
+      "categoria": "chinelo",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca_pequena"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "crianca_pequena": "chinelo_infantil_crianca_pequena.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa",
+              "mascara": "chinelo_infantil_crianca_pequena_tecido.png"
+            },
+            {
+              "canal": "pele",
+              "mascara": "chinelo_infantil_crianca_pequena_pele.png"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "calcado:chinelo"
+      ],
+      "estado": "teste",
+      "esconde_corpo": [],
+      "recorta": [
+        {
+          "camada": "corpo",
+          "mascara": "chinelo_infantil_crianca_pequena_recorte_corpo.png"
+        }
+      ]
+    },
+    {
+      "id": "chinelo_infantil_crianca",
+      "slot": "calcado",
+      "categoria": "chinelo",
+      "ajuste": "tela",
+      "moldes": [
+        "crianca"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "crianca": "chinelo_infantil_crianca.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa",
+              "mascara": "chinelo_infantil_crianca_tecido.png"
+            },
+            {
+              "canal": "pele",
+              "mascara": "chinelo_infantil_crianca_pele.png"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "calcado:chinelo"
+      ],
+      "estado": "teste",
+      "esconde_corpo": [],
+      "recorta": [
+        {
+          "camada": "corpo",
+          "mascara": "chinelo_infantil_crianca_recorte_corpo.png"
+        }
+      ]
+    },
+    {
+      "id": "chinelo_infantil_adolescente_masc",
+      "slot": "calcado",
+      "categoria": "chinelo",
+      "ajuste": "tela",
+      "moldes": [
+        "adolescente_masc"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "adolescente_masc": "chinelo_infantil_adolescente_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa",
+              "mascara": "chinelo_infantil_adolescente_masc_tecido.png"
+            },
+            {
+              "canal": "pele",
+              "mascara": "chinelo_infantil_adolescente_masc_pele.png"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "calcado:chinelo"
+      ],
+      "estado": "teste",
+      "esconde_corpo": [],
+      "recorta": [
+        {
+          "camada": "corpo",
+          "mascara": "chinelo_infantil_adolescente_masc_recorte_corpo.png"
+        }
+      ]
+    },
+    {
+      "id": "chinelo_infantil_adolescente_fem",
+      "slot": "calcado",
+      "categoria": "chinelo",
+      "ajuste": "tela",
+      "moldes": [
+        "adolescente_fem"
+      ],
+      "idade": [
+        3,
+        17
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "adolescente_fem": "chinelo_infantil_adolescente_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa",
+              "mascara": "chinelo_infantil_adolescente_fem_tecido.png"
+            },
+            {
+              "canal": "pele",
+              "mascara": "chinelo_infantil_adolescente_fem_pele.png"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "calcado:chinelo"
+      ],
+      "estado": "teste",
+      "esconde_corpo": [],
+      "recorta": [
+        {
+          "camada": "corpo",
+          "mascara": "chinelo_infantil_adolescente_fem_recorte_corpo.png"
+        }
+      ]
+    }
+  ]
+}

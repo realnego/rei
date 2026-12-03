@@ -5,7 +5,7 @@
  * carregando, devolve null e o jogo mostra o motor antigo; quando termina, avisa (aoCarregar).
  * Documento: docs/arte/motor-personagens-v2.md.
  */
-import { tingir, type Raw } from './imagem';
+import { tingir, quantis, type Raw } from './imagem';
 import { planejar, type Manifesto, type Plano, type Visual } from './regras';
 
 type Fundo = (x: CanvasRenderingContext2D) => void;
@@ -51,11 +51,19 @@ export function criarMotorV2(M: Manifesto, urlDe: (arquivo: string) => string | 
     const d = x.getImageData(0, 0, cv.width, cv.height); return guardar(crus, arq, { w: cv.width, h: cv.height, d: d.data });
   }
   /** A camada tingida (cache pela combinação arquivo + rampas). */
-  function tingida(arq: string, im: HTMLImageElement, tinta: Plano['ops'][number]['tinta']): CanvasImageSource | undefined | null {
+  /** O perfil de claridade da pele do corpo (pra igualar a pele desenhada nas roupas). undefined = ainda carregando. */
+  const perfis = new Map<string, number[]>();
+  function perfilPele(corpoId: string): number[] | undefined | null {
+    const c = M.corpos[corpoId]; if (!c) return null; const p = perfis.get(corpoId); if (p) return p;
+    const t = (c.tinta ?? []).find(x => x.canal === 'pele'); const ci = img(c.arquivo); if (ci === undefined) return undefined; if (!ci) return null;
+    let mk: Raw | null = null; if (t?.mascara) { const mi = img(t.mascara); if (mi === undefined) return undefined; if (mi) mk = cru(t.mascara, mi); }
+    const q = quantis(cru(c.arquivo, ci), mk); perfis.set(corpoId, q); return q;
+  }
+  function tingida(arq: string, im: HTMLImageElement, tinta: Plano['ops'][number]['tinta'], corpoId = ''): CanvasImageSource | undefined | null {
     if (!tinta.length) return im;
-    const k = arq + '|' + tinta.map(t => t.rampa.join(',') + '@' + (t.mascara ?? '') + '^' + (t.ate ?? 255) + (t.meio ? 'm' : '') + (t.degraus ? 'd' + t.degraus.join('.') : '')).join(';'); const c = tintas.get(k); if (c) return c;
+    const k = arq + '|' + (tinta.some(t => t.igualarPele) ? corpoId : '') + '|' + tinta.map(t => t.rampa.join(',') + '@' + (t.mascara ?? '') + '^' + (t.ate ?? 255) + (t.meio ? 'm' : '') + (t.degraus ? 'd' + t.degraus.join('.') : '')).join(';'); const c = tintas.get(k); if (c) return c;
     let r = cru(arq, im);
-    for (const t of tinta) { let m: Raw | null = null; if (t.mascara) { const mi = img(t.mascara); if (mi === undefined) return undefined; if (mi) m = cru(t.mascara, mi); } r = tingir(r, t.rampa, m, t.ate ?? 255, !!t.meio, t.degraus); }
+    for (const t of tinta) { let m: Raw | null = null; if (t.mascara) { const mi = img(t.mascara); if (mi === undefined) return undefined; if (mi) m = cru(t.mascara, mi); } let alvo: number[] | undefined; if (t.igualarPele) { const q = perfilPele(corpoId); if (q === undefined) return undefined; alvo = q ?? undefined; } r = tingir(r, t.rampa, m, t.ate ?? 255, !!t.meio, t.degraus, alvo); }
     const cv = document.createElement('canvas'); cv.width = r.w; cv.height = r.h; cv.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(r.d), r.w, r.h), 0, 0);
     return guardar(tintas, k, cv);
   }
@@ -67,7 +75,7 @@ export function criarMotorV2(M: Manifesto, urlDe: (arquivo: string) => string | 
     for (const o of P.ops) {
       if (extra.soCamadas && !extra.soCamadas.includes(o.camada)) continue;
       const im = img(o.arquivo); if (im === undefined) { espera = true; continue; } if (!im) continue;
-      const src = tingida(o.arquivo, im, o.tinta); if (src === undefined) { espera = true; continue; } if (!src) continue;
+      const src = tingida(o.arquivo, im, o.tinta, v.corpo); if (src === undefined) { espera = true; continue; } if (!src) continue;
       const L = camadas.get(o.camada) ?? camadas.set(o.camada, nova()).get(o.camada)!;
       // as camadas otimizadas já estão na resolução do jogo (mestre ÷ grade); posição e escala vêm do mestre
       L.x.drawImage(src, Math.round(o.x / G), Math.round(o.y / G), Math.round(im.naturalWidth * o.escala), Math.round(im.naturalHeight * o.escala));
@@ -117,7 +125,7 @@ export function criarMotorV2(M: Manifesto, urlDe: (arquivo: string) => string | 
       return Promise.all([...arqs].map(carregar)).then(() => undefined);
     },
     registrar(arq, url) { extras.set(arq, url); imgs.delete(arq); crus.delete(arq); tintas.clear(); prontos.clear(); },
-    limparCache() { tintas.clear(); prontos.clear(); crus.clear(); },
+    limparCache() { tintas.clear(); prontos.clear(); crus.clear(); perfis.clear(); },
     estado: () => ({ imagens: imgs.size, carregando: carregando.size, erros: [...erros], composicoes: prontos.size }),
   };
 }

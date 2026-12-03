@@ -1,0 +1,292 @@
+{
+ "LEIA": "Guarda-roupa dos filhos (src/game/roupa-infantil.ts). Peças do lote 04C, só pros moldes infantis (3–17 anos). v2 = peça do motor por molde do corpo ('*' = a mesma peça serve em todos; regata e chinelo têm uma por molde). tipo: cima, baixo, inteira (vestido: cobre o baixo), pes. ocasioes: onde a peça é usada (escola, brincar, esporte, passeio, casa). clima: calor, chuva (chuva/temporal do mês). pref: público mais comum (só pesa no sorteio, não proíbe). preco em R$ antes da inflação. farda: peça da farda da escola (cor fixa, sem brasão). kits: o que a criança já tem ao aparecer, pela condição da família (nivel pelo patrimônio, em R$). ocasiao: férias nos meses de ferias_meses (0 = janeiro), escola só a partir de idade_escola e de manhã/tarde. bloqueado = peça fora da loja, dos kits e das roupas automáticas (arte em correção).",
+ "itens": [
+  {
+   "id": "ki_camiseta",
+   "nome": "Camiseta",
+   "tipo": "cima",
+   "v2": {
+    "*": "camiseta_infantil"
+   },
+   "preco": 35,
+   "tintavel": true,
+   "ocasioes": [
+    "brincar",
+    "passeio",
+    "casa",
+    "esporte"
+   ],
+   "clima": [
+    "calor",
+    "chuva"
+   ]
+  },
+  {
+   "id": "ki_regata",
+   "nome": "Regata",
+   "tipo": "cima",
+   "v2": {
+    "crianca_pequena": "regata_infantil",
+    "crianca": "regata_infantil_crianca",
+    "adolescente_masc": "regata_infantil_adolescente_masc",
+    "adolescente_fem": "regata_infantil_adolescente_fem"
+   },
+   "preco": 30,
+   "tintavel": true,
+   "ocasioes": [
+    "brincar",
+    "esporte",
+    "casa"
+   ],
+   "clima": [
+    "calor"
+   ],
+   "bloqueado": true,
+   "nota": "Arte em correção: o braço nu foi pintado no formato da manga antiga (bloco chapado) e sobra um fio da barra. Fora da loja e das roupas automáticas até o novo desenho."
+  },
+  {
+   "id": "ki_moletom",
+   "nome": "Moletom",
+   "tipo": "cima",
+   "v2": {
+    "*": "moletom_infantil"
+   },
+   "preco": 70,
+   "tintavel": true,
+   "ocasioes": [
+    "passeio",
+    "casa",
+    "brincar"
+   ],
+   "clima": [
+    "chuva"
+   ]
+  },
+  {
+   "id": "ki_vestido",
+   "nome": "Vestido",
+   "tipo": "inteira",
+   "v2": {
+    "*": "vestido_infantil"
+   },
+   "preco": 60,
+   "tintavel": true,
+   "pref": "f",
+   "ocasioes": [
+    "passeio",
+    "brincar"
+   ],
+   "clima": [
+    "calor"
+   ]
+  },
+  {
+   "id": "ki_bermuda",
+   "nome": "Bermuda",
+   "tipo": "baixo",
+   "v2": {
+    "*": "bermuda_infantil"
+   },
+   "preco": 40,
+   "tintavel": true,
+   "ocasioes": [
+    "brincar",
+    "passeio",
+    "casa"
+   ],
+   "clima": [
+    "calor",
+    "chuva"
+   ]
+  },
+  {
+   "id": "ki_short",
+   "nome": "Short",
+   "tipo": "baixo",
+   "v2": {
+    "*": "short_infantil"
+   },
+   "preco": 30,
+   "tintavel": true,
+   "ocasioes": [
+    "esporte",
+    "brincar",
+    "casa"
+   ],
+   "clima": [
+    "calor"
+   ]
+  },
+  {
+   "id": "ki_calca",
+   "nome": "Calça",
+   "tipo": "baixo",
+   "v2": {
+    "*": "calca_infantil"
+   },
+   "preco": 60,
+   "tintavel": true,
+   "ocasioes": [
+    "passeio",
+    "casa",
+    "brincar"
+   ],
+   "clima": [
+    "chuva"
+   ]
+  },
+  {
+   "id": "ki_tenis",
+   "nome": "Tênis",
+   "tipo": "pes",
+   "v2": {
+    "*": "tenis_infantil"
+   },
+   "preco": 80,
+   "tintavel": true,
+   "ocasioes": [
+    "escola",
+    "passeio",
+    "esporte",
+    "brincar"
+   ],
+   "clima": [
+    "calor",
+    "chuva"
+   ]
+  },
+  {
+   "id": "ki_chinelo",
+   "nome": "Chinelo",
+   "tipo": "pes",
+   "v2": {
+    "crianca_pequena": "chinelo_infantil",
+    "crianca": "chinelo_infantil_crianca",
+    "adolescente_masc": "chinelo_infantil_adolescente_masc",
+    "adolescente_fem": "chinelo_infantil_adolescente_fem"
+   },
+   "preco": 20,
+   "tintavel": true,
+   "ocasioes": [
+    "casa",
+    "brincar"
+   ],
+   "clima": [
+    "calor"
+   ]
+  },
+  {
+   "id": "ki_farda_camisa",
+   "nome": "Farda: camisa",
+   "tipo": "cima",
+   "v2": {
+    "*": "farda_escolar_camisa"
+   },
+   "preco": 45,
+   "farda": true,
+   "ocasioes": [
+    "escola"
+   ],
+   "clima": [
+    "calor",
+    "chuva"
+   ]
+  },
+  {
+   "id": "ki_farda_bermuda",
+   "nome": "Farda: bermuda",
+   "tipo": "baixo",
+   "v2": {
+    "*": "farda_escolar_bermuda"
+   },
+   "preco": 40,
+   "farda": true,
+   "ocasioes": [
+    "escola"
+   ],
+   "clima": [
+    "calor",
+    "chuva"
+   ]
+  },
+  {
+   "id": "ki_farda_saia",
+   "nome": "Farda: saia",
+   "tipo": "baixo",
+   "v2": {
+    "*": "farda_escolar_saia"
+   },
+   "preco": 40,
+   "farda": true,
+   "pref": "f",
+   "ocasioes": [
+    "escola"
+   ],
+   "clima": [
+    "calor",
+    "chuva"
+   ]
+  }
+ ],
+ "ocasioes": {
+  "escola": "Na escola",
+  "brincar": "Brincando",
+  "esporte": "No esporte",
+  "passeio": "Passeio em família",
+  "casa": "Em casa"
+ },
+ "pref_outro": 0.15,
+ "ferias_meses": [
+  0,
+  6
+ ],
+ "idade_escola": 6,
+ "kits": {
+  "niveis": [
+   [
+    0,
+    "basico"
+   ],
+   [
+    20000,
+    "medio"
+   ],
+   [
+    150000,
+    "bom"
+   ]
+  ],
+  "basico": [
+   "ki_camiseta",
+   "ki_bermuda",
+   "ki_chinelo",
+   "ki_tenis"
+  ],
+  "medio": [
+   "ki_camiseta",
+   "ki_regata",
+   "ki_bermuda",
+   "ki_short",
+   "ki_calca",
+   "ki_chinelo",
+   "ki_tenis",
+   "ki_vestido"
+  ],
+  "bom": [
+   "ki_camiseta",
+   "ki_regata",
+   "ki_moletom",
+   "ki_bermuda",
+   "ki_short",
+   "ki_calca",
+   "ki_chinelo",
+   "ki_tenis",
+   "ki_vestido"
+  ],
+  "farda": [
+   "ki_farda_camisa",
+   "ki_farda_bermuda",
+   "ki_farda_saia"
+  ]
+ }
+}

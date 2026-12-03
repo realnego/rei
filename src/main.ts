@@ -7,9 +7,10 @@
 import { carregarArte, temArte, corpoURL, retratoURL, arteDoBanco, rostosDeJogador, REGISTRO as REGISTRO_ARTE } from './arte/personagens';
 import { pessoaURL } from './arte/desenho/jogo';
 import { liso, escama, glossarioParaRoteiro } from './game/girias';
-import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, naEscama, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA, ITENS as ITENS_ROUPA, estadoDe, valorRevenda, patrimonioJoias, desgastar, salvarConjunto, aplicarConjunto, apagarConjunto, provar } from './game/equipamento';
+import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, naEscama, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA, ITENS as ITENS_ROUPA, PALETA as PALETA_ROUPA, estadoDe, valorRevenda, patrimonioJoias, desgastar, salvarConjunto, aplicarConjunto, apagarConjunto, provar } from './game/equipamento';
 import { lojaPorId, estoqueDoMes as estoqueLoja, precoNaLoja, estadoNaLoja } from './game/lojas';
 import { estiloAtualizado } from './game/estilo';
+import { kitInicial, ocasiaoAgora, roupaDaOcasiao, visualInfantil, comprarInfantil, pecaInfantil, PECAS_INFANTIS, OCASIOES as OCASIOES_K } from './game/roupa-infantil';
 import { telaEquipamento, lojaRoupas, selecionar, abrirLoja, escolherLoja, filtrarLoja, provaPor, provaCor, provaTirar, provaLimpar, prova as PROVA, telaProvador, escolherConjunto } from './ui/equipamento';
 import { REGRAS as REGRAS_B, MORADORES, ZECA, CONVITES, INDICACOES, completar as completarB, repDe, nivelDe as nivelB, ganharRep as ganharRepB, comDesconto, atividadesDe, moradoresDe, atividadesRestantes, contarAtividade, conversaRende, ajudaDisponivel, saudacao as saudacaoB, historiaLiberada, esquecer as esquecerB, marcarVisita, eventoDoMes, zecaAparece, resolverEscolha, resolverAtividade } from './game/bairros';
 import { telaBairro, telaConversa } from './ui/bairro';
@@ -7019,6 +7020,29 @@ function romMomento(p){const who=fertil(p),C=romCtx(p);
  const rc=garantirClima(p.rom);if(!prison&&adultosR(s.age,p.age)&&rc.desejo>=CLIMA_MES.convite_desejo_min&&!['crise','afastamento','separacao'].includes(rc.fase)&&Math.random()<CLIMA_MES.convite_chance){const C=romCtx(p);
   showEvent({title:falaR(CONVITE_R.titulo,C),face:p.face,text:`<div class="speech">${esc(falaR(pick(CONVITE_R.falas),C))}</div>`,choices:[{t:'🌙 '+falaR(CONVITE_R.aceitar,C),fn:()=>setTimeout(()=>romMomento(p),0)},{t:'😴 '+falaR(CONVITE_R.recusar,C),fn:()=>{toast(falaR(pick(CONVITE_R.recusou),C))}}]})}}}catch(e){console.error(e)}return r}}
 Object.assign(window,{romInter});
+// ---------- roupa dos filhos: guarda-roupa infantil, farda na escola e ocasião do mês (src/game/roupa-infantil.ts) ----------
+// Só de 3 a 17 anos e só peças infantis. A mesma peça troca de molde quando a criança cresce; sem arte pro molde novo,
+// fica a roupa-base do corpo. Aos 18 a roupa infantil sai e a pessoa volta pro visual de adulto dela.
+const kSem=k=>String(k.id||k.n);
+function roupaFilho(k){const a=kidAge(k);if(a<3||a>=18)return null;if(!k.roupaK)k.roupaK=kitInicial(netWorth(),a,kSem(k),PALETA_ROUPA);return k.roupaK}
+function vestirFilho(k){try{if(!k||!k.face)return;const a=kidAge(k);if(a<3||a>=18){if(k._kr){delete k.face.roupa;k._kr=0}return}
+ const g=roupaFilho(k),amb=v3Amb('casa'),esp=/futebol|bola|esporte|lut|nata|skate|surf|v[oô]lei|basquete|jiu|capoeira/i.test(String(k.hob||k.tal||''));
+ const oc=k.ocVerM===s.month&&k.ocVer?k.ocVer:ocasiaoAgora({idade:a,mes:s.month,periodo:amb.periodo,estuda:!!k.esc,esporte:esp,sem:kSem(k)});
+ k.oc=oc;k.face.roupa=visualInfantil(g,roupaDaOcasiao(g,oc,amb.clima,k.g==='f'?'f':'m',kSem(k)+'|'+s.month));k._kr=1}catch(e){console.error(e)}}
+{const _rk=render;render=function(){try{if(s&&s.kids)s.kids.forEach(vestirFilho)}catch(e){}return _rk.apply(this,arguments)}}
+function roupaFilhoCard(k){const g=roupaFilho(k);if(!g)return'';const a=kidAge(k),N=sN(k.n),cor=(s.ui&&s.ui.corK)||PALETA_ROUPA[0];
+ const tem=g.tem.map(pecaInfantil).filter(Boolean),falta=PECAS_INFANTIS.filter(i=>!g.tem.includes(i.id)&&!(i.farda&&a<6));
+ const chip=c=>`<button class="alt" style="width:26px;height:26px;padding:0;border:2px solid ${c===cor?'#f2cf3a':'#241d20'};background:${c} !important" aria-label="cor ${c}" onclick="filhoCor('${c}')"></button>`;
+ return`<h3 class="sh3">👕 ROUPAS DE ${esc(N.toUpperCase())}</h3><small>Agora: <b>${OCASIOES_K[k.oc]||'—'}</b>. Na escola vai de farda; em casa, chinelo. O que serve hoje continua servindo quando crescer.</small>
+ <div class="chips" style="margin:6px 0">${Object.keys(OCASIOES_K).filter(o=>o!=='escola'||a>=6).map(o=>`<button class="${k.oc===o?'':'alt'}" style="padding:5px 8px;font-size:11px" onclick="filhoVer('${k.id}','${o}')">${OCASIOES_K[o]}</button>`).join('')}</div>
+ <small>Tem: ${tem.map(i=>`${esc(i.nome)}${g.cores[i.id]?` <i style="display:inline-block;width:9px;height:9px;border:1px solid #000;background:${g.cores[i.id]}"></i>`:''}`).join(' · ')||'nada'}</small>
+ ${falta.length?`<div style="margin-top:6px"><small>Cor da próxima compra:</small><div style="display:flex;flex-wrap:wrap;gap:4px;margin:4px 0">${PALETA_ROUPA.map(chip).join('')}</div><div class="btns">${falta.map(i=>B(`${esc(i.nome)} ${fmt(P(i.preco))}`,`filhoComprar('${k.id}','${i.id}')`,avail()<P(i.preco),'alt')).join('')}</div></div>`:''}`}
+function filhoComprar(kid,id){const k=s.kids.find(x=>x.id===kid),i=pecaInfantil(id);if(!k||!i)return;const g=roupaFilho(k);if(!g)return;const v=P(i.preco);if(avail()<v)return toast(liso());payAny(v);
+ k.roupaK=comprarInfantil(g,id,(s.ui&&s.ui.corK)||PALETA_ROUPA[0]);k.feliz=clamp((k.feliz||60)+2);log(`👕 Comprou ${i.nome.toLowerCase()} pra ${sN(k.n)}.`);vestirFilho(k);save();render();if(sheetFn)drawEvent()}
+function filhoCor(c){s.ui=s.ui||{};s.ui.corK=c;if(sheetFn)drawEvent()}
+function filhoVer(kid,oc){const k=s.kids.find(x=>x.id===kid);if(!k)return;k.ocVer=oc;k.ocVerM=s.month;vestirFilho(k);render();if(sheetFn)drawEvent()}
+{const _psK=personSheet;personSheet=function(ref){const h=_psK.apply(this,arguments);try{if(h&&ref&&ref.startsWith('k:')){const k=s.kids.find(x=>'k:'+x.id===ref);const c=k&&roupaFilhoCard(k);if(c){const i=h.indexOf('<h3 class="sh3">');return i>=0?h.slice(0,i)+c+h.slice(i):h+c}}}catch(e){console.error(e)}return h}}
+Object.assign(window,{filhoComprar,filhoCor,filhoVer});
 if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear,motorNovo});
 if(typeof window!=='undefined')Object.assign(window.__rua2||(window.__rua2={}),{MOTOR2,visualV2,motorNovo});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem

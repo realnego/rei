@@ -87,14 +87,14 @@ export function visualDe(M: Manifesto, f: RostoDoJogo, o: OpcoesTraducao = {}): 
   if (a.relogio && !menor) por(peca(c, ['relogio'], 'acc:relogio', false));
   if (a.bolsa) por(peca(c, ['bolsa'], 'bolsa:' + a.bolsa.tipo, false), a.bolsa.cor);
   if (a.gravata && !menor) por(peca(c, ['gravata'], 'acc:gravata', false), a.gravata);
-  // peças do catálogo novo que a pessoa equipou (f.roupa.v2_<lugar>, de src/game/equipamento.ts): vão exatamente
+  // peças do catálogo novo que a pessoa equipou (f.roupa.v2_<lugar>, de src/game/equipamento.ts ou src/game/roupa-infantil.ts): vão exatamente
   // como escolhidas, com a cor da paleta se a peça é tingível. Na cadeia vale o uniforme.
   const r = f.roupa as Record<string, unknown> | undefined;
   if (r && typeof r === 'object' && !(f.acc ?? []).includes('stripes')) {
     const sx = M.corpos[corpo].sexo === 'f' ? 'fem' : 'masc';
     for (const [k, val] of Object.entries(r)) {
       if (!k.startsWith('v2_') || !val || typeof val !== 'object') continue;
-      const e = val as Record<string, string | null>, id = e[sx] ?? e['*'];
+      const e = val as Record<string, string | null>, id = e[M.corpos[corpo].molde] ?? e[sx] ?? e['*']; // peça por molde (infantil), por sexo ou única
       if (!id || !M.itens[id] || M.itens[id].estado === 'arquivado' || !compativel(M, id, corpo, idade)) continue;
       itens[M.itens[id].slot] = id; if (e.cor) rampas[`${id}:roupa`] = rampaDeCor(e.cor);
     }

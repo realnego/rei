@@ -1,7 +1,7 @@
 /**
  * Lote 04B — corpos de criança e adolescente: corpo pela idade (3–6, 7–11, 12–17), mesmo contorno
  * entre menino e menina nas faixas infantis, rosto e cabelo por âncora, e nada de adulto em menor:
- * sem barba, rugas, joias, gravata, roupa de adulto, tinta de cabelo ou corte de adulto antes da idade.
+ * sem barba, rugas, joias, gravata, roupa de adulto (só a infantil do lote 04C), tinta de cabelo ou corte de adulto antes da idade.
  */
 import { describe, it, expect } from 'vitest';
 import { visualDe, idadeDe } from '../../src/arte/v2/traduzir';
@@ -12,7 +12,8 @@ import MANIFESTO from '../../assets/personagens2/manifesto.json';
 
 const M = MANIFESTO as unknown as Manifesto;
 const opc = { cabelo: (f: Record<string, unknown>, q: Parameters<NonNullable<NonNullable<Parameters<typeof visualDe>[2]>['cabelo']>>[1]) => cabeloDe({ ...q, sk: (f.sk as number) ?? 2, hc: f.hc as number }) };
-const PROIBIDO = ['barba', 'idade_rosto', 'brinco', 'corrente', 'relogio', 'gravata', 'roupa_cima', 'roupa_baixo', 'jaqueta', 'calcado', 'uniforme'];
+const PROIBIDO = ['barba', 'idade_rosto', 'brinco', 'corrente', 'relogio', 'gravata', 'jaqueta', 'uniforme'];
+const infantil = (id: string) => (M.itens[id].idade?.[1] ?? 99) <= 17;
 
 describe('corpo pela idade', () => {
   it('3–6 criança pequena, 7–11 criança, 12–17 adolescente, 18 adulto', () => {
@@ -35,13 +36,13 @@ describe('corpo pela idade', () => {
 
 describe('nada de adulto em menor de idade', () => {
   it('roupa, calçado e joia de adulto não servem nos moldes infantis', () => {
-    const adulto = Object.keys(M.itens).filter(id => M.itens[id].ajuste === 'tela');
+    const adulto = Object.keys(M.itens).filter(id => M.itens[id].ajuste === 'tela' && !infantil(id));
     for (const c of ['crianca_pequena_m', 'crianca_f', 'adolescente_m', 'adolescente_f']) for (const id of adulto) expect(compativel(M, id, c, 10), id + '@' + c).toBe(false);
   });
   it('sem barba, rugas, joias, gravata ou roupa de adulto, mesmo quando o visual antigo pedia', () => {
     for (let k = 0; k < 300; k++) {
       const v = visualDe(M, { g: k % 2 ? 'f' : 'm', sk: k % 6, kidA: 3 + (k % 15), n: 'z' + k, acc: ['chain', 'watch', 'tie', 'earring', 'beard'] }, opc)!;
-      for (const sl of Object.keys(v.itens)) expect(PROIBIDO, sl).not.toContain(sl);
+      for (const [sl, id] of Object.entries(v.itens)) { expect(PROIBIDO, sl).not.toContain(sl); if (['roupa_cima', 'roupa_baixo', 'calcado'].includes(sl)) expect(infantil(id), id).toBe(true); }
     }
   });
   it('criança não chega com tinta nem descoloração no cabelo', () => {

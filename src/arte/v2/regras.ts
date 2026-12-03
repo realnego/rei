@@ -66,7 +66,7 @@ export interface Visual {
   rampas: Record<string, string[]>;
 }
 /** Um passo do desenho. Coordenadas no mestre. */
-export interface Op { camada: string; arquivo: string; x: number; y: number; escala: number; tinta: { rampa: string[]; mascara?: string; ate?: number; meio?: boolean; degraus?: number[] }[]; item: string }
+export interface Op { camada: string; arquivo: string; x: number; y: number; escala: number; tinta: { rampa: string[]; mascara?: string; ate?: number; meio?: boolean; degraus?: number[]; igualarPele?: boolean }[]; item: string }
 /** O plano completo de um personagem. */
 export interface Plano { corpo: string; ops: Op[]; esconde: string[]; recortes: { camada: string; mascara: string; x: number; y: number; escala: number }[]; faltando: string[];
   /** Peças que apagam camadas acima da própria borda de cima: a camada da peça e as camadas apagadas. */
@@ -115,6 +115,8 @@ export function corpoPara(M: Manifesto, sexo: Sexo, idade: number, semente: stri
   return escolherEstavel(semente + 'corpo', ok, id => M.estruturas[M.corpos[id].estrutura] ?? 1);
 }
 
+/** Lugares de roupa cuja pintura de pele (braço da regata, pé do chinelo) é igualada à pele do corpo. */
+const PELE_EM_ROUPA = ['roupa_cima', 'roupa_baixo', 'calcado', 'jaqueta', 'uniforme'];
 /** Monta o plano de desenho do visual: camadas em ordem, tinta de cada parte, máscaras e recortes. */
 export function planejar(M: Manifesto, v: Visual): Plano {
   const c = M.corpos[v.corpo], faltando: string[] = [];
@@ -131,7 +133,7 @@ export function planejar(M: Manifesto, v: Visual): Plano {
     for (const p of it.partes) {
       let arq = arquivoPara(p, v.corpo, c); if (!arq) { faltando.push(id + ':' + p.camada); continue; }
       if (v.expr && p.expr?.[v.expr]) arq = p.expr[v.expr][v.corpo] ?? p.expr[v.expr][c.molde] ?? p.expr[v.expr]['*'] ?? arq;
-      ops.push({ camada: p.camada, arquivo: arq, x: pos.x, y: pos.y, escala: pos.escala, item: id, tinta: (p.tinta ?? []).flatMap(t => { const r = rampa(t.canal, id); return r ? [{ rampa: r, mascara: t.mascara, ate: t.ate, meio: t.meio ?? t.canal.startsWith('roupa'), degraus: t.degraus }] : []; }) });
+      ops.push({ camada: p.camada, arquivo: arq, x: pos.x, y: pos.y, escala: pos.escala, item: id, tinta: (p.tinta ?? []).flatMap(t => { const r = rampa(t.canal, id); return r ? [{ rampa: r, mascara: t.mascara, ate: t.ate, meio: t.meio ?? t.canal.startsWith('roupa'), degraus: t.degraus, igualarPele: t.canal === 'pele' && PELE_EM_ROUPA.includes(it.slot) }] : []; }) });
     }
     (it.esconde_corpo ?? []).forEach(m => esconde.add(m));
     (it.recorta ?? []).forEach(r => recortes.push({ ...r, ...pos }));
