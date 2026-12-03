@@ -7,12 +7,39 @@
  */
 import D from '../../data/vidas.json';
 import N from '../../data/pessoas_nomes.json';
+import CID from '../../data/cidade_mapa.json';
 import { type Gente, type Pessoa, novaPessoa, ligarFilho, unir, separar, laco, mexerLaco, evoluir, envelhecerPsique, esmaecer, lembrar, idade, vivo, distancia, cronica, afinidade, parentesco } from './gente';
 
 type Rnd = () => number;
 const pick = <T>(a: T[], rnd: Rnd): T => a[Math.floor(rnd() * a.length) % a.length];
 const cl = (v: number, a = 0, b = 100) => Math.max(a, Math.min(b, v));
 export const VD = D;
+
+const LUGARES = (CID as unknown as { PLACES: { n: string }[] }).PLACES.map(x => x.n);
+/** Índice do lugar no mapa pelo nome (ou -1). */
+export const lugarPorNome = (n: string) => LUGARES.indexOf(n);
+/**
+ * Quem mora na mesma casa: a pessoa, o cônjuge que vive junto (união ou casamento, vivo, mesmo bairro) e os filhos
+ * vivos que ainda moram com os pais no mesmo bairro. Preso ou falecido não muda de endereço.
+ */
+export function domicilio(G: Gente, p: Pessoa): string[] {
+  const mesmo = (q?: Pessoa) => !!q && q.status === 'vivo' && (q.bairro == null || p.bairro == null || q.bairro === p.bairro);
+  const casa = [p.id]; const c = p.conj ? G.p[p.conj] : undefined;
+  if (c && p.uniao && p.uniao.tipo !== 'namoro' && mesmo(c)) casa.push(c.id);
+  for (const pai of casa.slice()) for (const f of G.p[pai].filhos) { const k = G.p[f]; if (k && k.mora === 'pais' && mesmo(k) && !casa.includes(k.id)) casa.push(k.id); }
+  return casa;
+}
+/**
+ * Mudança de bairro de verdade: troca o bairro de todo mundo da casa de uma vez (família, laços, bens e memórias ficam).
+ * Não acontece se o protagonista mora junto (a casa dele é decisão do jogador) ou se o destino é o mesmo bairro.
+ * Devolve quem mudou (vazio = não mudou).
+ */
+export function mudarDeBairro(G: Gente, p: Pessoa, destino: number, mes: number): string[] {
+  if (destino < 0 || destino === p.bairro) return [];
+  const casa = domicilio(G, p); if (casa.includes(G.eu)) return [];
+  for (const id of casa) { const q = G.p[id]; q.bairro = destino; lembrar(q, mes, `a mudança pra ${LUGARES[destino]}`, 'marcante', id === p.id ? 40 : 30, casa.filter(x => x !== id)); }
+  return casa;
+}
 
 /** Uma notícia da vida de alguém. `imp` alto = vale avisar o jogador. */
 export interface Fato { tipo: string; t: string; ids: string[]; imp: number }
@@ -112,7 +139,12 @@ export function vidaMes(G: Gente, mes: number, rnd: Rnd = Math.random, protegido
     const X = p as Pessoa & { carro?: string; casaP?: boolean; cursoL?: string };
     if (!X.carro && a >= 20 && p.grana >= D.compras.carro.preco && r() < C.compra_carro * (p.psy.ambicao / 50)) { X.carro = pick(D.compras.carro.itens, rnd); p.grana -= D.compras.carro.preco; lembrar(p, mes, `quando comprou ${X.carro}`, 'marcante', 40); out.push(fato('compra_carro', p, X.carro, [], 1)); continue; }
     if (!X.casaP && a >= 25 && p.mora !== 'pais' && p.grana >= D.compras.casa.preco && r() < C.casa_propria) { X.casaP = true; p.mora = 'propria'; p.grana -= D.compras.casa.preco; evoluir(p, 'sucesso', mes, rnd); lembrar(p, mes, 'a chave da casa própria', 'marcante', 80); out.push(fato('casa_propria', p, '', [], 2)); if (daFamilia(G, [p.id])) cronica(G, mes, `${p.n} compra a casa própria`, 'imovel', [p.id]); continue; }
-    if (p.cidade === 'Recife' && p.mora !== 'pais' && r() < C.muda_bairro) { const nb = pick(D.bairros_mudanca, rnd); out.push(fato('muda_bairro', p, nb, [], 1)); continue; }
+    if (p.cidade === 'Recife' && p.mora !== 'pais' && r() < C.muda_bairro) {
+      // lote 07: muda de verdade (o bairro e a casa toda) no mesmo passo que vira notícia
+      const ops = D.bairros_mudanca.map(lugarPorNome).filter(i => i >= 0 && i !== p.bairro); const nb = ops.length ? pick(ops, rnd) : -1;
+      const foi = nb >= 0 ? mudarDeBairro(G, p, nb, mes) : [];
+      if (foi.length) { out.push(fato(foi.length > 1 ? 'muda_bairro_familia' : 'muda_bairro', p, LUGARES[nb], foi.filter(x => x !== p.id), 1)); continue; }
+    }
     if (!X.cursoL && a >= 18 && a < 55 && r() < C.curso * (p.psy.b.O / 50)) { X.cursoL = pick(D.cursos_livres, rnd); out.push(fato('curso', p, X.cursoL, [], 1)); continue; }
     // reviravoltas
     if (p.cidade === 'Recife' && a >= 20 && r() < C.muda_cidade) { p.cidade = pick(D.cidades, rnd); evoluir(p, 'mudanca', mes, rnd); out.push(fato('muda_cidade', p, p.cidade, [], 2)); continue; }

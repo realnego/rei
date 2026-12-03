@@ -1,5 +1,5 @@
 {
- "LEIA": "Vida dos NPCs sem o jogador (src/game/vidas.ts). Chances por mês. Mortalidade anual = base × e^(k×(idade−30)), dobrada com saúde baixa. Pessoas 'det' (família próxima, amigos, descendentes) vivem tudo; as distantes só envelhecem e morrem. Textos com {n} (pessoa) e {x} (a outra pessoa). Lote 05: compra de carro e de casa própria (com a grana guardada), mudança de bairro e curso livre à noite.",
+ "LEIA": "Vida dos NPCs sem o jogador (src/game/vidas.ts). Chances por mês. Mortalidade anual = base × e^(k×(idade−30)), dobrada com saúde baixa. Pessoas 'det' (família próxima, amigos, descendentes) vivem tudo; as distantes só envelhecem e morrem. Textos com {n} (pessoa) e {x} (a outra pessoa). Lote 05: compra de carro e de casa própria (com a grana guardada), mudança de bairro e curso livre à noite. Mudança de bairro (lote 07): 'bairros_mudanca' usa os nomes dos lugares do mapa (data/cidade_mapa.json); a pessoa muda de verdade (campo bairro), junto com quem mora com ela (cônjuge que vive junto e filhos que moram com os pais). Se o protagonista mora na mesma casa, a mudança não acontece.",
  "mortalidade": {
   "base": 0.0007,
   "k": 0.085,
@@ -129,7 +129,8 @@
   "compra_carro": "{n} comprou {x} e já tá dando carona pra todo mundo.",
   "casa_propria": "{n} conseguiu a casa própria. Chave na mão depois de anos de aluguel.",
   "muda_bairro": "{n} se mudou pra {x}.",
-  "curso": "{n} começou um curso de {x} à noite."
+  "curso": "{n} começou um curso de {x} à noite.",
+  "muda_bairro_familia": "{n} se mudou com a família pra {x}."
  },
  "negocios": [
   "um salão de beleza",
@@ -307,11 +308,13 @@
   "Ibura",
   "Jordão",
   "Afogados",
-  "Cordeiro",
-  "Candeias",
+  "Pina",
+  "Nova Descoberta",
   "Olinda",
   "Paulista",
   "Jaboatão",
-  "Água Fria"
+  "Água Fria",
+  "Boa Vista",
+  "Camaragibe"
  ]
 }
