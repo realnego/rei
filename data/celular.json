@@ -1,0 +1,219 @@
+{
+ "LEIA": "Celular do jogo (lote 05, parte 8): apps offline. 'apps' liga cada ícone a uma tela que já existe ('ir') ou a um app próprio do celular ('app'). A rede social fictícia 'Arrecife' tem limite de posts por mês e NÃO dá respeito: mexe no humor (com retorno menor a cada post) e às vezes no laço com quem comenta. Reação depende do laço (amizade, mágoa, intimidade) e da personalidade (extroversão, gentileza, jeito de falar). 'ostentacao' chama atenção da polícia de quem está no crime ('oleo'). Marketplace: anúncios de usados gerados pelo mês, sem sorteio na tela; desconto e estado vêm de 'usados'.",
+ "rede": {
+  "nome": "Arrecife",
+  "max_posts_mes": 2,
+  "max_posts_guardados": 30,
+  "max_contatos": 40,
+  "humor_por_reacao": 0.15,
+  "humor_max": 4,
+  "retorno_post_extra": 0.5
+ },
+ "apps": [
+  {
+   "k": "zap",
+   "n": "Zap",
+   "ic": "msg",
+   "ir": "vsub2='zap';go('vida')",
+   "e": "💬"
+  },
+  {
+   "k": "contatos",
+   "n": "Contatos",
+   "ic": "familia",
+   "ir": "vsub2='pessoas';go('vida')",
+   "e": "👥"
+  },
+  {
+   "k": "banco",
+   "n": "Banco",
+   "ic": "bank",
+   "ir": "gsub='banco';go('grana')",
+   "e": "🏦"
+  },
+  {
+   "k": "agenda",
+   "n": "Agenda",
+   "ic": "calendario",
+   "app": "agenda",
+   "e": "📅"
+  },
+  {
+   "k": "noticias",
+   "n": "Notícias",
+   "ic": "jornal",
+   "ir": "vsub2='novidades';go('vida')",
+   "e": "📰"
+  },
+  {
+   "k": "empregos",
+   "n": "Empregos",
+   "ic": "brief",
+   "ir": "go('trampo')",
+   "e": "💼"
+  },
+  {
+   "k": "marketplace",
+   "n": "Marketplace",
+   "ic": "loja",
+   "app": "marketplace",
+   "e": "🛒"
+  },
+  {
+   "k": "rede",
+   "n": "Arrecife",
+   "ic": "star",
+   "app": "rede",
+   "e": "🌊"
+  },
+  {
+   "k": "galeria",
+   "n": "Galeria",
+   "ic": "legado",
+   "app": "galeria",
+   "e": "🖼️"
+  },
+  {
+   "k": "mapas",
+   "n": "Mapas",
+   "ic": "bairro",
+   "ir": "go('cidade')",
+   "e": "🗺️"
+  }
+ ],
+ "temas": {
+  "rotina": {
+   "n": "Dia a dia",
+   "e": "☕",
+   "legendas": [
+    "Mais um dia, bora.",
+    "Café passado e pé na estrada.",
+    "Segunda-feira chegou de novo."
+   ]
+  },
+  "familia": {
+   "n": "Família",
+   "e": "👨‍👩‍👧",
+   "legendas": [
+    "Os meus. Sem eles não sou nada.",
+    "Domingo é dia de casa cheia.",
+    "Saudade de quando todo mundo morava junto."
+   ],
+   "laco": 1
+  },
+  "conquista": {
+   "n": "Conquista",
+   "e": "🏆",
+   "legendas": [
+    "Deus é bom o tempo todo.",
+    "Devagar, mas cheguei.",
+    "Quem tava junto sabe o quanto custou."
+   ],
+   "precisa": "marco"
+  },
+  "trabalho": {
+   "n": "Trabalho",
+   "e": "💼",
+   "legendas": [
+    "Trampo é trampo.",
+    "Mais um mês de batalha.",
+    "Orgulho do que eu faço."
+   ],
+   "precisa": "emprego"
+  },
+  "festa": {
+   "n": "Rolê",
+   "e": "🎉",
+   "legendas": [
+    "Ninguém segura o Recife em festa.",
+    "Hoje é só alegria.",
+    "Fui pro rolê e voltei com a alma lavada."
+   ]
+  },
+  "desabafo": {
+   "n": "Desabafo",
+   "e": "🌧️",
+   "legendas": [
+    "Fase difícil. Mas passa.",
+    "Tem dia que pesa.",
+    "Só queria que alguém entendesse."
+   ],
+   "apoio": true
+  },
+  "ostentacao": {
+   "n": "Ostentação",
+   "e": "💸",
+   "legendas": [
+    "Quem viu eu lá embaixo vai ver eu aqui em cima.",
+    "Trabalhei pra isso.",
+    "Presente meu pra mim."
+   ],
+   "oleo": 4
+  }
+ },
+ "reacoes": {
+  "curtir": "👍",
+  "amei": "❤️",
+  "forca": "🙏",
+  "haha": "😂",
+  "triste": "😢",
+  "grr": "😠"
+ },
+ "comentarios": {
+  "pos": [
+   "Massa demais!",
+   "Merece tudo isso.",
+   "Orgulho de tu, viu?",
+   "Que foto linda!",
+   "Tamo junto sempre.",
+   "Arretado!"
+  ],
+  "apoio": [
+   "Força, tu não tá só.",
+   "Qualquer coisa me chama.",
+   "Vai passar, confia.",
+   "Tô aqui, viu?"
+  ],
+  "familia": [
+   "Família é tudo!",
+   "Que saudade dessa mesa cheia.",
+   "Bença pra todos vocês."
+  ],
+  "festa": [
+   "E nem me chamou, né?",
+   "Próxima eu vou!",
+   "Que rolê bom."
+  ],
+  "ostentacao": [
+   "Tá podendo, hein?",
+   "Vai com calma.",
+   "Lembra dos amigos, viu?"
+  ],
+  "neg": [
+   "Hm.",
+   "Engraçado, pra uns tudo, pra outros nada.",
+   "Bonito na foto, né?",
+   "Postar é fácil."
+  ]
+ },
+ "estilo": {
+  "carinhoso": "❤️ ",
+  "brincalhão": "kkkk ",
+  "seco": "",
+  "direto": "",
+  "prolixo": "Olha, ",
+  "reservado": ""
+ },
+ "usados": {
+  "ofertas_mes": 5,
+  "desconto": [
+   0.45,
+   0.65
+  ],
+  "estado": [
+   40,
+   75
+  ],
+  "venda_mult": 1.5
+ }
+}

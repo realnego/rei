@@ -37,6 +37,10 @@
   "max_campos": 4
  },
  "atalhos": {
+  "celular": {
+   "n": "Celular",
+   "ic": "celular"
+  },
   "zap": {
    "n": "Zap",
    "ic": "msg"
@@ -71,7 +75,7 @@
   }
  },
  "atalhos_padrao": [
-  "zap",
+  "celular",
   "trabalho",
   "financas",
   "compromissos"

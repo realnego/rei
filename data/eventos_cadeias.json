@@ -1,88 +1,1658 @@
 {
-  "LEIA": "Histórias em cadeia: o primeiro passo é um evento normal (com 'futuro'), os outros só aparecem agendados (so_futuro). Se a pessoa da história morreu, mudou ou saiu, a história para. Cadeias: oficina, namoro, vizinho doente, time de várzea, dívida de jogo, irmão de criação, supletivo, casa própria, festa de 15 do bloco, sócio do bar, parceiro preso, rival vira amigo, carta da cadeia, mãe de parceiro, comerciante ameaçado, o filho do patrão antigo, jornalista. Mais boato, desconfiança e lava-jato em eventos_faccao.json.",
-  "eventos": [
-    { "id": "oficina_socio", "so_futuro": true, "cat": "cadeia", "t": "🔧 A oficina abriu", "txt": "A oficina de {m} abriu com placa e tudo. Já tem fila de carro no primeiro sábado.", "req": {},
-      "op": [ { "t": "🎉 Comemorar com ele", "humor": 10, "credibilidade": 5, "flag": "negocio", "futuro": { "meses": 6, "evento": "oficina_lucro" } } ] },
-    { "id": "oficina_lucro", "so_futuro": true, "cat": "cadeia", "t": "🔧 A oficina deu lucro", "txt": "Seis meses depois, {m} te chama pra dividir o primeiro lucro de verdade da oficina.", "req": {},
-      "op": [ { "t": "💵 Receber tua parte", "grana": 3500, "credibilidade": 6 }, { "t": "🔁 Reinvestir na oficina", "credibilidade": 10, "morador": { "opiniao": 10 } } ] },
-
-    { "id": "namoro_comeco", "cat": "rua", "raridade": "incomum", "intervalo": 24, "t": "💘 Olhares na fila", "txt": "Toda vez que tu vai no mercadinho, {m} tá no caixa e puxa conversa. Hoje ela riu de uma piada tua que nem era boa.", "req": { "sem_flag": "par", "m": {} },
-      "op": [ { "t": "☕ Chamar pra tomar um café", "humor": 8, "futuro": { "meses": 2, "evento": "namoro_meio" } }, { "t": "🙂 Só sorrir", "humor": 3 } ] },
-    { "id": "namoro_meio", "so_futuro": true, "cat": "cadeia", "t": "💘 O café virou jantar", "txt": "O café com {m} virou jantar, o jantar virou passeio no Recife Antigo. Ela pergunta, séria, o que tu faz da vida.", "req": {},
-      "op": [ { "t": "🗣️ Contar a verdade", "chance": { "base": 0.5, "comunidade": 0.004 }, "ok": { "humor": 12, "confianca": 6, "morador": { "opiniao": 15 }, "msg": "Ela ficou quieta um tempo e disse: 'Obrigada por não mentir.'", "futuro": { "meses": 3, "evento": "namoro_fim" } }, "falha": { "morador": { "opiniao": -20 }, "humor": -8, "msg": "Ela pediu um tempo pra pensar. E não ligou mais." } }, { "t": "🤥 Inventar um trampo", "humor": 6, "confianca": -4, "futuro": { "meses": 3, "evento": "namoro_fim" } } ] },
-    { "id": "namoro_fim", "so_futuro": true, "cat": "cadeia", "t": "💘 A conversa séria", "txt": "{m} quer saber se tem futuro. Diz que gosta de ti, mas não quer viver com medo.", "req": {},
-      "op": [ { "t": "🧭 Prometer mudar de vida", "reflexao": true, "mente": 8, "humor": 10, "flag": "promessa_mudar" }, { "t": "😔 Dizer que não pode prometer", "humor": -10, "morador": { "opiniao": -10 } } ] },
-
-    { "id": "vizinho_doente_1", "cat": "rua", "raridade": "incomum", "intervalo": 24, "t": "🩺 O vizinho tossindo", "txt": "{m} tá tossindo faz um mês e não vai no médico. Diz que 'é só gripe'.", "req": { "m": {} },
-      "op": [ { "t": "🏥 Insistir e levar no posto", "morador": { "opiniao": 10 }, "futuro": { "meses": 2, "evento": "vizinho_doente_2" } }, { "t": "🤷 Deixar pra lá", "fx": {} } ] },
-    { "id": "vizinho_doente_2", "so_futuro": true, "cat": "cadeia", "t": "🩺 O exame", "txt": "O exame de {m} deu um problema no pulmão, mas pegaram cedo. O médico disse que se demorasse mais um mês, era outra história.", "req": {},
-      "op": [ { "t": "🤝 Ajudar a comprar os remédios (R$ 300)", "custo": 300, "morador": { "opiniao": 25 }, "comunidade": 6 }, { "t": "🙏 Visitar de vez em quando", "morador": { "opiniao": 12 } } ] },
-
-    { "id": "varzea_1", "cat": "rua", "raridade": "incomum", "intervalo": 24, "t": "⚽ O time de várzea", "txt": "O time de várzea de {b} vai disputar o campeonato da cidade, mas falta dinheiro pro uniforme e alguém pra organizar.", "req": {},
-      "op": [ { "t": "👕 Bancar o uniforme (R$ 800)", "custo": 800, "comunidade": 8, "notoriedade": 2, "futuro": { "meses": 3, "evento": "varzea_2" } }, { "t": "📋 Ajudar a organizar", "comunidade": 5, "influencia": 3, "futuro": { "meses": 3, "evento": "varzea_2" } }, { "t": "🙅 Não dá", "fx": {} } ] },
-    { "id": "varzea_2", "so_futuro": true, "cat": "cadeia", "t": "🏆 A final da várzea", "txt": "O time de {b} chegou na final! O campo tá cercado de gente, foguete e bandeira.", "req": {},
-      "op": [ { "t": "📣 Torcer na beira do campo", "chance": { "base": 0.5 }, "ok": { "humor": 18, "comunidade": 6, "msg": "Campeão! O bairro inteiro saiu em carreata." }, "falha": { "humor": -4, "comunidade": 2, "msg": "Perderam nos pênaltis. Mas o bairro nunca esteve tão junto." } } ] },
-
-    { "id": "divida_jogo_1", "cat": "rua", "raridade": "incomum", "intervalo": 24, "t": "🃏 A dívida de {m}", "txt": "{m} perdeu dinheiro no baralho e tá devendo pra gente perigosa. Pede ajuda chorando.", "req": { "m": { "opiniao_min": 40 } },
-      "op": [ { "t": "💵 Emprestar (R$ 1.000)", "custo": 1000, "morador": { "opiniao": 15 }, "futuro": { "meses": 5, "evento": "divida_jogo_2" } }, { "t": "🗣️ Conversar com quem ele deve", "chance": { "base": 0.45, "rua": 0.005 }, "ok": { "influencia": 5, "morador": { "opiniao": 20 }, "msg": "Deram mais prazo por respeito a ti." }, "falha": { "msg": "Disseram que não é contigo." } }, { "t": "🙅 Dizer não", "morador": { "opiniao": -10 } } ] },
-    { "id": "divida_jogo_2", "so_futuro": true, "cat": "cadeia", "t": "🃏 {m} voltou", "txt": "{m} voltou com o dinheiro que tu emprestou. Diz que largou o baralho e tá fazendo bico de pedreiro.", "req": {},
-      "op": [ { "t": "🙏 Receber", "grana": 1000, "confianca": 4, "morador": { "opiniao": 10 } }, { "t": "🤝 Dizer pra ele ficar com metade", "grana": 500, "morador": { "opiniao": 20 }, "comunidade": 3 } ] },
-
-    { "id": "irmao_criacao_1", "cat": "rua", "raridade": "raro", "intervalo": 36, "t": "👬 O irmão de criação", "txt": "Um homem de uns quarenta anos te para na rua: é o filho da vizinha que te criou um tempo quando tu era pequeno. Tá voltando de São Paulo.", "req": {},
-      "op": [ { "t": "🤗 Abraçar e chamar pra casa", "humor": 10, "mente": 5, "futuro": { "meses": 3, "evento": "irmao_criacao_2" } }, { "t": "🙂 Cumprimentar e seguir", "humor": 2 } ] },
-    { "id": "irmao_criacao_2", "so_futuro": true, "cat": "cadeia", "t": "👬 O que ele quer da vida", "txt": "O teu irmão de criação abriu uma barraca de tapioca e quer um sócio pra ir pra Olinda no fim de semana.", "req": {},
-      "op": [ { "t": "🥞 Entrar de sócio (R$ 1.500)", "custo": 1500, "credibilidade": 6, "flag": "negocio", "futuro": { "meses": 6, "evento": "oficina_lucro_tapioca" } }, { "t": "🙂 Ajudar nos fins de semana", "credibilidade": 4, "humor": 5 } ] },
-    { "id": "oficina_lucro_tapioca", "so_futuro": true, "cat": "cadeia", "t": "🥞 A tapioca deu certo", "txt": "A barraca de tapioca virou ponto. Fila no domingo, turista tirando foto.", "req": {},
-      "op": [ { "t": "💵 Dividir o lucro", "grana": 2500, "credibilidade": 6, "humor": 6 } ] },
-
-    { "id": "supletivo_1", "cat": "rua", "raridade": "incomum", "intervalo": 24, "t": "📚 Voltar a estudar", "txt": "A escola de {b} abriu turma de supletivo à noite. Tu passa na frente e vê gente de cinquenta anos de mochila.", "req": { "flag": "quer_estudar" },
-      "op": [ { "t": "✍️ Se matricular", "mente": 4, "credibilidade": 4, "tira_flag": "quer_estudar", "futuro": { "meses": 6, "evento": "supletivo_2" } }, { "t": "⏳ Deixar pro ano que vem", "fx": {} } ] },
-    { "id": "supletivo_2", "so_futuro": true, "cat": "cadeia", "t": "📚 A prova do supletivo", "txt": "Seis meses de aula à noite. Hoje é a prova final. Tu chegou cedo.", "req": {},
-      "op": [ { "t": "✏️ Fazer a prova com calma", "chance": { "base": 0.65 }, "ok": { "credibilidade": 12, "mente": 10, "humor": 10, "flag": "diploma", "msg": "Aprovado! Tu guardou o certificado numa pasta plástica." }, "falha": { "mente": -3, "msg": "Faltou pouco. Tem outra chance no semestre que vem." } } ] },
-
-    { "id": "casa_propria_1", "cat": "rua", "raridade": "raro", "intervalo": 36, "t": "🏡 A casinha à venda", "txt": "Tem uma casinha à venda em {b}, com quintal e pé de acerola. O dono quer vender rápido.", "req": { "grana_min": 15000 },
-      "op": [ { "t": "🏡 Dar uma entrada (R$ 10.000)", "custo": 10000, "humor": 15, "mente": 8, "flag": "casa_propria", "futuro": { "meses": 2, "evento": "casa_propria_2" } }, { "t": "🙂 Ainda não é hora", "fx": {} } ] },
-    { "id": "casa_propria_2", "so_futuro": true, "cat": "cadeia", "t": "🏡 A primeira noite na casa", "txt": "A casa é tua. Tem goteira no quarto e o portão range, mas é tua.", "req": {},
-      "op": [ { "t": "🍖 Fazer um churrasco pros vizinhos (R$ 300)", "custo": 300, "comunidade": 8, "humor": 10 }, { "t": "🛏️ Dormir em paz", "saude": 6, "mente": 6 } ] },
-
-    { "id": "bar_socio_1", "cat": "rua", "raridade": "raro", "intervalo": 36, "t": "🍻 O bar vai fechar", "txt": "{m} tá pra fechar o bar depois de vinte anos. Diz que só não fecha se aparecer um sócio.", "req": { "m": { "arq": ["dona_bar", "comerciante", "cozinheira"] } },
-      "op": [ { "t": "🤝 Virar sócio (R$ 4.000)", "custo": 4000, "morador": { "opiniao": 25 }, "flag": "negocio", "credibilidade": 6, "futuro": { "meses": 6, "evento": "bar_socio_2" } }, { "t": "😔 Ajudar só na despedida", "morador": { "opiniao": 8 } } ] },
-    { "id": "bar_socio_2", "so_futuro": true, "cat": "cadeia", "t": "🍻 O bar renasceu", "txt": "Com tua ajuda, {m} reformou o bar e botou música ao vivo na sexta. Tá enchendo de novo.", "req": {},
-      "op": [ { "t": "💵 Pegar tua parte", "grana": 2200, "credibilidade": 4 }, { "t": "🎶 Deixar o dinheiro na reforma do palco", "comunidade": 6, "bairro": { "noite": 2, "comercio": 1 } } ] },
-
-    { "id": "parceiro_preso_1", "cat": "faccao", "raridade": "incomum", "intervalo": 18, "t": "⛓️ {p} rodou", "txt": "{p} foi preso semana passada. A família dele tá sem saber o que fazer e o advogado cobra caro.", "req": { "membro": true, "p": {} },
-      "op": [ { "t": "⚖️ Ajudar com o advogado (R$ 2.000)", "custo": 2000, "rel_p": { "leal": 25, "amiz": 20 }, "futuro": { "meses": 8, "evento": "parceiro_preso_2" } }, { "t": "📞 Ligar pra família", "rel_p": { "amiz": 8 } }, { "t": "🙈 Sumir", "rel_p": { "amiz": -15, "leal": -10 } } ] },
-    { "id": "parceiro_preso_2", "so_futuro": true, "cat": "cadeia", "t": "🚪 {p} saiu mais cedo", "txt": "Com o advogado que tu ajudou a pagar, {p} conseguiu responder em liberdade. Veio direto te agradecer.", "req": {},
-      "op": [ { "t": "🤝 Abraçar e dizer que é pra isso que serve parceiro", "rel_p": { "amiz": 15 }, "humor": 8 } ] },
-
-    { "id": "rival_amigo_1", "cat": "faccao", "raridade": "raro", "intervalo": 36, "t": "🤝 O rival no hospital", "txt": "Na sala de espera do hospital, tu dá de cara com um integrante da {f2}. A mãe dele e a tua tia tão no mesmo quarto.", "req": { "membro": true },
-      "op": [ { "t": "☕ Oferecer um café", "dipl": 3, "mente": 4, "futuro": { "meses": 3, "evento": "rival_amigo_2" } }, { "t": "😠 Mudar de cadeira", "fx": {} } ] },
-    { "id": "rival_amigo_2", "so_futuro": true, "cat": "cadeia", "t": "🤝 O rival mandou recado", "txt": "O rapaz da {f2} que tu conheceu no hospital mandou recado: a mãe dele melhorou e ele não esqueceu o café.", "req": {},
-      "op": [ { "t": "🕊️ Responder com respeito", "dipl": 5, "influencia": 3 }, { "t": "🤐 Não responder", "fx": {} } ] },
-
-    { "id": "carta_cadeia_1", "cat": "faccao", "raridade": "incomum", "intervalo": 24, "t": "✉️ A carta de {p2}", "txt": "Chegou uma carta de {p2}, que tá preso. Letra torta, pede notícia da área e pergunta se ainda tem lugar quando sair.", "req": { "membro": true, "p2": { "status": "preso" } },
-      "op": [ { "t": "✍️ Responder contando tudo", "rel_p2": { "amiz": 15, "leal": 10 }, "futuro": { "meses": 6, "evento": "carta_cadeia_2" } }, { "t": "📦 Mandar um jumbo sem carta (R$ 200)", "custo": 200, "rel_p2": { "leal": 10 } }, { "t": "🙈 Não responder", "rel_p2": { "amiz": -10 } } ] },
-    { "id": "carta_cadeia_2", "so_futuro": true, "cat": "cadeia", "t": "✉️ Outra carta", "txt": "{p2} escreveu de novo: tá estudando lá dentro, fez curso de padeiro e quer abrir uma padaria quando sair.", "req": {},
-      "op": [ { "t": "💪 Incentivar", "rel_p2": { "amiz": 10 }, "mente": 3 }, { "t": "😂 Rir da ideia", "rel_p2": { "amiz": -10 } } ] },
-
-    { "id": "mae_parceiro_1", "cat": "faccao", "raridade": "incomum", "intervalo": 24, "t": "👵 Dona Cida", "txt": "A mãe de {p} te chama no portão: 'Meu filho só escuta tu. Fala com ele pra largar isso antes que seja tarde.'", "req": { "membro": true, "p": {} },
-      "op": [ { "t": "🗣️ Prometer conversar com ele", "rel_p": { "amiz": 5 }, "futuro": { "meses": 2, "evento": "mae_parceiro_2" } }, { "t": "😔 Dizer que não manda em ninguém", "comunidade": -2 } ] },
-    { "id": "mae_parceiro_2", "so_futuro": true, "cat": "cadeia", "t": "🗣️ A conversa com {p}", "txt": "Tu sentou com {p} e contou o que a mãe dele pediu. Ele ficou um tempão olhando pro chão.", "req": {},
-      "op": [ { "t": "🫂 Dizer que tu apoia se ele quiser sair", "rel_p": { "amiz": 15 }, "sai_p_chance": 0.5, "comunidade": 4 }, { "t": "🤷 Cumprir a promessa e mudar de assunto", "rel_p": { "amiz": 3 } } ] },
-
-    { "id": "comerciante_ameacado_1", "cat": "rua", "raridade": "incomum", "intervalo": 24, "t": "😟 O comerciante com medo", "txt": "{m} tá recebendo recado de gente de fora do bairro querendo cobrar 'taxa' do comércio. Tá com medo e não sabe a quem recorrer.", "req": { "m": { "arq": ["comerciante", "padeiro", "dona_bar", "feirante", "barbeiro"] } },
-      "op": [ { "t": "🚓 Ajudar a fazer o boletim de ocorrência", "morador": { "opiniao": 15 }, "comunidade": 6, "futuro": { "meses": 2, "evento": "comerciante_ameacado_2" } }, { "t": "📣 Levar pra associação de moradores", "comunidade": 5, "influencia": 3, "futuro": { "meses": 2, "evento": "comerciante_ameacado_2" } }, { "t": "🤐 Não se meter", "morador": { "opiniao": -8 } } ] },
-    { "id": "comerciante_ameacado_2", "so_futuro": true, "cat": "cadeia", "t": "😮‍💨 O medo passou", "txt": "Depois da movimentação, os recados pararam. {m} te agradece com os olhos cheios d'água.", "req": {},
-      "op": [ { "t": "🙂 'Bairro é pra se proteger'", "morador": { "opiniao": 10 }, "comunidade": 4, "bairro": { "confianca": 2, "comercio": 1 } } ] },
-
-    { "id": "filho_patrao_1", "cat": "faccao", "raridade": "raro", "intervalo": 36, "t": "🎓 O filho do antigo chefe", "txt": "O filho do antigo chefe da {f}, já adulto, voltou formado em Direito. Diz que não quer nada com a vida do pai, mas quer entender quem ele foi.", "req": { "membro": true, "rank_min": 3 },
-      "op": [ { "t": "🗣️ Contar a história do pai com respeito", "influencia": 4, "mente": 3, "futuro": { "meses": 6, "evento": "filho_patrao_2" } }, { "t": "🤐 Dizer que não tem nada pra contar", "fx": {} } ] },
-    { "id": "filho_patrao_2", "so_futuro": true, "cat": "cadeia", "t": "⚖️ O advogado do bairro", "txt": "O filho do antigo chefe abriu um escritório popular em {b} e atende de graça quem não pode pagar. Mandou dizer que a porta tá aberta pra ti.", "req": {},
-      "op": [ { "t": "🙏 Agradecer", "comunidade": 4, "flag": "advogado_amigo" } ] },
-
-    { "id": "jornalista_1", "cat": "rua", "raridade": "raro", "intervalo": 36, "t": "🎙️ A jornalista", "txt": "Uma jornalista tá fazendo uma reportagem sobre como {b} mudou nos últimos anos. Quer ouvir quem viveu tudo.", "req": { "flag": "anos_na_rua" },
-      "op": [ { "t": "🗣️ Dar entrevista sem dizer nome", "influencia": 3, "futuro": { "meses": 2, "evento": "jornalista_2" } }, { "t": "🙅 Recusar", "fx": {} } ] },
-    { "id": "jornalista_2", "so_futuro": true, "cat": "cadeia", "t": "📰 A reportagem saiu", "txt": "A reportagem sobre {b} saiu no jornal de domingo. Tua fala tá lá, sem nome, e o bairro inteiro tá comentando.", "req": {},
-      "op": [ { "t": "📰 Guardar o recorte", "mente": 5, "comunidade": 4, "notoriedade": 2 } ] }
-  ]
+ "LEIA": "Histórias em cadeia: o primeiro passo é um evento normal (com 'futuro'), os outros só aparecem agendados (so_futuro). Se a pessoa da história morreu, mudou ou saiu, a história para. Cadeias: oficina, namoro, vizinho doente, time de várzea, dívida de jogo, irmão de criação, supletivo, casa própria, festa de 15 do bloco, sócio do bar, parceiro preso, rival vira amigo, carta da cadeia, mãe de parceiro, comerciante ameaçado, o filho do patrão antigo, jornalista. Mais boato, desconfiança e lava-jato em eventos_faccao.json. Lote 05: reforma da casa de um parente, afilhado (anos até o vestibular), empréstimo pra parente, curso técnico, horta comunitária, amigo que mora longe e a saúde de um parente idoso.",
+ "eventos": [
+  {
+   "id": "oficina_socio",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🔧 A oficina abriu",
+   "txt": "A oficina de {m} abriu com placa e tudo. Já tem fila de carro no primeiro sábado.",
+   "req": {},
+   "op": [
+    {
+     "t": "🎉 Comemorar com ele",
+     "humor": 10,
+     "credibilidade": 5,
+     "flag": "negocio",
+     "futuro": {
+      "meses": 6,
+      "evento": "oficina_lucro"
+     }
+    }
+   ]
+  },
+  {
+   "id": "oficina_lucro",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🔧 A oficina deu lucro",
+   "txt": "Seis meses depois, {m} te chama pra dividir o primeiro lucro de verdade da oficina.",
+   "req": {},
+   "op": [
+    {
+     "t": "💵 Receber tua parte",
+     "grana": 3500,
+     "credibilidade": 6
+    },
+    {
+     "t": "🔁 Reinvestir na oficina",
+     "credibilidade": 10,
+     "morador": {
+      "opiniao": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "namoro_comeco",
+   "cat": "rua",
+   "raridade": "incomum",
+   "intervalo": 24,
+   "t": "💘 Olhares na fila",
+   "txt": "Toda vez que tu vai no mercadinho, {m} tá no caixa e puxa conversa. Hoje ela riu de uma piada tua que nem era boa.",
+   "req": {
+    "sem_flag": "par",
+    "m": {}
+   },
+   "op": [
+    {
+     "t": "☕ Chamar pra tomar um café",
+     "humor": 8,
+     "futuro": {
+      "meses": 2,
+      "evento": "namoro_meio"
+     }
+    },
+    {
+     "t": "🙂 Só sorrir",
+     "humor": 3
+    }
+   ]
+  },
+  {
+   "id": "namoro_meio",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "💘 O café virou jantar",
+   "txt": "O café com {m} virou jantar, o jantar virou passeio no Recife Antigo. Ela pergunta, séria, o que tu faz da vida.",
+   "req": {},
+   "op": [
+    {
+     "t": "🗣️ Contar a verdade",
+     "chance": {
+      "base": 0.5,
+      "comunidade": 0.004
+     },
+     "ok": {
+      "humor": 12,
+      "confianca": 6,
+      "morador": {
+       "opiniao": 15
+      },
+      "msg": "Ela ficou quieta um tempo e disse: 'Obrigada por não mentir.'",
+      "futuro": {
+       "meses": 3,
+       "evento": "namoro_fim"
+      }
+     },
+     "falha": {
+      "morador": {
+       "opiniao": -20
+      },
+      "humor": -8,
+      "msg": "Ela pediu um tempo pra pensar. E não ligou mais."
+     }
+    },
+    {
+     "t": "🤥 Inventar um trampo",
+     "humor": 6,
+     "confianca": -4,
+     "futuro": {
+      "meses": 3,
+      "evento": "namoro_fim"
+     }
+    }
+   ]
+  },
+  {
+   "id": "namoro_fim",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "💘 A conversa séria",
+   "txt": "{m} quer saber se tem futuro. Diz que gosta de ti, mas não quer viver com medo.",
+   "req": {},
+   "op": [
+    {
+     "t": "🧭 Prometer mudar de vida",
+     "reflexao": true,
+     "mente": 8,
+     "humor": 10,
+     "flag": "promessa_mudar"
+    },
+    {
+     "t": "😔 Dizer que não pode prometer",
+     "humor": -10,
+     "morador": {
+      "opiniao": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "vizinho_doente_1",
+   "cat": "rua",
+   "raridade": "incomum",
+   "intervalo": 24,
+   "t": "🩺 O vizinho tossindo",
+   "txt": "{m} tá tossindo faz um mês e não vai no médico. Diz que 'é só gripe'.",
+   "req": {
+    "m": {}
+   },
+   "op": [
+    {
+     "t": "🏥 Insistir e levar no posto",
+     "morador": {
+      "opiniao": 10
+     },
+     "futuro": {
+      "meses": 2,
+      "evento": "vizinho_doente_2"
+     }
+    },
+    {
+     "t": "🤷 Deixar pra lá",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "vizinho_doente_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🩺 O exame",
+   "txt": "O exame de {m} deu um problema no pulmão, mas pegaram cedo. O médico disse que se demorasse mais um mês, era outra história.",
+   "req": {},
+   "op": [
+    {
+     "t": "🤝 Ajudar a comprar os remédios (R$ 300)",
+     "custo": 300,
+     "morador": {
+      "opiniao": 25
+     },
+     "comunidade": 6
+    },
+    {
+     "t": "🙏 Visitar de vez em quando",
+     "morador": {
+      "opiniao": 12
+     }
+    }
+   ]
+  },
+  {
+   "id": "varzea_1",
+   "cat": "rua",
+   "raridade": "incomum",
+   "intervalo": 24,
+   "t": "⚽ O time de várzea",
+   "txt": "O time de várzea de {b} vai disputar o campeonato da cidade, mas falta dinheiro pro uniforme e alguém pra organizar.",
+   "req": {},
+   "op": [
+    {
+     "t": "👕 Bancar o uniforme (R$ 800)",
+     "custo": 800,
+     "comunidade": 8,
+     "notoriedade": 2,
+     "futuro": {
+      "meses": 3,
+      "evento": "varzea_2"
+     }
+    },
+    {
+     "t": "📋 Ajudar a organizar",
+     "comunidade": 5,
+     "influencia": 3,
+     "futuro": {
+      "meses": 3,
+      "evento": "varzea_2"
+     }
+    },
+    {
+     "t": "🙅 Não dá",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "varzea_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🏆 A final da várzea",
+   "txt": "O time de {b} chegou na final! O campo tá cercado de gente, foguete e bandeira.",
+   "req": {},
+   "op": [
+    {
+     "t": "📣 Torcer na beira do campo",
+     "chance": {
+      "base": 0.5
+     },
+     "ok": {
+      "humor": 18,
+      "comunidade": 6,
+      "msg": "Campeão! O bairro inteiro saiu em carreata."
+     },
+     "falha": {
+      "humor": -4,
+      "comunidade": 2,
+      "msg": "Perderam nos pênaltis. Mas o bairro nunca esteve tão junto."
+     }
+    }
+   ]
+  },
+  {
+   "id": "divida_jogo_1",
+   "cat": "rua",
+   "raridade": "incomum",
+   "intervalo": 24,
+   "t": "🃏 A dívida de {m}",
+   "txt": "{m} perdeu dinheiro no baralho e tá devendo pra gente perigosa. Pede ajuda chorando.",
+   "req": {
+    "m": {
+     "opiniao_min": 40
+    }
+   },
+   "op": [
+    {
+     "t": "💵 Emprestar (R$ 1.000)",
+     "custo": 1000,
+     "morador": {
+      "opiniao": 15
+     },
+     "futuro": {
+      "meses": 5,
+      "evento": "divida_jogo_2"
+     }
+    },
+    {
+     "t": "🗣️ Conversar com quem ele deve",
+     "chance": {
+      "base": 0.45,
+      "rua": 0.005
+     },
+     "ok": {
+      "influencia": 5,
+      "morador": {
+       "opiniao": 20
+      },
+      "msg": "Deram mais prazo por respeito a ti."
+     },
+     "falha": {
+      "msg": "Disseram que não é contigo."
+     }
+    },
+    {
+     "t": "🙅 Dizer não",
+     "morador": {
+      "opiniao": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "divida_jogo_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🃏 {m} voltou",
+   "txt": "{m} voltou com o dinheiro que tu emprestou. Diz que largou o baralho e tá fazendo bico de pedreiro.",
+   "req": {},
+   "op": [
+    {
+     "t": "🙏 Receber",
+     "grana": 1000,
+     "confianca": 4,
+     "morador": {
+      "opiniao": 10
+     }
+    },
+    {
+     "t": "🤝 Dizer pra ele ficar com metade",
+     "grana": 500,
+     "morador": {
+      "opiniao": 20
+     },
+     "comunidade": 3
+    }
+   ]
+  },
+  {
+   "id": "irmao_criacao_1",
+   "cat": "rua",
+   "raridade": "raro",
+   "intervalo": 36,
+   "t": "👬 O irmão de criação",
+   "txt": "Um homem de uns quarenta anos te para na rua: é o filho da vizinha que te criou um tempo quando tu era pequeno. Tá voltando de São Paulo.",
+   "req": {},
+   "op": [
+    {
+     "t": "🤗 Abraçar e chamar pra casa",
+     "humor": 10,
+     "mente": 5,
+     "futuro": {
+      "meses": 3,
+      "evento": "irmao_criacao_2"
+     }
+    },
+    {
+     "t": "🙂 Cumprimentar e seguir",
+     "humor": 2
+    }
+   ]
+  },
+  {
+   "id": "irmao_criacao_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "👬 O que ele quer da vida",
+   "txt": "O teu irmão de criação abriu uma barraca de tapioca e quer um sócio pra ir pra Olinda no fim de semana.",
+   "req": {},
+   "op": [
+    {
+     "t": "🥞 Entrar de sócio (R$ 1.500)",
+     "custo": 1500,
+     "credibilidade": 6,
+     "flag": "negocio",
+     "futuro": {
+      "meses": 6,
+      "evento": "oficina_lucro_tapioca"
+     }
+    },
+    {
+     "t": "🙂 Ajudar nos fins de semana",
+     "credibilidade": 4,
+     "humor": 5
+    }
+   ]
+  },
+  {
+   "id": "oficina_lucro_tapioca",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🥞 A tapioca deu certo",
+   "txt": "A barraca de tapioca virou ponto. Fila no domingo, turista tirando foto.",
+   "req": {},
+   "op": [
+    {
+     "t": "💵 Dividir o lucro",
+     "grana": 2500,
+     "credibilidade": 6,
+     "humor": 6
+    }
+   ]
+  },
+  {
+   "id": "supletivo_1",
+   "cat": "rua",
+   "raridade": "incomum",
+   "intervalo": 24,
+   "t": "📚 Voltar a estudar",
+   "txt": "A escola de {b} abriu turma de supletivo à noite. Tu passa na frente e vê gente de cinquenta anos de mochila.",
+   "req": {
+    "flag": "quer_estudar"
+   },
+   "op": [
+    {
+     "t": "✍️ Se matricular",
+     "mente": 4,
+     "credibilidade": 4,
+     "tira_flag": "quer_estudar",
+     "futuro": {
+      "meses": 6,
+      "evento": "supletivo_2"
+     }
+    },
+    {
+     "t": "⏳ Deixar pro ano que vem",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "supletivo_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "📚 A prova do supletivo",
+   "txt": "Seis meses de aula à noite. Hoje é a prova final. Tu chegou cedo.",
+   "req": {},
+   "op": [
+    {
+     "t": "✏️ Fazer a prova com calma",
+     "chance": {
+      "base": 0.65
+     },
+     "ok": {
+      "credibilidade": 12,
+      "mente": 10,
+      "humor": 10,
+      "flag": "diploma",
+      "msg": "Aprovado! Tu guardou o certificado numa pasta plástica."
+     },
+     "falha": {
+      "mente": -3,
+      "msg": "Faltou pouco. Tem outra chance no semestre que vem."
+     }
+    }
+   ]
+  },
+  {
+   "id": "casa_propria_1",
+   "cat": "rua",
+   "raridade": "raro",
+   "intervalo": 36,
+   "t": "🏡 A casinha à venda",
+   "txt": "Tem uma casinha à venda em {b}, com quintal e pé de acerola. O dono quer vender rápido.",
+   "req": {
+    "grana_min": 15000
+   },
+   "op": [
+    {
+     "t": "🏡 Dar uma entrada (R$ 10.000)",
+     "custo": 10000,
+     "humor": 15,
+     "mente": 8,
+     "flag": "casa_propria",
+     "futuro": {
+      "meses": 2,
+      "evento": "casa_propria_2"
+     }
+    },
+    {
+     "t": "🙂 Ainda não é hora",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "casa_propria_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🏡 A primeira noite na casa",
+   "txt": "A casa é tua. Tem goteira no quarto e o portão range, mas é tua.",
+   "req": {},
+   "op": [
+    {
+     "t": "🍖 Fazer um churrasco pros vizinhos (R$ 300)",
+     "custo": 300,
+     "comunidade": 8,
+     "humor": 10
+    },
+    {
+     "t": "🛏️ Dormir em paz",
+     "saude": 6,
+     "mente": 6
+    }
+   ]
+  },
+  {
+   "id": "bar_socio_1",
+   "cat": "rua",
+   "raridade": "raro",
+   "intervalo": 36,
+   "t": "🍻 O bar vai fechar",
+   "txt": "{m} tá pra fechar o bar depois de vinte anos. Diz que só não fecha se aparecer um sócio.",
+   "req": {
+    "m": {
+     "arq": [
+      "dona_bar",
+      "comerciante",
+      "cozinheira"
+     ]
+    }
+   },
+   "op": [
+    {
+     "t": "🤝 Virar sócio (R$ 4.000)",
+     "custo": 4000,
+     "morador": {
+      "opiniao": 25
+     },
+     "flag": "negocio",
+     "credibilidade": 6,
+     "futuro": {
+      "meses": 6,
+      "evento": "bar_socio_2"
+     }
+    },
+    {
+     "t": "😔 Ajudar só na despedida",
+     "morador": {
+      "opiniao": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "bar_socio_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🍻 O bar renasceu",
+   "txt": "Com tua ajuda, {m} reformou o bar e botou música ao vivo na sexta. Tá enchendo de novo.",
+   "req": {},
+   "op": [
+    {
+     "t": "💵 Pegar tua parte",
+     "grana": 2200,
+     "credibilidade": 4
+    },
+    {
+     "t": "🎶 Deixar o dinheiro na reforma do palco",
+     "comunidade": 6,
+     "bairro": {
+      "noite": 2,
+      "comercio": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "parceiro_preso_1",
+   "cat": "faccao",
+   "raridade": "incomum",
+   "intervalo": 18,
+   "t": "⛓️ {p} rodou",
+   "txt": "{p} foi preso semana passada. A família dele tá sem saber o que fazer e o advogado cobra caro.",
+   "req": {
+    "membro": true,
+    "p": {}
+   },
+   "op": [
+    {
+     "t": "⚖️ Ajudar com o advogado (R$ 2.000)",
+     "custo": 2000,
+     "rel_p": {
+      "leal": 25,
+      "amiz": 20
+     },
+     "futuro": {
+      "meses": 8,
+      "evento": "parceiro_preso_2"
+     }
+    },
+    {
+     "t": "📞 Ligar pra família",
+     "rel_p": {
+      "amiz": 8
+     }
+    },
+    {
+     "t": "🙈 Sumir",
+     "rel_p": {
+      "amiz": -15,
+      "leal": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "parceiro_preso_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🚪 {p} saiu mais cedo",
+   "txt": "Com o advogado que tu ajudou a pagar, {p} conseguiu responder em liberdade. Veio direto te agradecer.",
+   "req": {},
+   "op": [
+    {
+     "t": "🤝 Abraçar e dizer que é pra isso que serve parceiro",
+     "rel_p": {
+      "amiz": 15
+     },
+     "humor": 8
+    }
+   ]
+  },
+  {
+   "id": "rival_amigo_1",
+   "cat": "faccao",
+   "raridade": "raro",
+   "intervalo": 36,
+   "t": "🤝 O rival no hospital",
+   "txt": "Na sala de espera do hospital, tu dá de cara com um integrante da {f2}. A mãe dele e a tua tia tão no mesmo quarto.",
+   "req": {
+    "membro": true
+   },
+   "op": [
+    {
+     "t": "☕ Oferecer um café",
+     "dipl": 3,
+     "mente": 4,
+     "futuro": {
+      "meses": 3,
+      "evento": "rival_amigo_2"
+     }
+    },
+    {
+     "t": "😠 Mudar de cadeira",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "rival_amigo_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🤝 O rival mandou recado",
+   "txt": "O rapaz da {f2} que tu conheceu no hospital mandou recado: a mãe dele melhorou e ele não esqueceu o café.",
+   "req": {},
+   "op": [
+    {
+     "t": "🕊️ Responder com respeito",
+     "dipl": 5,
+     "influencia": 3
+    },
+    {
+     "t": "🤐 Não responder",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "carta_cadeia_1",
+   "cat": "faccao",
+   "raridade": "incomum",
+   "intervalo": 24,
+   "t": "✉️ A carta de {p2}",
+   "txt": "Chegou uma carta de {p2}, que tá preso. Letra torta, pede notícia da área e pergunta se ainda tem lugar quando sair.",
+   "req": {
+    "membro": true,
+    "p2": {
+     "status": "preso"
+    }
+   },
+   "op": [
+    {
+     "t": "✍️ Responder contando tudo",
+     "rel_p2": {
+      "amiz": 15,
+      "leal": 10
+     },
+     "futuro": {
+      "meses": 6,
+      "evento": "carta_cadeia_2"
+     }
+    },
+    {
+     "t": "📦 Mandar um jumbo sem carta (R$ 200)",
+     "custo": 200,
+     "rel_p2": {
+      "leal": 10
+     }
+    },
+    {
+     "t": "🙈 Não responder",
+     "rel_p2": {
+      "amiz": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "carta_cadeia_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "✉️ Outra carta",
+   "txt": "{p2} escreveu de novo: tá estudando lá dentro, fez curso de padeiro e quer abrir uma padaria quando sair.",
+   "req": {},
+   "op": [
+    {
+     "t": "💪 Incentivar",
+     "rel_p2": {
+      "amiz": 10
+     },
+     "mente": 3
+    },
+    {
+     "t": "😂 Rir da ideia",
+     "rel_p2": {
+      "amiz": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "mae_parceiro_1",
+   "cat": "faccao",
+   "raridade": "incomum",
+   "intervalo": 24,
+   "t": "👵 Dona Cida",
+   "txt": "A mãe de {p} te chama no portão: 'Meu filho só escuta tu. Fala com ele pra largar isso antes que seja tarde.'",
+   "req": {
+    "membro": true,
+    "p": {}
+   },
+   "op": [
+    {
+     "t": "🗣️ Prometer conversar com ele",
+     "rel_p": {
+      "amiz": 5
+     },
+     "futuro": {
+      "meses": 2,
+      "evento": "mae_parceiro_2"
+     }
+    },
+    {
+     "t": "😔 Dizer que não manda em ninguém",
+     "comunidade": -2
+    }
+   ]
+  },
+  {
+   "id": "mae_parceiro_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "🗣️ A conversa com {p}",
+   "txt": "Tu sentou com {p} e contou o que a mãe dele pediu. Ele ficou um tempão olhando pro chão.",
+   "req": {},
+   "op": [
+    {
+     "t": "🫂 Dizer que tu apoia se ele quiser sair",
+     "rel_p": {
+      "amiz": 15
+     },
+     "sai_p_chance": 0.5,
+     "comunidade": 4
+    },
+    {
+     "t": "🤷 Cumprir a promessa e mudar de assunto",
+     "rel_p": {
+      "amiz": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "comerciante_ameacado_1",
+   "cat": "rua",
+   "raridade": "incomum",
+   "intervalo": 24,
+   "t": "😟 O comerciante com medo",
+   "txt": "{m} tá recebendo recado de gente de fora do bairro querendo cobrar 'taxa' do comércio. Tá com medo e não sabe a quem recorrer.",
+   "req": {
+    "m": {
+     "arq": [
+      "comerciante",
+      "padeiro",
+      "dona_bar",
+      "feirante",
+      "barbeiro"
+     ]
+    }
+   },
+   "op": [
+    {
+     "t": "🚓 Ajudar a fazer o boletim de ocorrência",
+     "morador": {
+      "opiniao": 15
+     },
+     "comunidade": 6,
+     "futuro": {
+      "meses": 2,
+      "evento": "comerciante_ameacado_2"
+     }
+    },
+    {
+     "t": "📣 Levar pra associação de moradores",
+     "comunidade": 5,
+     "influencia": 3,
+     "futuro": {
+      "meses": 2,
+      "evento": "comerciante_ameacado_2"
+     }
+    },
+    {
+     "t": "🤐 Não se meter",
+     "morador": {
+      "opiniao": -8
+     }
+    }
+   ]
+  },
+  {
+   "id": "comerciante_ameacado_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "😮‍💨 O medo passou",
+   "txt": "Depois da movimentação, os recados pararam. {m} te agradece com os olhos cheios d'água.",
+   "req": {},
+   "op": [
+    {
+     "t": "🙂 'Bairro é pra se proteger'",
+     "morador": {
+      "opiniao": 10
+     },
+     "comunidade": 4,
+     "bairro": {
+      "confianca": 2,
+      "comercio": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "filho_patrao_1",
+   "cat": "faccao",
+   "raridade": "raro",
+   "intervalo": 36,
+   "t": "🎓 O filho do antigo chefe",
+   "txt": "O filho do antigo chefe da {f}, já adulto, voltou formado em Direito. Diz que não quer nada com a vida do pai, mas quer entender quem ele foi.",
+   "req": {
+    "membro": true,
+    "rank_min": 3
+   },
+   "op": [
+    {
+     "t": "🗣️ Contar a história do pai com respeito",
+     "influencia": 4,
+     "mente": 3,
+     "futuro": {
+      "meses": 6,
+      "evento": "filho_patrao_2"
+     }
+    },
+    {
+     "t": "🤐 Dizer que não tem nada pra contar",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "filho_patrao_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "⚖️ O advogado do bairro",
+   "txt": "O filho do antigo chefe abriu um escritório popular em {b} e atende de graça quem não pode pagar. Mandou dizer que a porta tá aberta pra ti.",
+   "req": {},
+   "op": [
+    {
+     "t": "🙏 Agradecer",
+     "comunidade": 4,
+     "flag": "advogado_amigo"
+    }
+   ]
+  },
+  {
+   "id": "jornalista_1",
+   "cat": "rua",
+   "raridade": "raro",
+   "intervalo": 36,
+   "t": "🎙️ A jornalista",
+   "txt": "Uma jornalista tá fazendo uma reportagem sobre como {b} mudou nos últimos anos. Quer ouvir quem viveu tudo.",
+   "req": {
+    "flag": "anos_na_rua"
+   },
+   "op": [
+    {
+     "t": "🗣️ Dar entrevista sem dizer nome",
+     "influencia": 3,
+     "futuro": {
+      "meses": 2,
+      "evento": "jornalista_2"
+     }
+    },
+    {
+     "t": "🙅 Recusar",
+     "fx": {}
+    }
+   ]
+  },
+  {
+   "id": "jornalista_2",
+   "so_futuro": true,
+   "cat": "cadeia",
+   "t": "📰 A reportagem saiu",
+   "txt": "A reportagem sobre {b} saiu no jornal de domingo. Tua fala tá lá, sem nome, e o bairro inteiro tá comentando.",
+   "req": {},
+   "op": [
+    {
+     "t": "📰 Guardar o recorte",
+     "mente": 5,
+     "comunidade": 4,
+     "notoriedade": 2
+    }
+   ]
+  },
+  {
+   "id": "reforma_mae",
+   "cat": "familia",
+   "raridade": "raro",
+   "intervalo": 60,
+   "t": "🏚️ A casa de {x}",
+   "txt": "A casa de {x} tá com o teto pingando e a parede da cozinha rachada. {x} diz que tá tudo bem, mas tu viu o balde no meio da sala.",
+   "req": {
+    "x": {
+     "rel": "familia",
+     "idade_min": 50
+    }
+   },
+   "op": [
+    {
+     "t": "🧱 Bancar uma reforma (R$ 4.000)",
+     "custo": 4000,
+     "rel_x": {
+      "amiz": 10,
+      "conf": 6
+     },
+     "mem_x": "quando tu bancou a reforma da casa",
+     "futuro": {
+      "meses": 4,
+      "evento": "reforma_mae_2"
+     }
+    },
+    {
+     "t": "🔨 Juntar os primos e fazer no mutirão",
+     "humor": 4,
+     "rel_x": {
+      "amiz": 6
+     },
+     "futuro": {
+      "meses": 3,
+      "evento": "reforma_mae_2"
+     }
+    },
+    {
+     "t": "🙁 Agora não dá",
+     "rel_x": {
+      "ress": 4
+     },
+     "humor": -3
+    }
+   ]
+  },
+  {
+   "id": "reforma_mae_2",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "🔧 A obra de {x} empacou",
+   "txt": "O pedreiro sumiu com metade do serviço feito. {x} tá morando no meio do cimento e da poeira.",
+   "req": {},
+   "op": [
+    {
+     "t": "📞 Correr atrás de outro pedreiro (R$ 1.500)",
+     "custo": 1500,
+     "rel_x": {
+      "amiz": 5
+     },
+     "futuro": {
+      "meses": 4,
+      "evento": "reforma_mae_3"
+     }
+    },
+    {
+     "t": "🧤 Ir lá no fim de semana e terminar com as próprias mãos",
+     "saude": -4,
+     "humor": 3,
+     "rel_x": {
+      "amiz": 8,
+      "intim": 4
+     },
+     "mem_x": "os fins de semana de obra junto",
+     "futuro": {
+      "meses": 6,
+      "evento": "reforma_mae_3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "reforma_mae_3",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "🏡 A casa de {x} ficou pronta",
+   "txt": "{x} fez questão de um almoço pra família inteira na casa nova. Tinha até toalha bordada na mesa.",
+   "req": {},
+   "op": [
+    {
+     "t": "🍲 Ir no almoço",
+     "humor": 12,
+     "rel_x": {
+      "amiz": 6,
+      "intim": 4
+     },
+     "mem_x": "o almoço da casa reformada",
+     "cronica": "A casa de {x} fica pronta depois da reforma"
+    }
+   ]
+  },
+  {
+   "id": "afilhado_convite",
+   "cat": "familia",
+   "raridade": "raro",
+   "intervalo": 72,
+   "t": "👶 Convite pra padrinho",
+   "txt": "{x} te liga emocionad[o]: quer que tu seja padrinho do bebê que acabou de chegar.",
+   "req": {
+    "x": {
+     "rel": "amigo",
+     "idade_min": 20,
+     "amiz_min": 45
+    }
+   },
+   "op": [
+    {
+     "t": "🤲 Aceitar com orgulho",
+     "humor": 10,
+     "flag": "padrinho",
+     "rel_x": {
+      "amiz": 10,
+      "intim": 6
+     },
+     "mem_x": "quando tu aceitou ser padrinho",
+     "futuro": {
+      "meses": 36,
+      "evento": "afilhado_escola"
+     }
+    },
+    {
+     "t": "😬 Agradecer, mas dizer que não tá preparado",
+     "rel_x": {
+      "ress": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "afilhado_escola",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "🎒 O afilhado vai pra escola",
+   "txt": "Teu afilhado vai começar na escola. {x} tá apertad[o] com o material e a farda.",
+   "req": {
+    "flag": "padrinho"
+   },
+   "op": [
+    {
+     "t": "🎁 Dar o material completo (R$ 600)",
+     "custo": 600,
+     "rel_x": {
+      "amiz": 6
+     },
+     "humor": 5,
+     "futuro": {
+      "meses": 96,
+      "evento": "afilhado_enem"
+     }
+    },
+    {
+     "t": "📚 Dar só os livros (R$ 200)",
+     "custo": 200,
+     "rel_x": {
+      "amiz": 2
+     },
+     "futuro": {
+      "meses": 96,
+      "evento": "afilhado_enem"
+     }
+    },
+    {
+     "t": "🙁 Não tem como esse ano",
+     "rel_x": {
+      "ress": 3
+     },
+     "futuro": {
+      "meses": 96,
+      "evento": "afilhado_enem"
+     }
+    }
+   ]
+  },
+  {
+   "id": "afilhado_enem",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "📝 O afilhado passou!",
+   "txt": "Anos depois, chega mensagem de {x}: teu afilhado passou no vestibular e quer que o padrinho esteja na matrícula.",
+   "req": {
+    "flag": "padrinho"
+   },
+   "op": [
+    {
+     "t": "🎓 Ir junto na matrícula",
+     "humor": 14,
+     "rel_x": {
+      "amiz": 8,
+      "intim": 4
+     },
+     "mem_x": "a matrícula do afilhado na faculdade",
+     "cronica": "O afilhado de {x} entra na faculdade"
+    },
+    {
+     "t": "📱 Mandar os parabéns pelo Zap",
+     "humor": 5
+    }
+   ]
+  },
+  {
+   "id": "emprestimo_parente",
+   "cat": "familia",
+   "raridade": "incomum",
+   "intervalo": 48,
+   "t": "💸 {x} pede dinheiro",
+   "txt": "{x} aparece meio sem jeito: precisa de R$ 2.000 pra pagar o aluguel atrasado e jura que devolve em seis meses.",
+   "req": {
+    "x": {
+     "rel": "familia",
+     "idade_min": 20
+    },
+    "grana_min": 2000
+   },
+   "op": [
+    {
+     "t": "💵 Emprestar",
+     "custo": 2000,
+     "rel_x": {
+      "amiz": 6
+     },
+     "flag": "emprestou_parente",
+     "futuro": {
+      "meses": 6,
+      "evento": "emprestimo_parente_2"
+     }
+    },
+    {
+     "t": "🤝 Ajudar com metade, sem cobrar",
+     "custo": 1000,
+     "rel_x": {
+      "amiz": 8,
+      "conf": 4
+     },
+     "humor": 2
+    },
+    {
+     "t": "🙅 Dizer que não dá",
+     "rel_x": {
+      "ress": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "emprestimo_parente_2",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "📆 Seis meses depois",
+   "txt": "Passou o prazo. {x} sumiu das conversas da família e não fala do dinheiro.",
+   "req": {
+    "flag": "emprestou_parente"
+   },
+   "op": [
+    {
+     "t": "📞 Cobrar com jeito",
+     "chance": {
+      "base": 0.55
+     },
+     "ok": {
+      "grana": 2000,
+      "tira_flag": "emprestou_parente",
+      "msg": "Pagou tudo de uma vez, pediu desculpa pela demora."
+     },
+     "falha": {
+      "grana": 700,
+      "rel_x": {
+       "ress": 4
+      },
+      "msg": "Mandou só R$ 700 e disse que o resto vem quando der.",
+      "futuro": {
+       "meses": 12,
+       "evento": "emprestimo_parente_3"
+      }
+     }
+    },
+    {
+     "t": "🤐 Deixar quieto e esperar",
+     "futuro": {
+      "meses": 12,
+      "evento": "emprestimo_parente_3"
+     }
+    },
+    {
+     "t": "🕊️ Perdoar a dívida",
+     "tira_flag": "emprestou_parente",
+     "rel_x": {
+      "amiz": 10,
+      "conf": 6
+     },
+     "mem_x": "quando tu perdoou a dívida",
+     "humor": 3
+    }
+   ]
+  },
+  {
+   "id": "emprestimo_parente_3",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "🎂 {x} na festa da família",
+   "txt": "No aniversário da tia, {x} chega com um envelope e chama tu num canto.",
+   "req": {
+    "flag": "emprestou_parente"
+   },
+   "op": [
+    {
+     "t": "✉️ Abrir o envelope",
+     "chance": {
+      "base": 0.6
+     },
+     "ok": {
+      "grana": 1500,
+      "tira_flag": "emprestou_parente",
+      "rel_x": {
+       "conf": 8
+      },
+      "msg": "Era o resto do dinheiro, com um bilhete: 'Nunca esqueci.'"
+     },
+     "falha": {
+      "tira_flag": "emprestou_parente",
+      "rel_x": {
+       "ress": 6
+      },
+      "humor": -4,
+      "msg": "Era um convite pro chá de bebê. Do dinheiro, nem uma palavra."
+     }
+    }
+   ]
+  },
+  {
+   "id": "curso_tecnico",
+   "cat": "rua",
+   "raridade": "incomum",
+   "intervalo": 60,
+   "t": "📐 Curso técnico à noite",
+   "txt": "Abriu inscrição pro curso técnico no Senai do bairro. Dois anos, à noite, depois do trampo.",
+   "req": {
+    "sem_flag": "tecnico",
+    "idade_min": 17,
+    "idade_max": 45
+   },
+   "op": [
+    {
+     "t": "✍️ Se inscrever (R$ 300 de matrícula)",
+     "custo": 300,
+     "flag": "estudando_tec",
+     "credibilidade": 3,
+     "futuro": {
+      "meses": 8,
+      "evento": "curso_tecnico_2"
+     }
+    },
+    {
+     "t": "⏳ Fica pra próxima",
+     "humor": -1
+    }
+   ]
+  },
+  {
+   "id": "curso_tecnico_2",
+   "so_futuro": true,
+   "cat": "rua",
+   "t": "😩 Cansaço no curso",
+   "txt": "Trabalhar o dia todo e estudar de noite tá pesando. Tu já cochilou duas vezes na aula de eletricidade.",
+   "req": {
+    "flag": "estudando_tec"
+   },
+   "op": [
+    {
+     "t": "☕ Aguentar firme",
+     "saude": -3,
+     "humor": -2,
+     "futuro": {
+      "meses": 16,
+      "evento": "curso_tecnico_3"
+     }
+    },
+    {
+     "t": "🛑 Trancar o curso",
+     "tira_flag": "estudando_tec",
+     "humor": 2
+    }
+   ]
+  },
+  {
+   "id": "curso_tecnico_3",
+   "so_futuro": true,
+   "cat": "rua",
+   "t": "🎓 Formatura do técnico",
+   "txt": "Dois anos depois, tu sobe no palco do auditório do Senai pra pegar o diploma. A família tá toda na plateia.",
+   "req": {
+    "flag": "estudando_tec"
+   },
+   "op": [
+    {
+     "t": "🎉 Comemorar com a família",
+     "humor": 15,
+     "credibilidade": 8,
+     "tira_flag": "estudando_tec",
+     "flag": "tecnico",
+     "cronica": "Formatura no curso técnico"
+    }
+   ]
+  },
+  {
+   "id": "horta_comeco",
+   "cat": "rua",
+   "raridade": "raro",
+   "intervalo": 72,
+   "t": "🌱 O terreno baldio",
+   "txt": "{m} teve a ideia de transformar o terreno baldio da esquina, que vivia cheio de lixo, numa horta comunitária.",
+   "req": {
+    "m": {}
+   },
+   "op": [
+    {
+     "t": "🧹 Ajudar a limpar o terreno",
+     "saude": 2,
+     "comunidade": 5,
+     "morador": {
+      "opiniao": 10
+     },
+     "flag": "horta",
+     "futuro": {
+      "meses": 4,
+      "evento": "horta_2"
+     }
+    },
+    {
+     "t": "🙂 Achar bonito e seguir a vida",
+     "humor": 1
+    }
+   ]
+  },
+  {
+   "id": "horta_2",
+   "so_futuro": true,
+   "cat": "rua",
+   "t": "🥬 A primeira colheita",
+   "txt": "Saíram os primeiros pés de alface, coentro e macaxeira. {m} separou uma sacola pra tu.",
+   "req": {
+    "flag": "horta"
+   },
+   "op": [
+    {
+     "t": "🥗 Levar pra casa e agradecer",
+     "humor": 6,
+     "saude": 2,
+     "morador": {
+      "opiniao": 5
+     },
+     "futuro": {
+      "meses": 10,
+      "evento": "horta_3"
+     }
+    }
+   ]
+  },
+  {
+   "id": "horta_3",
+   "so_futuro": true,
+   "cat": "rua",
+   "t": "🚧 Querem tomar a horta",
+   "txt": "Apareceu um dono dizendo que o terreno vai virar estacionamento. {m} tá desesperad[o]: um ano de trabalho do bairro.",
+   "req": {
+    "flag": "horta"
+   },
+   "op": [
+    {
+     "t": "📣 Juntar o bairro e ir na prefeitura",
+     "chance": {
+      "base": 0.5,
+      "comunidade": 0.005
+     },
+     "ok": {
+      "comunidade": 10,
+      "humor": 10,
+      "msg": "A prefeitura reconheceu a horta como espaço comunitário.",
+      "futuro": {
+       "meses": 12,
+       "evento": "horta_4"
+      }
+     },
+     "falha": {
+      "tira_flag": "horta",
+      "humor": -8,
+      "comunidade": 3,
+      "msg": "Não teve jeito. Mas o bairro aprendeu a se juntar."
+     }
+    },
+    {
+     "t": "🤷 Não tem o que fazer",
+     "tira_flag": "horta",
+     "morador": {
+      "opiniao": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "horta_4",
+   "so_futuro": true,
+   "cat": "rua",
+   "t": "🌻 A horta virou referência",
+   "txt": "Saiu reportagem na TV sobre a horta do bairro. Agora tem oficina pras crianças no sábado.",
+   "req": {
+    "flag": "horta"
+   },
+   "op": [
+    {
+     "t": "🧒 Ajudar na oficina das crianças",
+     "humor": 10,
+     "comunidade": 8,
+     "cronica": "A horta comunitária do bairro aparece na TV"
+    }
+   ]
+  },
+  {
+   "id": "amigo_longe",
+   "cat": "familia",
+   "raridade": "incomum",
+   "intervalo": 48,
+   "t": "✈️ Saudade de {x}",
+   "txt": "{x} mora longe agora e mandou foto da cidade nova. 'Quando tu vem me ver?'",
+   "req": {
+    "x": {
+     "rel": [
+      "amigo",
+      "familia"
+     ],
+     "fora": true,
+     "amiz_min": 35
+    }
+   },
+   "op": [
+    {
+     "t": "🗓️ Prometer ir nas férias",
+     "rel_x": {
+      "amiz": 4
+     },
+     "flag": "visita_prometida",
+     "futuro": {
+      "meses": 6,
+      "evento": "amigo_longe_2"
+     }
+    },
+    {
+     "t": "📱 Fazer chamada de vídeo",
+     "humor": 4,
+     "rel_x": {
+      "amiz": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "amigo_longe_2",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "🧳 A viagem pra ver {x}",
+   "txt": "Chegaram as férias. A passagem tá cara, mas {x} já arrumou até o colchão no quarto.",
+   "req": {
+    "flag": "visita_prometida"
+   },
+   "op": [
+    {
+     "t": "🚌 Ir de ônibus (R$ 900)",
+     "custo": 900,
+     "humor": 14,
+     "tira_flag": "visita_prometida",
+     "rel_x": {
+      "amiz": 10,
+      "intim": 6
+     },
+     "mem_x": "a semana que tu passou na casa dele(a)",
+     "futuro": {
+      "meses": 24,
+      "evento": "amigo_longe_3"
+     }
+    },
+    {
+     "t": "😔 Desmarcar",
+     "tira_flag": "visita_prometida",
+     "rel_x": {
+      "ress": 8
+     },
+     "humor": -3
+    }
+   ]
+  },
+  {
+   "id": "amigo_longe_3",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "🏖️ {x} vem pro Recife",
+   "txt": "Agora é {x} que vem passar uns dias no Recife. Quer ver o Marco Zero, comer caldinho e ir na praia.",
+   "req": {},
+   "op": [
+    {
+     "t": "🏠 Receber em casa e mostrar a cidade",
+     "humor": 12,
+     "rel_x": {
+      "amiz": 8,
+      "intim": 4
+     },
+     "mem_x": "os dias de passeio pelo Recife",
+     "cronica": "{x} visita o Recife"
+    },
+    {
+     "t": "🍤 Só um almoço, que a semana tá corrida",
+     "humor": 4,
+     "rel_x": {
+      "amiz": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "saude_idoso",
+   "cat": "familia",
+   "raridade": "incomum",
+   "intervalo": 48,
+   "t": "🩺 O exame de {x}",
+   "txt": "{x} fez uns exames e o médico pediu pra voltar com alguém da família. Ninguém quer falar disso no almoço.",
+   "req": {
+    "x": {
+     "rel": "familia",
+     "idade_min": 65
+    }
+   },
+   "op": [
+    {
+     "t": "🚌 Ir junto na consulta",
+     "rel_x": {
+      "amiz": 8,
+      "conf": 8
+     },
+     "mem_x": "quando tu foi junto na consulta",
+     "futuro": {
+      "meses": 3,
+      "evento": "saude_idoso_2"
+     }
+    },
+    {
+     "t": "📱 Pedir pra alguém da família ir",
+     "rel_x": {
+      "ress": 3
+     },
+     "futuro": {
+      "meses": 3,
+      "evento": "saude_idoso_2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "saude_idoso_2",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "💊 O tratamento de {x}",
+   "txt": "O tratamento de {x} começou. É remédio caro e consulta todo mês no Hospital da Restauração.",
+   "req": {},
+   "op": [
+    {
+     "t": "💊 Ajudar com os remédios (R$ 800)",
+     "custo": 800,
+     "rel_x": {
+      "amiz": 6
+     },
+     "chance": {
+      "base": 0.75
+     },
+     "ok": {
+      "humor": 8,
+      "msg": "O tratamento tá funcionando. O médico tá otimista.",
+      "futuro": {
+       "meses": 6,
+       "evento": "saude_idoso_3"
+      }
+     },
+     "falha": {
+      "humor": -6,
+      "msg": "O tratamento tá mais difícil do que o esperado."
+     }
+    },
+    {
+     "t": "🙏 Rezar e esperar",
+     "chance": {
+      "base": 0.55
+     },
+     "ok": {
+      "humor": 4,
+      "futuro": {
+       "meses": 6,
+       "evento": "saude_idoso_3"
+      }
+     },
+     "falha": {
+      "humor": -6,
+      "msg": "{x} piorou. A família toda tá abalada."
+     }
+    }
+   ]
+  },
+  {
+   "id": "saude_idoso_3",
+   "so_futuro": true,
+   "cat": "familia",
+   "t": "🌤️ {x} recebeu alta",
+   "txt": "Seis meses depois, {x} recebeu alta. Quer fazer um café da tarde pra agradecer quem esteve junto.",
+   "req": {},
+   "op": [
+    {
+     "t": "☕ Ir no café da tarde",
+     "humor": 12,
+     "rel_x": {
+      "amiz": 6,
+      "intim": 4
+     },
+     "mem_x": "o café da alta",
+     "cronica": "{x} vence o tratamento"
+    }
+   ]
+  }
+ ]
 }

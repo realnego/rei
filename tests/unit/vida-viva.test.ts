@@ -44,3 +44,14 @@ describe('Bairro que mexe em quem mora', () => {
     expect(efeitoNoJogador('nao_existe')).toBeNull(); expect(efeitoNoJogador(undefined)).toBeNull();
   });
 });
+
+describe('Muitos NPCs por décadas', () => {
+  it('500 pessoas por 20 anos: processa rápido, só quem importa ganha vida detalhada e o registro não explode', () => {
+    const G = novaGente(); const rnd = semente(11); const eu = novaPessoa(G, { n: 'Eu', g: 'm', nasc: -240 }, rnd); G.eu = eu.id;
+    for (let i = 0; i < 500; i++) { const p = novaPessoa(G, { n: `N${i}`, g: i % 2 ? 'f' : 'm', nasc: -12 * (18 + (i % 50)) }, rnd); p.grana = 5000; if (i < 40) p.papel = 'amigo'; }
+    const t0 = performance.now(); for (let m = 0; m < 240; m++) vidaMes(G, m, rnd); const ms = performance.now() - t0;
+    expect(ms).toBeLessThan(4000);
+    const det = Object.values(G.p).filter(p => p.det).length; expect(det).toBeLessThan(200);
+    expect(Object.keys(G.p).length).toBeLessThan(1200); expect(G.cronica.length).toBeLessThanOrEqual(600);
+  });
+});
