@@ -196,3 +196,13 @@ body.t05 .ag05 .ag-dia small{color:#a9bcc7!important;opacity:1}
 body.t05 .ag05 .ag-dia.hoje{border:2px solid #6fd0ff!important}
 body.t05 .ag05 .ag-dia.on{background:#4a3d14!important;border:2px solid #ffc94a!important}
 body.t05 .ag05 .ag-dia i{background:#ffc94a;color:#1b1b1b}
+.colrow .ic-col{image-rendering:pixelated;vertical-align:-3px}
+/* ===== lote 07: moldura da galeria das gerações (320×240, vão x27–292 / y51–203) ===== */
+.gen07{position:relative;width:100%;max-width:480px;margin:6px auto 12px;aspect-ratio:320/240;background:var(--gm) center/100% 100% no-repeat;image-rendering:pixelated}
+.gen07-in{position:absolute;left:8.4375%;top:21.25%;width:83.125%;height:63.75%;background:#17212a;overflow:auto;image-rendering:auto}
+.gen07-row{display:flex;gap:4px;padding:3px;min-height:100%;align-items:center;width:max-content;min-width:100%;justify-content:center}
+.gen07 .gen-q{flex:0 0 auto;width:80px;padding:4px 2px!important;gap:1px}
+.gen07 .gen-mold{padding:3px}
+.gen07 .gen-q b{font-size:11px;line-height:1.15}
+.gen07 .gen-q i{font-size:9px}
+.gen07 .gen-q small{font-size:9px}

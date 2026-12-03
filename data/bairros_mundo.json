@@ -1298,5 +1298,28 @@
   "coletivo_mes": 0.35,
   "morador_muda": 0.004,
   "morador_morre_idade": 0.0008
+ },
+ "icones_lote07": {
+  "LEIA": "Ícones de bairro do lote 07 (assets/ui/lote07/icones/bairro) ligados só a acontecimentos coletivos que já existem, por id. Coletivo que não está aqui continua com o emoji dele; nenhuma equivalência é feita sem estar escrita aqui.",
+  "enchente": [
+   "enchente"
+  ],
+  "obra_publica": [
+   "obra",
+   "reforma_praca",
+   "escola_reformada"
+  ],
+  "festa_bairro": [
+   "festa_padroeiro",
+   "festival"
+  ],
+  "comercio_aberto": [
+   "feira_nova",
+   "shopping",
+   "supermercado_novo"
+  ],
+  "seguranca_bairro": [
+   "policiamento"
+  ]
  }
 }

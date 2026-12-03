@@ -116,3 +116,13 @@ describe('arte dos lotes 06 e 07', () => {
     for (const p of ['casa06/moveis/sofa_tecido.png', 'lote07/props/aquario.png', 'lote07/molduras/celular.png']) expect(y).toContain(`assets/ui/${p}`);
   });
 });
+
+describe('ícones de bairro do lote 07', () => {
+  it('cada ícone aponta só pra acontecimentos que existem, sem repetir, e o arquivo existe', async () => {
+    const B = JSON.parse(readFileSync('data/bairros_mundo.json', 'utf8')); const ids = new Set(B.coletivos.map((c: { id: string }) => c.id));
+    const M = B.icones_lote07 as Record<string, string[] | string>; const vistos: string[] = [];
+    const ics = Object.keys(M).filter(k => k !== 'LEIA'); expect(ics.sort()).toEqual(['comercio_aberto', 'enchente', 'festa_bairro', 'obra_publica', 'seguranca_bairro']);
+    for (const k of ics) { for (const t of [16, 32]) expect(existsSync(join('assets/ui/lote07/icones/bairro', `${k}_${t}.png`)), k).toBe(true);
+      for (const id of M[k] as string[]) { expect(ids.has(id), id).toBe(true); expect(vistos).not.toContain(id); vistos.push(id); } }
+  });
+});
