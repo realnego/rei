@@ -161,3 +161,9 @@ body .hm-ger button.hm-p{padding:0!important;min-height:0!important;width:30px;h
  .fone05.fm07 .fone-tela{min-height:0}
  body.t05 .fone05.fm07{border:0!important;border-image:none!important;background:var(--fm) center/100% 100% no-repeat!important}
 }
+/* ===== lote 07: Marketplace com categorias e busca ===== */
+.mkt-cats{flex-wrap:wrap}
+.mkt-q{width:100%;box-sizing:border-box;margin:6px 0 8px;padding:7px 10px;font:inherit;font-size:14px;border:2px solid #000;border-radius:4px;background:#0e1519;color:var(--tx,#eef)}
+.mkt-q:focus-visible{outline:2px solid #ffd54a}
+.mkt-rp{width:32px;height:32px;image-rendering:pixelated;display:block}
+.mkt-vc{width:44px;height:auto;image-rendering:pixelated;display:block}

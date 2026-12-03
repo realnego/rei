@@ -43,6 +43,7 @@ test('save antigo ganha a casa por dentro e o celular funciona offline', async (
   expect(await page.evaluate(() => (window as W).s.social.posts.length)).toBe(2);
   const rep0 = await page.evaluate(() => (window as W).s.rep);
   await page.evaluate(() => { const w = window as W; w.foneApp = 'marketplace'; w.openSheet(w.foneSheet); });
+  await page.locator('#md .chipb', { hasText: 'Anunciar' }).click(); // lote 07: comprar e anunciar viraram abas
   await page.locator('#md .cs-bt button', { hasText: 'Vender' }).first().click();
   expect(await page.evaluate(() => (window as W).s.rep)).toBe(rep0);
   expect(errors).toEqual([]);

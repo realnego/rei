@@ -279,5 +279,137 @@
    "🥀",
    "😔"
   ]
+ },
+ "marketplace": {
+  "LEIA": "Marketplace ampliado (lote 07): anúncios de usados por categoria, fixos no mês (sorteio pelo mês). Usa os IDs reais: móveis de data/casa_moveis.json, roupas/calçados/acessórios do catálogo de roupas (só o que alguma loja vende), veículos de bens_investimentos (CARS). 'desconto' = fração do preço novo; 'estado' = faixa de conservação. Venda de roupa: revenda × roupa_mult, limitada a roupa_teto do preço novo (abaixo do menor desconto de compra, pra não virar máquina de dinheiro). Veículo se vende na garagem (não duplica); aqui só se compra, de quem tem 18+. 'nome_veiculo' = nome genérico do anúncio pelo tipo (o anúncio não usa marca).",
+  "cats": {
+   "casa": {
+    "n": "Casa",
+    "ic": "🛋️",
+    "ofertas": 4,
+    "desconto": [
+     0.45,
+     0.65
+    ],
+    "estado": [
+     40,
+     75
+    ]
+   },
+   "eletronicos": {
+    "n": "Eletrônicos",
+    "ic": "📺",
+    "ofertas": 3,
+    "desconto": [
+     0.45,
+     0.65
+    ],
+    "estado": [
+     45,
+     80
+    ]
+   },
+   "roupas": {
+    "n": "Roupas",
+    "ic": "👕",
+    "ofertas": 4,
+    "desconto": [
+     0.45,
+     0.7
+    ],
+    "estado": [
+     50,
+     90
+    ]
+   },
+   "calcados": {
+    "n": "Calçados",
+    "ic": "👟",
+    "ofertas": 3,
+    "desconto": [
+     0.45,
+     0.7
+    ],
+    "estado": [
+     45,
+     85
+    ]
+   },
+   "acessorios": {
+    "n": "Acessórios",
+    "ic": "⌚",
+    "ofertas": 3,
+    "desconto": [
+     0.5,
+     0.75
+    ],
+    "estado": [
+     55,
+     95
+    ]
+   },
+   "veiculos": {
+    "n": "Veículos",
+    "ic": "🚗",
+    "ofertas": 3,
+    "desconto": [
+     0.7,
+     0.85
+    ],
+    "estado": [
+     45,
+     85
+    ]
+   }
+  },
+  "eletronicos": [
+   "tv",
+   "computador",
+   "videogame",
+   "caixa_som"
+  ],
+  "slots": {
+   "roupas": [
+    "camisa",
+    "jaqueta",
+    "calca"
+   ],
+   "calcados": [
+    "tenis"
+   ],
+   "acessorios": [
+    "cabeca",
+    "oculos",
+    "pescoco",
+    "relogio",
+    "anel",
+    "brinco",
+    "pulseira",
+    "tornozeleira",
+    "lado"
+   ]
+  },
+  "roupa_mult": 1.3,
+  "roupa_teto": 0.4,
+  "veiculo_preco_max": 420000,
+  "veiculo_idade_min": 18,
+  "nome_veiculo": {
+   "moto": "Moto usada",
+   "hatch": "Carro hatch usado",
+   "sedan": "Sedã usado",
+   "pick": "Picape usada",
+   "suv": "Utilitário (SUV) usado",
+   "van": "Van usada",
+   "sport": "Esportivo usado"
+  },
+  "sprite_veiculo": {
+   "moto": "moto_urbana",
+   "hatch": "carro_hatch",
+   "sedan": "carro_sedan",
+   "sport": "carro_sedan",
+   "pick": "picape",
+   "suv": "picape",
+   "van": "van_comercial"
+  }
  }
 }
