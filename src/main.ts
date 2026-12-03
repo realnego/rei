@@ -21,7 +21,7 @@ import { NIVEIS as NIVEIS_A, ARMAS as ARMAS_M, COLETES as COLETES_M, GRANADA as 
 import { criarMotorDeSom } from './audio/tiros';
 import { criarMundo as criarMundoF2, mesMundo as mesMundoF2, estado as estadoF2, podeAtacar as podeAtacarF2, vontadeGuerra as vontadeF2, apoiar as apoiarF2, comoGang as comoGangF2, artigo as artigoF2, anoDe as anoDeF2, dissolver as dissolverF2, derrubarLider as derrubarLiderF2, lembrar as lembrarF2, mexerDipl as mexerDiplF2, DADOS as FM_D } from './game/faccoes2';
 import { enriquecer as enriquecerM2, mesMembro as mesMembroM2, promocao as promocaoM2, temVaga as temVagaM2, faseDoCargo as faseDoCargoM2, revelado as reveladoM2, mexer as mexerM2 } from './game/integrantes';
-import { criarCidade as criarCidadeR2, completarCidade as completarCidadeR2, mesCidade as mesCidadeR2, moradoresDe as moradoresDeR2, calendario as calendarioR2, periodo as periodoR2, ambiente as ambienteR2, repsIniciais as repsIniciaisR2, mexerRep as mexerRepR2, BM as BMR2 } from './game/bairros2';
+import { criarCidade as criarCidadeR2, completarCidade as completarCidadeR2, mesCidade as mesCidadeR2, efeitoNoJogador as efeitoNoJogadorR2, moradoresDe as moradoresDeR2, calendario as calendarioR2, periodo as periodoR2, ambiente as ambienteR2, repsIniciais as repsIniciaisR2, mexerRep as mexerRepR2, BM as BMR2 } from './game/bairros2';
 import { sortear as sortearR2, resolver as resolverR2, memoriaNova as memoriaNovaR2 } from './game/eventos-mundo';
 import { falaMembro as falaMembroR2, falaLider as falaLiderR2, falaMorador as falaMoradorR2 } from './game/falas';
 import { iconesUI, EMOJI_ICONE } from './arte/icones2';
@@ -29,6 +29,7 @@ import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDaCasa, cenaDoProtagonist
 import { cenaURL, veiculoURL } from './ui/cenas';
 import { emblemaURL } from './ui/emblema';
 import { icone05, NAV_05, aplicarTema05 } from './ui/tema05';
+import { CASA as CASA_C, ajustarCasa as ajustarCasaC, mesCasa as mesCasaC, conforto as confortoC, fatorConta as fatorContaC, humorDoConforto as humorDoConfortoC, item as itemC, qualidade as qualidadeC, reforma as reformaC, precoItem as precoItemC, precoConserto as precoConsertoC, precoVenda as precoVendaC, podeReformar as podeReformarC, proximaReforma as proximaReformaC, comprar as comprarC, consertar as consertarC, vender as venderC, reformar as reformarC } from './game/casa';
 import { PAINEL, normalizarUi as normalizarUiP, alternar as alternarP, montarCentral, pendenciasImportantes, resumoDoMes as resumoDoMesP, limparVistos, chaveSecao } from './game/painel';
 import { HISTORIA, detectarMarcos, linhaDoTempo, iconeMarco, emoMarco } from './game/historia';
 import { marcoNaCronica } from './game/gente';
@@ -44,7 +45,7 @@ import dados_jornal_variedades from '../data/jornal_variedades.json';
 import { novaGente as novaGenteG, novaPessoa as novaPessoaG, ligarFilho as ligarFilhoG, unir as unirG, separar as separarG, laco as lacoG, mexerLaco as mexerLacoG, parentesco as parentescoG, arvore as arvoreG, lembrar as lembrarG, esmaecer as esmaecerG, evoluir as evoluirG, envelhecerPsique as envelhecerPsiqueG, idade as idadeG, afinidade as afinidadeG, aversaoCrime as aversaoCrimeG, rendimento as rendimentoG, nivelAmizade as nivelAmizadeG, memoriasCom as memoriasComG, cronica as cronicaG } from './game/gente';
 import { vidaMes as vidaMesG, nome as nomeV, sobrenome as sobrenomeV, genero as generoV } from './game/vidas';
 import { partilhar as partilharG, elegiveis as elegiveisG, podeTransferir as podeTransferirG, novaGeracao as novaGeracaoG, reputacaoFamilia as reputacaoFamiliaG, pesoDoNome as pesoDoNomeG, falaLegado as falaLegadoG } from './game/geracoes';
-import { conversar as conversarC, chegada as chegadaC, ASSUNTOS as ASSUNTOS_C, JEITOS as JEITOS_C, CONV as CONVX } from './game/conversa';
+import { conversar as conversarC, chegada as chegadaC, lembranca as lembrancaC, ASSUNTOS as ASSUNTOS_C, JEITOS as JEITOS_C, CONV as CONVX } from './game/conversa';
 import { iniciar as iniciarR, agir as agirR, ofender as ofenderR, amor as amorR, mesRomance as mesRomanceR, pisoRess as pisoRessR, mexerRom as mexerRomR, nomeFase as nomeFaseR, ROM as ROMD, INTERACOES as INTER_R, ATRIBUTOS_CASAL, APELIDOS, TRANSICAO as TRANS_R, CONVITE as CONVITE_R, CLIMA_MES, interacao as interacaoR, garantirClima, adultos as adultosR, liberada as liberadaR, chanceAceitar, interagir as interagirR, mesClima, fala as falaR } from './game/romance';
 import { C2 as CADEIA2_D, UNIDADES as UNIDADES_C2, unidadeDe as unidadeDeC2, escolherUnidade as escolherUnidadeC2, superlotacao as superlotacaoC2, registrar as registrarC2, posicao as posicaoC2, podeSerFrente as podeSerFrenteC2, libera as liberaC2, fama as famaC2, famaFx as famaFxC2, psicoInicial as psicoInicialC2, psicoMes as psicoMesC2, modMente as modMenteC2, leituraPsico as leituraPsicoC2, precos as precosC2, consumoMes as consumoMesC2, comprar as comprarItemC2, coletivosMes as coletivosMesC2, efeitoColetivo as efeitoColetivoC2, lotacaoCela as lotacaoCelaC2, atividadeAberta as atividadeAbertaC2, chanceVisita as chanceVisitaC2, reintegracao as reintegracaoC2 } from './game/cadeia2';
 import { EVENTOS as EVENTOS_C2, HISTORIAS as HISTORIAS_C2, enriquecer as enriquecerC2, enriquecerGuarda as enriquecerGuardaC2, revela as revelaC2, falaDe as falaDeC2, falaGuarda as falaGuardaC2, vidaMes as vidaMesC2, agentesMes as agentesMesC2, sortear as sortearC2, agendado as agendadoC2, escolher as escolherC2, historiaMes as historiaMesC2, lembrar as lembrarC2, viraExPreso as viraExPresoC2, reencontro as reencontroC2 } from './game/cadeia-vida';
@@ -6317,7 +6318,8 @@ function rua2Mes(prison){const R=R2();if(!R||!s.alive)return;const m=s.month,M=R
  // a cidade
  const viol={};s.city.wars.forEach(w=>viol[w.i]=(viol[w.i]||0)+2);s.city.ops.forEach(o=>viol[o.i]=(viol[o.i]||0)+1);
  const NC=mesCidadeR2(R.cidade,{mes:m,violencia:viol,mudouDono:mud,jogadorEm:s.place});
- const aqui=NC.filter(x=>x.b===s.place),fora=NC.filter(x=>x.b!==s.place);[...aqui.slice(0,2),...fora.slice(0,1)].forEach(x=>feed(`🏘️ ${x.t}`));
+ const aqui=NC.filter(x=>x.b===s.place),fora=NC.filter(x=>x.b!==s.place);for(const x of aqui){const J=efeitoNoJogadorR2(x.c);if(!J)continue;if(J.humor)s.happy=clamp(s.happy+J.humor);if(J.saude)s.health=clamp(s.health+J.saude);if(J.grana&&!prison)payAny(Math.min(avail(),P(-J.grana)));log(`🏘️ ${J.jt}`)} // lote 05: o bairro mexe na vida de quem mora nele
+[...aqui.slice(0,2),...fora.slice(0,1)].forEach(x=>feed(`🏘️ ${x.t}`));
  if(prison)aqui.slice(0,2).forEach(x=>log(`🏘️ ${x.t}`));
  // reputações andam devagar com o que tu é
  const Rp=R.reps;Rp.notoriedade=clamp(Rp.notoriedade+((Math.min(100,s.rep*.6+s.pol.inv*.3+(s.rank||0)*4))-Rp.notoriedade)*.06);
@@ -6590,11 +6592,12 @@ function antiFarm(o,chave,campos,fn){const antes=campos.map(c=>o[c]);fn();try{co
 // ---------- conversa de verdade (offline) ----------
 let cvx={ref:null,pid:null,assunto:null,res:null};
 function alvoConversa(ref){if(ref&&ref.startsWith('g:'))return{pid:ref.slice(2),o:legDe(ref.slice(2))};const[o]=pRef(ref);if(!o)return{};if(!o.pid||!G2().p[o.pid])syncGente();return{pid:o.pid,o}}
+let lemC={pid:'',m:-1,t:null}; // lote 05: lembrança puxada ao abrir a conversa (uma por visita)
 function conversaG(ref){const G=G2(),{pid,o}=alvoConversa(ref);const P=pid&&G.p[pid];if(!P||P.status==='morto')return'<div class="empty">Não dá pra conversar agora.</div>';const m=s.month;
  const usadas=(G.usos['convm:'+pid]||[]).filter(x=>x===m).length,lim=4;const F=faceDe(pid);
  let h=`<div class="sh-hero" style="--hc:#2f3a5a">${face(F,64)}<div><b>💬 ${esc(P.n)}</b><small>${esc(relDe(G,pid))} · ${idadeG(P,m)} anos${P.prof?` · ${esc(generoV(P.prof,P.g))}`:''}</small></div></div>`;
  if(cvx.pid===pid&&cvx.res){const r=cvx.res;h+=`<div class="speech" style="border-color:${r.tom==='pos'?'#3ddc84':r.tom==='neg'?'#ff5a5f':'#9a90a6'}">“${esc(r.fala)}”</div>${r.nota?`<div class="opin"><span>🔎 ${esc(r.nota)}</span></div>`:''}<small style="display:block;margin:4px 0 8px">${r.tom==='pos'?'😊 A conversa rendeu.':r.tom==='neg'?'😕 Não caiu bem.':'😐 Conversa morna.'}${r.cansou?' Tu já puxou esse papo demais.':''}</small>`}
- else{const ch=chegadaC(G,G.eu,P,m,s.name);if(ch)h+=`<div class="speech">“${esc(ch)}”</div>`}
+ else{const ch=chegadaC(G,G.eu,P,m,s.name);if(ch)h+=`<div class="speech">“${esc(ch)}”</div>`;if(lemC.pid!==pid||lemC.m!==m)lemC={pid,m,t:ch?null:lembrancaC(G,G.eu,P,m)};if(lemC.t)h+=`<div class="speech lem05">💭 “${esc(lemC.t)}”</div>`}
  if(usadas>=lim)return h+`<small>Já conversaram bastante esse mês. Dá um tempo pra ${esc(P.n.split(' ')[0])}.</small>`;
  if(!cvx.assunto||cvx.pid!==pid){h+=`<h3 class="sh3">🗂️ SOBRE O QUÊ?</h3><div class="chips">${ASSUNTOS_C.map(a=>`<button class="chipb" onclick="cvx={ref:'${ref}',pid:'${pid}',assunto:'${a}',res:null};openSheet(()=>conversaG('${ref}'))">${CONVX.assuntos[a].e} ${CONVX.assuntos[a].n}</button>`).join('')}</div>`}
  else{h+=`<h3 class="sh3">${CONVX.assuntos[cvx.assunto].e} ${CONVX.assuntos[cvx.assunto].n.toUpperCase()} · DE QUE JEITO?</h3><div class="chips">${JEITOS_C.map(j=>`<button class="chipb" onclick="falarG('${ref}','${j}')">${CONVX.jeitos[j].e} ${CONVX.jeitos[j].n}</button>`).join('')}</div><div class="btns" style="margin-top:8px">${B('↩️ Outro assunto',`cvx.assunto=null;openSheet(()=>conversaG('${ref}'))`,0,'alt')}</div>`}
@@ -7208,7 +7211,37 @@ function historiaHtml(){const G=G2();if(!G)return'';checarMarcos();
  if(dsub==='historia'){const d0=dsub;dsub='ficha';let h=_td.apply(this,arguments);dsub=d0;const i=h.indexOf('</div>');h=h.slice(0,i+6).replace(/class="on"/g,'class=""');return seg(h)+historiaHtml()}
  return seg(_td.apply(this,arguments))}}
 if(typeof window!=='undefined')Object.assign(window,{centralSheet,centralVisto,centralIr,painelHud,painelCampo,painelAtalho,historiaHtml,__painel:{itensCentral,fotoMesP,fotoVidaP,checarMarcos}});
-if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear,motorNovo});
+// ===== lote 05, parte 7: casa por dentro (móveis, eletrodomésticos, reformas, conforto, eventos domésticos) =====
+function casaP(){s.casa05=ajustarCasaC(s.casa05,s.month,s.house);return s.casa05}
+const alugadaP=()=>!s.houseOwned&&!!HOUSES[s.house].rent;
+function fatorContaP(){try{return s.casa05?fatorContaC(s.casa05):1}catch(e){return 1}}
+{const _lc=livingCost;livingCost=function(){const f=fatorContaP();if(f===1)return _lc();const H=HOUSES[s.house],b=H.bills;H.bills=Math.round(b*f);try{return _lc()}finally{H.bills=b}}}
+{const _mh=monthlyHouse;monthlyHouse=function(){_mh();if(s.prison)return;const c=casaP(),R=mesCasaC(c,{mes:s.month,casa:s.house,hp:HOUSES[s.house].hp,alugada:alugadaP(),chuva:/chuva/.test((()=>{try{return calendarioR2(s.month).clima}catch(e){return''}})())});
+ if(R.humor)s.happy=clamp(s.happy+R.humor);if(R.saude)s.health=clamp(s.health+R.saude);if(R.grana)payAny(Math.min(avail(),P(R.grana)));
+ for(const t of R.eventos)log(`🏠 ${t}`);for(const k of R.quebrou)log(`🔧 ${itemC(k).n} parou de funcionar. Dá pra consertar ou trocar em Grana › Bens.`)}}
+const estrelasC=q=>'★'.repeat(q)+(q<3?`<s>${'★'.repeat(3-q)}</s>`:'');
+const barraC=e=>`<span class="cs-bar" title="Estado ${Math.round(e)}%"><i style="width:${Math.max(3,Math.round(e))}%;background:${e<=0?'#ff5a5f':e<25?'#ff9f43':e<60?'#ffc544':'#3ddc84'}"></i></span>`;
+const estadoC=e=>e<=0?'quebrado':e<25?'nas últimas':e<60?'usado':e<90?'bom estado':'novinho';
+function casaMoveisHtml(){const c=casaP(),cf=confortoC(c,HOUSES[s.house].hp),al=alugadaP(),f=fatorContaC(c);
+ let h=`<div class="card casa05"><h3>🛋️ CASA POR DENTRO</h3><div class="cs-cf"><b>😊 Conforto ${cf}</b><span class="cs-bar big"><i style="width:${cf}%;background:${cf<45?'#ff9f43':cf<70?'#ffc544':'#3ddc84'}"></i></span><small>${humorDoConfortoC(cf)>0?`+${humorDoConfortoC(cf)}`:humorDoConfortoC(cf)} de humor por mês · luz ${f>=1?'+':''}${Math.round((f-1)*100)}%</small></div>`;
+ for(const [cm,nome] of Object.entries(CASA_C.comodos)){const ks=Object.keys(CASA_C.itens).filter(k=>itemC(k).comodo===cm);h+=`<h4 class="cs-cm">${nome}</h4>`;
+  for(const k of ks){const I=itemC(k),m=c.mv.find(x=>x.k===k);
+   if(m)h+=`<div class="cs-it ${m.e<=0?'off':''}"><span class="cs-ic">${I.ic}</span><div class="cs-tx"><b>${I.n} <em class="cs-q">${estrelasC(m.q)}</em></b>${barraC(m.e)}<small>${qualidadeC(m.q).n} · ${estadoC(m.e)}</small></div><div class="cs-bt">${m.e<CASA_C.conserto.volta_a?B(`🔧 ${fmtK(P(precoConsertoC(m)))}`,`casaConsertar('${k}')`,avail()<P(precoConsertoC(m)),'alt'):''}${B('Trocar',`openSheet(()=>casaLoja('${k}'))`,0,'alt')}</div></div>`;
+   else h+=`<div class="cs-it falta"><span class="cs-ic">${I.ic}</span><div class="cs-tx"><b>${I.n}</b><small>Não tem · a partir de ${fmtK(P(precoItemC(k,1)))}</small></div><div class="cs-bt">${B('Comprar',`openSheet(()=>casaLoja('${k}'))`,0)}</div></div>`}}
+ h+=`<h4 class="cs-cm">🧰 Reformas</h4>`;
+ for(const k of Object.keys(CASA_C.reformas)){const R=reformaC(k),n=c.ref[k]||0,px=proximaReformaC(c,k),ok=podeReformarC(k,al);
+  h+=`<div class="cs-it"><span class="cs-ic">${R.ic}</span><div class="cs-tx"><b>${R.n}</b><span class="cs-pips">${R.niveis.slice(1).map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><small>${esc(R.niveis[n].n)}${px?` → ${esc(px.n)}`:' · no máximo'}</small></div><div class="cs-bt">${px?(ok?B(fmtK(P(px.c)),`casaReformar('${k}')`,avail()<P(px.c)):'<small>🔒 casa própria</small>'):''}</div></div>`}
+ return h+`<small>Móveis vão junto na mudança. Reforma fica no imóvel. Aparelho bom gasta menos luz.</small></div>`}
+function casaLoja(k){const I=itemC(k),c=casaP(),m=c.mv.find(x=>x.k===k);let h=`<div class="sh-hero" style="--hc:#3a4a5a"><div style="font-size:44px">${I.ic}</div><div><b>${I.n}</b><small>${m?`Atual: ${qualidadeC(m.q).n} (${estadoC(m.e)}) · o usado sai por ${fmt(P(precoVendaC(m)))}`:'Ainda não tem em casa'}</small></div></div>`;
+ for(const q of [1,2,3]){const Q=qualidadeC(q),px=P(precoItemC(k,q));h+=A(`${estrelasC(q)} ${Q.n}`,`${fmt(px)} · conforto +${Math.round(I.conf*Q.util)}${I.saude?` · saúde +${I.saude}`:''}${I.conta?` · luz +${Math.round(I.conta*Q.conta)}%`:''} · dura uns ${Math.round(I.vida*Q.vida/12)} anos`,B('Comprar',`casaComprar('${k}',${q})`,avail()<px))}
+ if(m)h+=`<div class="btns" style="margin-top:8px">${B(`Vender o usado (${fmt(P(precoVendaC(m)))})`,`casaVender('${k}')`,0,'alt')}</div>`;return h}
+function casaComprar(k,q){const c=casaP(),px=P(precoItemC(k,q));if(avail()<px)return toast(liso());payAny(px);const v=P(comprarC(c,k,q,s.month));if(v>0)s.cash+=v;log(`🛒 Comprou ${itemC(k).n.toLowerCase()} (${qualidadeC(q).n.toLowerCase()})${v>0?`; o usado saiu por ${fmt(v)}`:''}.`);save();closeSheet();render()}
+function casaConsertar(k){const c=casaP(),m=c.mv.find(x=>x.k===k);if(!m)return;const px=P(precoConsertoC(m));if(avail()<px)return toast(liso());if(!consertarC(c,k))return;payAny(px);log(`🔧 Consertou ${itemC(k).n.toLowerCase()}.`);save();render()}
+function casaVender(k){const c=casaP(),v=P(venderC(c,k));s.cash+=v;log(`💸 Vendeu ${itemC(k).n.toLowerCase()} usado por ${fmt(v)}.`);save();closeSheet();render()}
+function casaReformar(k){const c=casaP(),px=proximaReformaC(c,k);if(!px)return;const v=P(px.c);if(avail()<v)return toast(liso());if(!reformarC(c,k,alugadaP()))return toast('Só em casa própria');payAny(v);log(`🧰 Reforma: ${reformaC(k).n.toLowerCase()} agora é ${px.n.toLowerCase()}.`);save();render()}
+{const _hc=houseCard;houseCard=function(){return _hc()+casaMoveisHtml()}}
+{const _ic=itensCentral;itensCentral=function(){const L=_ic();if(s.casa05&&!s.prison)for(const m of s.casa05.mv)if(m.e<=0)L.push({k:'casa_'+m.k,cat:'casa',t:`${itemC(m.k).n} quebrado em casa`,ir:"gsub='bens';go('grana')",ic:'casa'});return L}}
+if(typeof window!=='undefined')Object.assign(window,{casaP,__p3:{G2:()=>G2(),lembrar:(...a)=>lembrarG(...a)},casaLoja,casaComprar,casaConsertar,casaVender,casaReformar,hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear,motorNovo});
 if(typeof window!=='undefined')Object.assign(window.__rua2||(window.__rua2={}),{MOTOR2,visualV2,motorNovo});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem
 WEAP.forEach(w=>{const m=ARMAS_M[w.n];if(m){w.c=m.preco;w.rep=0}});

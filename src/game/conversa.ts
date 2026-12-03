@@ -88,3 +88,17 @@ export function chegada(G: Gente, eu: string, p: Pessoa, mes: number, nomeEu: st
   const tipo = l.ress > 35 ? 'magoa' : p.psy.apego === 'ansioso' ? 'cobranca' : p.psy.apego === 'evitativo' ? 'frio' : 'alegria';
   return pick(H[tipo], rnd).replace(/\{eu\}/g, nomeEu).replace(/\[o\]/g, p.g === 'f' ? 'a' : 'o');
 }
+
+/**
+ * Lembrança compartilhada (lote 05, parte 1): ao abrir a conversa, a pessoa puxa uma memória forte que tem com o
+ * jogador. Uma por vez, com intervalo mínimo por pessoa, e sem repetir a última lembrada. Registra o uso em G.usos.
+ */
+export function lembranca(G: Gente, eu: string, p: Pessoa, mes: number, rnd: Rnd = Math.random): string | null {
+  const L = C.lembranca; const k = `lembr:${p.id}`; const u = G.usos[k] ?? [];
+  if (u.length && mes - u[0] < L.intervalo_meses) return null;
+  const ult = u[1]; const ms = memoriasCom(p, eu).filter(x => Math.abs(x.int) >= L.min_int && x.cat !== 'cotidiana' && x.m !== ult);
+  if (!ms.length) return null;
+  const mem = ms[Math.floor(rnd() * Math.min(3, ms.length))]; G.usos[k] = [mes, mem.m];
+  const H = L as unknown as Record<string, string[]>; const tipo = mem.cat === 'perda' ? 'perda' : mem.int < 0 ? 'neg' : 'pos';
+  const t = mem.t.trim(); return pick(H[tipo], rnd).replace(/\{Mem\}/g, t.charAt(0).toUpperCase() + t.slice(1)).replace(/\{mem\}/g, t).replace(/\[o\]/g, p.g === 'f' ? 'a' : 'o');
+}

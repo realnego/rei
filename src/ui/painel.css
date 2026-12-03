@@ -53,3 +53,25 @@ h3.rh:focus-visible{outline:2px solid #ffc544;outline-offset:2px}
 .hm-pp{display:flex;gap:2px}
 body .hm-ger button.hm-p{padding:0!important;min-height:0!important;width:30px;height:30px;border:0!important;background:none!important;border-image:none!important}
 .hm-emo{font-style:normal;font-size:10px;letter-spacing:1px;color:#ffc544;white-space:nowrap}
+.speech.lem05{border-style:dashed;font-style:italic}
+/* casa por dentro (lote 05, parte 7): indicadores em HTML, sem arte improvisada */
+.cs-cf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px}
+.cs-cf small{width:100%;color:var(--mu,#b8c1c4)}
+.cs-bar{display:block;height:6px;background:#0006;border:1px solid #000;margin:3px 0;max-width:160px;width:100%}
+.cs-bar.big{flex:1;height:9px;max-width:none}
+.cs-bar i{display:block;height:100%}
+.cs-cm{margin:10px 0 2px;font-size:13px}
+.cs-it{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed #ffffff22}
+.cs-it.off .cs-tx b{color:#ff7771}
+.cs-it.falta{opacity:.75}
+.cs-ic{font-size:24px;width:30px;text-align:center;flex:0 0 30px}
+.cs-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.cs-tx b{font-size:13px}
+.cs-tx small{font-size:11px;color:var(--mu,#b8c1c4)}
+.cs-q{font-style:normal;color:#ffc544;font-size:11px;letter-spacing:1px}
+.cs-bt{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.cs-bt button{min-height:34px;padding:4px 8px;font-size:12px}
+.cs-pips{display:flex;gap:3px;margin:3px 0}
+.cs-pips i{width:16px;height:7px;background:#0006;border:1px solid #000}
+.cs-pips i.on{background:#ffc544}
+.cs-q s,.act b s{text-decoration:none;opacity:.3}

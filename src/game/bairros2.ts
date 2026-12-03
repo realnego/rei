@@ -75,8 +75,8 @@ export const moradoresDe = (c: Cidade, b: number) => c.bairros[b].moradores.map(
 /** O que o jogo informa sobre o mês na cidade. */
 export interface MesCtx { mes: number; violencia: Record<number, number>; mudouDono: number[]; jogadorEm?: number }
 /** Vira o mês da cidade: bairros andam, lojas abrem e fecham, moradores mudam, coletivos começam e acabam. */
-export function mesCidade(c: Cidade, k: MesCtx, rnd: Rnd = Math.random): { t: string; b: number }[] {
-  const out: { t: string; b: number }[] = []; const cal = calendario(k.mes); const chuva = /chuva/.test(cal.clima);
+export function mesCidade(c: Cidade, k: MesCtx, rnd: Rnd = Math.random): { t: string; b: number; c?: string }[] {
+  const out: { t: string; b: number; c?: string }[] = []; const cal = calendario(k.mes); const chuva = /chuva/.test(cal.clima);
   c.bairros.forEach((b, i) => {
     const v = k.violencia[i] || 0;
     // atributos voltam devagar pro normal, e a violência deixa marca
@@ -106,7 +106,7 @@ export function mesCidade(c: Cidade, k: MesCtx, rnd: Rnd = Math.random): { t: st
   // um acontecimento coletivo num bairro
   if (rnd() < D.cidade.coletivo_mes) {
     const ok = D.coletivos.filter(x => !x.chuva || chuva); const C = pick(ok, rnd); const i = Math.floor(rnd() * c.bairros.length); const b = c.bairros[i];
-    if (!b.coletivos.some(x => x.id === C.id)) { b.coletivos.push({ id: C.id, ate: k.mes + C.dur }); lembrar(b, k.mes, `${C.n}: ${C.d}`); out.push({ t: `${C.e} ${D.bairros[i].n}: ${C.d}`, b: i }); }
+    if (!b.coletivos.some(x => x.id === C.id)) { b.coletivos.push({ id: C.id, ate: k.mes + C.dur }); lembrar(b, k.mes, `${C.n}: ${C.d}`); out.push({ t: `${C.e} ${D.bairros[i].n}: ${C.d}`, b: i, c: C.id }); }
   }
   // limpa moradores que já não importam (memória curta e sem loja), pra não crescer sem fim
   const ids = Object.keys(c.moradores); if (ids.length > 300) for (const id of ids) { const m = c.moradores[id]; if ((!m.vivo || m.mudou) && !c.bairros.some(b => b.lojas.some(l => l.dono === id))) delete c.moradores[id]; }
@@ -123,3 +123,8 @@ export const repsIniciais = (): Record<string, number> => ({ ...D.reputacoes.ini
 export function mexerRep(r: Record<string, number>, k: string, d: number): void { r[k] = cl((r[k] ?? 50) + d); }
 /** Opinião de um morador sobre o jogador: começa da reputação no bairro e muda com o que ele vive. */
 export function opiniaoInicial(m: Morador, reps: Record<string, number>): number { return cl(Math.round((reps.comunidade ?? 50) * 0.7 + (m.jeito === 'generoso' ? 15 : m.jeito === 'desconfiado' || m.jeito === 'rabugento' ? -10 : 0) + 10)); }
+
+/** Efeito de um acontecimento coletivo em quem mora no bairro (lote 05, parte 6). */
+export function efeitoNoJogador(id: string | undefined): { humor?: number; saude?: number; grana?: number; jt: string } | null {
+  const C = (D.coletivos as { id: string; jogador?: { humor?: number; saude?: number; grana?: number; jt: string } }[]).find(x => x.id === id); return C?.jogador ?? null;
+}

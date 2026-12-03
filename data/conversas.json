@@ -1,95 +1,697 @@
 {
   "LEIA": "Conversas offline (src/game/conversa.ts). O jogador escolhe ASSUNTO e JEITO. A resposta sai da personalidade, do humor, do laço e do que a pessoa sabe. 'gosta' diz que traço/valor/preferência faz a pessoa curtir o assunto. Falas com {n} (nome da pessoa), {eu} (jogador), {mem} (lembrança em comum), {prof} (trampo dela), {sonho}, {medo}, {time}, {recente}. Tons: pos, neu, neg.",
   "assuntos": {
-    "trabalho": { "e": "💼", "n": "Trabalho", "gosta": ["ambicao", "C"], "falas": {
-      "pos": ["Tô gostando do trampo de {prof}, visse? Cansa, mas paga as contas.", "Me deram mais responsabilidade lá no trampo. Tô me sentindo gente.", "Trabalho honesto é outra coisa, {eu}. A gente dorme em paz."],
-      "neu": ["O trampo tá aquela coisa: entra dia, sai dia.", "Nem me fala de trabalho hoje, por favor."],
-      "neg": ["Tô por aqui com aquele trampo. O chefe é um carrasco.", "Às vezes acho que trabalho a vida toda pra não ter nada."] } },
-    "dinheiro": { "e": "💸", "n": "Dinheiro", "gosta": ["valor:dinheiro", "ambicao"], "falas": {
-      "pos": ["Tô conseguindo guardar um pouquinho todo mês. Devagar, mas vai.", "Dinheiro bom é dinheiro que não tira o sono, né?", "Quero juntar pra {sonho}. Um dia sai."],
-      "neu": ["Tá apertado pra todo mundo, né? Gasolina, mercado, tudo caro.", "Dinheiro vem e vai. Mais vai que vem."],
-      "neg": ["Prefiro não falar de dinheiro contigo. Sempre dá confusão.", "Tu fala de dinheiro, mas de onde vem o teu, hein?"] } },
-    "relacionamento": { "e": "💞", "n": "Relacionamento", "gosta": ["E", "empatia"], "falas": {
-      "pos": ["Tô feliz, sabe? Tá todo mundo se entendendo.", "Relacionamento é cuidar todo dia, não só quando dá problema.", "Às vezes eu paro e penso: a gente tá bem, né?"],
-      "neu": ["Relacionamento é cada um com o seu, né?", "Tô na minha. Sem pressa pra nada."],
-      "neg": ["Tu quer mesmo falar disso agora?", "Toda vez que esse assunto aparece a gente briga."] } },
-    "familia": { "e": "👨‍👩‍👧", "n": "Família", "gosta": ["valor:familia", "A"], "falas": {
-      "pos": ["Família é tudo, {eu}. O resto a gente dá um jeito.", "Domingo tem almoço lá em casa. Aparece, visse?", "Tô com saudade de juntar todo mundo de novo."],
-      "neu": ["A família tá do jeito de sempre: cada um com seus problemas.", "Fulano brigou com sicrano de novo. Normal."],
-      "neg": ["Não me fala de família hoje. Tô cheia(o) deles.", "Tem gente na família que só aparece quando precisa."] } },
-    "futebol": { "e": "⚽", "n": "Futebol", "gosta": ["pref:futebol na TV", "hab:assiste jogo no bar", "E"], "falas": {
-      "pos": ["Viu o jogo do {time}? Que golaço, meu irmão!", "Domingo é sagrado: jogo e churrasco.", "Esse ano o {time} sobe, tu vai ver."],
-      "neu": ["Futebol? Vi um pedaço do jogo, nem lembro o placar.", "O {time} tá aquele sofrimento de sempre."],
-      "neg": ["Futebol é uma coisa que eu não entendo a graça.", "Nem fala de futebol, perdi uma aposta ontem."] } },
-    "musica": { "e": "🎶", "n": "Música", "gosta": ["pref:brega", "pref:forró", "pref:frevo", "pref:pagode", "pref:rap", "pref:MPB", "O"], "falas": {
-      "pos": ["Tô viciad[o] numa música nova de brega. Vou te mandar!", "Música boa é aquela que lembra alguma coisa, né?", "Bora num show qualquer dia desses?"],
-      "neu": ["Escuto o que toca no rádio, não sou muito ligad[o].", "Hoje em dia é tudo igual, né?"],
-      "neg": ["Essas músicas de hoje me dão dor de cabeça.", "Música alta na rua a noite toda, não aguento mais."] } },
-    "politica": { "e": "🗳️", "n": "Política", "gosta": ["O", "orgulho"], "falas": {
-      "pos": ["Pelo menos arrumaram a rua daqui. Já é alguma coisa.", "Tem que votar em quem faz pelo bairro, né?", "Política é coisa séria, a gente tem que se informar."],
-      "neu": ["Político é tudo igual, só muda a cara.", "Eu voto porque é obrigado."],
-      "neg": ["Não vou discutir política contigo, não.", "Tu sempre defende quem não presta."] } },
-    "religiao": { "e": "🙏", "n": "Religião", "gosta": ["valor:fe", "hab:lê a Bíblia"], "falas": {
-      "pos": ["Deus tá no controle, {eu}. Eu rezo por tu toda noite.", "O culto domingo foi lindo. Tu devia ir comigo.", "A fé me segurou nas horas mais difíceis."],
-      "neu": ["Cada um acredita no que quer, né?", "Eu acredito em Deus, mas não sou de igreja."],
-      "neg": ["Não me venha com sermão.", "Religião não paga minhas contas."] } },
-    "sonhos": { "e": "🌟", "n": "Sonhos", "gosta": ["O", "ambicao"], "falas": {
-      "pos": ["Meu sonho mesmo é {sonho}. Um dia, tu vai ver.", "Às vezes eu me imagino daqui a dez anos e fico feliz.", "Sonhar é de graça, né? Então eu sonho alto."],
-      "neu": ["Sonho? Hoje em dia só sonho com uma noite bem dormida.", "Já sonhei muito. Agora vou vivendo."],
-      "neg": ["Sonho é coisa de quem tem tempo.", "Pra que sonhar se nada muda?"] } },
-    "infancia": { "e": "🧒", "n": "Infância", "gosta": ["A", "valor:familia"], "falas": {
-      "pos": ["Lembra quando a gente brincava na rua até mainha gritar?", "Na minha infância não tinha nada, mas era feliz.", "Saudade do tempo em que o maior problema era a pipa no fio."],
-      "neu": ["Minha infância foi normal. Nada de mais.", "Eu lembro pouca coisa daquele tempo."],
-      "neg": ["Prefiro não lembrar da minha infância.", "Teve muita coisa ruim naquele tempo. Deixa quieto."] } },
-    "saude": { "e": "🩺", "n": "Saúde", "gosta": ["C", "N"], "falas": {
-      "pos": ["Tô me cuidando: caminhada na orla e menos fritura.", "Fiz os exames, deu tudo certo, graças a Deus.", "Saúde é o que importa, o resto se ajeita."],
-      "neu": ["Uma dorzinha aqui, outra ali. Idade, né?", "Tô bem, dentro do possível."],
-      "neg": ["Tô com medo de ir no médico e descobrir coisa ruim.", "Ninguém liga pra minha saúde mesmo."] } },
-    "saudade": { "e": "🥺", "n": "Saudade", "gosta": ["apego:ansioso", "empatia", "A"], "falas": {
-      "pos": ["Tava com saudade de tu, viu? Muita.", "Que bom te ver, {eu}. Fazia tempo.", "Saudade dói, mas também mostra que valeu a pena."],
-      "neu": ["Saudade de quê, rapaz? Tu tá aqui.", "A gente sente falta, mas a vida segue."],
-      "neg": ["Saudade? Tu sumiu e agora vem falar de saudade?", "Saudade eu tive. Agora já passou."] } },
-    "futuro": { "e": "🔮", "n": "Futuro", "gosta": ["C", "O", "maturidade"], "falas": {
-      "pos": ["Tô fazendo planos, sabe? Pela primeira vez.", "O futuro a gente constrói hoje, né não?", "Quero envelhecer em paz, com a família perto."],
-      "neu": ["Futuro? Eu vivo um dia de cada vez.", "Não sei o que vai ser. Ninguém sabe."],
-      "neg": ["Que futuro, {eu}? Do jeito que tu vive?", "Tenho medo do futuro, isso sim."] } },
-    "problemas": { "e": "😟", "n": "Problemas pessoais", "gosta": ["empatia", "intim"], "falas": {
-      "pos": ["Obrigad[o] por perguntar. Tô passando por uma fase difícil, mas vou sair dessa.", "Contigo eu consigo falar. Com os outros não.", "Ajuda muito saber que tu tá do meu lado."],
-      "neu": ["Problema todo mundo tem. Eu me viro.", "Não é nada demais, fica tranquil[o]."],
-      "neg": ["Isso não é da tua conta.", "Tu não ia entender."] } },
-    "recentes": { "e": "📰", "n": "Acontecimentos recentes", "gosta": ["E", "O"], "falas": {
-      "pos": ["Tu soube? {recente} Fiquei tão feliz!", "Aconteceu tanta coisa esse mês: {recente}", "Deixa eu te contar a novidade: {recente}"],
-      "neu": ["As coisas de sempre. {recente}", "Nada de novo por aqui."],
-      "neg": ["Tu nunca sabe de nada do que acontece com a gente.", "Se tu ligasse mais, saberia."] } },
-    "memorias": { "e": "🧠", "n": "Memórias", "gosta": ["A", "intim"], "falas": {
-      "pos": ["Lembra {mem}? Eu nunca esqueci.", "Até hoje eu lembro {mem}. Que tempo, hein?", "{mem}... a gente tinha a vida toda pela frente."],
-      "neu": ["Lembro {mem}, mas faz tanto tempo.", "Memória é engraçada, né? Uns detalhes somem."],
-      "neg": ["Eu lembro {mem}. E prefiro não lembrar.", "Tu quer mesmo falar disso? {mem}?"] } }
+    "trabalho": {
+      "e": "💼",
+      "n": "Trabalho",
+      "gosta": [
+        "ambicao",
+        "C"
+      ],
+      "falas": {
+        "pos": [
+          "Tô gostando do trampo de {prof}, visse? Cansa, mas paga as contas.",
+          "Me deram mais responsabilidade lá no trampo. Tô me sentindo gente.",
+          "Trabalho honesto é outra coisa, {eu}. A gente dorme em paz."
+        ],
+        "neu": [
+          "O trampo tá aquela coisa: entra dia, sai dia.",
+          "Nem me fala de trabalho hoje, por favor."
+        ],
+        "neg": [
+          "Tô por aqui com aquele trampo. O chefe é um carrasco.",
+          "Às vezes acho que trabalho a vida toda pra não ter nada."
+        ]
+      }
+    },
+    "dinheiro": {
+      "e": "💸",
+      "n": "Dinheiro",
+      "gosta": [
+        "valor:dinheiro",
+        "ambicao"
+      ],
+      "falas": {
+        "pos": [
+          "Tô conseguindo guardar um pouquinho todo mês. Devagar, mas vai.",
+          "Dinheiro bom é dinheiro que não tira o sono, né?",
+          "Quero juntar pra {sonho}. Um dia sai."
+        ],
+        "neu": [
+          "Tá apertado pra todo mundo, né? Gasolina, mercado, tudo caro.",
+          "Dinheiro vem e vai. Mais vai que vem."
+        ],
+        "neg": [
+          "Prefiro não falar de dinheiro contigo. Sempre dá confusão.",
+          "Tu fala de dinheiro, mas de onde vem o teu, hein?"
+        ]
+      }
+    },
+    "relacionamento": {
+      "e": "💞",
+      "n": "Relacionamento",
+      "gosta": [
+        "E",
+        "empatia"
+      ],
+      "falas": {
+        "pos": [
+          "Tô feliz, sabe? Tá todo mundo se entendendo.",
+          "Relacionamento é cuidar todo dia, não só quando dá problema.",
+          "Às vezes eu paro e penso: a gente tá bem, né?"
+        ],
+        "neu": [
+          "Relacionamento é cada um com o seu, né?",
+          "Tô na minha. Sem pressa pra nada."
+        ],
+        "neg": [
+          "Tu quer mesmo falar disso agora?",
+          "Toda vez que esse assunto aparece a gente briga."
+        ]
+      }
+    },
+    "familia": {
+      "e": "👨‍👩‍👧",
+      "n": "Família",
+      "gosta": [
+        "valor:familia",
+        "A"
+      ],
+      "falas": {
+        "pos": [
+          "Família é tudo, {eu}. O resto a gente dá um jeito.",
+          "Domingo tem almoço lá em casa. Aparece, visse?",
+          "Tô com saudade de juntar todo mundo de novo."
+        ],
+        "neu": [
+          "A família tá do jeito de sempre: cada um com seus problemas.",
+          "Fulano brigou com sicrano de novo. Normal."
+        ],
+        "neg": [
+          "Não me fala de família hoje. Tô cheia(o) deles.",
+          "Tem gente na família que só aparece quando precisa."
+        ]
+      }
+    },
+    "futebol": {
+      "e": "⚽",
+      "n": "Futebol",
+      "gosta": [
+        "pref:futebol na TV",
+        "hab:assiste jogo no bar",
+        "E"
+      ],
+      "falas": {
+        "pos": [
+          "Viu o jogo do {time}? Que golaço, meu irmão!",
+          "Domingo é sagrado: jogo e churrasco.",
+          "Esse ano o {time} sobe, tu vai ver."
+        ],
+        "neu": [
+          "Futebol? Vi um pedaço do jogo, nem lembro o placar.",
+          "O {time} tá aquele sofrimento de sempre."
+        ],
+        "neg": [
+          "Futebol é uma coisa que eu não entendo a graça.",
+          "Nem fala de futebol, perdi uma aposta ontem."
+        ]
+      }
+    },
+    "musica": {
+      "e": "🎶",
+      "n": "Música",
+      "gosta": [
+        "pref:brega",
+        "pref:forró",
+        "pref:frevo",
+        "pref:pagode",
+        "pref:rap",
+        "pref:MPB",
+        "O"
+      ],
+      "falas": {
+        "pos": [
+          "Tô viciad[o] numa música nova de brega. Vou te mandar!",
+          "Música boa é aquela que lembra alguma coisa, né?",
+          "Bora num show qualquer dia desses?"
+        ],
+        "neu": [
+          "Escuto o que toca no rádio, não sou muito ligad[o].",
+          "Hoje em dia é tudo igual, né?"
+        ],
+        "neg": [
+          "Essas músicas de hoje me dão dor de cabeça.",
+          "Música alta na rua a noite toda, não aguento mais."
+        ]
+      }
+    },
+    "politica": {
+      "e": "🗳️",
+      "n": "Política",
+      "gosta": [
+        "O",
+        "orgulho"
+      ],
+      "falas": {
+        "pos": [
+          "Pelo menos arrumaram a rua daqui. Já é alguma coisa.",
+          "Tem que votar em quem faz pelo bairro, né?",
+          "Política é coisa séria, a gente tem que se informar."
+        ],
+        "neu": [
+          "Político é tudo igual, só muda a cara.",
+          "Eu voto porque é obrigado."
+        ],
+        "neg": [
+          "Não vou discutir política contigo, não.",
+          "Tu sempre defende quem não presta."
+        ]
+      }
+    },
+    "religiao": {
+      "e": "🙏",
+      "n": "Religião",
+      "gosta": [
+        "valor:fe",
+        "hab:lê a Bíblia"
+      ],
+      "falas": {
+        "pos": [
+          "Deus tá no controle, {eu}. Eu rezo por tu toda noite.",
+          "O culto domingo foi lindo. Tu devia ir comigo.",
+          "A fé me segurou nas horas mais difíceis."
+        ],
+        "neu": [
+          "Cada um acredita no que quer, né?",
+          "Eu acredito em Deus, mas não sou de igreja."
+        ],
+        "neg": [
+          "Não me venha com sermão.",
+          "Religião não paga minhas contas."
+        ]
+      }
+    },
+    "sonhos": {
+      "e": "🌟",
+      "n": "Sonhos",
+      "gosta": [
+        "O",
+        "ambicao"
+      ],
+      "falas": {
+        "pos": [
+          "Meu sonho mesmo é {sonho}. Um dia, tu vai ver.",
+          "Às vezes eu me imagino daqui a dez anos e fico feliz.",
+          "Sonhar é de graça, né? Então eu sonho alto."
+        ],
+        "neu": [
+          "Sonho? Hoje em dia só sonho com uma noite bem dormida.",
+          "Já sonhei muito. Agora vou vivendo."
+        ],
+        "neg": [
+          "Sonho é coisa de quem tem tempo.",
+          "Pra que sonhar se nada muda?"
+        ]
+      }
+    },
+    "infancia": {
+      "e": "🧒",
+      "n": "Infância",
+      "gosta": [
+        "A",
+        "valor:familia"
+      ],
+      "falas": {
+        "pos": [
+          "Lembra quando a gente brincava na rua até mainha gritar?",
+          "Na minha infância não tinha nada, mas era feliz.",
+          "Saudade do tempo em que o maior problema era a pipa no fio."
+        ],
+        "neu": [
+          "Minha infância foi normal. Nada de mais.",
+          "Eu lembro pouca coisa daquele tempo."
+        ],
+        "neg": [
+          "Prefiro não lembrar da minha infância.",
+          "Teve muita coisa ruim naquele tempo. Deixa quieto."
+        ]
+      }
+    },
+    "saude": {
+      "e": "🩺",
+      "n": "Saúde",
+      "gosta": [
+        "C",
+        "N"
+      ],
+      "falas": {
+        "pos": [
+          "Tô me cuidando: caminhada na orla e menos fritura.",
+          "Fiz os exames, deu tudo certo, graças a Deus.",
+          "Saúde é o que importa, o resto se ajeita."
+        ],
+        "neu": [
+          "Uma dorzinha aqui, outra ali. Idade, né?",
+          "Tô bem, dentro do possível."
+        ],
+        "neg": [
+          "Tô com medo de ir no médico e descobrir coisa ruim.",
+          "Ninguém liga pra minha saúde mesmo."
+        ]
+      }
+    },
+    "saudade": {
+      "e": "🥺",
+      "n": "Saudade",
+      "gosta": [
+        "apego:ansioso",
+        "empatia",
+        "A"
+      ],
+      "falas": {
+        "pos": [
+          "Tava com saudade de tu, viu? Muita.",
+          "Que bom te ver, {eu}. Fazia tempo.",
+          "Saudade dói, mas também mostra que valeu a pena."
+        ],
+        "neu": [
+          "Saudade de quê, rapaz? Tu tá aqui.",
+          "A gente sente falta, mas a vida segue."
+        ],
+        "neg": [
+          "Saudade? Tu sumiu e agora vem falar de saudade?",
+          "Saudade eu tive. Agora já passou."
+        ]
+      }
+    },
+    "futuro": {
+      "e": "🔮",
+      "n": "Futuro",
+      "gosta": [
+        "C",
+        "O",
+        "maturidade"
+      ],
+      "falas": {
+        "pos": [
+          "Tô fazendo planos, sabe? Pela primeira vez.",
+          "O futuro a gente constrói hoje, né não?",
+          "Quero envelhecer em paz, com a família perto."
+        ],
+        "neu": [
+          "Futuro? Eu vivo um dia de cada vez.",
+          "Não sei o que vai ser. Ninguém sabe."
+        ],
+        "neg": [
+          "Que futuro, {eu}? Do jeito que tu vive?",
+          "Tenho medo do futuro, isso sim."
+        ]
+      }
+    },
+    "problemas": {
+      "e": "😟",
+      "n": "Problemas pessoais",
+      "gosta": [
+        "empatia",
+        "intim"
+      ],
+      "falas": {
+        "pos": [
+          "Obrigad[o] por perguntar. Tô passando por uma fase difícil, mas vou sair dessa.",
+          "Contigo eu consigo falar. Com os outros não.",
+          "Ajuda muito saber que tu tá do meu lado."
+        ],
+        "neu": [
+          "Problema todo mundo tem. Eu me viro.",
+          "Não é nada demais, fica tranquil[o]."
+        ],
+        "neg": [
+          "Isso não é da tua conta.",
+          "Tu não ia entender."
+        ]
+      }
+    },
+    "recentes": {
+      "e": "📰",
+      "n": "Acontecimentos recentes",
+      "gosta": [
+        "E",
+        "O"
+      ],
+      "falas": {
+        "pos": [
+          "Tu soube? {recente} Fiquei tão feliz!",
+          "Aconteceu tanta coisa esse mês: {recente}",
+          "Deixa eu te contar a novidade: {recente}"
+        ],
+        "neu": [
+          "As coisas de sempre. {recente}",
+          "Nada de novo por aqui."
+        ],
+        "neg": [
+          "Tu nunca sabe de nada do que acontece com a gente.",
+          "Se tu ligasse mais, saberia."
+        ]
+      }
+    },
+    "memorias": {
+      "e": "🧠",
+      "n": "Memórias",
+      "gosta": [
+        "A",
+        "intim"
+      ],
+      "falas": {
+        "pos": [
+          "Lembra {mem}? Eu nunca esqueci.",
+          "Até hoje eu lembro {mem}. Que tempo, hein?",
+          "{mem}... a gente tinha a vida toda pela frente."
+        ],
+        "neu": [
+          "Lembro {mem}, mas faz tanto tempo.",
+          "Memória é engraçada, né? Uns detalhes somem."
+        ],
+        "neg": [
+          "Eu lembro {mem}. E prefiro não lembrar.",
+          "Tu quer mesmo falar disso? {mem}?"
+        ]
+      }
+    }
   },
   "jeitos": {
-    "brincar": { "e": "😂", "n": "Brincar", "fx": { "amiz": 4, "intim": 1 }, "risco": "luto", "reacoes": { "pos": ["Kkkkk tu não presta, visse?", "Rapaz, tu é uma figura!", "Para que eu vou mijar de rir!"], "neg": ["Não tô com cabeça pra brincadeira hoje.", "Isso não teve graça nenhuma.", "Tu leva tudo na brincadeira, né?"] } },
-    "desabafar": { "e": "😮‍💨", "n": "Desabafar", "fx": { "intim": 5, "conf": 2 }, "precisa": "conf", "reacoes": { "pos": ["Pode falar, eu tô aqui pra te ouvir.", "Obrigad[o] por confiar em mim.", "Tu não tá sozinh[o] nessa."], "neg": ["Já tenho problema demais, {eu}.", "Sempre que tu aparece é pra reclamar.", "Hmm. E aí?"] } },
-    "consolar": { "e": "🫂", "n": "Consolar", "fx": { "amiz": 5, "conf": 3, "intim": 3 }, "melhor_se": "triste", "reacoes": { "pos": ["Tu não sabe o quanto eu precisava ouvir isso.", "Obrigad[o]. De verdade.", "Ainda bem que tu apareceu hoje."], "neg": ["Eu tô bem, não precisa ter pena.", "Não preciso de consolo, preciso de solução.", "Fácil falar, né?"] } },
-    "sincero": { "e": "🎯", "n": "Ser sincero", "fx": { "conf": 5, "resp": 3 }, "risco": "orgulho", "reacoes": { "pos": ["Gosto disso em tu: fala na cara.", "Doeu ouvir, mas tu tá certo.", "É por isso que eu confio em tu."], "neg": ["Precisava falar desse jeito?", "Tu podia ter mais tato, visse?", "Sinceridade demais também machuca."] } },
-    "elogiar": { "e": "🌹", "n": "Elogiar", "fx": { "amiz": 3, "intim": 2 }, "gosta_amor": "palavras", "reacoes": { "pos": ["Ai, para... mas fala mais. Kkkk", "Quem disse isso foi tu, hein! Guardei.", "Tu sabe deixar uma pessoa feliz."], "neg": ["Lá vem tu com elogio. Quer o quê?", "Elogio sem atitude não vale nada.", "Hum. Sei."] } },
-    "discordar": { "e": "🙅", "n": "Discordar", "fx": { "resp": 4, "amiz": -2 }, "risco": "orgulho", "reacoes": { "pos": ["Tá bom, tu tem razão em parte. Vou pensar.", "Gosto que tu não concorda com tudo.", "Ponto pra tu. Não tinha pensado nisso."], "neg": ["Tu sempre tem que discordar de mim, né?", "Pronto, vai começar.", "Então fica com tua opinião que eu fico com a minha."] } },
-    "conselho": { "e": "🧭", "n": "Pedir conselho", "fx": { "resp": 4, "conf": 3 }, "melhor_se": "maduro", "reacoes": { "pos": ["Olha, se fosse eu, fazia com calma. Pensa na tua família.", "Vou te dizer o que minha mãe me dizia: devagar se vai longe.", "Tu me pedir conselho? Fico até emocionad[o]."], "neg": ["Tu nunca escuta conselho, pra que pedir?", "Sei lá, faz o que tu achar.", "Eu não sou a pessoa certa pra isso."] } },
-    "desculpas": { "e": "🙏", "n": "Pedir desculpas", "fx": { "ress": -8, "conf": 2 }, "melhor_se": "magoado", "reacoes": { "pos": ["Tá. Eu aceito. Mas não faz de novo.", "Obrigad[o] por reconhecer. Isso importa.", "Já passou. A gente segue."], "neg": ["Desculpa não apaga o que tu fez.", "Toda vez é desculpa. Cansei.", "Vou precisar de tempo, {eu}."] } },
-    "pergunta": { "e": "❓", "n": "Fazer uma pergunta", "fx": { "intim": 3 }, "conhecer": true, "reacoes": { "pos": ["Ninguém nunca me perguntou isso. Vou te contar.", "Boa pergunta! Senta aí.", "Tu quer saber mesmo? Então escuta."], "neg": ["Que pergunta é essa?", "Isso é coisa minha.", "Por que tu quer saber?"] } },
-    "carinho": { "e": "💗", "n": "Demonstrar carinho", "fx": { "intim": 5, "amiz": 3 }, "gosta_amor": "toque", "precisa": "intim", "reacoes": { "pos": ["Ô, que coisa boa. Vem cá.", "Tu sabe ser carinhos[o] quando quer.", "Era disso que eu precisava hoje."], "neg": ["Agora não, {eu}.", "Carinho não resolve tudo.", "Ficou carinhos[o] de repente, foi?"] } },
-    "mudar": { "e": "↪️", "n": "Mudar de assunto", "fx": {}, "acalma": true, "reacoes": { "pos": ["Boa ideia. Bora falar de outra coisa.", "Ufa. Valeu.", "É, deixa isso pra lá."], "neg": ["Sempre foge quando o assunto é sério.", "Tá. Muda de assunto mesmo.", "Típico."] } }
+    "brincar": {
+      "e": "😂",
+      "n": "Brincar",
+      "fx": {
+        "amiz": 4,
+        "intim": 1
+      },
+      "risco": "luto",
+      "reacoes": {
+        "pos": [
+          "Kkkkk tu não presta, visse?",
+          "Rapaz, tu é uma figura!",
+          "Para que eu vou mijar de rir!"
+        ],
+        "neg": [
+          "Não tô com cabeça pra brincadeira hoje.",
+          "Isso não teve graça nenhuma.",
+          "Tu leva tudo na brincadeira, né?"
+        ]
+      }
+    },
+    "desabafar": {
+      "e": "😮‍💨",
+      "n": "Desabafar",
+      "fx": {
+        "intim": 5,
+        "conf": 2
+      },
+      "precisa": "conf",
+      "reacoes": {
+        "pos": [
+          "Pode falar, eu tô aqui pra te ouvir.",
+          "Obrigad[o] por confiar em mim.",
+          "Tu não tá sozinh[o] nessa."
+        ],
+        "neg": [
+          "Já tenho problema demais, {eu}.",
+          "Sempre que tu aparece é pra reclamar.",
+          "Hmm. E aí?"
+        ]
+      }
+    },
+    "consolar": {
+      "e": "🫂",
+      "n": "Consolar",
+      "fx": {
+        "amiz": 5,
+        "conf": 3,
+        "intim": 3
+      },
+      "melhor_se": "triste",
+      "reacoes": {
+        "pos": [
+          "Tu não sabe o quanto eu precisava ouvir isso.",
+          "Obrigad[o]. De verdade.",
+          "Ainda bem que tu apareceu hoje."
+        ],
+        "neg": [
+          "Eu tô bem, não precisa ter pena.",
+          "Não preciso de consolo, preciso de solução.",
+          "Fácil falar, né?"
+        ]
+      }
+    },
+    "sincero": {
+      "e": "🎯",
+      "n": "Ser sincero",
+      "fx": {
+        "conf": 5,
+        "resp": 3
+      },
+      "risco": "orgulho",
+      "reacoes": {
+        "pos": [
+          "Gosto disso em tu: fala na cara.",
+          "Doeu ouvir, mas tu tá certo.",
+          "É por isso que eu confio em tu."
+        ],
+        "neg": [
+          "Precisava falar desse jeito?",
+          "Tu podia ter mais tato, visse?",
+          "Sinceridade demais também machuca."
+        ]
+      }
+    },
+    "elogiar": {
+      "e": "🌹",
+      "n": "Elogiar",
+      "fx": {
+        "amiz": 3,
+        "intim": 2
+      },
+      "gosta_amor": "palavras",
+      "reacoes": {
+        "pos": [
+          "Ai, para... mas fala mais. Kkkk",
+          "Quem disse isso foi tu, hein! Guardei.",
+          "Tu sabe deixar uma pessoa feliz."
+        ],
+        "neg": [
+          "Lá vem tu com elogio. Quer o quê?",
+          "Elogio sem atitude não vale nada.",
+          "Hum. Sei."
+        ]
+      }
+    },
+    "discordar": {
+      "e": "🙅",
+      "n": "Discordar",
+      "fx": {
+        "resp": 4,
+        "amiz": -2
+      },
+      "risco": "orgulho",
+      "reacoes": {
+        "pos": [
+          "Tá bom, tu tem razão em parte. Vou pensar.",
+          "Gosto que tu não concorda com tudo.",
+          "Ponto pra tu. Não tinha pensado nisso."
+        ],
+        "neg": [
+          "Tu sempre tem que discordar de mim, né?",
+          "Pronto, vai começar.",
+          "Então fica com tua opinião que eu fico com a minha."
+        ]
+      }
+    },
+    "conselho": {
+      "e": "🧭",
+      "n": "Pedir conselho",
+      "fx": {
+        "resp": 4,
+        "conf": 3
+      },
+      "melhor_se": "maduro",
+      "reacoes": {
+        "pos": [
+          "Olha, se fosse eu, fazia com calma. Pensa na tua família.",
+          "Vou te dizer o que minha mãe me dizia: devagar se vai longe.",
+          "Tu me pedir conselho? Fico até emocionad[o]."
+        ],
+        "neg": [
+          "Tu nunca escuta conselho, pra que pedir?",
+          "Sei lá, faz o que tu achar.",
+          "Eu não sou a pessoa certa pra isso."
+        ]
+      }
+    },
+    "desculpas": {
+      "e": "🙏",
+      "n": "Pedir desculpas",
+      "fx": {
+        "ress": -8,
+        "conf": 2
+      },
+      "melhor_se": "magoado",
+      "reacoes": {
+        "pos": [
+          "Tá. Eu aceito. Mas não faz de novo.",
+          "Obrigad[o] por reconhecer. Isso importa.",
+          "Já passou. A gente segue."
+        ],
+        "neg": [
+          "Desculpa não apaga o que tu fez.",
+          "Toda vez é desculpa. Cansei.",
+          "Vou precisar de tempo, {eu}."
+        ]
+      }
+    },
+    "pergunta": {
+      "e": "❓",
+      "n": "Fazer uma pergunta",
+      "fx": {
+        "intim": 3
+      },
+      "conhecer": true,
+      "reacoes": {
+        "pos": [
+          "Ninguém nunca me perguntou isso. Vou te contar.",
+          "Boa pergunta! Senta aí.",
+          "Tu quer saber mesmo? Então escuta."
+        ],
+        "neg": [
+          "Que pergunta é essa?",
+          "Isso é coisa minha.",
+          "Por que tu quer saber?"
+        ]
+      }
+    },
+    "carinho": {
+      "e": "💗",
+      "n": "Demonstrar carinho",
+      "fx": {
+        "intim": 5,
+        "amiz": 3
+      },
+      "gosta_amor": "toque",
+      "precisa": "intim",
+      "reacoes": {
+        "pos": [
+          "Ô, que coisa boa. Vem cá.",
+          "Tu sabe ser carinhos[o] quando quer.",
+          "Era disso que eu precisava hoje."
+        ],
+        "neg": [
+          "Agora não, {eu}.",
+          "Carinho não resolve tudo.",
+          "Ficou carinhos[o] de repente, foi?"
+        ]
+      }
+    },
+    "mudar": {
+      "e": "↪️",
+      "n": "Mudar de assunto",
+      "fx": {},
+      "acalma": true,
+      "reacoes": {
+        "pos": [
+          "Boa ideia. Bora falar de outra coisa.",
+          "Ufa. Valeu.",
+          "É, deixa isso pra lá."
+        ],
+        "neg": [
+          "Sempre foge quando o assunto é sério.",
+          "Tá. Muda de assunto mesmo.",
+          "Típico."
+        ]
+      }
+    }
   },
   "chegada": {
     "LEIA": "Primeira fala depois de muito tempo sem contato (meses), pelo apego da pessoa.",
-    "alegria": ["Olha quem apareceu! Achei que tinha esquecido da gente.", "{eu}! Quanto tempo, rapaz! Me dá um abraço.", "Que surpresa boa. Senta aí, tu tá com fome?"],
-    "cobranca": ["Lembrou que eu existo, foi?", "Faz meses, {eu}. Meses. Nem uma mensagem.", "Eu fiquei esperando tu ligar. Tu não ligou."],
-    "frio": ["Oi.", "Ah, é tu.", "Tava ocupad[o]. Fala."],
-    "magoa": ["Depois de tudo, tu ainda aparece aqui?", "Eu não esqueci o que tu fez.", "Fala logo o que tu quer."]
+    "alegria": [
+      "Olha quem apareceu! Achei que tinha esquecido da gente.",
+      "{eu}! Quanto tempo, rapaz! Me dá um abraço.",
+      "Que surpresa boa. Senta aí, tu tá com fome?"
+    ],
+    "cobranca": [
+      "Lembrou que eu existo, foi?",
+      "Faz meses, {eu}. Meses. Nem uma mensagem.",
+      "Eu fiquei esperando tu ligar. Tu não ligou."
+    ],
+    "frio": [
+      "Oi.",
+      "Ah, é tu.",
+      "Tava ocupad[o]. Fala."
+    ],
+    "magoa": [
+      "Depois de tudo, tu ainda aparece aqui?",
+      "Eu não esqueci o que tu fez.",
+      "Fala logo o que tu quer."
+    ]
   },
   "estilo": {
     "LEIA": "Temperos do jeito de falar (comunicação) e da idade.",
-    "direto": ["Sem rodeio: ", "Vou ser diret[o]: "], "carinhoso": ["Meu bem, ", "Ô, coisa linda, "], "seco": ["", ""], "prolixo": ["Olha, deixa eu te explicar uma coisa, ", "Então, é o seguinte, "], "brincalhão": ["Kkkk ", "Ô figura, "], "reservado": ["", "Hm. "],
-    "velho": [" Visse, meu filho?", " Valha-me Deus.", " No meu tempo era diferente."], "jovem": [" Slk.", " Tá ligado?", " Mermão."]
+    "direto": [
+      "Sem rodeio: ",
+      "Vou ser diret[o]: "
+    ],
+    "carinhoso": [
+      "Meu bem, ",
+      "Ô, coisa linda, "
+    ],
+    "seco": [
+      "",
+      ""
+    ],
+    "prolixo": [
+      "Olha, deixa eu te explicar uma coisa, ",
+      "Então, é o seguinte, "
+    ],
+    "brincalhão": [
+      "Kkkk ",
+      "Ô figura, "
+    ],
+    "reservado": [
+      "",
+      "Hm. "
+    ],
+    "velho": [
+      " Visse, meu filho?",
+      " Valha-me Deus.",
+      " No meu tempo era diferente."
+    ],
+    "jovem": [
+      " Slk.",
+      " Tá ligado?",
+      " Mermão."
+    ]
   },
-  "times": ["Sport", "Náutico", "Santa Cruz"]
+  "times": [
+    "Sport",
+    "Náutico",
+    "Santa Cruz"
+  ],
+  "lembranca": {
+    "LEIA": "Lembrança compartilhada (lote 05, parte 1): ao abrir a conversa, a pessoa às vezes puxa algo que viveu com o jogador. 'intervalo_meses' é o mínimo entre duas lembranças com a mesma pessoa; 'min_int' é a força mínima da memória (0-100, em módulo). {mem} é o texto da memória, {Mem} com a primeira letra maiúscula.",
+    "intervalo_meses": 4,
+    "min_int": 30,
+    "pos": [
+      "Tu lembra disso? {Mem}. Parece que foi ontem.",
+      "Sabe o que eu lembrei esses dias? {Mem}. Foi bom demais.",
+      "Ainda penso naquilo, viu: {mem}. Guardo com carinho.",
+      "Tava contando pra alguém outro dia: {mem}. Deu até saudade."
+    ],
+    "neg": [
+      "Eu ainda não esqueci, viu: {mem}.",
+      "Tô de boa contigo, mas tem uma coisa que ficou aqui: {mem}.",
+      "Às vezes me vem na cabeça: {mem}. E eu fico mexid[o]."
+    ],
+    "perda": [
+      "Esses dias me veio na cabeça: {mem}. Ainda dói.",
+      "Fico pensando naquilo: {mem}. Ainda bem que tu tava junto."
+    ]
+  }
 }

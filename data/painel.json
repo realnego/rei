@@ -1,41 +1,138 @@
 {
  "LEIA": "Painel do jogador (lote 05, parte 3): modos do cabeçalho, campos do cabeçalho compacto, atalhos, categorias da central de acontecimentos e o resumo da virada do mês. Prioridade maior aparece primeiro; 'avisa_antes' marca o que o jogo lembra antes de passar o mês.",
  "hud": {
-  "modos": {"c": "Compacto", "e": "Completo", "m": "Minimalista"},
+  "modos": {
+   "c": "Compacto",
+   "e": "Completo",
+   "m": "Minimalista"
+  },
   "padrao": "c",
   "campos": {
-   "dinheiro": {"n": "Dinheiro", "ic": "cash"},
-   "saude": {"n": "Saúde", "ic": "heart"},
-   "humor": {"n": "Humor", "ic": "smile"},
-   "respeito": {"n": "Respeito", "ic": "star"},
-   "compromissos": {"n": "Compromissos", "ic": "calendario"}
+   "dinheiro": {
+    "n": "Dinheiro",
+    "ic": "cash"
+   },
+   "saude": {
+    "n": "Saúde",
+    "ic": "heart"
+   },
+   "humor": {
+    "n": "Humor",
+    "ic": "smile"
+   },
+   "respeito": {
+    "n": "Respeito",
+    "ic": "star"
+   },
+   "compromissos": {
+    "n": "Compromissos",
+    "ic": "calendario"
+   }
   },
-  "campos_padrao": ["dinheiro", "saude", "humor"],
+  "campos_padrao": [
+   "dinheiro",
+   "saude",
+   "humor"
+  ],
   "max_campos": 4
  },
  "atalhos": {
-  "zap": {"n": "Zap", "ic": "msg"},
-  "parceiro": {"n": "Parceiro(a)", "ic": "amor"},
-  "trabalho": {"n": "Trabalho", "ic": "brief"},
-  "mochila": {"n": "Mochila", "ic": "bag"},
-  "financas": {"n": "Finanças", "ic": "bank"},
-  "casa": {"n": "Casa", "ic": "casa"},
-  "compromissos": {"n": "Compromissos", "ic": "calendario"},
-  "guarda_roupa": {"n": "Guarda-roupa", "ic": "roupa"}
+  "zap": {
+   "n": "Zap",
+   "ic": "msg"
+  },
+  "parceiro": {
+   "n": "Parceiro(a)",
+   "ic": "amor"
+  },
+  "trabalho": {
+   "n": "Trabalho",
+   "ic": "brief"
+  },
+  "mochila": {
+   "n": "Mochila",
+   "ic": "bag"
+  },
+  "financas": {
+   "n": "Finanças",
+   "ic": "bank"
+  },
+  "casa": {
+   "n": "Casa",
+   "ic": "casa"
+  },
+  "compromissos": {
+   "n": "Compromissos",
+   "ic": "calendario"
+  },
+  "guarda_roupa": {
+   "n": "Guarda-roupa",
+   "ic": "roupa"
+  }
  },
- "atalhos_padrao": ["zap", "trabalho", "financas", "compromissos"],
+ "atalhos_padrao": [
+  "zap",
+  "trabalho",
+  "financas",
+  "compromissos"
+ ],
  "max_atalhos": 4,
  "categorias": {
-  "judicial": {"n": "Pendências judiciais", "ic": "justica", "pri": 90},
-  "contas": {"n": "Contas a vencer", "ic": "debt", "pri": 80},
-  "familia": {"n": "Problemas familiares", "ic": "familia", "pri": 70},
-  "compromissos": {"n": "Compromissos profissionais", "ic": "brief", "pri": 60},
-  "saude": {"n": "Saúde e humor", "ic": "heart", "pri": 55},
-  "visitas": {"n": "Visitas", "ic": "casa", "pri": 50},
-  "aniversarios": {"n": "Aniversários", "ic": "musica", "pri": 45},
-  "convites": {"n": "Convites e pedidos", "ic": "celular", "pri": 40},
-  "mensagens": {"n": "Mensagens", "ic": "msg", "pri": 35},
-  "bairro": {"n": "Bairro", "ic": "bairro", "pri": 30}
+  "judicial": {
+   "n": "Pendências judiciais",
+   "ic": "justica",
+   "pri": 90
+  },
+  "contas": {
+   "n": "Contas a vencer",
+   "ic": "debt",
+   "pri": 80
+  },
+  "familia": {
+   "n": "Problemas familiares",
+   "ic": "familia",
+   "pri": 70
+  },
+  "compromissos": {
+   "n": "Compromissos profissionais",
+   "ic": "brief",
+   "pri": 60
+  },
+  "saude": {
+   "n": "Saúde e humor",
+   "ic": "heart",
+   "pri": 55
+  },
+  "visitas": {
+   "n": "Visitas",
+   "ic": "casa",
+   "pri": 50
+  },
+  "aniversarios": {
+   "n": "Aniversários",
+   "ic": "musica",
+   "pri": 45
+  },
+  "convites": {
+   "n": "Convites e pedidos",
+   "ic": "celular",
+   "pri": 40
+  },
+  "mensagens": {
+   "n": "Mensagens",
+   "ic": "msg",
+   "pri": 35
+  },
+  "bairro": {
+   "n": "Bairro",
+   "ic": "bairro",
+   "pri": 30
+  },
+  "casa": {
+   "n": "Casa",
+   "ic": "casa",
+   "pri": 42
+  }
  },
  "avisa_antes_pri": 75,
  "max_por_categoria": 4,

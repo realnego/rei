@@ -1,0 +1,49 @@
+{
+ "LEIA": "Casa por dentro (lote 05, parte 7). Móveis e eletrodomésticos têm qualidade (1 simples, 2 boa, 3 top), estado (0-100) e se gastam todo mês; abaixo de 'quebra_abaixo' podem pifar, em 0 param de funcionar. 'preco' em reais de base (o jogo aplica a inflação). 'conf' = pontos de conforto, 'saude' = saúde por mês quando funciona, 'conta' = % a mais na conta de luz (o modelo top gasta metade, o bom 3/4), 'vida' = meses até gastar tudo no modelo simples. Reformas ficam na casa (mudou, perde); móveis vão junto na mudança. Conforto 0-100 = base da casa + móveis + reformas, e mexe no humor do mês pela tabela 'humor'. Eventos domésticos: no máximo 'max_eventos_mes' por mês, cada um com chance mensal e condição.",
+ "qualidades": {
+  "1": {"n": "Simples", "preco": 1, "util": 1, "vida": 1, "conta": 1},
+  "2": {"n": "Boa", "preco": 1.9, "util": 1.5, "vida": 1.4, "conta": 0.75},
+  "3": {"n": "Top", "preco": 3.2, "util": 2, "vida": 1.8, "conta": 0.5}
+ },
+ "comodos": {"quarto": "🛏️ Quarto", "cozinha": "🍳 Cozinha", "sala": "🛋️ Sala", "banheiro": "🚿 Banheiro e lavanderia"},
+ "itens": {
+  "cama": {"n": "Cama e colchão", "ic": "🛏️", "comodo": "quarto", "preco": 900, "conf": 6, "saude": 1, "vida": 96},
+  "guarda_roupa": {"n": "Guarda-roupa", "ic": "🚪", "comodo": "quarto", "preco": 700, "conf": 3, "vida": 144},
+  "ventilador": {"n": "Ventilador", "ic": "🌀", "comodo": "quarto", "preco": 150, "conf": 3, "conta": 1, "vida": 48, "refresca": true},
+  "ar": {"n": "Ar-condicionado", "ic": "❄️", "comodo": "quarto", "preco": 2200, "conf": 8, "saude": 1, "conta": 6, "vida": 108, "refresca": true},
+  "geladeira": {"n": "Geladeira", "ic": "🧊", "comodo": "cozinha", "preco": 2300, "conf": 5, "saude": 1, "conta": 4, "vida": 132},
+  "fogao": {"n": "Fogão", "ic": "🔥", "comodo": "cozinha", "preco": 800, "conf": 4, "vida": 132, "gas": true},
+  "micro": {"n": "Micro-ondas", "ic": "📦", "comodo": "cozinha", "preco": 600, "conf": 2, "conta": 1, "vida": 96},
+  "filtro": {"n": "Filtro de água", "ic": "💧", "comodo": "cozinha", "preco": 250, "conf": 1, "saude": 2, "vida": 60},
+  "sofa": {"n": "Sofá", "ic": "🛋️", "comodo": "sala", "preco": 1500, "conf": 5, "vida": 108},
+  "tv": {"n": "Televisão", "ic": "📺", "comodo": "sala", "preco": 1800, "conf": 4, "conta": 1, "vida": 96},
+  "mesa": {"n": "Mesa e cadeiras", "ic": "🪑", "comodo": "sala", "preco": 800, "conf": 3, "vida": 168, "mesa": true},
+  "computador": {"n": "Computador", "ic": "💻", "comodo": "sala", "preco": 3000, "conf": 3, "conta": 1, "vida": 72},
+  "chuveiro": {"n": "Chuveiro elétrico", "ic": "🚿", "comodo": "banheiro", "preco": 120, "conf": 3, "conta": 3, "vida": 40},
+  "maquina": {"n": "Máquina de lavar", "ic": "🫧", "comodo": "banheiro", "preco": 1900, "conf": 5, "conta": 2, "vida": 120}
+ },
+ "kit_inicial": ["cama", "guarda_roupa", "ventilador", "geladeira", "fogao", "tv", "mesa", "chuveiro"],
+ "estado_inicial": 60,
+ "desgaste": {"variacao": 0.5, "quebra_abaixo": 20, "chance_quebra": 0.2},
+ "conserto": {"pct_preco": 0.25, "volta_a": 85},
+ "venda_pct": 0.3,
+ "reformas": {
+  "pintura": {"n": "Pintura", "ic": "🎨", "alugada": true, "conf": 3, "niveis": [{"n": "Paredes encardidas", "c": 0}, {"n": "Pintura nova", "c": 1200}, {"n": "Massa corrida e pintura", "c": 3000}, {"n": "Textura e acabamento fino", "c": 7000}]},
+  "piso": {"n": "Piso", "ic": "🧱", "alugada": false, "conf": 3, "niveis": [{"n": "Cimento queimado gasto", "c": 0}, {"n": "Cerâmica simples", "c": 2500}, {"n": "Porcelanato", "c": 8000}, {"n": "Porcelanato grande e rodapé", "c": 18000}]},
+  "iluminacao": {"n": "Iluminação", "ic": "💡", "alugada": true, "conf": 2, "conta": -2, "niveis": [{"n": "Lâmpada pendurada", "c": 0}, {"n": "Lâmpadas de LED", "c": 400}, {"n": "Luminárias de LED", "c": 1500}, {"n": "Projeto de luz", "c": 4000}]},
+  "decoracao": {"n": "Decoração", "ic": "🪴", "alugada": true, "conf": 3, "niveis": [{"n": "Parede vazia", "c": 0}, {"n": "Plantas e quadros", "c": 500}, {"n": "Cortinas, tapete e plantas", "c": 2000}, {"n": "Tudo combinando", "c": 6000}]}
+ },
+ "conforto": {"por_hp": 18, "max": 100, "humor": [{"ate": 25, "v": -3}, {"ate": 40, "v": -1}, {"ate": 60, "v": 0}, {"ate": 80, "v": 2}, {"ate": 101, "v": 3}]},
+ "meses_calor": [11, 0, 1, 2],
+ "max_eventos_mes": 1,
+ "eventos": [
+  {"k": "visita_elogio", "chance": 0.05, "se": "conforto>=70", "humor": 4, "t": "Uma visita elogiou a casa. Deu orgulho do canto."},
+  {"k": "almoco_familia", "chance": 0.05, "se": "mesa", "humor": 3, "t": "Almoço de domingo com todo mundo em volta da mesa."},
+  {"k": "faxina", "chance": 0.04, "humor": 2, "t": "Fim de semana de faxina geral. A casa ficou um brinco."},
+  {"k": "vizinho_som", "chance": 0.05, "humor": -2, "t": "O vizinho botou o som alto a madrugada toda."},
+  {"k": "infiltracao", "chance": 0.08, "se": "chuva&pintura<2", "humor": -2, "saude": -1, "t": "Choveu forte e apareceu infiltração na parede."},
+  {"k": "gas_acabou", "chance": 0.06, "se": "gas", "grana": 120, "t": "O gás acabou no meio do almoço. Teve que comprar botija nova."},
+  {"k": "calor", "chance": 0.25, "se": "calor&!refresca", "humor": -3, "saude": -1, "t": "Calor de rachar e nada pra refrescar a casa."},
+  {"k": "barata", "chance": 0.04, "se": "conforto<40", "humor": -2, "t": "Apareceu barata na cozinha. Dedetização no fim de semana."}
+ ]
+}

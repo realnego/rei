@@ -108,6 +108,12 @@ export function vidaMes(G: Gente, mes: number, rnd: Rnd = Math.random, protegido
       for (const x of [p, pai]) if (x) { evoluir(x, 'filho', mes, rnd); lembrar(x, mes, `o nascimento de ${k.n}`, 'familiar', 90, [k.id]); mexerLaco(G, x.id, k.id, { amiz: 60, intim: 50, conf: 50 }, mes); }
       out.push(fato('nascimento', p, k.n, [k.id], 3)); if (daFamilia(G, [k.id, p.id])) cronica(G, mes, `Nasce ${k.n}, filh${g === 'f' ? 'a' : 'o'} de ${p.n}`, 'nascimento', [k.id, p.id]); continue;
     }
+    // compras, mudança de bairro e curso (lote 05, parte 5): só quem tem a grana guardada compra
+    const X = p as Pessoa & { carro?: string; casaP?: boolean; cursoL?: string };
+    if (!X.carro && a >= 20 && p.grana >= D.compras.carro.preco && r() < C.compra_carro * (p.psy.ambicao / 50)) { X.carro = pick(D.compras.carro.itens, rnd); p.grana -= D.compras.carro.preco; lembrar(p, mes, `quando comprou ${X.carro}`, 'marcante', 40); out.push(fato('compra_carro', p, X.carro, [], 1)); continue; }
+    if (!X.casaP && a >= 25 && p.mora !== 'pais' && p.grana >= D.compras.casa.preco && r() < C.casa_propria) { X.casaP = true; p.mora = 'propria'; p.grana -= D.compras.casa.preco; evoluir(p, 'sucesso', mes, rnd); lembrar(p, mes, 'a chave da casa própria', 'marcante', 80); out.push(fato('casa_propria', p, '', [], 2)); if (daFamilia(G, [p.id])) cronica(G, mes, `${p.n} compra a casa própria`, 'imovel', [p.id]); continue; }
+    if (p.cidade === 'Recife' && p.mora !== 'pais' && r() < C.muda_bairro) { const nb = pick(D.bairros_mudanca, rnd); out.push(fato('muda_bairro', p, nb, [], 1)); continue; }
+    if (!X.cursoL && a >= 18 && a < 55 && r() < C.curso * (p.psy.b.O / 50)) { X.cursoL = pick(D.cursos_livres, rnd); out.push(fato('curso', p, X.cursoL, [], 1)); continue; }
     // reviravoltas
     if (p.cidade === 'Recife' && a >= 20 && r() < C.muda_cidade) { p.cidade = pick(D.cidades, rnd); evoluir(p, 'mudanca', mes, rnd); out.push(fato('muda_cidade', p, p.cidade, [], 2)); continue; }
     if (p.cidade !== 'Recife' && r() < C.volta_cidade / 4) { const c = p.cidade; p.cidade = 'Recife'; out.push(fato('volta_cidade', p, c, [], 2)); continue; }

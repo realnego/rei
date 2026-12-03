@@ -1,45 +1,317 @@
 {
-  "LEIA": "Vida dos NPCs sem o jogador (src/game/vidas.ts). Chances por mês. Mortalidade anual = base × e^(k×(idade−30)), dobrada com saúde baixa. Pessoas 'det' (família próxima, amigos, descendentes) vivem tudo; as distantes só envelhecem e morrem. Textos com {n} (pessoa) e {x} (a outra pessoa).",
-  "mortalidade": { "base": 0.0007, "k": 0.085, "saude_baixa": 2, "max_ano": 0.45, "causas_jovem": ["acidente de moto", "doença súbita", "afogamento em Boa Viagem"], "causas_velho": ["problema no coração", "AVC", "câncer", "complicação da diabetes", "morreu dormindo, de velhice"] },
-  "chances": {
-    "emprego": 0.05, "desemprego": 0.004, "sucesso": 0.004, "faculdade": 0.35, "formatura_meses": 54, "sai_de_casa": 0.012,
-    "namoro": 0.012, "casamento": 0.018, "separacao": 0.0025, "filho": 0.014, "filhos_max": 4, "muda_cidade": 0.0015, "volta_cidade": 0.01,
-    "preso": 0.0006, "solto_meses": [18, 60], "negocio": 0.002, "aposenta_idade": 62, "aperto": 0.004, "sumido_volta": 0.004
+ "LEIA": "Vida dos NPCs sem o jogador (src/game/vidas.ts). Chances por mês. Mortalidade anual = base × e^(k×(idade−30)), dobrada com saúde baixa. Pessoas 'det' (família próxima, amigos, descendentes) vivem tudo; as distantes só envelhecem e morrem. Textos com {n} (pessoa) e {x} (a outra pessoa). Lote 05: compra de carro e de casa própria (com a grana guardada), mudança de bairro e curso livre à noite.",
+ "mortalidade": {
+  "base": 0.0007,
+  "k": 0.085,
+  "saude_baixa": 2,
+  "max_ano": 0.45,
+  "causas_jovem": [
+   "acidente de moto",
+   "doença súbita",
+   "afogamento em Boa Viagem"
+  ],
+  "causas_velho": [
+   "problema no coração",
+   "AVC",
+   "câncer",
+   "complicação da diabetes",
+   "morreu dormindo, de velhice"
+  ]
+ },
+ "chances": {
+  "emprego": 0.05,
+  "desemprego": 0.004,
+  "sucesso": 0.004,
+  "faculdade": 0.35,
+  "formatura_meses": 54,
+  "sai_de_casa": 0.012,
+  "namoro": 0.012,
+  "casamento": 0.018,
+  "separacao": 0.0025,
+  "filho": 0.014,
+  "filhos_max": 4,
+  "muda_cidade": 0.0015,
+  "volta_cidade": 0.01,
+  "preso": 0.0006,
+  "solto_meses": [
+   18,
+   60
+  ],
+  "negocio": 0.002,
+  "aposenta_idade": 62,
+  "aperto": 0.004,
+  "sumido_volta": 0.004,
+  "compra_carro": 0.004,
+  "casa_propria": 0.0025,
+  "muda_bairro": 0.004,
+  "curso": 0.006
+ },
+ "fertil": {
+  "mae_min": 19,
+  "mae_max": 43
+ },
+ "uniao_mesmo_genero": 0.08,
+ "profissoes": {
+  "fundamental": [
+   "pedreiro(a)",
+   "diarista",
+   "vendedor(a) ambulante",
+   "motoboy",
+   "auxiliar de serviços gerais",
+   "feirante",
+   "ajudante de cozinha"
+  ],
+  "medio": [
+   "vendedor(a)",
+   "caixa de mercado",
+   "motorista de app",
+   "técnico(a) de enfermagem",
+   "auxiliar administrativo",
+   "atendente",
+   "cabeleireiro(a)",
+   "segurança",
+   "eletricista",
+   "mecânico(a)"
+  ],
+  "superior": [
+   "professor(a)",
+   "enfermeiro(a)",
+   "advogado(a)",
+   "engenheiro(a)",
+   "médico(a)",
+   "contador(a)",
+   "programador(a)",
+   "psicólogo(a)",
+   "administrador(a)",
+   "assistente social"
+  ]
+ },
+ "renda": {
+  "fundamental": 1600,
+  "medio": 2400,
+  "superior": 5200,
+  "aposentado": 1800,
+  "nenhuma": 0,
+  "custo_vida": 0.82
+ },
+ "cidades": [
+  "São Paulo",
+  "Rio de Janeiro",
+  "Caruaru",
+  "Petrolina",
+  "Salvador",
+  "Fortaleza",
+  "João Pessoa",
+  "Portugal",
+  "Garanhuns",
+  "Natal"
+ ],
+ "noticias": {
+  "emprego": "{n} arrumou trampo de {x}.",
+  "desemprego": "{n} foi demitid[o] do trampo de {x}.",
+  "sucesso": "{n} foi promovid[o] e tá ganhando mais.",
+  "faculdade": "{n} passou na faculdade de {x}.",
+  "formatura": "{n} se formou em {x}. A família inteira foi na colação.",
+  "sai_de_casa": "{n} saiu da casa dos pais e foi morar no próprio canto.",
+  "namoro": "{n} começou a namorar {x}.",
+  "casamento": "{n} casou com {x}.",
+  "separacao": "{n} e {x} se separaram.",
+  "nascimento": "Nasceu {x}, filh[o] de {n}.",
+  "muda_cidade": "{n} se mudou pra {x}.",
+  "volta_cidade": "{n} voltou de {x} pro Recife.",
+  "preso": "{n} foi pres[o].",
+  "solto": "{n} saiu da cadeia.",
+  "negocio": "{n} abriu {x}.",
+  "aposenta": "{n} se aposentou.",
+  "aperto": "{n} tá passando aperto com dinheiro.",
+  "morte": "{n} faleceu ({x}).",
+  "sumido_volta": "{n}, que tinha sumido há anos, apareceu de novo.",
+  "compra_carro": "{n} comprou {x} e já tá dando carona pra todo mundo.",
+  "casa_propria": "{n} conseguiu a casa própria. Chave na mão depois de anos de aluguel.",
+  "muda_bairro": "{n} se mudou pra {x}.",
+  "curso": "{n} começou um curso de {x} à noite."
+ },
+ "negocios": [
+  "um salão de beleza",
+  "uma lanchonete",
+  "um mercadinho",
+  "uma oficina",
+  "uma loja de roupas",
+  "uma barbearia",
+  "um food truck",
+  "uma padaria"
+ ],
+ "cursos": [
+  "Enfermagem",
+  "Direito",
+  "Administração",
+  "Pedagogia",
+  "Engenharia",
+  "Medicina",
+  "Contabilidade",
+  "Ciência da Computação",
+  "Psicologia",
+  "Serviço Social"
+ ],
+ "rede": {
+  "evento_mes": 0.35,
+  "max_noticias": 3,
+  "LEIA": "Acontecimentos entre NPCs. 'quem' escolhe o par: familia (parentes entre si), sogra (pai/mãe do jogador × parceiro do jogador), amigos (amigos do jogador entre si), ex_amigo (ex do jogador × amigo do jogador), cunhada (parceiro × irmão do jogador), qualquer.",
+  "eventos": [
+   {
+    "id": "melhores_amigos",
+    "quem": "amigos",
+    "cond": "afin_alta",
+    "fx": {
+     "amiz": 20,
+     "intim": 15
+    },
+    "t": "{n} e {x} viraram melhores amigos. Não se largam."
+   },
+   {
+    "id": "amigos_brigam",
+    "quem": "amigos",
+    "cond": "afin_baixa",
+    "fx": {
+     "amiz": -20,
+     "ress": 20
+    },
+    "t": "{n} e {x} brigaram feio por uma besteira e pararam de se falar."
+   },
+   {
+    "id": "irmaos_rompem",
+    "quem": "irmaos",
+    "cond": "afin_baixa",
+    "fx": {
+     "amiz": -25,
+     "ress": 30
+    },
+    "t": "{n} e {x} discutiram por causa de dinheiro da família e cortaram relações."
+   },
+   {
+    "id": "irmaos_pazes",
+    "quem": "irmaos",
+    "cond": "ress_alto",
+    "fx": {
+     "ress": -35,
+     "amiz": 15
+    },
+    "t": "Depois de anos sem conversar, {n} e {x} fizeram as pazes num almoço de domingo."
+   },
+   {
+    "id": "sogra_implica",
+    "quem": "sogra",
+    "cond": "afin_baixa",
+    "fx": {
+     "ress": 15,
+     "amiz": -10
+    },
+    "t": "{n} não gosta de {x} e faz questão de mostrar nos almoços de família."
+   },
+   {
+    "id": "sogra_gosta",
+    "quem": "sogra",
+    "cond": "afin_alta",
+    "fx": {
+     "amiz": 15,
+     "conf": 10
+    },
+    "t": "{n} adotou {x} como se fosse da família desde sempre."
+   },
+   {
+    "id": "cunhadas",
+    "quem": "cunhada",
+    "cond": "afin_alta",
+    "fx": {
+     "amiz": 18,
+     "intim": 10
+    },
+    "t": "{n} e {x} ficaram amigas e agora saem juntas toda semana."
+   },
+   {
+    "id": "ex_e_amigo",
+    "quem": "ex_amigo",
+    "cond": "ambos_solteiros",
+    "uniao": true,
+    "t": "{n} começou a namorar {x}. Teu antigo amor com teu amigo."
+   },
+   {
+    "id": "parentes_pazes",
+    "quem": "familia",
+    "cond": "ress_alto",
+    "fx": {
+     "ress": -30,
+     "amiz": 10
+    },
+    "t": "{n} e {x} se reconciliaram depois de muito tempo de briga."
+   },
+   {
+    "id": "parentes_briga",
+    "quem": "familia",
+    "cond": "afin_baixa",
+    "fx": {
+     "ress": 20
+    },
+    "t": "{n} e {x} se estranharam no aniversário da família. Ninguém sabe direito o motivo."
+   },
+   {
+    "id": "amigo_afasta",
+    "quem": "amigos",
+    "cond": "longe",
+    "fx": {
+     "amiz": -12,
+     "intim": -10
+    },
+    "t": "Desde que {n} se mudou, {x} e ele(a) quase não se falam mais."
+   },
+   {
+    "id": "amigos_ajuda",
+    "quem": "amigos",
+    "cond": "qualquer",
+    "fx": {
+     "conf": 12,
+     "amiz": 8
+    },
+    "t": "{n} ajudou {x} numa hora difícil. A amizade ficou mais forte."
+   }
+  ]
+ },
+ "compras": {
+  "LEIA": "Compras grandes dos NPCs (lote 05, parte 5): precisam da grana guardada; o preço sai da poupança da pessoa.",
+  "carro": {
+   "preco": 18000,
+   "itens": [
+    "um carro usado",
+    "uma moto",
+    "um carro popular"
+   ]
   },
-  "fertil": { "mae_min": 19, "mae_max": 43 },
-  "uniao_mesmo_genero": 0.08,
-  "profissoes": {
-    "fundamental": ["pedreiro(a)", "diarista", "vendedor(a) ambulante", "motoboy", "auxiliar de serviços gerais", "feirante", "ajudante de cozinha"],
-    "medio": ["vendedor(a)", "caixa de mercado", "motorista de app", "técnico(a) de enfermagem", "auxiliar administrativo", "atendente", "cabeleireiro(a)", "segurança", "eletricista", "mecânico(a)"],
-    "superior": ["professor(a)", "enfermeiro(a)", "advogado(a)", "engenheiro(a)", "médico(a)", "contador(a)", "programador(a)", "psicólogo(a)", "administrador(a)", "assistente social"]
-  },
-  "renda": { "fundamental": 1600, "medio": 2400, "superior": 5200, "aposentado": 1800, "nenhuma": 0, "custo_vida": 0.82 },
-  "cidades": ["São Paulo", "Rio de Janeiro", "Caruaru", "Petrolina", "Salvador", "Fortaleza", "João Pessoa", "Portugal", "Garanhuns", "Natal"],
-  "noticias": {
-    "emprego": "{n} arrumou trampo de {x}.", "desemprego": "{n} foi demitid[o] do trampo de {x}.", "sucesso": "{n} foi promovid[o] e tá ganhando mais.",
-    "faculdade": "{n} passou na faculdade de {x}.", "formatura": "{n} se formou em {x}. A família inteira foi na colação.", "sai_de_casa": "{n} saiu da casa dos pais e foi morar no próprio canto.",
-    "namoro": "{n} começou a namorar {x}.", "casamento": "{n} casou com {x}.", "separacao": "{n} e {x} se separaram.", "nascimento": "Nasceu {x}, filh[o] de {n}.",
-    "muda_cidade": "{n} se mudou pra {x}.", "volta_cidade": "{n} voltou de {x} pro Recife.", "preso": "{n} foi pres[o].", "solto": "{n} saiu da cadeia.", "negocio": "{n} abriu {x}.",
-    "aposenta": "{n} se aposentou.", "aperto": "{n} tá passando aperto com dinheiro.", "morte": "{n} faleceu ({x}).", "sumido_volta": "{n}, que tinha sumido há anos, apareceu de novo."
-  },
-  "negocios": ["um salão de beleza", "uma lanchonete", "um mercadinho", "uma oficina", "uma loja de roupas", "uma barbearia", "um food truck", "uma padaria"],
-  "cursos": ["Enfermagem", "Direito", "Administração", "Pedagogia", "Engenharia", "Medicina", "Contabilidade", "Ciência da Computação", "Psicologia", "Serviço Social"],
-  "rede": {
-    "evento_mes": 0.35, "max_noticias": 3,
-    "LEIA": "Acontecimentos entre NPCs. 'quem' escolhe o par: familia (parentes entre si), sogra (pai/mãe do jogador × parceiro do jogador), amigos (amigos do jogador entre si), ex_amigo (ex do jogador × amigo do jogador), cunhada (parceiro × irmão do jogador), qualquer.",
-    "eventos": [
-      { "id": "melhores_amigos", "quem": "amigos", "cond": "afin_alta", "fx": { "amiz": 20, "intim": 15 }, "t": "{n} e {x} viraram melhores amigos. Não se largam." },
-      { "id": "amigos_brigam", "quem": "amigos", "cond": "afin_baixa", "fx": { "amiz": -20, "ress": 20 }, "t": "{n} e {x} brigaram feio por uma besteira e pararam de se falar." },
-      { "id": "irmaos_rompem", "quem": "irmaos", "cond": "afin_baixa", "fx": { "amiz": -25, "ress": 30 }, "t": "{n} e {x} discutiram por causa de dinheiro da família e cortaram relações." },
-      { "id": "irmaos_pazes", "quem": "irmaos", "cond": "ress_alto", "fx": { "ress": -35, "amiz": 15 }, "t": "Depois de anos sem conversar, {n} e {x} fizeram as pazes num almoço de domingo." },
-      { "id": "sogra_implica", "quem": "sogra", "cond": "afin_baixa", "fx": { "ress": 15, "amiz": -10 }, "t": "{n} não gosta de {x} e faz questão de mostrar nos almoços de família." },
-      { "id": "sogra_gosta", "quem": "sogra", "cond": "afin_alta", "fx": { "amiz": 15, "conf": 10 }, "t": "{n} adotou {x} como se fosse da família desde sempre." },
-      { "id": "cunhadas", "quem": "cunhada", "cond": "afin_alta", "fx": { "amiz": 18, "intim": 10 }, "t": "{n} e {x} ficaram amigas e agora saem juntas toda semana." },
-      { "id": "ex_e_amigo", "quem": "ex_amigo", "cond": "ambos_solteiros", "uniao": true, "t": "{n} começou a namorar {x}. Teu antigo amor com teu amigo." },
-      { "id": "parentes_pazes", "quem": "familia", "cond": "ress_alto", "fx": { "ress": -30, "amiz": 10 }, "t": "{n} e {x} se reconciliaram depois de muito tempo de briga." },
-      { "id": "parentes_briga", "quem": "familia", "cond": "afin_baixa", "fx": { "ress": 20 }, "t": "{n} e {x} se estranharam no aniversário da família. Ninguém sabe direito o motivo." },
-      { "id": "amigo_afasta", "quem": "amigos", "cond": "longe", "fx": { "amiz": -12, "intim": -10 }, "t": "Desde que {n} se mudou, {x} e ele(a) quase não se falam mais." },
-      { "id": "amigos_ajuda", "quem": "amigos", "cond": "qualquer", "fx": { "conf": 12, "amiz": 8 }, "t": "{n} ajudou {x} numa hora difícil. A amizade ficou mais forte." }
-    ]
+  "casa": {
+   "preco": 60000
   }
+ },
+ "cursos_livres": [
+  "informática",
+  "inglês",
+  "eletricista",
+  "cabeleireiro",
+  "confeitaria",
+  "mecânica de moto",
+  "manicure",
+  "segurança do trabalho"
+ ],
+ "bairros_mudanca": [
+  "Boa Viagem",
+  "Casa Amarela",
+  "Várzea",
+  "Ibura",
+  "Jordão",
+  "Afogados",
+  "Cordeiro",
+  "Candeias",
+  "Olinda",
+  "Paulista",
+  "Jaboatão",
+  "Água Fria"
+ ]
 }
