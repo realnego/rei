@@ -14,7 +14,7 @@ async function limpa(page: Page) {
   }
 }
 
-test('só o motor novo: desenha quem tem corpo, sem opção de voltar, sem mexer no save; criança fica na reserva', async ({ page }) => {
+test('só o motor novo: desenha quem tem corpo, sem opção de voltar, sem mexer no save; bebê fica na reserva', async ({ page }) => {
   test.setTimeout(60_000);
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto(build); await page.evaluate(() => localStorage.clear()); await page.reload();
@@ -28,8 +28,9 @@ test('só o motor novo: desenha quem tem corpo, sem opção de voltar, sem mexer
   await page.evaluate(() => (window as W).openSheet((window as W).ajustesSheet));
   await expect(page.locator('#md', { hasText: 'Desenho atual' })).toHaveCount(0);
   await page.evaluate(() => (window as W).closeSheet());
-  // criança ainda não tem corpo novo: fica no desenho de reserva
-  expect(await page.evaluate(() => (window as W).__rua2.visualV2({ g: 'm', sk: 2, kidA: 7 }))).toBeNull();
+  // bebê ainda não tem corpo novo: fica no desenho de reserva; criança e adolescente já têm
+  expect(await page.evaluate(() => (window as W).__rua2.visualV2({ g: 'm', sk: 2, kidA: 1 }))).toBeNull();
+  expect(await page.evaluate(() => (window as W).__rua2.visualV2({ g: 'f', sk: 2, kidA: 9 }).corpo)).toBe('crianca_f');
   expect(await page.evaluate(() => JSON.stringify((window as W).s.face))).toBe(faceAntes);
   await page.screenshot({ path: 'production/qa/evidence/motor-v2-jogo.png' });
   expect(errors).toEqual([]);

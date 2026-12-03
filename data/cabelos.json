@@ -1,5 +1,5 @@
 {
- "LEIA": "Cabelo no motor novo de personagens (src/game/cabelo.ts). cores: 7 tons por cor, um pra cada cinza das artes de cabelo (cinzas, do escuro ao claro): o mais escuro é a sombra e o contorno, os do meio o corpo, os claros as mechas e o brilho — assim loiro e platinado mantêm raiz, sombra e mechas. natural = pode nascer com ela (genética); as outras só com tinta. cortes: textura natural que o corte aceita sem química (alisado e trançado abrem mais), comprimento (raspado < curto < medio < longo), volume e o público mais comum (pref; não proíbe). Genética: a textura puxa pouco pela pele (nunca decide), cor e textura vêm dos pais com variação. Crescimento: meses_para_crescer por comprimento; sem asset do comprimento seguinte, fica igual. Envelhecimento: idade dos primeiros fios brancos e anos até ficar todo branco; calvície só pra quem tem tendência.",
+ "LEIA": "Cabelo no motor novo de personagens (src/game/cabelo.ts). cores: 7 tons por cor, um pra cada cinza das artes de cabelo (cinzas, do escuro ao claro): o mais escuro é a sombra e o contorno, os do meio o corpo, os claros as mechas e o brilho — assim loiro e platinado mantêm raiz, sombra e mechas. natural = pode nascer com ela (genética); as outras só com tinta. cortes: textura natural que o corte aceita sem química (alisado e trançado abrem mais), comprimento (raspado < curto < medio < longo), volume e o público mais comum (pref; não proíbe). Genética: a textura puxa pouco pela pele (nunca decide), cor e textura vêm dos pais com variação. Crescimento: meses_para_crescer por comprimento; sem asset do comprimento seguinte, fica igual. Envelhecimento: idade dos primeiros fios brancos e anos até ficar todo branco; calvície só pra quem tem tendência. idade_min no corte = idade mínima pra usar (antes disso a criança usa o corte mais parecido permitido; ao chegar na idade, volta ao dela).",
  "cinzas": [
   30,
   60,
@@ -421,7 +421,8 @@
    ],
    "comp": "curto",
    "pref": "*",
-   "penteado": true
+   "penteado": true,
+   "idade_min": 14
   },
   "cabelo_franja_curta": {
    "nome": "Franja curta",
@@ -439,7 +440,8 @@
    ],
    "comp": "curto",
    "pref": "*",
-   "degrade": true
+   "degrade": true,
+   "idade_min": 12
   },
   "cabelo_pixie_liso": {
    "nome": "Pixie",
@@ -791,11 +793,12 @@
  ],
  "manutencao_mensal": 40,
  "chegada": {
-  "LEIA": "Quem já aparece no jogo com química: chance de cor fantasia e de loiro/descolorido (jovem = até jovem_ate anos; mais velhos × fator_velho) e chance de usar trança fora da textura natural.",
+  "LEIA": "Quem já aparece no jogo com química: chance de cor fantasia e de loiro/descolorido (jovem = até jovem_ate anos; mais velhos × fator_velho) e chance de usar trança fora da textura natural. Só adultos (idade_min) chegam com tinta ou descoloração.",
   "fantasia": 0.035,
   "loiro": 0.12,
   "jovem_ate": 35,
   "fator_velho": 0.4,
-  "tranca": 0.6
+  "tranca": 0.6,
+  "idade_min": 18
  }
 }

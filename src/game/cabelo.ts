@@ -13,7 +13,7 @@ export type Comprimento = 'raspado' | 'curto' | 'medio' | 'longo';
 export interface Genes { tex: Textura; cor: string; calv: number; dens: number; fio: 'fino' | 'medio' | 'grosso'; linha: 'reta' | 'arredondada' | 'em_m' }
 /** O que a pessoa fez no cabelo. */
 export interface EstiloCabelo { corte: string | null; meses: number; tinta?: string; desc?: boolean; alis?: boolean; manut?: boolean }
-export interface Corte { nome: string; tex: Textura[]; comp: Comprimento; pref: 'm' | 'f' | '*'; degrade?: boolean; trancado?: boolean; penteado?: boolean; volume?: boolean }
+export interface Corte { nome: string; tex: Textura[]; comp: Comprimento; pref: 'm' | 'f' | '*'; degrade?: boolean; trancado?: boolean; penteado?: boolean; volume?: boolean; idade_min?: number }
 export interface Cor { nome: string; natural: boolean; tons: string[] }
 export interface Salao { id: string; nome: string; desc: string; mult: number; servicos: string[] }
 type Pesos = Record<string, number>;
@@ -24,7 +24,7 @@ const R = D as unknown as {
   genetica: { mutacao_cor: number; mutacao_textura: number; variacao: number };
   velhice: { brancos_min: number; brancos_max: number; anos_ate_branco: number; calvicie_m: number; calvicie_f: number; inicio_calvicie: number; anos_calvicie: number; estagios: [number, number, number] };
   servicos: Record<string, { nome: string; icone: string; preco: number }>; saloes: Salao[]; manutencao_mensal: number;
-  chegada: { fantasia: number; loiro: number; jovem_ate: number; fator_velho: number; tranca: number };
+  chegada: { fantasia: number; loiro: number; jovem_ate: number; fator_velho: number; tranca: number; idade_min: number };
 };
 export const CORES_CABELO = R.cores, CORTES = R.cortes, SALOES = R.saloes, SERVICOS = R.servicos, TEXTURAS = R.texturas, MANUTENCAO_MENSAL = R.manutencao_mensal;
 export const CINZAS_CABELO = R.cinzas;
@@ -83,7 +83,7 @@ export function estiloInicial(g: Genes, sexo: 'm' | 'f', idade: number, sem: str
   const corte = Object.keys(p).length ? sortear<string>(sem + '|corte', p) : null;
   const e: EstiloCabelo = { corte, meses: Math.floor(h(sem + '|meses') * 3) };
   // química e cor de quem já chega no jogo: pouca gente, e mais entre os jovens
-  if (idade >= 16) {
+  if (idade >= R.chegada.idade_min) {
     const K = R.chegada, jov = idade <= K.jovem_ate ? 1 : K.fator_velho, x = h(sem + '|tinta');
     if (x < K.fantasia * jov) e.tinta = sortear(sem + '|fant', { vermelho: 2, azul: 1, roxo: 1, rosa: 1, verde: 0.6 });
     else if (x < K.loiro * jov && !['loiro_claro', 'loiro_dourado'].includes(g.cor)) { e.tinta = sortear(sem + '|loiro', { loiro_platinado: 2, loiro_dourado: 2, loiro_claro: 1, acobreado: 1 }); e.desc = e.tinta === 'loiro_platinado'; }
@@ -137,6 +137,11 @@ export function cabeloVisivel(g: Genes, e: EstiloCabelo, sexo: 'm' | 'f', idade:
   const branco = br < 0.5 ? misturarTons(nat, R.cores.grisalho.tons, br * 2) : misturarTons(R.cores.grisalho.tons, R.cores.branco.tons, (br - 0.5) * 2);
   const tons = e.tinta && R.cores[e.tinta] ? R.cores[e.tinta].tons : branco;
   let corte = corteVisivel(g, e, sexo, sem, disponiveis); const cv = calvicie(g, sexo, idade);
+  // corte de adulto em criança: usa o mais parecido permitido pra idade (fixo pela semente) até chegar na idade
+  if (corte && (CORTES[corte]?.idade_min ?? 0) > idade) {
+    const c0 = CORTES[corte], ok = (disponiveis ?? Object.keys(CORTES)).filter(id => CORTES[id] && (CORTES[id].idade_min ?? 0) <= idade && CORTES[id].comp === c0.comp && !CORTES[id].trancado && corteServe(id, g, e));
+    if (ok.length) corte = ok[Math.floor(h(sem + '|idade_min') * ok.length)];
+  }
   if (cv >= 3) corte = null;
   else if (cv === 2 && corte && !['raspado', 'curto'].includes(CORTES[corte]?.comp ?? '')) { const curtos = (disponiveis ?? Object.keys(CORTES)).filter(id => CORTES[id] && ['raspado', 'curto'].includes(CORTES[id].comp) && !CORTES[id].trancado && corteServe(id, g, e)); if (curtos.length) corte = curtos[Math.floor(h(sem + '|calvc') * curtos.length)]; }
   return { corte, tons, sobrancelha: misturarTons(nat, R.cores.grisalho.tons, br * 0.6), cor: e.tinta ?? g.cor, branco: br, calvicie: cv };

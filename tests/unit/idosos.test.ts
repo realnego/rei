@@ -33,7 +33,7 @@ describe('corpos idosos', () => {
   it('quem o jogo antigo marcava como velho (sem idade exata) também vai pro corpo novo', () => {
     expect(visualDe(M, { g: 'f', sk: 3, old: true, n: 'vo' })!.corpo).toBe('fem_padrao_idoso');
   });
-  it('criança continua sem corpo novo (fica na reserva até o lote 04B)', () => {
-    expect(visualDe(M, { g: 'm', sk: 2, kidA: 8 })).toBeNull();
+  it('bebê (0 a 2) continua sem corpo novo; criança já tem (lote 04B)', () => {
+    expect(visualDe(M, { g: 'm', sk: 2, kidA: 1 })).toBeNull(); expect(visualDe(M, { g: 'm', sk: 2, kidA: 8 })!.corpo).toBe('crianca_m');
   });
 });

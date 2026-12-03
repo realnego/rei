@@ -5081,7 +5081,7 @@ function face(x,sz=44,cls=''){let f=typeof x==='string'?mkFace(x):x;try{if(typeo
  const S=Math.round(sz),D=temArte(f.art)?{}:pxRobo(f)?pxData(f,true):{blink:1},bl=S>=40&&D.blink&&!still;return`<div class="fc-av px ${cls}" style="width:${S}px;height:${S}px"><img class="pxi" src="${pxURL(f,'p')}" width="${S}" height="${S}">${bl?`<img class="pxi pxbk" src="${pxURL(f,'pb')}" width="${S}" height="${S}" style="animation-duration:${L.bd}s;animation-delay:${L.bo}s">`:''}</div>`}
 function bodyPx(f,k){if(typeof document==='undefined')return'';return`<img class="pxi" src="${pxURL(f,'b')}" width="${RW*k/4}" height="${RH*k/4}">`}
 // filhos crescem na aparência
-const _ki21=typeof kidInit==='function'?kidInit:null;if(_ki21)kidInit=function(k){const r=_ki21.apply(this,arguments);try{if(k&&k.face){const a=kidAge(k);k.face.kidA=a<15?a:undefined}}catch(e){}return r};
+const _ki21=typeof kidInit==='function'?kidInit:null;if(_ki21)kidInit=function(k){const r=_ki21.apply(this,arguments);try{if(k&&k.face){const a=kidAge(k);k.face.kidA=a<18?a:undefined}}catch(e){}return r};
 
 // ===== v21: MAPA EM PIXEL ART =====
 // 1 pixel = 2 unidades do mundo. Terreno gerado uma vez; camadas (facção/perigo/...) pintadas por cima.
@@ -5235,8 +5235,8 @@ function thoughts(p,kind){const T=[],L=life(p),par=s.partner,am=s.amante,a=ao(p)
  const seen=new Set();return T.filter(t=>t&&t[1]&&!seen.has(t[1])&&seen.add(t[1])).slice(0,6)}
 // ---------- idades sempre certas (todo mundo envelhece junto, inclusive com tu preso) ----------
 function syncAges(){if(typeof s==='undefined'||!s||s.month==null)return;const all=[];(s.fam||[]).forEach(p=>all.push(p));[s.partner,s.amante].forEach(p=>p&&all.push(p));['crushes','friends','exes'].forEach(k=>(s[k]||[]).forEach(p=>all.push(p)));if(s.npcs)Object.values(s.npcs).forEach(p=>p&&p.age!=null&&all.push(p));if(s.job&&s.job.mates)s.job.mates.forEach(p=>all.push(p));
- for(const p of all){if(!p||p.age==null||isNaN(p.age))continue;if(p.dead){continue}if(p.bm==null)p.bm=s.month-Math.round(p.age)*12-(s.month%12);const a=Math.max(0,Math.floor((s.month-p.bm)/12));p.age=a;if(p.face){if(a<15)p.face.kidA=a;else if(p.face.kidA!=null)delete p.face.kidA}}
- (s.kids||[]).forEach(k=>{try{const a=kidAge(k);k.age=a;if(k.face){if(a<15)k.face.kidA=a;else delete k.face.kidA}}catch(e){}})}
+ for(const p of all){if(!p||p.age==null||isNaN(p.age))continue;if(p.dead){continue}if(p.bm==null)p.bm=s.month-Math.round(p.age)*12-(s.month%12);const a=Math.max(0,Math.floor((s.month-p.bm)/12));p.age=a;if(p.face){if(a<18)p.face.kidA=a;else if(p.face.kidA!=null)delete p.face.kidA}}
+ (s.kids||[]).forEach(k=>{try{const a=kidAge(k);k.age=a;if(k.face){if(a<18)k.face.kidA=a;else delete k.face.kidA}}catch(e){}})}
 {const _tv2=travel;travel=function(){const r=_tv2.apply(this,arguments);try{syncAges()}catch(e){}return r}}
 {const _pa=prisonAct;prisonAct=function(){const r=_pa.apply(this,arguments);try{syncAges();relDedupe()}catch(e){}return r}}
 {const _py=passYear;passYear=function(){const r=_py.apply(this,arguments);try{syncAges()}catch(e){}return r}}
@@ -6849,7 +6849,7 @@ function herdarRosto(fc,pai,mae){if(!fc||(!pai&&!mae))return fc;const P=[pai,mae
 {const _mk=mkKid;mkKid=function(){const k=_mk.apply(this,arguments);try{const par=s.partner&&s.partner.face;herdarRosto(k.face,s.face,par)}catch(e){}return k}}
 {const _fd=faceDe;faceDe=function(pid){const G=G2(),P=G&&G.p[pid];const novo=P&&!P.fc&&pid!==G.eu&&!(legDe(pid)||{}).face;let f=_fd.apply(this,arguments);
  try{if(novo&&P.fc&&(P.pai||P.mae)){const pf=id=>id&&G.p[id]?faceDe(id):null;herdarRosto(P.fc,pf(P.pai),pf(P.mae));f=P.fc}
-  if(P&&f&&f===P.fc){const a=idadeG(P,s.month);if(a>=36||a<15)return Object.assign({},f,a<15?{kidA:a}:{ageV:Math.floor(a/4)*4})}}catch(e){}return f}}
+  if(P&&f&&f===P.fc){const a=idadeG(P,s.month);if(a>=36||a<18)return Object.assign({},f,a<18?{kidA:a}:{ageV:Math.floor(a/4)*4})}}catch(e){}return f}}
 {const _sa=syncAges;syncAges=function(){const r=_sa.apply(this,arguments);try{const all=[...(s.fam||[]),s.partner,s.amante,...(s.friends||[]),...(s.exes||[])].filter(Boolean);all.forEach(p=>{if(p.face&&!p.dead&&p.age!=null){if(p.age>=36)p.face.ageV=Math.floor(p.age/4)*4;else if(p.face.ageV!=null&&p.age<36)delete p.face.ageV}})}catch(e){}return r}}
 /** Rosto do momento: a expressão mostra o que a pessoa deixa ver (nunca o sentimento escondido). */
 const comExpr=(f,e)=>f&&typeof f==='object'&&e?Object.assign({},f,{expr:e}):f;

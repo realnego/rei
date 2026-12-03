@@ -13,7 +13,8 @@ import { compativel, corpoPara, escolherEstavel, hash01, type Manifesto, type Vi
 const BARBA = ['', 'rala', 'cavanhaque', 'cheia'];
 /** Idade em anos que o visual representa. */
 export function idadeDe(f: RostoDoJogo, a: Aparencia): number {
-  if (f.kidA != null && f.kidA < 15) return Math.max(0, Math.round(f.kidA));
+  // kidA vai até 17 (o desenho antigo só trata como criança abaixo de 15; o motor novo tem corpo de 3 a 17)
+  if (f.kidA != null && f.kidA < 18) return Math.max(0, Math.round(f.kidA));
   if (f.ageV != null) return Math.round(f.ageV);
   return a.idade === 'velho' ? 68 : a.idade === 'adulto' ? 42 : 22;
 }
@@ -69,8 +70,10 @@ export function visualDe(M: Manifesto, f: RostoDoJogo, o: OpcoesTraducao = {}): 
   const cab = o.cabelo?.(f, { sexo: a.sexo, idade, sem, antigo: a.cabelo.estilo, disponiveis: servem(M, 'cabelo', corpo, idade), equivale: id => M.itens[id]?.equivale ?? [] });
   if (cab) { rampas.cabelo = cab.sobrancelha; if (cab.corte && M.itens[cab.corte]) { itens.cabelo = cab.corte; rampas[`${cab.corte}:cabelo`] = cab.tons; } }
   else if (a.cabelo.estilo !== 'careca') por(peca(c, ['cabelo'], 'cabelo:' + a.cabelo.estilo));
-  if (a.barba > 0) por(peca(c, ['barba'], 'barba:' + BARBA[a.barba]));
-  if (a.rugas) por(peca(c, ['idade_rosto'], 'rugas:' + a.rugas, false));
+  // menor de idade: sem barba, sem rugas, sem joia e sem gravata (a roupa de adulto já não serve no molde infantil)
+  const menor = idade < 18;
+  if (a.barba > 0 && !menor) por(peca(c, ['barba'], 'barba:' + BARBA[a.barba]));
+  if (a.rugas && !menor) por(peca(c, ['idade_rosto'], 'rugas:' + a.rugas, false));
   if (a.cicatriz) por(peca(c, ['marca'], 'rosto:cicatriz', false));
   // roupa (a do visual antigo, que já inclui o que a pessoa equipou e os uniformes)
   if (a.topo.tipo !== 'nenhum') por(peca(c, ['uniforme', 'roupa_cima'], 'topo:' + a.topo.tipo), a.topo.cor, a.topo.cor2);
@@ -79,11 +82,11 @@ export function visualDe(M: Manifesto, f: RostoDoJogo, o: OpcoesTraducao = {}): 
   if (a.calcado.tipo !== 'descalco') por(peca(c, ['calcado'], 'calcado:' + a.calcado.tipo), a.calcado.cor, a.calcado.sola);
   if (a.chapeu) por(peca(c, ['chapeu'], 'chapeu:' + a.chapeu.tipo, false), a.chapeu.cor, a.chapeu.cor2);
   if (a.oculos) por(peca(c, ['oculos'], 'oculos:' + a.oculos, false));
-  if (a.brinco) por(peca(c, ['brinco'], 'acc:brinco', false));
-  if (a.corrente) por(peca(c, ['corrente'], 'corrente:' + a.corrente, false));
-  if (a.relogio) por(peca(c, ['relogio'], 'acc:relogio', false));
+  if (a.brinco && !menor) por(peca(c, ['brinco'], 'acc:brinco', false));
+  if (a.corrente && !menor) por(peca(c, ['corrente'], 'corrente:' + a.corrente, false));
+  if (a.relogio && !menor) por(peca(c, ['relogio'], 'acc:relogio', false));
   if (a.bolsa) por(peca(c, ['bolsa'], 'bolsa:' + a.bolsa.tipo, false), a.bolsa.cor);
-  if (a.gravata) por(peca(c, ['gravata'], 'acc:gravata', false), a.gravata);
+  if (a.gravata && !menor) por(peca(c, ['gravata'], 'acc:gravata', false), a.gravata);
   // peças do catálogo novo que a pessoa equipou (f.roupa.v2_<lugar>, de src/game/equipamento.ts): vão exatamente
   // como escolhidas, com a cor da paleta se a peça é tingível. Na cadeia vale o uniforme.
   const r = f.roupa as Record<string, unknown> | undefined;

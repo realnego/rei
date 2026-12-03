@@ -1,0 +1,847 @@
+{
+  "lote": "lote-04b-corpos-infantis",
+  "autor": "ChatGPT",
+  "corpos": [
+    {
+      "id": "crianca_pequena_m",
+      "arquivo": "corpo_crianca_pequena_m.png",
+      "sexo": "m",
+      "idade": [
+        3,
+        6
+      ],
+      "estrutura": "padrao",
+      "molde": "crianca_pequena",
+      "tinta": [
+        {
+          "canal": "pele",
+          "mascara": "crianca_pequena_pele.png"
+        }
+      ],
+      "ancoras": {
+        "topo_cabeca": {
+          "x": 512,
+          "y": 772
+        },
+        "centro_cabeca": {
+          "x": 512,
+          "y": 856
+        },
+        "olhos": {
+          "x": 512,
+          "y": 864
+        },
+        "nariz": {
+          "x": 512,
+          "y": 900
+        },
+        "boca": {
+          "x": 512,
+          "y": 916
+        },
+        "queixo": {
+          "x": 512,
+          "y": 944
+        },
+        "pescoco": {
+          "x": 512,
+          "y": 960
+        },
+        "ombros": {
+          "x": 512,
+          "y": 976
+        },
+        "peito": {
+          "x": 512,
+          "y": 1024
+        },
+        "cintura": {
+          "x": 512,
+          "y": 1180
+        },
+        "quadril": {
+          "x": 512,
+          "y": 1220
+        },
+        "virilha": {
+          "x": 512,
+          "y": 1260
+        },
+        "pes": {
+          "x": 512,
+          "y": 1472
+        },
+        "orelha_e": {
+          "x": 440,
+          "y": 876
+        },
+        "orelha_d": {
+          "x": 588,
+          "y": 876
+        },
+        "ombro_e": {
+          "x": 440,
+          "y": 976
+        },
+        "ombro_d": {
+          "x": 588,
+          "y": 976
+        },
+        "cotovelo_e": {
+          "x": 408,
+          "y": 1116
+        },
+        "cotovelo_d": {
+          "x": 620,
+          "y": 1116
+        },
+        "pulso_e": {
+          "x": 396,
+          "y": 1188
+        },
+        "pulso_d": {
+          "x": 628,
+          "y": 1188
+        },
+        "joelho_e": {
+          "x": 476,
+          "y": 1312
+        },
+        "joelho_d": {
+          "x": 552,
+          "y": 1312
+        },
+        "tornozelo_e": {
+          "x": 464,
+          "y": 1392
+        },
+        "tornozelo_d": {
+          "x": 564,
+          "y": 1392
+        }
+      },
+      "medidas": {
+        "largura_cabeca": 140,
+        "altura_cabeca": 172,
+        "largura_ombros": 148,
+        "largura_quadril": 184
+      },
+      "retrato": {
+        "x": 352,
+        "y": 712,
+        "lado": 316
+      },
+      "mascaras": {
+        "bracos_longo": "crianca_pequena_bracos_longo.png",
+        "bracos_curto": "crianca_pequena_bracos_curto.png",
+        "tronco": "crianca_pequena_tronco.png",
+        "pernas_longo": "crianca_pequena_pernas_longo.png",
+        "pernas_curto": "crianca_pequena_pernas_curto.png",
+        "pes": "crianca_pequena_pes.png",
+        "orelhas": "crianca_pequena_orelhas.png",
+        "pescoco": "crianca_pequena_pescoco.png"
+      }
+    },
+    {
+      "id": "crianca_pequena_f",
+      "arquivo": "corpo_crianca_pequena_f.png",
+      "sexo": "f",
+      "idade": [
+        3,
+        6
+      ],
+      "estrutura": "padrao",
+      "molde": "crianca_pequena",
+      "tinta": [
+        {
+          "canal": "pele",
+          "mascara": "crianca_pequena_pele.png"
+        }
+      ],
+      "ancoras": {
+        "topo_cabeca": {
+          "x": 512,
+          "y": 772
+        },
+        "centro_cabeca": {
+          "x": 512,
+          "y": 856
+        },
+        "olhos": {
+          "x": 512,
+          "y": 864
+        },
+        "nariz": {
+          "x": 512,
+          "y": 900
+        },
+        "boca": {
+          "x": 512,
+          "y": 916
+        },
+        "queixo": {
+          "x": 512,
+          "y": 944
+        },
+        "pescoco": {
+          "x": 512,
+          "y": 960
+        },
+        "ombros": {
+          "x": 512,
+          "y": 976
+        },
+        "peito": {
+          "x": 512,
+          "y": 1024
+        },
+        "cintura": {
+          "x": 512,
+          "y": 1180
+        },
+        "quadril": {
+          "x": 512,
+          "y": 1220
+        },
+        "virilha": {
+          "x": 512,
+          "y": 1260
+        },
+        "pes": {
+          "x": 512,
+          "y": 1472
+        },
+        "orelha_e": {
+          "x": 440,
+          "y": 876
+        },
+        "orelha_d": {
+          "x": 588,
+          "y": 876
+        },
+        "ombro_e": {
+          "x": 440,
+          "y": 976
+        },
+        "ombro_d": {
+          "x": 588,
+          "y": 976
+        },
+        "cotovelo_e": {
+          "x": 408,
+          "y": 1116
+        },
+        "cotovelo_d": {
+          "x": 620,
+          "y": 1116
+        },
+        "pulso_e": {
+          "x": 396,
+          "y": 1188
+        },
+        "pulso_d": {
+          "x": 628,
+          "y": 1188
+        },
+        "joelho_e": {
+          "x": 476,
+          "y": 1312
+        },
+        "joelho_d": {
+          "x": 552,
+          "y": 1312
+        },
+        "tornozelo_e": {
+          "x": 464,
+          "y": 1392
+        },
+        "tornozelo_d": {
+          "x": 564,
+          "y": 1392
+        }
+      },
+      "medidas": {
+        "largura_cabeca": 140,
+        "altura_cabeca": 172,
+        "largura_ombros": 148,
+        "largura_quadril": 184
+      },
+      "retrato": {
+        "x": 352,
+        "y": 712,
+        "lado": 316
+      },
+      "mascaras": {
+        "bracos_longo": "crianca_pequena_bracos_longo.png",
+        "bracos_curto": "crianca_pequena_bracos_curto.png",
+        "tronco": "crianca_pequena_tronco.png",
+        "pernas_longo": "crianca_pequena_pernas_longo.png",
+        "pernas_curto": "crianca_pequena_pernas_curto.png",
+        "pes": "crianca_pequena_pes.png",
+        "orelhas": "crianca_pequena_orelhas.png",
+        "pescoco": "crianca_pequena_pescoco.png"
+      }
+    },
+    {
+      "id": "crianca_m",
+      "arquivo": "corpo_crianca_m.png",
+      "sexo": "m",
+      "idade": [
+        7,
+        11
+      ],
+      "estrutura": "padrao",
+      "molde": "crianca",
+      "tinta": [
+        {
+          "canal": "pele",
+          "mascara": "crianca_pele.png"
+        }
+      ],
+      "ancoras": {
+        "topo_cabeca": {
+          "x": 512,
+          "y": 612
+        },
+        "centro_cabeca": {
+          "x": 512,
+          "y": 696
+        },
+        "olhos": {
+          "x": 512,
+          "y": 704
+        },
+        "nariz": {
+          "x": 512,
+          "y": 740
+        },
+        "boca": {
+          "x": 512,
+          "y": 756
+        },
+        "queixo": {
+          "x": 512,
+          "y": 784
+        },
+        "pescoco": {
+          "x": 512,
+          "y": 804
+        },
+        "ombros": {
+          "x": 512,
+          "y": 824
+        },
+        "peito": {
+          "x": 512,
+          "y": 892
+        },
+        "cintura": {
+          "x": 512,
+          "y": 1052
+        },
+        "quadril": {
+          "x": 512,
+          "y": 1108
+        },
+        "virilha": {
+          "x": 512,
+          "y": 1160
+        },
+        "pes": {
+          "x": 512,
+          "y": 1472
+        },
+        "orelha_e": {
+          "x": 444,
+          "y": 724
+        },
+        "orelha_d": {
+          "x": 584,
+          "y": 724
+        },
+        "ombro_e": {
+          "x": 428,
+          "y": 824
+        },
+        "ombro_d": {
+          "x": 600,
+          "y": 824
+        },
+        "cotovelo_e": {
+          "x": 404,
+          "y": 1008
+        },
+        "cotovelo_d": {
+          "x": 628,
+          "y": 1008
+        },
+        "pulso_e": {
+          "x": 392,
+          "y": 1096
+        },
+        "pulso_d": {
+          "x": 636,
+          "y": 1096
+        },
+        "joelho_e": {
+          "x": 464,
+          "y": 1228
+        },
+        "joelho_d": {
+          "x": 564,
+          "y": 1228
+        },
+        "tornozelo_e": {
+          "x": 452,
+          "y": 1380
+        },
+        "tornozelo_d": {
+          "x": 576,
+          "y": 1380
+        }
+      },
+      "medidas": {
+        "largura_cabeca": 136,
+        "altura_cabeca": 172,
+        "largura_ombros": 172,
+        "largura_quadril": 200
+      },
+      "retrato": {
+        "x": 360,
+        "y": 556,
+        "lado": 304
+      },
+      "mascaras": {
+        "bracos_longo": "crianca_bracos_longo.png",
+        "bracos_curto": "crianca_bracos_curto.png",
+        "tronco": "crianca_tronco.png",
+        "pernas_longo": "crianca_pernas_longo.png",
+        "pernas_curto": "crianca_pernas_curto.png",
+        "pes": "crianca_pes.png",
+        "orelhas": "crianca_orelhas.png",
+        "pescoco": "crianca_pescoco.png"
+      }
+    },
+    {
+      "id": "crianca_f",
+      "arquivo": "corpo_crianca_f.png",
+      "sexo": "f",
+      "idade": [
+        7,
+        11
+      ],
+      "estrutura": "padrao",
+      "molde": "crianca",
+      "tinta": [
+        {
+          "canal": "pele",
+          "mascara": "crianca_pele.png"
+        }
+      ],
+      "ancoras": {
+        "topo_cabeca": {
+          "x": 512,
+          "y": 612
+        },
+        "centro_cabeca": {
+          "x": 512,
+          "y": 696
+        },
+        "olhos": {
+          "x": 512,
+          "y": 704
+        },
+        "nariz": {
+          "x": 512,
+          "y": 740
+        },
+        "boca": {
+          "x": 512,
+          "y": 756
+        },
+        "queixo": {
+          "x": 512,
+          "y": 784
+        },
+        "pescoco": {
+          "x": 512,
+          "y": 804
+        },
+        "ombros": {
+          "x": 512,
+          "y": 824
+        },
+        "peito": {
+          "x": 512,
+          "y": 892
+        },
+        "cintura": {
+          "x": 512,
+          "y": 1052
+        },
+        "quadril": {
+          "x": 512,
+          "y": 1108
+        },
+        "virilha": {
+          "x": 512,
+          "y": 1160
+        },
+        "pes": {
+          "x": 512,
+          "y": 1472
+        },
+        "orelha_e": {
+          "x": 444,
+          "y": 724
+        },
+        "orelha_d": {
+          "x": 584,
+          "y": 724
+        },
+        "ombro_e": {
+          "x": 428,
+          "y": 824
+        },
+        "ombro_d": {
+          "x": 600,
+          "y": 824
+        },
+        "cotovelo_e": {
+          "x": 404,
+          "y": 1008
+        },
+        "cotovelo_d": {
+          "x": 628,
+          "y": 1008
+        },
+        "pulso_e": {
+          "x": 392,
+          "y": 1096
+        },
+        "pulso_d": {
+          "x": 636,
+          "y": 1096
+        },
+        "joelho_e": {
+          "x": 464,
+          "y": 1228
+        },
+        "joelho_d": {
+          "x": 564,
+          "y": 1228
+        },
+        "tornozelo_e": {
+          "x": 452,
+          "y": 1380
+        },
+        "tornozelo_d": {
+          "x": 576,
+          "y": 1380
+        }
+      },
+      "medidas": {
+        "largura_cabeca": 136,
+        "altura_cabeca": 172,
+        "largura_ombros": 172,
+        "largura_quadril": 200
+      },
+      "retrato": {
+        "x": 360,
+        "y": 556,
+        "lado": 304
+      },
+      "mascaras": {
+        "bracos_longo": "crianca_bracos_longo.png",
+        "bracos_curto": "crianca_bracos_curto.png",
+        "tronco": "crianca_tronco.png",
+        "pernas_longo": "crianca_pernas_longo.png",
+        "pernas_curto": "crianca_pernas_curto.png",
+        "pes": "crianca_pes.png",
+        "orelhas": "crianca_orelhas.png",
+        "pescoco": "crianca_pescoco.png"
+      }
+    },
+    {
+      "id": "adolescente_m",
+      "arquivo": "corpo_adolescente_m.png",
+      "sexo": "m",
+      "idade": [
+        12,
+        17
+      ],
+      "estrutura": "padrao",
+      "molde": "adolescente_masc",
+      "tinta": [
+        {
+          "canal": "pele",
+          "mascara": "adolescente_masc_pele.png"
+        }
+      ],
+      "ancoras": {
+        "topo_cabeca": {
+          "x": 512,
+          "y": 312
+        },
+        "centro_cabeca": {
+          "x": 512,
+          "y": 408
+        },
+        "olhos": {
+          "x": 512,
+          "y": 416
+        },
+        "nariz": {
+          "x": 512,
+          "y": 452
+        },
+        "boca": {
+          "x": 512,
+          "y": 472
+        },
+        "queixo": {
+          "x": 512,
+          "y": 500
+        },
+        "pescoco": {
+          "x": 512,
+          "y": 528
+        },
+        "ombros": {
+          "x": 512,
+          "y": 552
+        },
+        "peito": {
+          "x": 512,
+          "y": 656
+        },
+        "cintura": {
+          "x": 512,
+          "y": 868
+        },
+        "quadril": {
+          "x": 512,
+          "y": 940
+        },
+        "virilha": {
+          "x": 512,
+          "y": 992
+        },
+        "pes": {
+          "x": 512,
+          "y": 1472
+        },
+        "orelha_e": {
+          "x": 440,
+          "y": 424
+        },
+        "orelha_d": {
+          "x": 584,
+          "y": 424
+        },
+        "ombro_e": {
+          "x": 388,
+          "y": 552
+        },
+        "ombro_d": {
+          "x": 636,
+          "y": 552
+        },
+        "cotovelo_e": {
+          "x": 356,
+          "y": 788
+        },
+        "cotovelo_d": {
+          "x": 664,
+          "y": 788
+        },
+        "pulso_e": {
+          "x": 352,
+          "y": 924
+        },
+        "pulso_d": {
+          "x": 672,
+          "y": 924
+        },
+        "joelho_e": {
+          "x": 448,
+          "y": 1148
+        },
+        "joelho_d": {
+          "x": 576,
+          "y": 1148
+        },
+        "tornozelo_e": {
+          "x": 428,
+          "y": 1360
+        },
+        "tornozelo_d": {
+          "x": 596,
+          "y": 1360
+        }
+      },
+      "medidas": {
+        "largura_cabeca": 136,
+        "altura_cabeca": 188,
+        "largura_ombros": 248,
+        "largura_quadril": 248
+      },
+      "retrato": {
+        "x": 360,
+        "y": 256,
+        "lado": 304
+      },
+      "mascaras": {
+        "bracos_longo": "adolescente_masc_bracos_longo.png",
+        "bracos_curto": "adolescente_masc_bracos_curto.png",
+        "tronco": "adolescente_masc_tronco.png",
+        "pernas_longo": "adolescente_masc_pernas_longo.png",
+        "pernas_curto": "adolescente_masc_pernas_curto.png",
+        "pes": "adolescente_masc_pes.png",
+        "orelhas": "adolescente_masc_orelhas.png",
+        "pescoco": "adolescente_masc_pescoco.png"
+      }
+    },
+    {
+      "id": "adolescente_f",
+      "arquivo": "corpo_adolescente_f.png",
+      "sexo": "f",
+      "idade": [
+        12,
+        17
+      ],
+      "estrutura": "padrao",
+      "molde": "adolescente_fem",
+      "tinta": [
+        {
+          "canal": "pele",
+          "mascara": "adolescente_fem_pele.png"
+        }
+      ],
+      "ancoras": {
+        "topo_cabeca": {
+          "x": 512,
+          "y": 372
+        },
+        "centro_cabeca": {
+          "x": 512,
+          "y": 464
+        },
+        "olhos": {
+          "x": 512,
+          "y": 468
+        },
+        "nariz": {
+          "x": 512,
+          "y": 508
+        },
+        "boca": {
+          "x": 512,
+          "y": 528
+        },
+        "queixo": {
+          "x": 512,
+          "y": 556
+        },
+        "pescoco": {
+          "x": 512,
+          "y": 584
+        },
+        "ombros": {
+          "x": 512,
+          "y": 608
+        },
+        "peito": {
+          "x": 512,
+          "y": 704
+        },
+        "cintura": {
+          "x": 512,
+          "y": 872
+        },
+        "quadril": {
+          "x": 512,
+          "y": 940
+        },
+        "virilha": {
+          "x": 512,
+          "y": 984
+        },
+        "pes": {
+          "x": 512,
+          "y": 1472
+        },
+        "orelha_e": {
+          "x": 440,
+          "y": 480
+        },
+        "orelha_d": {
+          "x": 580,
+          "y": 480
+        },
+        "ombro_e": {
+          "x": 412,
+          "y": 608
+        },
+        "ombro_d": {
+          "x": 608,
+          "y": 608
+        },
+        "cotovelo_e": {
+          "x": 368,
+          "y": 808
+        },
+        "cotovelo_d": {
+          "x": 652,
+          "y": 808
+        },
+        "pulso_e": {
+          "x": 360,
+          "y": 952
+        },
+        "pulso_d": {
+          "x": 660,
+          "y": 952
+        },
+        "joelho_e": {
+          "x": 452,
+          "y": 1156
+        },
+        "joelho_d": {
+          "x": 572,
+          "y": 1156
+        },
+        "tornozelo_e": {
+          "x": 448,
+          "y": 1372
+        },
+        "tornozelo_d": {
+          "x": 576,
+          "y": 1372
+        }
+      },
+      "medidas": {
+        "largura_cabeca": 128,
+        "altura_cabeca": 184,
+        "largura_ombros": 196,
+        "largura_quadril": 232
+      },
+      "retrato": {
+        "x": 368,
+        "y": 316,
+        "lado": 288
+      },
+      "mascaras": {
+        "bracos_longo": "adolescente_fem_bracos_longo.png",
+        "bracos_curto": "adolescente_fem_bracos_curto.png",
+        "tronco": "adolescente_fem_tronco.png",
+        "pernas_longo": "adolescente_fem_pernas_longo.png",
+        "pernas_curto": "adolescente_fem_pernas_curto.png",
+        "pes": "adolescente_fem_pes.png",
+        "orelhas": "adolescente_fem_orelhas.png",
+        "pescoco": "adolescente_fem_pescoco.png"
+      }
+    }
+  ],
+  "itens": []
+}
