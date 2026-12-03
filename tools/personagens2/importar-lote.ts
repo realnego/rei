@@ -18,6 +18,9 @@ const RAIZ = resolve(import.meta.dirname, '../..'), P2 = join(RAIZ, 'assets/pers
 const [pasta, ...flags] = process.argv.slice(2);
 if (!pasta) { console.log('uso: node tools/personagens2/importar-lote.ts <pasta-do-lote> [--aplicar]'); process.exit(1); }
 const aplicar = flags.includes('--aplicar');
+// --patch: pacote de correção parcial (ex.: 04F). Só os PNGs que vieram são reprocessados e gravados no mesmo
+// caminho do jogo; o que não veio fica como está, e o manifesto não é tocado (preserva os metadados mais recentes).
+const patch = flags.includes('--patch');
 // --estado=teste marca tudo o que entrar neste lote (corpo e peça) com esse estado
 const estadoLote = flags.find(f => f.startsWith('--estado='))?.slice(9) as Corpo['estado'] | undefined;
 const L = JSON.parse(readFileSync(join(pasta, 'lote.json'), 'utf8')) as { lote: string; autor?: string; corpos?: (Corpo & { id: string })[]; itens?: (Item & { id: string })[] };
@@ -39,7 +42,7 @@ const linhas: string[] = [`# Relatório do lote ${lote}`, '', `Origem: ${resolve
 let graves = 0; const gravar: (() => Promise<unknown>)[] = [];
 for (const [arq, { dest, tinge }] of destinos) {
   const origem = join(pasta, arq); const obs: string[] = [];
-  if (!existsSync(origem)) { linhas.push(`| ${arq} | — | — | — | — | — | — | — | **arquivo não encontrado** |`); graves++; continue; }
+  if (!existsSync(origem)) { if (patch) { destinos.delete(arq); continue; } linhas.push(`| ${arq} | — | — | — | — | — | — | — | **arquivo não encontrado** |`); graves++; continue; }
   const { data, info } = await sharp(origem).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   let img: Raw = { w: info.width, h: info.height, d: new Uint8ClampedArray(data.buffer, data.byteOffset, data.length) };
   if (img.w !== TW || img.h !== TH) { obs.push(`**tamanho ${img.w}×${img.h}, o certo é ${TW}×${TH}**`); graves++; }
@@ -61,10 +64,10 @@ for (const [arq, { dest, tinge }] of destinos) {
   }
 }
 // reescreve os caminhos do lote pros caminhos do jogo e junta no manifesto
-const caminho = (a?: string) => (a ? destinos.get(a)!.dest : a);
+const caminho = (a?: string) => (a ? (destinos.get(a)?.dest ?? a) : a);
 const novo = structuredClone(M);
-for (const c of L.corpos ?? []) { const { id, ...resto } = c; novo.corpos[id] = { ...resto, ...(estadoLote ? { estado: estadoLote } : {}), arquivo: caminho(c.arquivo)!, tinta: c.tinta?.map(t => ({ ...t, mascara: caminho(t.mascara) })), mascaras: Object.fromEntries(Object.entries(c.mascaras ?? {}).map(([k, v]) => [k, caminho(v)!])) }; }
-for (const it of L.itens ?? []) {
+if (!patch) for (const c of L.corpos ?? []) { const { id, ...resto } = c; novo.corpos[id] = { ...resto, ...(estadoLote ? { estado: estadoLote } : {}), arquivo: caminho(c.arquivo)!, tinta: c.tinta?.map(t => ({ ...t, mascara: caminho(t.mascara) })), mascaras: Object.fromEntries(Object.entries(c.mascaras ?? {}).map(([k, v]) => [k, caminho(v)!])) }; }
+if (!patch) for (const it of L.itens ?? []) {
   const { id, ...resto } = it;
   novo.itens[id] = { ...resto, ...(estadoLote ? { estado: estadoLote } : {}), partes: it.partes.map(p => ({ ...p, arquivos: Object.fromEntries(Object.entries(p.arquivos).map(([k, v]) => [k, caminho(v)!])), tinta: p.tinta?.map(t => ({ ...t, mascara: caminho(t.mascara) })),
     expr: p.expr ? Object.fromEntries(Object.entries(p.expr).map(([e, m]) => [e, Object.fromEntries(Object.entries(m).map(([k, v]) => [k, caminho(v)!]))])) : undefined })),
@@ -74,6 +77,12 @@ const problemas = conferirManifesto(novo, a => [...destinos.values()].some(d => 
 linhas.push('', `## Conferência do manifesto${problemas.length ? '' : ': ok'}`, ...problemas.map(p => '- ' + p));
 linhas.push('', `${(L.corpos ?? []).length} corpo(s), ${(L.itens ?? []).length} item(ns), ${destinos.size} imagem(ns). ${graves ? `**${graves} problema(s) grave(s).**` : ''}`, aplicar ? 'Aplicado: imagens otimizadas em assets/personagens2/jogo/, mestres em assets/personagens2/mestres/, manifesto atualizado.' : 'Só conferência: rode de novo com --aplicar pra importar.');
 const rel = join(P2, 'lotes', lote, 'relatorio.md'); mkdirSync(dirname(rel), { recursive: true }); writeFileSync(rel, linhas.join('\n') + '\n');
-if (aplicar && !graves) { for (const g of gravar) await g(); writeFileSync(MAN, JSON.stringify(novo, null, 1) + '\n'); copyFileSync(join(pasta, 'lote.json'), join(P2, 'lotes', lote, 'lote.json')); }
+if (patch && aplicar && !graves) {
+  // confere que cada imagem trocada é mesmo um arquivo que o manifesto usa (mesmo caminho)
+  const usados = new Set<string>(); for (const it of Object.values(M.itens)) for (const p of it.partes) { Object.values(p.arquivos).forEach(a => usados.add(a)); (p.tinta ?? []).forEach(t => t.mascara && usados.add(t.mascara)); }
+  const fora = [...destinos.values()].map(d => d.dest).filter(d => !usados.has(d));
+  if (fora.length) { console.log('patch recusado: imagens que o manifesto não usa: ' + fora.join(', ')); process.exit(1); }
+  for (const g of gravar) await g(); copyFileSync(join(pasta, 'lote.json'), join(P2, 'lotes', lote, 'lote.json'));
+} else if (aplicar && !graves) { for (const g of gravar) await g(); writeFileSync(MAN, JSON.stringify(novo, null, 1) + '\n'); copyFileSync(join(pasta, 'lote.json'), join(P2, 'lotes', lote, 'lote.json')); }
 console.log(linhas.join('\n'));
 if (aplicar && graves) { console.log('\nNada foi registrado no manifesto: corrija os problemas graves e rode de novo.'); process.exit(2); }

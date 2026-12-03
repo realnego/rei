@@ -1,0 +1,1378 @@
+{
+  "lote": "lote-04e-masculino-uniformes-acessorios",
+  "autor": "ChatGPT",
+  "corpos": [],
+  "itens": [
+    {
+      "id": "regata_canelada",
+      "slot": "roupa_cima",
+      "categoria": "regata_canelada",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "masc_padrao": "regata_canelada_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "topo:regata"
+      ]
+    },
+    {
+      "id": "camisa_botao_manga_curta",
+      "slot": "roupa_cima",
+      "categoria": "camisa_botao_manga_curta",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "masc_padrao": "camisa_botao_manga_curta_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "topo:camisa"
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto"
+      ]
+    },
+    {
+      "id": "camiseta_gola_v",
+      "slot": "roupa_cima",
+      "categoria": "camiseta_gola_v",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "masc_padrao": "camiseta_gola_v_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "topo:camiseta"
+      ],
+      "esconde_corpo": [
+        "bracos_curto"
+      ]
+    },
+    {
+      "id": "camisa_time_listrada",
+      "slot": "roupa_cima",
+      "categoria": "camisa_time_listrada",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "masc_padrao": "camisa_time_listrada_masc.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto"
+      ]
+    },
+    {
+      "id": "regata_dry_academia",
+      "slot": "roupa_cima",
+      "categoria": "regata_dry_academia",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_cima",
+          "arquivos": {
+            "masc_padrao": "regata_dry_academia_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calca_social",
+      "slot": "roupa_baixo",
+      "categoria": "calca_social",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "calca_social_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "baixo:calca"
+      ],
+      "esconde_corpo": [
+        "pernas_longo"
+      ]
+    },
+    {
+      "id": "bermuda_sarja",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda_sarja",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_sarja_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "baixo:bermuda"
+      ],
+      "esconde_corpo": [
+        "pernas_curto"
+      ]
+    },
+    {
+      "id": "short_academia",
+      "slot": "roupa_baixo",
+      "categoria": "short_academia",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "short_academia_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bermuda_dagua",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda_dagua",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_dagua_masc.png"
+          }
+        }
+      ]
+    },
+    {
+      "id": "blazer",
+      "slot": "jaqueta",
+      "categoria": "blazer",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "jaqueta",
+          "arquivos": {
+            "masc_padrao": "blazer_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "esconde_corpo": [
+        "bracos_longo",
+        "bracos_curto"
+      ]
+    },
+    {
+      "id": "colete_social",
+      "slot": "jaqueta",
+      "categoria": "colete_social",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "jaqueta",
+          "arquivos": {
+            "masc_padrao": "colete_social_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gravata_lisa",
+      "slot": "gravata",
+      "categoria": "gravata_lisa",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "gravata",
+          "arquivos": {
+            "masc_padrao": "gravata_lisa_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "acc:gravata"
+      ]
+    },
+    {
+      "id": "chinelo_dedo",
+      "slot": "calcado",
+      "categoria": "chinelo_dedo",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "masc_padrao": "chinelo_dedo_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "calcado:chinelo"
+      ]
+    },
+    {
+      "id": "sapato_social",
+      "slot": "calcado",
+      "categoria": "sapato_social",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "masc_padrao": "sapato_social_masc.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "pes"
+      ]
+    },
+    {
+      "id": "sapatenis",
+      "slot": "calcado",
+      "categoria": "sapatenis",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "masc_padrao": "sapatenis_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "esconde_corpo": [
+        "pes"
+      ]
+    },
+    {
+      "id": "sandalia_papete",
+      "slot": "calcado",
+      "categoria": "sandalia_papete",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "masc_padrao": "sandalia_papete_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "botina_trabalho",
+      "slot": "calcado",
+      "categoria": "botina_trabalho",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "calcado",
+          "arquivos": {
+            "masc_padrao": "botina_trabalho_masc.png"
+          }
+        }
+      ],
+      "equivale": [
+        "calcado:coturno"
+      ],
+      "esconde_corpo": [
+        "pes"
+      ]
+    },
+    {
+      "id": "oculos_escuro_aviador",
+      "slot": "oculos",
+      "categoria": "oculos",
+      "estado": "teste",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "oculos",
+          "arquivos": {
+            "*": "oculos_escuro_aviador.png"
+          }
+        }
+      ],
+      "equivale": [
+        "oculos:escuro"
+      ]
+    },
+    {
+      "id": "oculos_escuro_quadrado",
+      "slot": "oculos",
+      "categoria": "oculos",
+      "estado": "teste",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "oculos",
+          "arquivos": {
+            "*": "oculos_escuro_quadrado.png"
+          }
+        }
+      ],
+      "equivale": [
+        "oculos:escuro"
+      ]
+    },
+    {
+      "id": "oculos_grau_redondo",
+      "slot": "oculos",
+      "categoria": "oculos",
+      "estado": "teste",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "olhos",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "oculos",
+          "arquivos": {
+            "*": "oculos_grau_redondo.png"
+          }
+        }
+      ],
+      "equivale": [
+        "oculos:grau"
+      ]
+    },
+    {
+      "id": "pochete",
+      "slot": "bolsa",
+      "categoria": "pochete",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "cinto_bolsa",
+          "arquivos": {
+            "masc_padrao": "pochete_masc.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bone_aba_reta",
+      "slot": "chapeu",
+      "categoria": "bone_aba_reta",
+      "estado": "teste",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "chapeu",
+          "arquivos": {
+            "*": "bone_aba_reta.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "chapeu:bone"
+      ],
+      "corta_acima": [
+        "cabelo_frente",
+        "cabelo_tras"
+      ],
+      "recorta": [
+        {
+          "camada": "cabelo_frente",
+          "mascara": "bone_aba_reta_recorte.png"
+        }
+      ]
+    },
+    {
+      "id": "touca_gorro",
+      "slot": "chapeu",
+      "categoria": "touca_gorro",
+      "estado": "teste",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "chapeu",
+          "arquivos": {
+            "*": "touca_gorro.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "chapeu:touca"
+      ],
+      "corta_acima": [
+        "cabelo_frente",
+        "cabelo_tras"
+      ],
+      "recorta": [
+        {
+          "camada": "cabelo_frente",
+          "mascara": "touca_gorro_recorte.png"
+        }
+      ]
+    },
+    {
+      "id": "bucket_hat",
+      "slot": "chapeu",
+      "categoria": "bucket_hat",
+      "estado": "teste",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "chapeu",
+          "arquivos": {
+            "*": "bucket_hat.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "chapeu:bucket"
+      ],
+      "corta_acima": [
+        "cabelo_frente",
+        "cabelo_tras"
+      ],
+      "recorta": [
+        {
+          "camada": "cabelo_frente",
+          "mascara": "bucket_hat_recorte.png"
+        }
+      ]
+    },
+    {
+      "id": "bandana",
+      "slot": "chapeu",
+      "categoria": "bandana",
+      "estado": "teste",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "chapeu",
+          "arquivos": {
+            "*": "bandana.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "chapeu:bandana"
+      ]
+    },
+    {
+      "id": "capacete_moto",
+      "slot": "chapeu",
+      "categoria": "capacete_moto",
+      "estado": "teste",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "chapeu",
+          "arquivos": {
+            "*": "capacete_moto.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "chapeu:capacete"
+      ],
+      "corta_acima": [
+        "cabelo_frente",
+        "cabelo_tras"
+      ],
+      "recorta": [
+        {
+          "camada": "cabelo_frente",
+          "mascara": "capacete_moto_recorte.png"
+        }
+      ]
+    },
+    {
+      "id": "jaqueta_couro",
+      "slot": "jaqueta",
+      "categoria": "jaqueta_couro",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "jaqueta",
+          "arquivos": {
+            "masc_padrao": "jaqueta_couro_masc.png",
+            "fem_padrao": "jaqueta_couro_fem.png"
+          }
+        }
+      ],
+      "equivale": [
+        "jaqueta:couro"
+      ],
+      "esconde_corpo": [
+        "bracos_longo",
+        "tronco"
+      ]
+    },
+    {
+      "id": "jaqueta_bomber",
+      "slot": "jaqueta",
+      "categoria": "jaqueta_bomber",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "jaqueta",
+          "arquivos": {
+            "masc_padrao": "jaqueta_bomber_masc.png",
+            "fem_padrao": "jaqueta_bomber_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "jaqueta:bomber"
+      ],
+      "esconde_corpo": [
+        "bracos_longo",
+        "tronco"
+      ]
+    },
+    {
+      "id": "jardineira_jeans",
+      "slot": "roupa_baixo",
+      "categoria": "jardineira_jeans",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "jardineira_jeans_masc.png",
+            "fem_padrao": "jardineira_jeans_fem.png"
+          }
+        }
+      ],
+      "equivale": [
+        "baixo:jardineira"
+      ],
+      "substitui": [
+        "roupa_cima"
+      ],
+      "esconde_corpo": [
+        "pernas_longo",
+        "tronco",
+        "bracos_curto"
+      ],
+      "nota": "Jardineira com camiseta neutra incorporada; substitui o topo para o bib não ser escondido pela ordem de camadas."
+    },
+    {
+      "id": "mochila_costas",
+      "slot": "bolsa",
+      "categoria": "mochila_costas",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "acessorio_tras",
+          "arquivos": {
+            "masc_padrao": "mochila_costas_tras_masc.png",
+            "fem_padrao": "mochila_costas_tras_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        },
+        {
+          "camada": "cinto_bolsa",
+          "arquivos": {
+            "masc_padrao": "mochila_costas_masc.png",
+            "fem_padrao": "mochila_costas_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uniforme_prisional",
+      "slot": "uniforme",
+      "categoria": "uniforme_prisional",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta",
+        "roupa_baixo"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "uniforme_prisional_baixo_masc.png",
+            "fem_padrao": "uniforme_prisional_baixo_fem.png"
+          }
+        },
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "uniforme_prisional_cima_masc.png",
+            "fem_padrao": "uniforme_prisional_cima_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "pernas_longo"
+      ],
+      "equivale": [
+        "topo:listrado"
+      ]
+    },
+    {
+      "id": "jaleco_branco",
+      "slot": "uniforme",
+      "categoria": "jaleco_branco",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta"
+      ],
+      "partes": [
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "jaleco_branco_masc.png",
+            "fem_padrao": "jaleco_branco_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "bracos_longo"
+      ],
+      "equivale": [
+        "topo:jaleco"
+      ]
+    },
+    {
+      "id": "farda_policial_ficticia",
+      "slot": "uniforme",
+      "categoria": "farda_policial_ficticia",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta",
+        "roupa_baixo"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "farda_policial_ficticia_baixo_masc.png",
+            "fem_padrao": "farda_policial_ficticia_baixo_fem.png"
+          }
+        },
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "farda_policial_ficticia_cima_masc.png",
+            "fem_padrao": "farda_policial_ficticia_cima_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "bracos_longo",
+        "pernas_longo"
+      ],
+      "equivale": [
+        "topo:farda"
+      ]
+    },
+    {
+      "id": "uniforme_gari",
+      "slot": "uniforme",
+      "categoria": "uniforme_gari",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta",
+        "roupa_baixo"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "uniforme_gari_baixo_masc.png",
+            "fem_padrao": "uniforme_gari_baixo_fem.png"
+          }
+        },
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "uniforme_gari_cima_masc.png",
+            "fem_padrao": "uniforme_gari_cima_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "bracos_longo",
+        "pernas_longo"
+      ]
+    },
+    {
+      "id": "uniforme_entregador",
+      "slot": "uniforme",
+      "categoria": "uniforme_entregador",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta",
+        "roupa_baixo"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "uniforme_entregador_baixo_masc.png",
+            "fem_padrao": "uniforme_entregador_baixo_fem.png"
+          }
+        },
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "uniforme_entregador_cima_masc.png",
+            "fem_padrao": "uniforme_entregador_cima_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "bracos_longo",
+        "pernas_longo"
+      ]
+    },
+    {
+      "id": "uniforme_frentista",
+      "slot": "uniforme",
+      "categoria": "uniforme_frentista",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta",
+        "roupa_baixo"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "uniforme_frentista_baixo_masc.png",
+            "fem_padrao": "uniforme_frentista_baixo_fem.png"
+          }
+        },
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "uniforme_frentista_cima_masc.png",
+            "fem_padrao": "uniforme_frentista_cima_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "pernas_longo"
+      ]
+    },
+    {
+      "id": "scrub_enfermagem",
+      "slot": "uniforme",
+      "categoria": "scrub_enfermagem",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta",
+        "roupa_baixo"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "scrub_enfermagem_baixo_masc.png",
+            "fem_padrao": "scrub_enfermagem_baixo_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        },
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "scrub_enfermagem_cima_masc.png",
+            "fem_padrao": "scrub_enfermagem_cima_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "pernas_longo"
+      ]
+    },
+    {
+      "id": "uniforme_garcom",
+      "slot": "uniforme",
+      "categoria": "uniforme_garcom",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta",
+        "roupa_baixo"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "uniforme_garcom_baixo_masc.png",
+            "fem_padrao": "uniforme_garcom_baixo_fem.png"
+          }
+        },
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "uniforme_garcom_cima_masc.png",
+            "fem_padrao": "uniforme_garcom_cima_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "pernas_longo"
+      ]
+    },
+    {
+      "id": "uniforme_seguranca",
+      "slot": "uniforme",
+      "categoria": "uniforme_seguranca",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta",
+        "roupa_baixo"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "uniforme_seguranca_baixo_masc.png",
+            "fem_padrao": "uniforme_seguranca_baixo_fem.png"
+          }
+        },
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "uniforme_seguranca_cima_masc.png",
+            "fem_padrao": "uniforme_seguranca_cima_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "pernas_longo"
+      ]
+    },
+    {
+      "id": "uniforme_cozinha",
+      "slot": "uniforme",
+      "categoria": "uniforme_cozinha",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "estado": "teste",
+      "substitui": [
+        "roupa_cima",
+        "jaqueta",
+        "roupa_baixo"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "uniforme_cozinha_baixo_masc.png",
+            "fem_padrao": "uniforme_cozinha_baixo_fem.png"
+          }
+        },
+        {
+          "camada": "uniforme",
+          "arquivos": {
+            "masc_padrao": "uniforme_cozinha_cima_masc.png",
+            "fem_padrao": "uniforme_cozinha_cima_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "tronco",
+        "bracos_curto",
+        "bracos_longo",
+        "pernas_longo"
+      ],
+      "nota": "Touca de cozinha é item separado; equipar junto ao dólmã em contexto de trabalho."
+    },
+    {
+      "id": "touca_cozinha",
+      "slot": "chapeu",
+      "categoria": "touca_cozinha",
+      "estado": "teste",
+      "ajuste": "ancora",
+      "feito_para": "masc_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "chapeu",
+          "arquivos": {
+            "*": "touca_cozinha.png"
+          }
+        }
+      ],
+      "equivale": [
+        "chapeu:touca"
+      ],
+      "corta_acima": [
+        "cabelo_frente",
+        "cabelo_tras"
+      ],
+      "nota": "Touca própria do uniforme de cozinha."
+    },
+    {
+      "id": "pulseira_grumet_ouro",
+      "slot": "pulseira",
+      "categoria": "pulseira_grumet_ouro",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "pulseira",
+          "arquivos": {
+            "masc_padrao": "pulseira_grumet_ouro_masc.png",
+            "fem_padrao": "pulseira_grumet_ouro_fem.png"
+          }
+        }
+      ],
+      "idade": [
+        18,
+        110
+      ],
+      "nota": "Posição por molde para preservar escala e encaixe de joia pequena; testar com manga e calçado."
+    },
+    {
+      "id": "pulseira_prata",
+      "slot": "pulseira",
+      "categoria": "pulseira_prata",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "pulseira",
+          "arquivos": {
+            "masc_padrao": "pulseira_prata_masc.png",
+            "fem_padrao": "pulseira_prata_fem.png"
+          }
+        }
+      ],
+      "idade": [
+        18,
+        110
+      ],
+      "nota": "Posição por molde para preservar escala e encaixe de joia pequena; testar com manga e calçado."
+    },
+    {
+      "id": "anel_ouro",
+      "slot": "anel",
+      "categoria": "anel_ouro",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "anel",
+          "arquivos": {
+            "masc_padrao": "anel_ouro_masc.png",
+            "fem_padrao": "anel_ouro_fem.png"
+          }
+        }
+      ],
+      "idade": [
+        18,
+        110
+      ],
+      "nota": "Posição por molde para preservar escala e encaixe de joia pequena; testar com manga e calçado."
+    },
+    {
+      "id": "anel_prata",
+      "slot": "anel",
+      "categoria": "anel_prata",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "anel",
+          "arquivos": {
+            "masc_padrao": "anel_prata_masc.png",
+            "fem_padrao": "anel_prata_fem.png"
+          }
+        }
+      ],
+      "idade": [
+        18,
+        110
+      ],
+      "nota": "Posição por molde para preservar escala e encaixe de joia pequena; testar com manga e calçado."
+    },
+    {
+      "id": "alianca_ouro",
+      "slot": "anel",
+      "categoria": "alianca_ouro",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "anel",
+          "arquivos": {
+            "masc_padrao": "alianca_ouro_masc.png",
+            "fem_padrao": "alianca_ouro_fem.png"
+          }
+        }
+      ],
+      "idade": [
+        18,
+        110
+      ],
+      "nota": "Posição por molde para preservar escala e encaixe de joia pequena; testar com manga e calçado."
+    },
+    {
+      "id": "tornozeleira_prata",
+      "slot": "tornozeleira",
+      "categoria": "tornozeleira_prata",
+      "estado": "teste",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "tornozeleira",
+          "arquivos": {
+            "masc_padrao": "tornozeleira_prata_masc.png",
+            "fem_padrao": "tornozeleira_prata_fem.png"
+          }
+        }
+      ],
+      "idade": [
+        18,
+        110
+      ],
+      "nota": "Posição por molde para preservar escala e encaixe de joia pequena; testar com manga e calçado."
+    }
+  ]
+}

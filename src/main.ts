@@ -10,6 +10,7 @@ import { liso, escama, glossarioParaRoteiro } from './game/girias';
 import { guardaRoupaInicial, vestir, tirar, guardar, desfazer, estiloTotal, oleoFixo, trocarOleo, naEscama, multiplicadorRespeito, bonusRole, visualDe, item as itemRoupa, MARCAS as MARCAS_ROUPA, ITENS as ITENS_ROUPA, PALETA as PALETA_ROUPA, estadoDe, valorRevenda, patrimonioJoias, desgastar, salvarConjunto, aplicarConjunto, apagarConjunto, provar } from './game/equipamento';
 import { lojaPorId, estoqueDoMes as estoqueLoja, precoNaLoja, estadoNaLoja } from './game/lojas';
 import { estiloAtualizado } from './game/estilo';
+import { uniformeDaCarreira, uniformeDaProfissao, trabalhoDe, UNIFORMES } from './game/uniformes';
 import D_ESTILOS_NPC from '../data/estilos_npc.json';
 const dados_estilos_npc_fem=(D_ESTILOS_NPC as any).feminino;
 import { kitInicial, ocasiaoAgora, roupaDaOcasiao, visualInfantil, comprarInfantil, pecaInfantil, PECAS_INFANTIS, OCASIOES as OCASIOES_K } from './game/roupa-infantil';
@@ -61,6 +62,7 @@ import dados_pessoas from '../data/pessoas_nomes.json';
 import dados_policia_cadeia from '../data/policia_cadeia.json';
 import dados_trampo_estudos from '../data/trampo_estudos.json';
 import dados_ui from '../data/ui_abas.json';
+import dados_romance_inter from '../data/romance_interacoes.json';
 
 
 const VOL=3;
@@ -5882,7 +5884,8 @@ const CONV_TR=t=>((CONV_D.tracos[t]||{}).briga)||.2;
 const ctxConv=()=>{const p=s.prison;return{separacao:p&&p.uni&&UNIDADES_C2[p.uni]?UNIDADES_C2[p.uni].faccoes:.75,faccoes:liveGangs(),side:p&&p.side||null,relFac:s.gangRel,bairros:PLACES.map(x=>x.n),mes:s.month,estudo:!!s.edu.medio,amigos:(s.presos||[]).map(x=>({nome:x.n})),grana:s.cash}};
 /** A convivência da prisão atual (cria na primeira vez). Quem é de facção na rua vai pro pavilhão dela. */
 function conv(){const p=s.prison;if(!p)return null;if(!p.side&&s.member&&!s.deadG[s.member]){p.side=s.member;log(`🏴 Como tu é da ${GANGS[s.member].n}, te botaram no pavilhão dela.`)}if(!p.conv)p.conv=gerarConvivio(ctxConv());return p.conv}
-const presoFace=x=>mkFace('preso'+x.id+x.nome,{g:'m',bd:x.idade>35?2:Math.random()<.3?1:0,brow:x.traco==='brabo'||x.traco==='doido'?1:0,mo:x.rel<-20?2:1,acc:x.faccao?['stripes']:[]});
+// todo preso adulto usa o uniforme da cadeia (lote 04E), de facção ou não
+const presoFace=x=>mkFace('preso'+x.id+x.nome,{g:'m',bd:x.idade>35?2:Math.random()<.3?1:0,brow:x.traco==='brabo'||x.traco==='doido'?1:0,mo:x.rel<-20?2:1,acc:['stripes']});
 const guardaFace=g=>mkFace('agente'+g.nome,{g:/Cláudia|Rosângela|Sueli/.test(g.nome)?'f':'m',acc:['cap'],brow:g.traco==='carrasco'?1:0,mo:g.traco==='carrasco'?2:1});
 const relChip=x=>temRixa(x)?'<span class="rchip rixa">🔪 rixa</span>':ehChapa(x)?'<span class="rchip chapa">🤝 chapa</span>':x.rel<-15?'<span class="rchip torto">😒 torto</span>':'';
 function presoRow(x){const C0=CRIMES_P[x.tp];return`<div class="prow" onclick="openSheet(()=>presoSheet('${x.id}'))">${face(presoFace(x),36)}<div class="nb"><b>${esc(x.vulgo)}${x.frente?' 👑':''}${x.doBonde?' 🫂':''}</b><small>${x.faccao?gangTag(x.faccao):'<span class="gtag">sem facção</span>'} ${relChip(x)}${x.isolado>s.month?' · 🔒 castigo':''}</small><small>${sabeCrimeC(x)?`${C0.e} ${C0.n} · ${anosEMeses(x.pena)}`:'❓ não sabe o que ele fez'}</small></div><i class="rbar"><i style="width:${(x.rel+100)/2}%;background:${x.rel<-40?'#ff4d5e':x.rel>=40?'#3ddc84':'#ffb84d'}"></i></i></div>`}
@@ -6954,6 +6957,9 @@ const _vis2=new Map();
 const OPC_V2=(()=>{const estilos={},evitar=new Set();for(const i of ITENS_ROUPA){if(!i.v2)continue;for(const m of Object.values(i.v2)){estilos[m]=[...new Set([...(estilos[m]||[]),...(i.estilos||[])])];if(i.identidade_pendente)evitar.add(m)}}return{estilos,evitar}})();
 // cabelo no motor novo (src/game/cabelo.ts): genes e estilo gravados no rosto (jogador, filhos) ou fixos pela semente
 OPC_V2.feminino=dados_estilos_npc_fem;
+// expediente: uniforme no turno, roupa pessoal na folga (o período do dia vem do ambiente do mês)
+const perAgora=()=>(typeof s!=='undefined'&&s&&s.ui&&s.ui.per)||'tarde';
+OPC_V2.trabalho=f=>trabalhoDe(f,perAgora());
 OPC_V2.cabelo=(f,q)=>cabeloDe({...q,sk:f.sk??2,hc:f.hc,genes:f.cg,estilo:f.cab});
 const CORTES_V2=Object.keys(MAN_V2.itens).filter(id=>MAN_V2.itens[id].slot==='cabelo'&&MAN_V2.itens[id].estado!=='arquivado').sort();
 /** Os genes e o estilo do cabelo de um rosto: os gravados, ou os que o motor já mostrava pra ele (nada muda ao gravar). */
@@ -6977,7 +6983,7 @@ function cabeloManut(){const c=cabeloEu();if(!c)return;s.face.cab={...c.e,manut:
 {const _mo3=monthTick;monthTick=function(prison){const r=_mo3.apply(this,arguments);try{const c=s&&s.face&&s.face.cab&&cabeloEu();if(c){let e=c.e;if(e.manut&&!prison){const v=P(MANUTENCAO_MENSAL);if(avail()>=v)payAny(v);else{e={...e,manut:false};log('🧴 Sem grana pra manutenção do cabelo: vai crescer.')}}s.face.cab=prison?{...crescerCabelo({...e,manut:false}),manut:e.manut}:crescerCabelo(e)}}catch(e){}return r}}
 {const _tb2=tabBens;tabBens=function(){const h=_tb2.apply(this,arguments);try{if(motorNovo()&&s&&s.face){cabeloEu();return h+cartaoSalao(dadosSalao())}}catch(e){}return h}}
 Object.assign(window,{salaoSheet,salaoLugar,salaoServ,salaoAlvo,salaoPagar,cabeloManut});
-function visualV2(f){const k=JSON.stringify(f);if(_vis2.has(k))return _vis2.get(k);const v=visualDeV2(MAN_V2,f,OPC_V2);if(_vis2.size>500)_vis2.delete(_vis2.keys().next().value);_vis2.set(k,v);return v}
+function visualV2(f){const k=JSON.stringify(f)+'|'+perAgora();if(_vis2.has(k))return _vis2.get(k);const v=visualDeV2(MAN_V2,f,OPC_V2);if(_vis2.size>500)_vis2.delete(_vis2.keys().next().value);_vis2.set(k,v);return v}
 {const _px2=pxURL;pxURL=function(f,mode){if(f&&typeof f==='object'){try{const v=visualV2(f);if(v){const bg=BGC[f.bg]||BGC[0];const u=mode==='p'||mode==='pb'?MOTOR2.retratoURL(v,pxFundo(bg),bg):MOTOR2.corpoURL(v);if(u)return u}}catch(e){console.error(e)}}return _px2.apply(this,arguments)}}
 let _pre2=false;function v2Precarregar(){if(_pre2||typeof document==='undefined')return;_pre2=true;MOTOR2.precarregar().then(()=>{try{if(s&&s.alive)render()}catch(e){}})}
 {const _r3=render;render=function(){if(motorNovo())v2Precarregar();try{document.body.classList.toggle('motor2',motorNovo())}catch(e){}return _r3.apply(this,arguments)}}
@@ -7046,6 +7052,20 @@ function filhoCor(c){s.ui=s.ui||{};s.ui.corK=c;if(sheetFn)drawEvent()}
 function filhoVer(kid,oc){const k=s.kids.find(x=>x.id===kid);if(!k)return;k.ocVer=oc;k.ocVerM=s.month;vestirFilho(k);render();if(sheetFn)drawEvent()}
 {const _psK=personSheet;personSheet=function(ref){const h=_psK.apply(this,arguments);try{if(h&&ref&&ref.startsWith('k:')){const k=s.kids.find(x=>'k:'+x.id===ref);const c=k&&roupaFilhoCard(k);if(c){const i=h.indexOf('<h3 class="sh3">');return i>=0?h.slice(0,i)+c+h.slice(i):h+c}}}catch(e){console.error(e)}return h}}
 Object.assign(window,{filhoComprar,filhoCor,filhoVer});
+// ---------- uniformes de trabalho e aliança (lote 04E; src/game/uniformes.ts) ----------
+// O uniforme vem da profissão (jogador: emprego atual; NPC: profissão escrita) e só aparece no expediente.
+// Nada disso mexe no guarda-roupa: fora do turno volta a roupa pessoal; mudou de emprego, muda o uniforme.
+{const _rU=render;render=function(){try{if(s&&s.face){const u=uniformeDaCarreira(s.job&&s.job.k);if(u)s.face.uni=u;else delete s.face.uni}}catch(e){}return _rU.apply(this,arguments)}}
+{const _saU=syncAges;syncAges=function(){const r=_saU.apply(this,arguments);try{if(!s)return r;const all=[...(s.fam||[]),s.partner,s.amante,...(s.friends||[]),...(s.exes||[])];if(s.npcs)Object.values(s.npcs).forEach(p=>all.push(p));if(s.job&&s.job.mates)s.job.mates.forEach(p=>all.push(p));
+ for(const p of all){if(!p||!p.face||p.dead)continue;const u=(p.age??30)>=18?uniformeDaProfissao(p.job||p.prof||''):null;if(u)p.face.uni=u;else if(p.face.uni)delete p.face.uni}}catch(e){}return r}}
+// par de alianças: a pessoa com quem tu tá começa a usar a dela; a tua vai pro guarda-roupa (usa se quiser)
+const AL=(dados_romance_inter&&dados_romance_inter.alianca)||{efeitos:{},preco_par:2400,falas:['']};
+function aliancaPar(){const p=s.partner;if(!p||!adultosR(s.age,p.age))return;if(p.alianca)return toast(`${sN(p.n)} já usa a aliança de vocês`);const v=P(AL.preco_par);if(avail()<v)return toast(liso());payAny(v);
+ p.alianca=1;if(p.face)p.face.alianca=1;garantirRoupa();if(!s.roupa.tem.includes('u_alianca_ouro'))s.roupa=guardar(s.roupa,'u_alianca_ouro');s.roupa.sent=s.roupa.sent||{};s.roupa.sent.u_alianca_ouro=`aliança com ${p.n} (${MESES[s.month%12]} de ${2026+Math.floor(s.month/12)})`;
+ try{romSync(p);mexerRomR(romDe(p),AL.efeitos,s.month);romSync(p)}catch(e){}remember(p,'as alianças que tu deu');log(`💍 Tu e ${p.n} agora usam aliança.`);
+ showEvent({title:'💍 Alianças',face:p.face,text:`<div class="speech">${esc(falaR(pick(AL.falas),romCtx(p)))}</div><small>A tua tá no guarda-roupa: usa quando quiser.</small>`,choices:[{t:'💍 Colocar a minha agora',fn:()=>vestirPeca('u_alianca_ouro')},{t:'Depois'}]});save();render()}
+{const _psA=personSheet;personSheet=function(ref){const h=_psA.apply(this,arguments);try{if(ref==='par:'&&s.partner&&adultosR(s.age,s.partner.age)&&h){const p=s.partner,b=p.alianca?`<small>💍 ${esc(sN(p.n))} usa a aliança de vocês.</small>`:B(`💍 Par de alianças ${fmt(P(AL.preco_par))}`,'aliancaPar()',avail()<P(AL.preco_par),'alt');const i=h.indexOf('<h3 class="sh3">💍 FUTURO</h3>');const card=`<h3 class="sh3">💍 ALIANÇA</h3><div class="btns">${b}</div>`;return i>=0?h.slice(0,i)+card+h.slice(i):h+card}}catch(e){console.error(e)}return h}}
+Object.assign(window,{aliancaPar});
 if(typeof window!=='undefined')Object.assign(window,{hudModo,maisSheet,alertasSheet,ajustesSheet,ajuste,conversaG,falarG,travel,faccaoSheet,chatSheet,houseCard,arvZoom,arvIr,albumSheet,assumir,ajusteVol,passYear,motorNovo});
 if(typeof window!=='undefined')Object.assign(window.__rua2||(window.__rua2={}),{MOTOR2,visualV2,motorNovo});
 // preço de mercado das armas e coletes (data/armas_mercado.json), depois de todas as armas existirem

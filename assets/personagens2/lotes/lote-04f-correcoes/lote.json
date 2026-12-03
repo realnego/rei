@@ -1,0 +1,309 @@
+{
+  "lote": "lote-04f-correcoes",
+  "autor": "ChatGPT",
+  "corpos": [],
+  "itens": [
+    {
+      "id": "cabelo_rabo_cavalo_liso",
+      "slot": "cabelo",
+      "categoria": "rabo_cavalo_liso",
+      "ajuste": "ancora",
+      "feito_para": "fem_padrao_adulto",
+      "ancora": "topo_cabeca",
+      "medida": "largura_cabeca",
+      "partes": [
+        {
+          "camada": "cabelo_tras",
+          "arquivos": {
+            "*": "cabelo_rabo_cavalo_liso_tras.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        },
+        {
+          "camada": "cabelo_frente",
+          "arquivos": {
+            "*": "cabelo_rabo_cavalo_liso_frente.png"
+          },
+          "tinta": [
+            {
+              "canal": "cabelo"
+            }
+          ]
+        }
+      ],
+      "equivale": [
+        "cabelo:coque"
+      ],
+      "estado": "teste",
+      "sexo": "f"
+    },
+    {
+      "id": "jaqueta_college_kebrada",
+      "slot": "jaqueta",
+      "categoria": "jaqueta_college",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "jaqueta",
+          "arquivos": {
+            "masc_padrao": "jaqueta_college_kebrada_masc.png",
+            "fem_padrao": "jaqueta_college_kebrada_fem.png"
+          }
+        }
+      ],
+      "estado": "teste",
+      "nota": "Kebrada — estampa original, cor fixa; variante adicional, não contada como novo corte.",
+      "esconde_corpo": [
+        "bracos_longo",
+        "tronco"
+      ]
+    },
+    {
+      "id": "bermuda_tactel_ciclone",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_tactel_ciclone_masc.png",
+            "fem_padrao": "bermuda_tactel_ciclone_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "pernas_curto"
+      ],
+      "estado": "teste",
+      "nota": "Ciclone — variante de cor fixa, marca fictícia original."
+    },
+    {
+      "id": "bermuda_tactel",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_tactel_masc.png",
+            "fem_padrao": "bermuda_tactel_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "esconde_corpo": [
+        "pernas_curto"
+      ],
+      "equivale": [
+        "baixo:bermuda"
+      ],
+      "estado": "teste"
+    },
+    {
+      "id": "bermuda_tactel_mike",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_tactel_mike_masc.png",
+            "fem_padrao": "bermuda_tactel_mike_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "pernas_curto"
+      ],
+      "estado": "teste",
+      "nota": "Mike — variante de cor fixa, marca fictícia original."
+    },
+    {
+      "id": "bermuda_tactel_semway",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_tactel_semway_masc.png",
+            "fem_padrao": "bermuda_tactel_semway_fem.png"
+          }
+        }
+      ],
+      "esconde_corpo": [
+        "pernas_curto"
+      ],
+      "estado": "teste",
+      "nota": "Semway — variante de cor fixa, marca fictícia original."
+    },
+    {
+      "id": "bermuda_cargo",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda_cargo",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_cargo_masc.png",
+            "fem_padrao": "bermuda_cargo_fem.png"
+          }
+        }
+      ],
+      "estado": "teste",
+      "nota": "Modelo novo; variante de cor fixa."
+    },
+    {
+      "id": "bermuda_esportiva_bolsos",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda_esportiva_bolsos",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_esportiva_bolsos_masc.png",
+            "fem_padrao": "bermuda_esportiva_bolsos_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "estado": "teste",
+      "nota": "Modelo novo; variante tingível."
+    },
+    {
+      "id": "bermuda_esportiva_recorte_lateral",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda_esportiva_recorte_lateral",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_esportiva_recorte_lateral_masc.png",
+            "fem_padrao": "bermuda_esportiva_recorte_lateral_fem.png"
+          },
+          "tinta": [
+            {
+              "canal": "roupa"
+            }
+          ]
+        }
+      ],
+      "estado": "teste",
+      "nota": "Modelo novo; variante tingível."
+    },
+    {
+      "id": "bermuda_jeans",
+      "slot": "roupa_baixo",
+      "categoria": "bermuda_jeans",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "bermuda_jeans_masc.png",
+            "fem_padrao": "bermuda_jeans_fem.png"
+          }
+        }
+      ],
+      "estado": "teste",
+      "nota": "Modelo novo; variante de cor fixa."
+    },
+    {
+      "id": "short_jeans_desfiado",
+      "slot": "roupa_baixo",
+      "categoria": "short_jeans_desfiado",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "short_jeans_desfiado_masc.png",
+            "fem_padrao": "short_jeans_desfiado_fem.png"
+          }
+        }
+      ],
+      "estado": "teste",
+      "nota": "Modelo novo; variante de cor fixa."
+    },
+    {
+      "id": "short_praia_floral",
+      "slot": "roupa_baixo",
+      "categoria": "short_praia_floral",
+      "ajuste": "tela",
+      "moldes": [
+        "masc_padrao",
+        "fem_padrao"
+      ],
+      "partes": [
+        {
+          "camada": "roupa_baixo",
+          "arquivos": {
+            "masc_padrao": "short_praia_floral_masc.png",
+            "fem_padrao": "short_praia_floral_fem.png"
+          }
+        }
+      ],
+      "estado": "teste",
+      "nota": "Modelo novo; variante de cor fixa."
+    }
+  ]
+}

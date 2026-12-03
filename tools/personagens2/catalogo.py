@@ -125,6 +125,47 @@ F = [
  ('brinco_pequeno_prata', 'Brinco pequeno de prata', 'brinco', 220, 4, [discreto, elegante, casual], 'brinco', ('brinco', True), None, {'joia': True, 'material': 'prata', 'qualidade': 3, 'raridade': 'comum', 'cor': '#c9ccd4'}),
 ]
 
+# lote 04E — vestuário masculino adulto, peças unissex e joias (uniformes NÃO entram na loja: vêm da profissão e da cadeia)
+# id, nome, slot do jogo, preço, estilo, estilos, ícone, visual antigo (chave, tipo), cor padrão, sexo, extras
+H = [
+ ('regata_canelada', 'Regata canelada', 'camisa', 40, 2, [basico, praiano, casual], 'regata', ('topo', 'regata'), '#ecebe6', 'm', {}),
+ ('camisa_botao_manga_curta', 'Camisa de botão manga curta', 'camisa', 110, 5, [social, casual, elegante, discreto], 'camisa', ('topo', 'camisa'), '#2d3a5c', 'm', {}),
+ ('camiseta_gola_v', 'Camiseta gola V', 'camisa', 50, 3, [basico, casual, discreto], 'camiseta', ('topo', 'camiseta'), '#6b6e78', 'm', {}),
+ ('camisa_time_listrada', 'Camisa de time listrada', 'camisa', 120, 4, [esportivo, streetwear, casual], 'camisa_time', ('topo', 'camiseta'), None, 'm', {}),
+ ('regata_dry_academia', 'Regata dry de academia', 'camisa', 60, 3, [esportivo], 'regata', ('topo', 'regata'), '#1d1d22', 'm', {}),
+ ('calca_social', 'Calça social', 'calca', 160, 6, [social, elegante, discreto], 'calca', ('baixo', 'calca'), '#1d1d22', 'm', {}),
+ ('bermuda_sarja', 'Bermuda de sarja', 'calca', 90, 4, [casual, basico, discreto], 'bermuda', ('baixo', 'bermuda'), '#c9a26c', 'm', {}),
+ ('short_academia', 'Short de academia', 'calca', 55, 3, [esportivo, basico], 'bermuda', ('baixo', 'bermuda'), '#1d1d22', 'm', {}),
+ ('bermuda_dagua', "Bermuda d'água", 'calca', 70, 4, [praiano, casual], 'bermuda', ('baixo', 'bermuda'), None, 'm', {}),
+ ('blazer', 'Blazer', 'jaqueta', 280, 8, [social, elegante], 'jaqueta', ('jaqueta', 'bomber'), '#1d2547', 'm', {}),
+ ('colete_social', 'Colete social', 'jaqueta', 150, 6, [social, elegante], 'colete', ('jaqueta', 'puffer'), '#1d1d22', 'm', {}),
+ ('gravata_lisa', 'Gravata lisa', 'pescoco', 60, 4, [social, elegante, discreto], 'corrente', ('gravata', None), '#7a2e3b', 'm', {}),
+ ('chinelo_dedo', 'Chinelo de dedo', 'tenis', 25, 1, [praiano, basico, casual], 'chinelo', ('calcado', 'chinelo'), '#2b5fa8', 'm', {}),
+ ('sapato_social', 'Sapato social de couro', 'tenis', 260, 7, [social, elegante, discreto], 'tenis', ('calcado', 'coturno'), None, 'm', {}),
+ ('sapatenis', 'Sapatênis', 'tenis', 170, 5, [casual, social, discreto], 'tenis', ('calcado', 'tenis'), '#1d1d22', 'm', {}),
+ ('sandalia_papete', 'Sandália papete', 'tenis', 90, 3, [praiano, casual, esportivo], 'chinelo', ('calcado', 'chinelo'), '#1d1d22', 'm', {}),
+ ('botina_trabalho', 'Botina de trabalho', 'tenis', 180, 3, [basico, discreto], 'tenis', ('calcado', 'coturno'), None, 'm', {}),
+ ('oculos_escuro_aviador', 'Óculos aviador', 'oculos', 140, 6, [elegante, streetwear, praiano], 'oculos_escuro', ('oculos', 'escuro'), None, '*', {}),
+ ('oculos_escuro_quadrado', 'Óculos escuros quadrados', 'oculos', 90, 5, [streetwear, praiano, casual], 'oculos_escuro', ('oculos', 'escuro'), None, '*', {}),
+ ('oculos_grau_redondo', 'Óculos de grau redondo', 'oculos', 220, 4, [discreto, alternativo, social], 'oculos', ('oculos', 'grau'), None, '*', {}),
+ ('pochete', 'Pochete', 'lado', 60, 3, [streetwear, esportivo, praiano], 'pochete', ('bolsa', 'transversal'), '#1d1d22', 'm', {}),
+ ('bone_aba_reta', 'Boné aba reta', 'cabeca', 70, 4, [streetwear, esportivo], 'bone', ('chapeu', 'bone'), '#1d1d22', '*', {}),
+ ('touca_gorro', 'Touca', 'cabeca', 45, 3, [streetwear, alternativo, casual], 'touca', ('chapeu', 'touca'), '#2b2f36', '*', {}),
+ ('bucket_hat', 'Bucket', 'cabeca', 60, 4, [streetwear, praiano, alternativo], 'bucket', ('chapeu', 'bucket'), '#c9a26c', '*', {}),
+ ('bandana', 'Bandana', 'cabeca', 25, 3, [streetwear, alternativo], 'bandana', ('chapeu', 'bandana'), '#c0392b', '*', {}),
+ ('capacete_moto', 'Capacete de moto', 'cabeca', 220, 2, [basico, esportivo], 'bone', ('chapeu', 'capacete'), '#1d1d22', '*', {}),
+ ('jaqueta_couro', 'Jaqueta de couro', 'jaqueta', 380, 8, [streetwear, alternativo, elegante], 'jaqueta', ('jaqueta', 'couro'), None, '*', {}),
+ ('jaqueta_bomber', 'Jaqueta bomber', 'jaqueta', 240, 6, [streetwear, casual], 'jaqueta', ('jaqueta', 'bomber'), '#3d5a3a', '*', {}),
+ ('jardineira_jeans', 'Jardineira jeans', 'calca', 190, 5, [casual, alternativo, streetwear], 'jardineira', ('baixo', 'jardineira'), None, '*', {'cobre_cima': True}),
+ ('mochila_costas', 'Mochila', 'lado', 150, 3, [basico, casual, esportivo, streetwear], 'mochila', ('bolsa', 'mochila'), '#2b5fa8', '*', {}),
+ # ('pulseira_grumet_ouro', 'Pulseira grumet de ouro', 'pulseira', 1600, 7, [streetwear, elegante], 'corrente', ('pulseira', None), None, '*', {'joia': True, 'material': 'ouro', 'qualidade': 3, 'raridade': 'incomum', 'cor': '#e2b64a'}),  # fora da loja: arte em correção (barra horizontal de 148 px do pulso ao quadril)
+ # ('pulseira_prata', 'Pulseira de prata', 'pulseira', 280, 4, [casual, streetwear, alternativo], 'corrente', ('pulseira', None), None, '*', {'joia': True, 'material': 'prata', 'qualidade': 3, 'raridade': 'comum', 'cor': '#c9ccd4'}),  # fora da loja: arte em correção (barra horizontal de 148 px do pulso ao quadril)
+ ('anel_ouro', 'Anel de ouro', 'anel', 900, 6, [elegante, streetwear], 'anel', ('anel', None), None, '*', {'joia': True, 'material': 'ouro', 'qualidade': 3, 'raridade': 'incomum', 'cor': '#e2b64a'}),
+ ('anel_prata', 'Anel de prata', 'anel', 180, 4, [alternativo, casual, streetwear], 'anel', ('anel', None), None, '*', {'joia': True, 'material': 'prata', 'qualidade': 3, 'raridade': 'comum', 'cor': '#c9ccd4'}),
+ ('alianca_ouro', 'Aliança de ouro', 'anel', 1200, 5, [discreto, elegante, social, casual, basico], 'anel', ('anel', None), None, '*', {'joia': True, 'material': 'ouro', 'qualidade': 4, 'raridade': 'comum', 'cor': '#e2b64a', 'alianca': True}),
+ ('tornozeleira_prata', 'Tornozeleira de prata', 'tornozeleira', 160, 3, [praiano, alternativo, casual], 'corrente', ('tornozeleira', None), None, '*', {'joia': True, 'material': 'prata', 'qualidade': 2, 'raridade': 'comum', 'cor': '#c9ccd4'}),
+]
+
 def v2_de(base):
     """O id da peça no manifesto pra cada sexo (arquivo por molde num item só, ou um item por sexo)."""
     if base in M['itens']: return {'*': base}
@@ -183,8 +224,23 @@ for base, nome, slot, preco, est, estilos, forma, (chave, tipo), cor, x in F:
     if x.get('joia'): it.update({'joia': True, 'material': x['material'], 'qualidade': x['qualidade'], 'raridade': x['raridade'], 'tintavel': False, 'cor': None})
     itens.append(it)
 
+for base, nome, slot, preco, est, estilos, forma, (chave, tipo), cor, sx, x in H:
+    v2 = v2_de(base); assert v2, base
+    tin = tintavel(v2); c = x.get('cor') or cor or '#7e7e7e'
+    if chave == 'calcado': vis = {'calcado': {'tipo': tipo, 'cor': c, 'sola': '#eeeae2'}}
+    elif chave == 'oculos': vis = {'oculos': tipo}
+    elif chave == 'gravata': vis = {'gravata': c}
+    elif chave in ('pulseira', 'anel', 'tornozeleira'): vis = {'anel': c} if chave == 'anel' else {}
+    else: vis = {chave: {'tipo': tipo, 'cor': c}}
+    it = {'id': 'u_' + base, 'nome': nome, 'slot': slot, 'marca': 'sem', 'preco': preco, 'estilo': est, 'estilos': estilos,
+          'v2': v2, 'tintavel': tin, 'cor': c if tin else None, 'sexo': sx, 'visual': vis, 'icone': {'forma': forma, 'cor': c}}
+    if x.get('cobre_cima'): it['cobre_cima'] = True
+    if x.get('alianca'): it['alianca'] = True
+    if x.get('joia'): it.update({'joia': True, 'material': x['material'], 'qualidade': x['qualidade'], 'raridade': x['raridade'], 'tintavel': False, 'cor': None})
+    itens.append(it)
+
 out = {
- 'LEIA': 'Peças do motor novo de personagens como itens do guarda-roupa (gerado por tools/personagens2/catalogo.py). v2 = id da peça no manifesto por sexo (masc/fem) ou * (um item com arquivo por molde). tintavel = o jogador escolhe a cor (paleta do provador); inteira = peça que cobre a parte de baixo (vestido, macacão, maiô): vestir tira a calça; peças de cor fixa/estampa mantêm a arte. visual = reserva pro desenho antigo. estilos = estilos de pessoa que usam a peça (NPCs escolhem por isso). identidade_pendente = símbolo de marca do lote diferente do símbolo oficial do jogo: o jogo não sorteia essas peças pra NPC até a aprovação. Joias: material (ouro, prata, aco, bijuteria, resina), qualidade 1–5, raridade; a revenda depende do material e do estado.',
+ 'LEIA': 'Peças do motor novo de personagens como itens do guarda-roupa (gerado por tools/personagens2/catalogo.py). v2 = id da peça no manifesto por sexo (masc/fem) ou * (um item com arquivo por molde). tintavel = o jogador escolhe a cor (paleta do provador); inteira = peça que cobre a parte de baixo (vestido, macacão, maiô): vestir tira a calça; cobre_cima = peça de baixo que já traz a parte de cima (jardineira): vestir tira a camisa; alianca = aliança (pode ser presente do casal); peças de cor fixa/estampa mantêm a arte. visual = reserva pro desenho antigo. estilos = estilos de pessoa que usam a peça (NPCs escolhem por isso). identidade_pendente = símbolo de marca do lote diferente do símbolo oficial do jogo: o jogo não sorteia essas peças pra NPC até a aprovação. Joias: material (ouro, prata, aco, bijuteria, resina), qualidade 1–5, raridade; a revenda depende do material e do estado.',
  'paleta': ['#ecebe6', '#1d1d22', '#3b3b3b', '#6b6e78', '#c9c7c1', '#2d3a5c', '#1d2547', '#2b5fa8', '#1f6f8b', '#2f6b4f', '#3d5a3a', '#6b7a3a', '#c47a1c', '#d8a23a', '#c0392b', '#7a2e3b', '#9c2f6e', '#5b3d8a', '#e890a0', '#8a5a3a', '#c9a26c', '#f2e6c8'],
  'itens': itens,
 }

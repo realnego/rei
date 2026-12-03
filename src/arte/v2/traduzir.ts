@@ -28,6 +28,8 @@ function servem(M: Manifesto, slot: string, corpo: string, idade: number): strin
 /** Preferências de quem chama (o jogo): o estilo de cada peça e as peças que NPC não usa (ex.: marca com identidade pendente). */
 export interface OpcoesTraducao {
   estilos?: Record<string, string[]>; evitar?: Set<string>;
+  /** Expediente (src/game/uniformes.ts → trabalhoDe): peças do uniforme no turno, ou folga (tira o uniforme de trabalho). */
+  trabalho?: (f: RostoDoJogo) => { pecas: string[] | null; folga: boolean };
   /** Mulher adulta sem roupa escolhida: chance de vestido/peça inteira e de saia (fixa por pessoa). */
   feminino?: { vestido: number; saia: number };
   /** Quem decide o cabelo (src/game/cabelo.ts → cabeloDe): o corte (ou null = careca), os tons do cabelo e os da sobrancelha. */
@@ -99,6 +101,16 @@ export function visualDe(M: Manifesto, f: RostoDoJogo, o: OpcoesTraducao = {}): 
     if (x < o.feminino.vestido) { const id = escolher(ok(['vestido', 'jardineira'], true), '|vest'); if (id) { const cor = a.topo.cor; delete itens.roupa_cima; itens.roupa_cima = id; rampas[`${id}:roupa`] = rampaDeCor(cor); } }
     else if (x < o.feminino.vestido + o.feminino.saia) { const id = escolher(ok(['saia'], false), '|saia'); if (id) { itens.roupa_baixo = id; rampas[`${id}:roupa`] = rampaDeCor(a.baixo.cor); } }
   }
+  // expediente: no turno, o uniforme da profissão; na folga, sai o uniforme de trabalho que o visual antigo punha
+  // (a cadeia não entra aqui: o uniforme prisional vale sempre). Menor de idade não trabalha de uniforme.
+  const trab = presa || idade < 18 ? null : o.trabalho?.(f);
+  if (trab?.pecas) { for (const id of trab.pecas) if (M.itens[id] && M.itens[id].estado !== 'arquivado' && compativel(M, id, corpo, idade)) itens[M.itens[id].slot] = id; }
+  else if (trab?.folga) {
+    for (const sl of ['uniforme', 'roupa_cima'] as const) { const id = itens[sl]; if (id && M.itens[id].slot === 'uniforme' && !(M.itens[id].equivale ?? []).includes('topo:listrado')) delete itens[sl]; }
+    if (!itens.roupa_cima && !itens.uniforme) por(peca(c, ['roupa_cima'], 'topo:camiseta'), a.topo.cor);
+  }
+  // aliança de quem ganhou do jogador (f.alianca), se não tiver outro anel
+  if ((f as { alianca?: unknown }).alianca && idade >= 18 && !itens.anel && M.itens.alianca_ouro && compativel(M, 'alianca_ouro', corpo, idade)) itens.anel = 'alianca_ouro';
   // peças do catálogo novo que a pessoa equipou (f.roupa.v2_<lugar>, de src/game/equipamento.ts ou src/game/roupa-infantil.ts): vão exatamente
   // como escolhidas, com a cor da paleta se a peça é tingível. Na cadeia vale o uniforme.
   const r = f.roupa as Record<string, unknown> | undefined;

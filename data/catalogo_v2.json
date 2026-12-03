@@ -1,5 +1,5 @@
 {
- "LEIA": "Peças do motor novo de personagens como itens do guarda-roupa (gerado por tools/personagens2/catalogo.py). v2 = id da peça no manifesto por sexo (masc/fem) ou * (um item com arquivo por molde). tintavel = o jogador escolhe a cor (paleta do provador); inteira = peça que cobre a parte de baixo (vestido, macacão, maiô): vestir tira a calça; peças de cor fixa/estampa mantêm a arte. visual = reserva pro desenho antigo. estilos = estilos de pessoa que usam a peça (NPCs escolhem por isso). identidade_pendente = símbolo de marca do lote diferente do símbolo oficial do jogo: o jogo não sorteia essas peças pra NPC até a aprovação. Joias: material (ouro, prata, aco, bijuteria, resina), qualidade 1–5, raridade; a revenda depende do material e do estado.",
+ "LEIA": "Peças do motor novo de personagens como itens do guarda-roupa (gerado por tools/personagens2/catalogo.py). v2 = id da peça no manifesto por sexo (masc/fem) ou * (um item com arquivo por molde). tintavel = o jogador escolhe a cor (paleta do provador); inteira = peça que cobre a parte de baixo (vestido, macacão, maiô): vestir tira a calça; cobre_cima = peça de baixo que já traz a parte de cima (jardineira): vestir tira a camisa; alianca = aliança (pode ser presente do casal); peças de cor fixa/estampa mantêm a arte. visual = reserva pro desenho antigo. estilos = estilos de pessoa que usam a peça (NPCs escolhem por isso). identidade_pendente = símbolo de marca do lote diferente do símbolo oficial do jogo: o jogo não sorteia essas peças pra NPC até a aprovação. Joias: material (ouro, prata, aco, bijuteria, resina), qualidade 1–5, raridade; a revenda depende do material e do estado.",
  "paleta": [
   "#ecebe6",
   "#1d1d22",
@@ -3227,6 +3227,981 @@
    "joia": true,
    "material": "prata",
    "qualidade": 3,
+   "raridade": "comum"
+  },
+  {
+   "id": "u_regata_canelada",
+   "nome": "Regata canelada",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 40,
+   "estilo": 2,
+   "estilos": [
+    "basico",
+    "praiano",
+    "casual"
+   ],
+   "v2": {
+    "*": "regata_canelada"
+   },
+   "tintavel": true,
+   "cor": "#ecebe6",
+   "sexo": "m",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#ecebe6"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#ecebe6"
+   }
+  },
+  {
+   "id": "u_camisa_botao_manga_curta",
+   "nome": "Camisa de botão manga curta",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 110,
+   "estilo": 5,
+   "estilos": [
+    "social",
+    "casual",
+    "elegante",
+    "discreto"
+   ],
+   "v2": {
+    "*": "camisa_botao_manga_curta"
+   },
+   "tintavel": true,
+   "cor": "#2d3a5c",
+   "sexo": "m",
+   "visual": {
+    "topo": {
+     "tipo": "camisa",
+     "cor": "#2d3a5c"
+    }
+   },
+   "icone": {
+    "forma": "camisa",
+    "cor": "#2d3a5c"
+   }
+  },
+  {
+   "id": "u_camiseta_gola_v",
+   "nome": "Camiseta gola V",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 50,
+   "estilo": 3,
+   "estilos": [
+    "basico",
+    "casual",
+    "discreto"
+   ],
+   "v2": {
+    "*": "camiseta_gola_v"
+   },
+   "tintavel": true,
+   "cor": "#6b6e78",
+   "sexo": "m",
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#6b6e78"
+    }
+   },
+   "icone": {
+    "forma": "camiseta",
+    "cor": "#6b6e78"
+   }
+  },
+  {
+   "id": "u_camisa_time_listrada",
+   "nome": "Camisa de time listrada",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 120,
+   "estilo": 4,
+   "estilos": [
+    "esportivo",
+    "streetwear",
+    "casual"
+   ],
+   "v2": {
+    "*": "camisa_time_listrada"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "m",
+   "visual": {
+    "topo": {
+     "tipo": "camiseta",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "camisa_time",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_regata_dry_academia",
+   "nome": "Regata dry de academia",
+   "slot": "camisa",
+   "marca": "sem",
+   "preco": 60,
+   "estilo": 3,
+   "estilos": [
+    "esportivo"
+   ],
+   "v2": {
+    "*": "regata_dry_academia"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "m",
+   "visual": {
+    "topo": {
+     "tipo": "regata",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "regata",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_calca_social",
+   "nome": "Calça social",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 160,
+   "estilo": 6,
+   "estilos": [
+    "social",
+    "elegante",
+    "discreto"
+   ],
+   "v2": {
+    "*": "calca_social"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "m",
+   "visual": {
+    "baixo": {
+     "tipo": "calca",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "calca",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_bermuda_sarja",
+   "nome": "Bermuda de sarja",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 4,
+   "estilos": [
+    "casual",
+    "basico",
+    "discreto"
+   ],
+   "v2": {
+    "*": "bermuda_sarja"
+   },
+   "tintavel": true,
+   "cor": "#c9a26c",
+   "sexo": "m",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#c9a26c"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#c9a26c"
+   }
+  },
+  {
+   "id": "u_short_academia",
+   "nome": "Short de academia",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 55,
+   "estilo": 3,
+   "estilos": [
+    "esportivo",
+    "basico"
+   ],
+   "v2": {
+    "*": "short_academia"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "m",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_bermuda_dagua",
+   "nome": "Bermuda d'água",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 70,
+   "estilo": 4,
+   "estilos": [
+    "praiano",
+    "casual"
+   ],
+   "v2": {
+    "*": "bermuda_dagua"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "m",
+   "visual": {
+    "baixo": {
+     "tipo": "bermuda",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "bermuda",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_blazer",
+   "nome": "Blazer",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 280,
+   "estilo": 8,
+   "estilos": [
+    "social",
+    "elegante"
+   ],
+   "v2": {
+    "*": "blazer"
+   },
+   "tintavel": true,
+   "cor": "#1d2547",
+   "sexo": "m",
+   "visual": {
+    "jaqueta": {
+     "tipo": "bomber",
+     "cor": "#1d2547"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#1d2547"
+   }
+  },
+  {
+   "id": "u_colete_social",
+   "nome": "Colete social",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 6,
+   "estilos": [
+    "social",
+    "elegante"
+   ],
+   "v2": {
+    "*": "colete_social"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "m",
+   "visual": {
+    "jaqueta": {
+     "tipo": "puffer",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "colete",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_gravata_lisa",
+   "nome": "Gravata lisa",
+   "slot": "pescoco",
+   "marca": "sem",
+   "preco": 60,
+   "estilo": 4,
+   "estilos": [
+    "social",
+    "elegante",
+    "discreto"
+   ],
+   "v2": {
+    "*": "gravata_lisa"
+   },
+   "tintavel": true,
+   "cor": "#7a2e3b",
+   "sexo": "m",
+   "visual": {
+    "gravata": "#7a2e3b"
+   },
+   "icone": {
+    "forma": "corrente",
+    "cor": "#7a2e3b"
+   }
+  },
+  {
+   "id": "u_chinelo_dedo",
+   "nome": "Chinelo de dedo",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 25,
+   "estilo": 1,
+   "estilos": [
+    "praiano",
+    "basico",
+    "casual"
+   ],
+   "v2": {
+    "*": "chinelo_dedo"
+   },
+   "tintavel": true,
+   "cor": "#2b5fa8",
+   "sexo": "m",
+   "visual": {
+    "calcado": {
+     "tipo": "chinelo",
+     "cor": "#2b5fa8",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "chinelo",
+    "cor": "#2b5fa8"
+   }
+  },
+  {
+   "id": "u_sapato_social",
+   "nome": "Sapato social de couro",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 260,
+   "estilo": 7,
+   "estilos": [
+    "social",
+    "elegante",
+    "discreto"
+   ],
+   "v2": {
+    "*": "sapato_social"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "m",
+   "visual": {
+    "calcado": {
+     "tipo": "coturno",
+     "cor": "#7e7e7e",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_sapatenis",
+   "nome": "Sapatênis",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 170,
+   "estilo": 5,
+   "estilos": [
+    "casual",
+    "social",
+    "discreto"
+   ],
+   "v2": {
+    "*": "sapatenis"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "m",
+   "visual": {
+    "calcado": {
+     "tipo": "tenis",
+     "cor": "#1d1d22",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_sandalia_papete",
+   "nome": "Sandália papete",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 3,
+   "estilos": [
+    "praiano",
+    "casual",
+    "esportivo"
+   ],
+   "v2": {
+    "*": "sandalia_papete"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "m",
+   "visual": {
+    "calcado": {
+     "tipo": "chinelo",
+     "cor": "#1d1d22",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "chinelo",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_botina_trabalho",
+   "nome": "Botina de trabalho",
+   "slot": "tenis",
+   "marca": "sem",
+   "preco": 180,
+   "estilo": 3,
+   "estilos": [
+    "basico",
+    "discreto"
+   ],
+   "v2": {
+    "*": "botina_trabalho"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "m",
+   "visual": {
+    "calcado": {
+     "tipo": "coturno",
+     "cor": "#7e7e7e",
+     "sola": "#eeeae2"
+    }
+   },
+   "icone": {
+    "forma": "tenis",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_oculos_escuro_aviador",
+   "nome": "Óculos aviador",
+   "slot": "oculos",
+   "marca": "sem",
+   "preco": 140,
+   "estilo": 6,
+   "estilos": [
+    "elegante",
+    "streetwear",
+    "praiano"
+   ],
+   "v2": {
+    "*": "oculos_escuro_aviador"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "oculos": "escuro"
+   },
+   "icone": {
+    "forma": "oculos_escuro",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_oculos_escuro_quadrado",
+   "nome": "Óculos escuros quadrados",
+   "slot": "oculos",
+   "marca": "sem",
+   "preco": 90,
+   "estilo": 5,
+   "estilos": [
+    "streetwear",
+    "praiano",
+    "casual"
+   ],
+   "v2": {
+    "*": "oculos_escuro_quadrado"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "oculos": "escuro"
+   },
+   "icone": {
+    "forma": "oculos_escuro",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_oculos_grau_redondo",
+   "nome": "Óculos de grau redondo",
+   "slot": "oculos",
+   "marca": "sem",
+   "preco": 220,
+   "estilo": 4,
+   "estilos": [
+    "discreto",
+    "alternativo",
+    "social"
+   ],
+   "v2": {
+    "*": "oculos_grau_redondo"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "oculos": "grau"
+   },
+   "icone": {
+    "forma": "oculos",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_pochete",
+   "nome": "Pochete",
+   "slot": "lado",
+   "marca": "sem",
+   "preco": 60,
+   "estilo": 3,
+   "estilos": [
+    "streetwear",
+    "esportivo",
+    "praiano"
+   ],
+   "v2": {
+    "*": "pochete"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "m",
+   "visual": {
+    "bolsa": {
+     "tipo": "transversal",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "pochete",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_bone_aba_reta",
+   "nome": "Boné aba reta",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 70,
+   "estilo": 4,
+   "estilos": [
+    "streetwear",
+    "esportivo"
+   ],
+   "v2": {
+    "*": "bone_aba_reta"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "*",
+   "visual": {
+    "chapeu": {
+     "tipo": "bone",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_touca_gorro",
+   "nome": "Touca",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 45,
+   "estilo": 3,
+   "estilos": [
+    "streetwear",
+    "alternativo",
+    "casual"
+   ],
+   "v2": {
+    "*": "touca_gorro"
+   },
+   "tintavel": true,
+   "cor": "#2b2f36",
+   "sexo": "*",
+   "visual": {
+    "chapeu": {
+     "tipo": "touca",
+     "cor": "#2b2f36"
+    }
+   },
+   "icone": {
+    "forma": "touca",
+    "cor": "#2b2f36"
+   }
+  },
+  {
+   "id": "u_bucket_hat",
+   "nome": "Bucket",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 60,
+   "estilo": 4,
+   "estilos": [
+    "streetwear",
+    "praiano",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "bucket_hat"
+   },
+   "tintavel": true,
+   "cor": "#c9a26c",
+   "sexo": "*",
+   "visual": {
+    "chapeu": {
+     "tipo": "bucket",
+     "cor": "#c9a26c"
+    }
+   },
+   "icone": {
+    "forma": "bucket",
+    "cor": "#c9a26c"
+   }
+  },
+  {
+   "id": "u_bandana",
+   "nome": "Bandana",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 25,
+   "estilo": 3,
+   "estilos": [
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "bandana"
+   },
+   "tintavel": true,
+   "cor": "#c0392b",
+   "sexo": "*",
+   "visual": {
+    "chapeu": {
+     "tipo": "bandana",
+     "cor": "#c0392b"
+    }
+   },
+   "icone": {
+    "forma": "bandana",
+    "cor": "#c0392b"
+   }
+  },
+  {
+   "id": "u_capacete_moto",
+   "nome": "Capacete de moto",
+   "slot": "cabeca",
+   "marca": "sem",
+   "preco": 220,
+   "estilo": 2,
+   "estilos": [
+    "basico",
+    "esportivo"
+   ],
+   "v2": {
+    "*": "capacete_moto"
+   },
+   "tintavel": true,
+   "cor": "#1d1d22",
+   "sexo": "*",
+   "visual": {
+    "chapeu": {
+     "tipo": "capacete",
+     "cor": "#1d1d22"
+    }
+   },
+   "icone": {
+    "forma": "bone",
+    "cor": "#1d1d22"
+   }
+  },
+  {
+   "id": "u_jaqueta_couro",
+   "nome": "Jaqueta de couro",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 380,
+   "estilo": 8,
+   "estilos": [
+    "streetwear",
+    "alternativo",
+    "elegante"
+   ],
+   "v2": {
+    "*": "jaqueta_couro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "jaqueta": {
+     "tipo": "couro",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#7e7e7e"
+   }
+  },
+  {
+   "id": "u_jaqueta_bomber",
+   "nome": "Jaqueta bomber",
+   "slot": "jaqueta",
+   "marca": "sem",
+   "preco": 240,
+   "estilo": 6,
+   "estilos": [
+    "streetwear",
+    "casual"
+   ],
+   "v2": {
+    "*": "jaqueta_bomber"
+   },
+   "tintavel": true,
+   "cor": "#3d5a3a",
+   "sexo": "*",
+   "visual": {
+    "jaqueta": {
+     "tipo": "bomber",
+     "cor": "#3d5a3a"
+    }
+   },
+   "icone": {
+    "forma": "jaqueta",
+    "cor": "#3d5a3a"
+   }
+  },
+  {
+   "id": "u_jardineira_jeans",
+   "nome": "Jardineira jeans",
+   "slot": "calca",
+   "marca": "sem",
+   "preco": 190,
+   "estilo": 5,
+   "estilos": [
+    "casual",
+    "alternativo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "jardineira_jeans"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "baixo": {
+     "tipo": "jardineira",
+     "cor": "#7e7e7e"
+    }
+   },
+   "icone": {
+    "forma": "jardineira",
+    "cor": "#7e7e7e"
+   },
+   "cobre_cima": true
+  },
+  {
+   "id": "u_mochila_costas",
+   "nome": "Mochila",
+   "slot": "lado",
+   "marca": "sem",
+   "preco": 150,
+   "estilo": 3,
+   "estilos": [
+    "basico",
+    "casual",
+    "esportivo",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "mochila_costas"
+   },
+   "tintavel": true,
+   "cor": "#2b5fa8",
+   "sexo": "*",
+   "visual": {
+    "bolsa": {
+     "tipo": "mochila",
+     "cor": "#2b5fa8"
+    }
+   },
+   "icone": {
+    "forma": "mochila",
+    "cor": "#2b5fa8"
+   }
+  },
+  {
+   "id": "u_anel_ouro",
+   "nome": "Anel de ouro",
+   "slot": "anel",
+   "marca": "sem",
+   "preco": 900,
+   "estilo": 6,
+   "estilos": [
+    "elegante",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "anel_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "anel": "#e2b64a"
+   },
+   "icone": {
+    "forma": "anel",
+    "cor": "#e2b64a"
+   },
+   "joia": true,
+   "material": "ouro",
+   "qualidade": 3,
+   "raridade": "incomum"
+  },
+  {
+   "id": "u_anel_prata",
+   "nome": "Anel de prata",
+   "slot": "anel",
+   "marca": "sem",
+   "preco": 180,
+   "estilo": 4,
+   "estilos": [
+    "alternativo",
+    "casual",
+    "streetwear"
+   ],
+   "v2": {
+    "*": "anel_prata"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "anel": "#c9ccd4"
+   },
+   "icone": {
+    "forma": "anel",
+    "cor": "#c9ccd4"
+   },
+   "joia": true,
+   "material": "prata",
+   "qualidade": 3,
+   "raridade": "comum"
+  },
+  {
+   "id": "u_alianca_ouro",
+   "nome": "Aliança de ouro",
+   "slot": "anel",
+   "marca": "sem",
+   "preco": 1200,
+   "estilo": 5,
+   "estilos": [
+    "discreto",
+    "elegante",
+    "social",
+    "casual",
+    "basico"
+   ],
+   "v2": {
+    "*": "alianca_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {
+    "anel": "#e2b64a"
+   },
+   "icone": {
+    "forma": "anel",
+    "cor": "#e2b64a"
+   },
+   "alianca": true,
+   "joia": true,
+   "material": "ouro",
+   "qualidade": 4,
+   "raridade": "comum"
+  },
+  {
+   "id": "u_tornozeleira_prata",
+   "nome": "Tornozeleira de prata",
+   "slot": "tornozeleira",
+   "marca": "sem",
+   "preco": 160,
+   "estilo": 3,
+   "estilos": [
+    "praiano",
+    "alternativo",
+    "casual"
+   ],
+   "v2": {
+    "*": "tornozeleira_prata"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {},
+   "icone": {
+    "forma": "corrente",
+    "cor": "#c9ccd4"
+   },
+   "joia": true,
+   "material": "prata",
+   "qualidade": 2,
    "raridade": "comum"
   }
  ]

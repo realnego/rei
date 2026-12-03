@@ -25,6 +25,10 @@ export interface Item {
   sexo?: 'm' | 'f' | '*'; estilos?: string[]; identidade_pendente?: boolean;
   /** Cobre a parte de baixo (vestido, macacão, maiô): vestir tira a calça. */
   inteira?: boolean;
+  /** Peça de baixo que já traz a parte de cima (jardineira): vestir tira a camisa. */
+  cobre_cima?: boolean;
+  /** Aliança (pode ser presente do casal; fica com valor sentimental). */
+  alianca?: boolean;
   /** Joia: material, qualidade (1–5) e raridade. */
   joia?: boolean; material?: string; qualidade?: number; raridade?: string;
 }
@@ -70,6 +74,8 @@ export function vestir(g: GuardaRoupa, id: string): GuardaRoupa {
   // peça inteira (vestido, macacão, maiô) cobre a parte de baixo: vestir uma tira a calça, e vestir calça tira a inteira
   if (i.inteira) delete veste.calca;
   if (i.slot === 'calca' && item(veste.camisa)?.inteira) delete veste.camisa;
+  if (i.cobre_cima) delete veste.camisa;
+  if (i.slot === 'camisa' && item(veste.calca)?.cobre_cima) delete veste.calca;
   return { ...g, veste };
 }
 
