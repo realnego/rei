@@ -1,0 +1,225 @@
+{
+ "lote": "lote-05a-correcoes",
+ "autor": "ChatGPT",
+ "corpos": [],
+ "itens": [
+  {
+   "slot": "pulseira",
+   "categoria": "pulseira_grumet_ouro",
+   "estado": "teste",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "pulseira",
+     "arquivos": {
+      "masc_padrao": "pulseira_grumet_ouro_masc.png",
+      "fem_padrao": "pulseira_grumet_ouro_fem.png"
+     }
+    }
+   ],
+   "idade": [
+    18,
+    110
+   ],
+   "nota": "Posição por molde para preservar escala e encaixe de joia pequena; testar com manga e calçado.",
+   "id": "pulseira_grumet_ouro"
+  },
+  {
+   "slot": "pulseira",
+   "categoria": "pulseira_prata",
+   "estado": "teste",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "pulseira",
+     "arquivos": {
+      "masc_padrao": "pulseira_prata_masc.png",
+      "fem_padrao": "pulseira_prata_fem.png"
+     }
+    }
+   ],
+   "idade": [
+    18,
+    110
+   ],
+   "nota": "Posição por molde para preservar escala e encaixe de joia pequena; testar com manga e calçado.",
+   "id": "pulseira_prata"
+  },
+  {
+   "slot": "roupa_cima",
+   "categoria": "regata",
+   "ajuste": "tela",
+   "moldes": [
+    "crianca_pequena"
+   ],
+   "idade": [
+    3,
+    17
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "crianca_pequena": "regata_infantil_crianca_pequena.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa",
+       "mascara": "regata_infantil_crianca_pequena_tecido.png"
+      },
+      {
+       "canal": "pele",
+       "mascara": "regata_infantil_crianca_pequena_pele.png"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "topo:regata"
+   ],
+   "estado": "teste",
+   "esconde_corpo": [],
+   "recorta": [
+    {
+     "camada": "corpo",
+     "mascara": "regata_infantil_crianca_pequena_recorte_corpo.png"
+    }
+   ],
+   "id": "regata_infantil"
+  },
+  {
+   "slot": "roupa_cima",
+   "categoria": "regata",
+   "ajuste": "tela",
+   "moldes": [
+    "adolescente_fem"
+   ],
+   "idade": [
+    3,
+    17
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "adolescente_fem": "regata_infantil_adolescente_fem.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa",
+       "mascara": "regata_infantil_adolescente_fem_tecido.png"
+      },
+      {
+       "canal": "pele",
+       "mascara": "regata_infantil_adolescente_fem_pele.png"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "topo:regata"
+   ],
+   "estado": "teste",
+   "esconde_corpo": [],
+   "recorta": [
+    {
+     "camada": "corpo",
+     "mascara": "regata_infantil_adolescente_fem_recorte_corpo.png"
+    }
+   ],
+   "id": "regata_infantil_adolescente_fem"
+  },
+  {
+   "slot": "roupa_cima",
+   "categoria": "regata",
+   "ajuste": "tela",
+   "moldes": [
+    "adolescente_masc"
+   ],
+   "idade": [
+    3,
+    17
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "adolescente_masc": "regata_infantil_adolescente_masc.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa",
+       "mascara": "regata_infantil_adolescente_masc_tecido.png"
+      },
+      {
+       "canal": "pele",
+       "mascara": "regata_infantil_adolescente_masc_pele.png"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "topo:regata"
+   ],
+   "estado": "teste",
+   "esconde_corpo": [],
+   "recorta": [
+    {
+     "camada": "corpo",
+     "mascara": "regata_infantil_adolescente_masc_recorte_corpo.png"
+    }
+   ],
+   "id": "regata_infantil_adolescente_masc"
+  },
+  {
+   "slot": "roupa_cima",
+   "categoria": "regata",
+   "ajuste": "tela",
+   "moldes": [
+    "crianca"
+   ],
+   "idade": [
+    3,
+    17
+   ],
+   "partes": [
+    {
+     "camada": "roupa_cima",
+     "arquivos": {
+      "crianca": "regata_infantil_crianca.png"
+     },
+     "tinta": [
+      {
+       "canal": "roupa",
+       "mascara": "regata_infantil_crianca_tecido.png"
+      },
+      {
+       "canal": "pele",
+       "mascara": "regata_infantil_crianca_pele.png"
+      }
+     ]
+    }
+   ],
+   "equivale": [
+    "topo:regata"
+   ],
+   "estado": "teste",
+   "esconde_corpo": [],
+   "recorta": [
+    {
+     "camada": "corpo",
+     "mascara": "regata_infantil_crianca_recorte_corpo.png"
+    }
+   ],
+   "id": "regata_infantil_crianca"
+  }
+ ]
+}

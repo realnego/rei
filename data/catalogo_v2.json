@@ -4085,6 +4085,61 @@
    }
   },
   {
+   "id": "u_pulseira_grumet_ouro",
+   "nome": "Pulseira grumet de ouro",
+   "slot": "pulseira",
+   "marca": "sem",
+   "preco": 1600,
+   "estilo": 7,
+   "estilos": [
+    "streetwear",
+    "elegante"
+   ],
+   "v2": {
+    "*": "pulseira_grumet_ouro"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {},
+   "icone": {
+    "forma": "corrente",
+    "cor": "#e2b64a"
+   },
+   "joia": true,
+   "material": "ouro",
+   "qualidade": 3,
+   "raridade": "incomum"
+  },
+  {
+   "id": "u_pulseira_prata",
+   "nome": "Pulseira de prata",
+   "slot": "pulseira",
+   "marca": "sem",
+   "preco": 280,
+   "estilo": 4,
+   "estilos": [
+    "casual",
+    "streetwear",
+    "alternativo"
+   ],
+   "v2": {
+    "*": "pulseira_prata"
+   },
+   "tintavel": false,
+   "cor": null,
+   "sexo": "*",
+   "visual": {},
+   "icone": {
+    "forma": "corrente",
+    "cor": "#c9ccd4"
+   },
+   "joia": true,
+   "material": "prata",
+   "qualidade": 3,
+   "raridade": "comum"
+  },
+  {
    "id": "u_anel_ouro",
    "nome": "Anel de ouro",
    "slot": "anel",

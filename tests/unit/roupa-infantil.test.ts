@@ -47,10 +47,11 @@ describe('guarda-roupa', () => {
     for (let k = 0; k < 200; k++) { const r = roupaDaOcasiao(g, 'passeio', 'chuva', 'm', 'p' + k); if (r.cima === 'ki_moletom' || r.baixo === 'ki_calca') frio++; const q = roupaDaOcasiao(g, 'passeio', 'limpo', 'm', 'p' + k); if (q.cima === 'ki_moletom' || q.baixo === 'ki_calca') quente++; if (roupaDaOcasiao(g, 'escola', 'limpo', 'm', 'q' + k).baixo === 'ki_farda_saia') saia++; }
     expect(frio).toBeGreaterThan(100); expect(quente).toBe(0); expect(saia).toBeGreaterThan(0); expect(saia).toBeLessThan(100);
   });
-  it('peça bloqueada (regata, arte em correção) fica fora do kit, das roupas automáticas e da compra', () => {
-    expect(PECAS_INFANTIS.some(i => i.id === 'ki_regata')).toBe(false); expect(kitInicial(999999, 9, 'r', PALETA).tem).not.toContain('ki_regata');
-    expect(comprarInfantil({ tem: [], cores: {} }, 'ki_regata').tem).toEqual([]);
-    expect(roupaDaOcasiao({ tem: ['ki_regata', 'ki_camiseta', 'ki_short', 'ki_tenis'], cores: {} }, 'esporte', 'limpo', 'm', 'x').cima).toBe('ki_camiseta');
+  it('regata corrigida no 05A volta pra loja, pros kits e pras roupas automáticas', () => {
+    expect(PECAS_INFANTIS.some(i => i.id === 'ki_regata')).toBe(true);
+    expect(comprarInfantil({ tem: [], cores: {} }, 'ki_regata').tem).toEqual(['ki_regata']);
+    let r = 0; for (let k = 0; k < 60; k++) if (roupaDaOcasiao({ tem: ['ki_regata', 'ki_camiseta', 'ki_short', 'ki_tenis'], cores: {} }, 'brincar', 'limpo', 'm', 'x' + k).cima === 'ki_regata') r++;
+    expect(r).toBeGreaterThan(0);
   });
   it('comprar não duplica e guarda a cor', () => {
     const g = comprarInfantil({ tem: [], cores: {} }, 'ki_short', PALETA[3]); expect(g.cores.ki_short).toBe(PALETA[3]); expect(comprarInfantil(g, 'ki_short').tem).toEqual(['ki_short']);

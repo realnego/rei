@@ -1,0 +1,35 @@
+{
+ "lote": "lote-05a-capacete-obra",
+ "autor": "ChatGPT",
+ "corpos": [],
+ "itens": [
+  {
+   "id": "capacete_obra",
+   "slot": "chapeu",
+   "categoria": "capacete",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "idade": [
+    18,
+    110
+   ],
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "capacete_obra.png"
+     }
+    }
+   ],
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ],
+   "equivale": [
+    "chapeu:capacete"
+   ]
+  }
+ ]
+}

@@ -29,7 +29,7 @@ function servem(M: Manifesto, slot: string, corpo: string, idade: number): strin
 export interface OpcoesTraducao {
   estilos?: Record<string, string[]>; evitar?: Set<string>;
   /** Expediente (src/game/uniformes.ts → trabalhoDe): peças do uniforme no turno, ou folga (tira o uniforme de trabalho). */
-  trabalho?: (f: RostoDoJogo) => { pecas: string[] | null; folga: boolean };
+  trabalho?: (f: RostoDoJogo) => { pecas: string[] | null; folga: boolean; tirar?: string[] };
   /** Mulher adulta sem roupa escolhida: chance de vestido/peça inteira e de saia (fixa por pessoa). */
   feminino?: { vestido: number; saia: number };
   /** Quem decide o cabelo (src/game/cabelo.ts → cabeloDe): o corte (ou null = careca), os tons do cabelo e os da sobrancelha. */
@@ -107,6 +107,7 @@ export function visualDe(M: Manifesto, f: RostoDoJogo, o: OpcoesTraducao = {}): 
   if (trab?.pecas) { for (const id of trab.pecas) if (M.itens[id] && M.itens[id].estado !== 'arquivado' && compativel(M, id, corpo, idade)) itens[M.itens[id].slot] = id; }
   else if (trab?.folga) {
     for (const sl of ['uniforme', 'roupa_cima'] as const) { const id = itens[sl]; if (id && M.itens[id].slot === 'uniforme' && !(M.itens[id].equivale ?? []).includes('topo:listrado')) delete itens[sl]; }
+    for (const id of trab.tirar ?? []) { const sl = M.itens[id]?.slot; if (sl && sl !== 'uniforme' && itens[sl] === id) delete itens[sl]; }
     if (!itens.roupa_cima && !itens.uniforme) por(peca(c, ['roupa_cima'], 'topo:camiseta'), a.topo.cor);
   }
   // aliança de quem ganhou do jogador (f.alianca), se não tiver outro anel
@@ -123,5 +124,7 @@ export function visualDe(M: Manifesto, f: RostoDoJogo, o: OpcoesTraducao = {}): 
       itens[M.itens[id].slot] = id; if (e.cor) rampas[`${id}:roupa`] = rampaDeCor(e.cor);
     }
   }
+  // relógio e pulseira no mesmo pulso: a pulseira vai pro pulso direito (espelho técnico do 05A), senão o relógio a cobre
+  if (itens.relogio && itens.pulseira && M.itens[itens.pulseira + '_direita'] && compativel(M, itens.pulseira + '_direita', corpo, idade)) itens.pulseira += '_direita';
   return { corpo, idade, expr: a.expr && a.expr !== 'neutro' ? a.expr : undefined, itens, rampas };
 }

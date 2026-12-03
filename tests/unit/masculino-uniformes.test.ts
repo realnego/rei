@@ -74,8 +74,8 @@ describe('uniforme da cadeia', () => {
   });
 });
 
-describe('peças em correção', () => {
-  it('pulseiras ficam fora da loja até a arte ser corrigida', () => { expect(item('u_pulseira_grumet_ouro')).toBeUndefined(); expect(item('u_pulseira_prata')).toBeUndefined(); });
+describe('pulseiras corrigidas no 05A', () => {
+  it('voltam pra loja (joalheria e bijuteria)', () => { for (const id of ['u_pulseira_grumet_ouro', 'u_pulseira_prata']) { const i = item(id)!; expect(i, id).toBeTruthy(); expect(LOJAS.some(l => vende(l, i, 'm')), id).toBe(true); } });
 });
 
 describe('correções do 04F', () => {

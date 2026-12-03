@@ -1,5 +1,5 @@
 {
- "LEIA": "Uniformes de trabalho (lote 04E). pecas = itens do motor (o primeiro é o uniforme; os outros vão junto, ex.: touca da cozinha). carreiras = chaves de emprego do jogador (CAREERS). profissoes = pedaços do texto da profissão dos NPCs (minúsculo). turnos = períodos do dia em que a pessoa está no expediente (amanhecer, manha, tarde, por_do_sol, noite, madrugada); fora deles, roupa pessoal. acc = marca do visual antigo que já indicava essa profissão (doc, cop, chef). O uniforme da cadeia não está aqui: vale sempre que a pessoa está presa.",
+ "LEIA": "Uniformes de trabalho (lote 04E). pecas = itens do motor (o primeiro é o uniforme; os outros vão junto, ex.: touca da cozinha). carreiras = chaves de emprego do jogador (CAREERS). profissoes = pedaços do texto da profissão dos NPCs (minúsculo). turnos = períodos do dia em que a pessoa está no expediente (amanhecer, manha, tarde, por_do_sol, noite, madrugada); fora deles, roupa pessoal. acc = marca do visual antigo que já indicava essa profissão (doc, cop, chef). obra: só o capacete amarelo de obra (lote 05A), por cima da roupa pessoal; o capacete de moto é outra peça, só por escolha. Na folga as peças do uniforme saem. O uniforme da cadeia não está aqui: vale sempre que a pessoa está presa.",
  "uniformes": {
   "entregador": {"nome": "Entregador", "pecas": ["uniforme_entregador"], "carreiras": ["entregador", "moto"], "profissoes": ["entregador", "motoboy", "mototáxi", "mototaxi"], "turnos": ["manha", "tarde", "por_do_sol", "noite"]},
   "frentista": {"nome": "Frentista", "pecas": ["uniforme_frentista"], "carreiras": ["frentista"], "profissoes": ["frentista"], "turnos": ["amanhecer", "manha", "tarde", "por_do_sol"]},
@@ -9,6 +9,7 @@
   "enfermagem": {"nome": "Enfermagem", "pecas": ["scrub_enfermagem"], "carreiras": ["tecenf", "enfermeiro"], "profissoes": ["enfermeir", "técnico de enfermagem", "técnica de enfermagem"], "turnos": ["manha", "tarde", "noite"]},
   "policia": {"nome": "Polícia (fictícia)", "pecas": ["farda_policial_ficticia"], "carreiras": ["pm", "gm"], "profissoes": ["policial", "guarda municipal"], "acc": "cop", "turnos": ["manha", "tarde", "noite"]},
   "jaleco": {"nome": "Jaleco", "pecas": ["jaleco_branco"], "carreiras": [], "profissoes": ["médic", "dentista", "farmacêutic", "fisioterapeut"], "acc": "doc", "turnos": ["manha", "tarde"]},
-  "gari": {"nome": "Gari", "pecas": ["uniforme_gari"], "carreiras": [], "profissoes": ["gari", "limpeza urbana"], "turnos": ["amanhecer", "manha"]}
+  "gari": {"nome": "Gari", "pecas": ["uniforme_gari"], "carreiras": [], "profissoes": ["gari", "limpeza urbana"], "turnos": ["amanhecer", "manha"]},
+  "obra": {"nome": "Obra", "pecas": ["capacete_obra"], "carreiras": ["obra", "engenheiro", "sst"], "profissoes": ["pedreiro", "servente", "mestre de obra", "construção civil", "construcao civil", "ajudante de obra", "armador", "carpinteiro de obra"], "acc": "hardhat", "turnos": ["amanhecer", "manha", "tarde"]}
  }
 }

@@ -21,8 +21,9 @@ export const uniformeDaMarca = (acc: string[] = []): string | null => Object.key
 /** Tá no expediente nesse período do dia? */
 export const noTurno = (u: string | null, periodo: string): boolean => !!u && !!UNIFORMES[u] && UNIFORMES[u].turnos.includes(periodo);
 /** O que o motor recebe: as peças do uniforme (no turno) ou folga (tira o uniforme que o visual antigo punha). */
-export function trabalhoDe(f: { uni?: string; acc?: string[] }, periodo: string): { pecas: string[] | null; folga: boolean } {
+export function trabalhoDe(f: { uni?: string; acc?: string[] }, periodo: string): { pecas: string[] | null; folga: boolean; tirar?: string[] } {
   const u = f.uni ?? uniformeDaMarca(f.acc ?? []);
   if (!u) return { pecas: null, folga: false };
-  return noTurno(u, periodo) ? { pecas: UNIFORMES[u].pecas, folga: false } : { pecas: null, folga: true };
+  // na folga, `tirar` lista as peças do uniforme que o visual antigo ainda punha (capacete de obra, touca)
+  return noTurno(u, periodo) ? { pecas: UNIFORMES[u].pecas, folga: false } : { pecas: null, folga: true, tirar: UNIFORMES[u].pecas };
 }

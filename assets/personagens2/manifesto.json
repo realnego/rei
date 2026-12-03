@@ -8866,6 +8866,82 @@
     110
    ],
    "nota": "Posição por molde para preservar escala e encaixe de joia pequena; testar com manga e calçado."
+  },
+  "capacete_obra": {
+   "slot": "chapeu",
+   "categoria": "capacete",
+   "ajuste": "ancora",
+   "feito_para": "masc_padrao_adulto",
+   "ancora": "topo_cabeca",
+   "medida": "largura_cabeca",
+   "idade": [
+    18,
+    110
+   ],
+   "partes": [
+    {
+     "camada": "chapeu",
+     "arquivos": {
+      "*": "itens/chapeu/capacete_obra/capacete_obra.png"
+     }
+    }
+   ],
+   "corta_acima": [
+    "cabelo_frente",
+    "cabelo_tras"
+   ],
+   "equivale": [
+    "chapeu:capacete"
+   ],
+   "estado": "teste"
+  },
+  "pulseira_grumet_ouro_direita": {
+   "slot": "pulseira",
+   "categoria": "pulseira_grumet_ouro_direita",
+   "estado": "teste",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "pulseira",
+     "arquivos": {
+      "masc_padrao": "itens/pulseira/pulseira_grumet_ouro_direita/pulseira_grumet_ouro_direita_masc.png",
+      "fem_padrao": "itens/pulseira/pulseira_grumet_ouro_direita/pulseira_grumet_ouro_direita_fem.png"
+     }
+    }
+   ],
+   "idade": [
+    18,
+    110
+   ],
+   "nota": "Espelho técnico (lote 05A) da mesma pulseira, no pulso direito: o jogo usa quando há relógio no pulso esquerdo, pra um não cobrir o outro. Não é vendida à parte."
+  },
+  "pulseira_prata_direita": {
+   "slot": "pulseira",
+   "categoria": "pulseira_prata_direita",
+   "estado": "teste",
+   "ajuste": "tela",
+   "moldes": [
+    "masc_padrao",
+    "fem_padrao"
+   ],
+   "partes": [
+    {
+     "camada": "pulseira",
+     "arquivos": {
+      "masc_padrao": "itens/pulseira/pulseira_prata_direita/pulseira_prata_direita_masc.png",
+      "fem_padrao": "itens/pulseira/pulseira_prata_direita/pulseira_prata_direita_fem.png"
+     }
+    }
+   ],
+   "idade": [
+    18,
+    110
+   ],
+   "nota": "Espelho técnico (lote 05A) da mesma pulseira, no pulso direito: o jogo usa quando há relógio no pulso esquerdo, pra um não cobrir o outro. Não é vendida à parte."
   }
  }
 }

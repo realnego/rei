@@ -79,7 +79,7 @@ linhas.push('', `${(L.corpos ?? []).length} corpo(s), ${(L.itens ?? []).length} 
 const rel = join(P2, 'lotes', lote, 'relatorio.md'); mkdirSync(dirname(rel), { recursive: true }); writeFileSync(rel, linhas.join('\n') + '\n');
 if (patch && aplicar && !graves) {
   // confere que cada imagem trocada é mesmo um arquivo que o manifesto usa (mesmo caminho)
-  const usados = new Set<string>(); for (const it of Object.values(M.itens)) for (const p of it.partes) { Object.values(p.arquivos).forEach(a => usados.add(a)); (p.tinta ?? []).forEach(t => t.mascara && usados.add(t.mascara)); }
+  const usados = new Set<string>(); for (const it of Object.values(M.itens)) for (const p of it.partes) { Object.values(p.arquivos).forEach(a => usados.add(a)); (p.tinta ?? []).forEach(t => t.mascara && usados.add(t.mascara)); } for (const it of Object.values(M.itens)) (it.recorta ?? []).forEach(r => usados.add(r.mascara));
   const fora = [...destinos.values()].map(d => d.dest).filter(d => !usados.has(d));
   if (fora.length) { console.log('patch recusado: imagens que o manifesto não usa: ' + fora.join(', ')); process.exit(1); }
   for (const g of gravar) await g(); copyFileSync(join(pasta, 'lote.json'), join(P2, 'lotes', lote, 'lote.json'));
