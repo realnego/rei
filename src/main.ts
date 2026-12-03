@@ -27,6 +27,7 @@ import { criarCidade as criarCidadeR2, completarCidade as completarCidadeR2, mes
 import { sortear as sortearR2, resolver as resolverR2, memoriaNova as memoriaNovaR2 } from './game/eventos-mundo';
 import { falaMembro as falaMembroR2, falaLider as falaLiderR2, falaMorador as falaMoradorR2 } from './game/falas';
 import { iconesUI, EMOJI_ICONE } from './arte/icones2';
+import { montarAgenda as montarAgendaA, porMes as porMesA, calendarioMeses as calendarioMesesA, proximaVez as proximaVezA, ajustarAgenda as ajustarAgendaA, lembrar as lembrarA, podarLembretes as podarLembretesA, avisosDoMes as avisosDoMesA, AGENDA as AGENDA_A } from './game/agenda';
 import { CENAS, periodoDoMes, climaDe, festaDoMes, cenaDaCasa, cenaDoProtagonista, cenaDoEvento, marcoDe, cenaDaConversa } from './ui/cenas-regras';
 import { cenaURL, veiculoURL } from './ui/cenas';
 import { emblemaURL } from './ui/emblema';
@@ -7296,7 +7297,7 @@ const postsCel=()=>{s.social=s.social&&typeof s.social==='object'?s.social:{post
 /** Quantos posts já saíram esse mês (apagar não devolve a vaga). */
 const feitosCel=()=>{const f=s.social&&s.social.feitos;return f&&f.m===s.month?f.n:0};
 function ctxCel(){const cr=(s.gente&&s.gente.cronica)||[];return{marcoRecente:cr.some(c=>c.tipo==='marco'&&s.month-c.m<=2),emprego:!!s.job}}
-function foneSheet(){if(foneApp==='rede')return foneMoldura(CEL_C.rede.nome,redeHtml());if(foneApp==='marketplace')return foneMoldura('Marketplace',mktHtml());if(foneApp==='galeria')return foneMoldura('Galeria',galeriaHtml());if(foneApp==='agenda')return foneMoldura('Agenda',centralSheet());
+function foneSheet(){if(foneApp==='rede')return foneMoldura(CEL_C.rede.nome,redeHtml());if(foneApp==='marketplace')return foneMoldura('Marketplace',mktHtml());if(foneApp==='galeria')return foneMoldura('Galeria',galeriaHtml());if(foneApp==='agenda')return foneMoldura('Agenda',agendaHtml());
  const U=Object.keys(s.unread||{}).length,R=postsRestantesC(postsCel(),s.month);
  return foneMoldura('Início',`<div class="fone-home">${CEL_C.apps.map(a=>{const ua=a.arte?iconeArte(a.arte,32):'',ic=ua?`<img class="pxi fone-ia" src="${ua}" width="32" height="32" alt="">`:pxIcon(a.ic,26)||a.e,b=a.k==='zap'&&U?`<i class="fone-b">${U}</i>`:'';const on=a.app?`foneApp='${a.app}';foneTema=null;openSheet(foneSheet)`:`closeSheet();${a.ir}`;return`<button class="alt fone-ic" onclick="${on}" aria-label="${esc(a.n)}"><span>${ic}</span>${b}<small>${esc(a.n)}</small></button>`}).join('')}</div><small class="fone-rod">${s.prison?'📵 Na cadeia o celular fica com a família. Só dá pra ver.':`🌊 ${R} post(s) no ${CEL_C.rede.nome} esse mês`}</small>`,false)}
 let foneLeg='',foneConf=false,foneEd=null,foneDel=null;
@@ -7335,6 +7336,54 @@ function apagarPost(id){if(apagarPostC(postsCel(),id))log(`🗑️ Apagou um pos
 function reagirNpc(k,r){postsCel();const rx=s.social.rx=s.social.rx&&typeof s.social.rx==='object'?s.social.rx:{};const n=trocarReacaoC(rx[k],r);if(n)rx[k]=n;else delete rx[k];
  for(const x of Object.keys(rx))if(s.month-(+x.split(':')[0])>6)delete rx[x];save();openSheet(foneSheet)}
 if(typeof window!=='undefined'){Object.assign(window,{postarLivre,salvarPost,apagarPost,reagirNpc});for(const [n,g,st] of [['foneLeg',()=>foneLeg,v=>{foneLeg=v}],['foneConf',()=>foneConf,v=>{foneConf=v}],['foneEd',()=>foneEd,v=>{foneEd=v}],['foneDel',()=>foneDel,v=>{foneDel=v}]])Object.defineProperty(window,n,{configurable:true,get:g,set:st})}
+
+// ---------- Agenda (lote 07): uma fonte só de compromissos com data, separada da central ----------
+let agAba='prox',agSel=null;
+function agP(){const a=s.agenda07=ajustarAgendaA(s.agenda07);podarLembretesA(a,s.month);return a}
+const anoDeA=m=>2026+Math.floor(m/12),mesAnoA=m=>`${MESES[((m%12)+12)%12]}/${anoDeA(m)}`;
+/** Tudo que tem data no save vira compromisso: aniversários, festas, prazos de dívida, pena, condicional, curso, gravidez, ações do bairro. */
+function compromissosAg(){const L=[],m=s.month,add=(k,mm,tipo,t,ir,o)=>{if(mm!=null&&isFinite(mm))L.push(Object.assign({k,m:mm,tipo,t,ir},o||{}))};
+ const p=s.partner,nomes=new Set();
+ if(p&&!p.dead){relInit(p,'par');nomes.add(p.n);const ps="openSheet(()=>personSheet('par'))";if(p.bday!=null)add('niver_par',proximaVezA(m,p.bday),'aniversario',`Aniversário de ${p.n}`,ps,{ic:'amor'});if(p.preg!=null)add('parto',m+Math.max(0,9-p.preg),'familia',`Previsão do parto: ${p.n} grávida de ${p.preg} meses`,ps);if(p.ult)add('ultimato',p.ult,'familia',`Fim do prazo do ultimato de ${p.n}`,ps,{ic:'amor'})}
+ (s.fam||[]).forEach(f=>{if(f.dead)return;nomes.add(f.n);if(f.bday!=null)add('niver_'+f.id,proximaVezA(m,f.bday),'aniversario',`Aniversário de ${f.n} (${f.role})`,`openSheet(()=>personSheet('f:${f.id}'))`)});
+ (s.kids||[]).forEach(k=>{if(k.dead)return;nomes.add(k.n);const a=kidAge(k),q=proximaVezA(m,k.bm);add('niver_k'+k.id,q,'aniversario',`${k.n} faz ${a+(q>m||(m-k.bm)%12!==0?1:0)} anos`,`openSheet(()=>personSheet('k:${k.id}'))`,{ic:'familia'})});
+ try{const G=G2();let n=0;for(const P of Object.values(G.p)){if(n>=6)break;if(P.id===G.eu||P.status==='morto'||nomes.has(P.n))continue;const l=G.l[[G.eu,P.id].sort().join('|')];if(!l||l.amiz<60)continue;n++;add('niver_g'+P.id,proximaVezA(m,P.nasc),'aniversario',`Aniversário de ${P.n}`,`openSheet(()=>pessoaSheet('${P.id}'))`)}}catch(e){}
+ for(let i=0;i<AGENDA_A.horizonte;i++){const fe=festaDoMes((m+i)%12);if(fe)add('festa',m+i,'festa',`${FES_N[fe]} no bairro`,"go('mapa')")}
+ if(s.prison){add('soltura',m+s.prison.left,'judicial','Saída prevista da cadeia',"go('corre')",{ic:'jail'});add('visita_cadeia',m,'visita','Dia de visita na cadeia',"go('corre')");add('visita_cadeia',m+1,'visita','Dia de visita na cadeia',"go('corre')")}
+ if(s.cond>m)add('fim_condicional',s.cond,'judicial','Fim da condicional',"go('rua')");
+ if(s.galDebt>0&&s.galDue!=null)add('galego',Math.max(m,s.galDue),'conta',`Prazo do Galego: ${fmt(s.galDebt)}`,"go('rua')");
+ if(s.paraDebt>0&&s.paraDue!=null)add('paraguaio',Math.max(m,s.paraDue),'conta',`Prazo do Paraguaio: ${fmt(s.paraDebt)}`,"go('rua')");
+ if(s.edu&&s.edu.cur){const c=s.edu.cur;add('formatura',m+Math.max(0,(c.dur||0)-(c.m||0)),'estudo',`Fim do curso: ${c.n}`,"go('trampo')")}
+ try{const B=s.rua2&&s.rua2.cidade&&s.rua2.cidade.bairros&&s.rua2.cidade.bairros[s.place];if(B)for(const x of B.coletivos||[]){const C=BMR2.coletivos.find(y=>y.id===x.id);if(C&&x.ate>m)add('coletivo_'+x.id,x.ate,'bairro',`Acaba em ${pl().n}: ${C.n.toLowerCase()}`,"go('mapa')")}}catch(e){}
+ return L}
+function agendaItens(){return montarAgendaA(compromissosAg(),s.month)}
+function agLemTxt(ant){return ant==null?'Sem aviso':AGENDA_A.lembrete.nomes[String(ant)]}
+function agRow(i){const ag=agP(),ant=ag.lem[i.id],T=AGENDA_A.tipos[i.tipo],per=AGENDA_A.periodos[i.per],idq=i.id.replace(/'/g,'');
+ return `<div class="ag-row"><span class="ag-ic">${pxIcon(i.ic,18)}</span><div class="ag-tx"><b>${esc(i.t)}</b><small>${esc(T.n)} · ${esc(per)}</small></div>`+
+ `<button class="alt ag-lem${ant!=null?' on':''}" aria-pressed="${ant!=null}" aria-label="Lembrete de ${esc(i.t)}: ${agLemTxt(ant)}" title="${agLemTxt(ant)}" onclick="agLembrar('${idq}')">🔔<small>${ant==null?'':ant===0?'no mês':'1 mês antes'}</small></button>`+
+ `${i.ir?`<button class="alt ag-ir" aria-label="Ir para: ${esc(i.t)}" onclick="agIr('${idq}')">›</button>`:''}</div>`}
+const agMesN=m=>m===s.month?'Este mês':m===s.month+1?'Mês que vem':`${MESES[m%12]} de ${anoDeA(m)}`;
+/** Tela da Agenda: próximos compromissos e calendário dos próximos 12 meses; lembrete e atalho em cada um. */
+function agendaHtml(){const A=agendaItens(),m=s.month;
+ let h=`<div class="ag05"><div class="chips ag-abas" role="tablist">${[['prox','Próximos'],['cal','Calendário']].map(([k,n])=>`<button class="chipb${agAba===k?' on':''}" role="tab" aria-selected="${agAba===k}" onclick="agAba='${k}';openSheet(foneSheet)">${n}</button>`).join('')}</div>`;
+ if(agAba==='prox'){const P=A.slice(0,AGENDA_A.proximos_max);
+  h+=P.length?porMesA(P).map(g=>`<h3 class="sh3 ag-mes">${esc(agMesN(g.m))}</h3>${g.itens.map(agRow).join('')}`).join(''):'<p class="empty">Nada marcado pros próximos meses.</p>';
+  if(A.length>P.length)h+=`<small class="ag-mais">e mais ${A.length-P.length} no calendário</small>`}
+ else{const sel=agSel!=null&&agSel>=m&&agSel<m+12?agSel:m,C=calendarioMesesA(A,m);
+  h+=`<div class="ag-cal">${C.map(c=>{let e='';try{e=calendarioR2(c.m).e}catch(x){}return `<button class="ag-dia${c.m===sel?' on':''}${c.m===m?' hoje':''}" aria-pressed="${c.m===sel}" aria-label="${MESES[c.m%12]} de ${anoDeA(c.m)}: ${c.n} compromisso${c.n===1?'':'s'}" onclick="agSel=${c.m};openSheet(foneSheet)"><b>${MESES[c.m%12].slice(0,3)}</b><small>${anoDeA(c.m)}</small><span aria-hidden="true">${e}</span>${c.n?`<i>${c.n}</i>`:''}</button>`}).join('')}</div>`;
+  let cal=null;try{cal=calendarioR2(sel)}catch(x){}
+  h+=`<h3 class="sh3 ag-mes">${esc(agMesN(sel))}</h3>${cal?`<p class="ag-clima">${cal.e} ${esc(cal.clima)}${cal.festa?` · ${esc(cal.festa)}`:''}<br><small>${esc(cal.d||'')}</small></p>`:''}`;
+  const D=A.filter(i=>i.m===sel);h+=D.length?D.map(agRow).join(''):'<p class="empty">Nada marcado nesse mês.</p>'}
+ h+=`<button class="alt ag-central" onclick="closeSheet();openSheet(centralSheet)">${pxIcon('alerta',16)} Ver o que está pendente agora</button></div>`;
+ return h}
+function agLembrar(id){const ag=agP(),i=agendaItens().find(x=>x.id===id);if(!i)return;const O=AGENDA_A.lembrete.opcoes,a=ag.lem[id],nx=a==null?O[0]:O.indexOf(a)<O.length-1?O[O.indexOf(a)+1]:null;
+ if(nx!=null&&i.m-nx<s.month){lembrarA(ag,i,null)}else lembrarA(ag,i,nx);save();toast(`🔔 ${agLemTxt(ag.lem[id])}`);openSheet(foneSheet)}
+function agIr(id){const i=agendaItens().find(x=>x.id===id);closeSheet();if(i&&i.ir)try{(new Function(i.ir))()}catch(e){console.error(e)}}
+// lembretes entram na central com a mesma chave do aviso normal (a central guarda um por chave: nunca chega em dobro)
+{const _ic=itensCentral;itensCentral=function(){const L=_ic();try{const ks=new Set(L.map(i=>i.k));for(const a of avisosDoMesA(agP(),agendaItens(),s.month,ks))L.push(a)}catch(e){console.error(e)}return L}}
+// o cartão "Agenda do mês" da aba Pessoas sai da mesma fonte (antes tinha a lista dele)
+agendaCard=function(){const A=agendaItens().filter(i=>i.m===s.month);if(!A.length)return'';return `<div class="card agenda"><h3>📅 AGENDA DO MÊS</h3>${A.slice(0,6).map(i=>`<div>${pxIcon(i.ic,14)} ${esc(i.t)} <small>· ${esc(AGENDA_A.periodos[i.per])}</small></div>`).join('')}<button class="alt" onclick="foneApp='agenda';openSheet(foneSheet)">Abrir a agenda</button></div>`};
+if(typeof window!=='undefined'){Object.assign(window,{agLembrar,agIr,agendaHtml,agendaItens});for(const [n,g,st] of [['agAba',()=>agAba,v=>{agAba=v}],['agSel',()=>agSel,v=>{agSel=v}]])Object.defineProperty(window,n,{configurable:true,get:g,set:st})}
 let mktCat='tudo',mktBusca='',mktAba='comprar';
 /** Peças que dá pra vender/comprar de usado: as que alguma loja vende pro corpo do jogador (sem uniforme, sem aliança). */
 const pecaMktOk=i=>!!i&&!i.alianca&&LOJAS_R.some(l=>vendeLoja(l,i,sexoEu()));

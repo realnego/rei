@@ -1,0 +1,17 @@
+{
+ "LEIA": "Agenda do celular (lote 07). Uma fonte só de compromissos com data, separada da central de acontecimentos (que mostra o que está pendente agora). O jogo anda por mês: cada compromisso cai num mês e num período do dia. 'tipos' dá o ícone, o período e a prioridade; 'horizonte' é quantos meses pra frente a agenda olha; 'lembrete' são as opções de aviso (0 = no mês, 1 = um mês antes). Lembrete aparece na central com a mesma chave do aviso normal, então nunca chega em dobro.",
+ "horizonte": 12,
+ "proximos_max": 12,
+ "lembrete": { "opcoes": [0, 1], "nomes": { "0": "Avisar no mês", "1": "Avisar 1 mês antes" }, "pri": 64 },
+ "periodos": { "manha": "manhã", "tarde": "tarde", "noite": "noite", "dia": "o dia todo" },
+ "tipos": {
+  "aniversario": { "n": "Aniversário", "ic": "star", "per": "noite", "pri": 50 },
+  "festa": { "n": "Festa", "ic": "musica", "per": "noite", "pri": 40 },
+  "familia": { "n": "Família", "ic": "familia", "per": "tarde", "pri": 70 },
+  "judicial": { "n": "Justiça", "ic": "justica", "per": "manha", "pri": 85 },
+  "visita": { "n": "Visita", "ic": "familia", "per": "manha", "pri": 55 },
+  "conta": { "n": "Conta", "ic": "debt", "per": "manha", "pri": 80 },
+  "estudo": { "n": "Estudo", "ic": "book", "per": "noite", "pri": 45 },
+  "bairro": { "n": "Bairro", "ic": "bairro", "per": "dia", "pri": 35 }
+ }
+}

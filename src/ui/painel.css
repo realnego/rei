@@ -167,3 +167,32 @@ body .hm-ger button.hm-p{padding:0!important;min-height:0!important;width:30px;h
 .mkt-q:focus-visible{outline:2px solid #ffd54a}
 .mkt-rp{width:32px;height:32px;image-rendering:pixelated;display:block}
 .mkt-vc{width:44px;height:auto;image-rendering:pixelated;display:block}
+
+/* ---------- Agenda (lote 07) ---------- */
+.ag05 .ag-abas{display:flex;gap:6px;margin:2px 0 8px}
+.ag05 .ag-mes{margin:10px 0 4px}
+.ag05 .ag-row{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ag05 .ag-ic{flex:0 0 22px;display:flex;justify-content:center}
+.ag05 .ag-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.ag05 .ag-tx b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.ag05 .ag-tx small{opacity:.75;font-size:11px}
+.ag05 .ag-lem,.ag05 .ag-ir{min-width:44px;min-height:44px;padding:2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.55}
+.ag05 .ag-lem small{font-size:9px;line-height:1}
+.ag05 .ag-lem.on{opacity:1;outline:2px solid #ffc94a;outline-offset:-2px}
+.ag05 .ag-ir{opacity:1;font-size:20px;font-weight:700}
+.ag05 .ag-cal{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.ag05 .ag-dia{position:relative;min-height:56px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:inherit}
+.ag05 .ag-dia b{font-size:12px}.ag05 .ag-dia small{font-size:9px;opacity:.7}.ag05 .ag-dia span{font-size:14px}
+.ag05 .ag-dia i{position:absolute;top:2px;right:3px;font-style:normal;font-size:10px;font-weight:700;background:#ffc94a;color:#222;border-radius:8px;padding:0 5px}
+.ag05 .ag-dia.hoje{border-color:#6fd0ff}
+.ag05 .ag-dia.on{background:rgba(255,201,74,.22);border:2px solid #ffc94a}
+.ag05 .ag-dia:focus-visible,.ag05 .ag-lem:focus-visible,.ag05 .ag-ir:focus-visible{outline:3px solid #6fd0ff;outline-offset:1px}
+.ag05 .ag-clima{margin:2px 0 6px;font-size:12px}.ag05 .ag-clima small{opacity:.75}
+.ag05 .ag-mais{display:block;margin-top:6px;opacity:.7}
+.ag05 .ag-central{margin-top:12px;width:100%;display:flex;gap:6px;align-items:center;justify-content:center}
+@media (max-width:370px){.ag05 .ag-cal{grid-template-columns:repeat(3,1fr)}}
+body.t05 .ag05 .ag-dia{background:#1d2a33!important;border:1px solid #3b5160!important;color:#e9f1f5!important;box-shadow:none!important;text-shadow:none!important}
+body.t05 .ag05 .ag-dia small{color:#a9bcc7!important;opacity:1}
+body.t05 .ag05 .ag-dia.hoje{border:2px solid #6fd0ff!important}
+body.t05 .ag05 .ag-dia.on{background:#4a3d14!important;border:2px solid #ffc94a!important}
+body.t05 .ag05 .ag-dia i{background:#ffc94a;color:#1b1b1b}
