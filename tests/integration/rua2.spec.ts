@@ -68,6 +68,7 @@ test('parceiro preso aparece na cadeia sem duplicar e quem sai descobre o que mu
 });
 
 test('patrão é o chefe no mundo; largar o comando abre crise; save antigo ganha o mundo', async ({ page }) => {
+  test.setTimeout(60_000); // passa 6 meses de jogo: ~25s sozinho, mais sob a suíte inteira
   const errors: string[] = []; await comecar(page, errors);
   await page.evaluate(() => (window as W).__rua2.travel((window as W).s.place)); await limpa(page);
   await page.evaluate(() => { const w = window as W; w.s.rank = 6; w.__rua2.becomePatrao('CM'); });
